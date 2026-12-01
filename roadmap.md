@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Improve the existing Taxa Legal page with a reproducible example, separate correction/interest dates, official sources and existing guide links, preserving approved legal copy.
 - [x] Clarify calculator and guide index headings, and verify one matching page heading on each legal page in React and crawler HTML.
 - [x] Correct outdated pre-30/08/2024 calculator descriptions in the Taxa Legal and IPCA/INPC guides, preserving approved legal explanations.
 - [x] Termos e mensagens sobre comandos ocultos (litigância de má-fé)

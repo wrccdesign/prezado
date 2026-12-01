@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CorrecaoCalc } from "@/components/calculators/CorrecaoCalc";
 import { exportToPDF, exportToDOCX, type ExportOptions } from "@/lib/exportDocument";
+import { TAXA_LEGAL_EXAMPLE_URL } from "@/seo/taxaLegalExample";
 
 const { invoke } = vi.hoisted(() => ({ invoke: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke } } }));
@@ -34,6 +35,24 @@ describe("correction export interest-date round trip", () => {
     }, error: null });
   });
   afterEach(cleanup);
+
+  it("sends the Taxa Legal example's distinct correction and interest periods to the calculator", async () => {
+    open(TAXA_LEGAL_EXAMPLE_URL);
+    await screen.findByRole("button", { name: "Exportar PDF" });
+    expect(invoke.mock.calls[0][1].body).toMatchObject({
+      valor: 10000,
+      data_inicial: "2025-01-01",
+      data_final: "2025-06-30",
+      juros_data_inicial: "2025-03-01",
+      juros_data_final: "2025-06-30",
+      indice: "ipca",
+      regime_juros: "legal_14905",
+      tipo_juros: "simples",
+      pro_rata: true,
+      multa_percentual: 0,
+      honorarios_percentual: 0,
+    });
+  });
 
   it.each([
     ["2024-07-01", ""],

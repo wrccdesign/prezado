@@ -15,6 +15,7 @@ import { RESCISAO_SITUACOES, rescisaoPath } from "./rescisaoSituacoes";
 import { CORRECAO_INDICES, correcaoPath } from "./correcaoIndices";
 import { JURISPRUDENCIA_TEMAS, jurisTemaPath } from "./jurisprudenciaTemas";
 import { renderGuiaHtml, GUIAS } from "./guias";
+import { TAXA_LEGAL_EXAMPLE, TAXA_LEGAL_EXAMPLE_URL, TAXA_LEGAL_SOURCES } from "./taxaLegalExample";
 
 export type RouteContent = {
   /** Título principal em texto, equivalente ao H1 da página. */
@@ -683,7 +684,26 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       {
         heading: i.title,
         intro: i.description,
-        bullets: [...i.features, ...i.paragraphs.map((p) => `${p.heading}: ${p.body}`)],
+        bullets: [
+          ...i.features,
+          ...(i.slug === "taxa-legal" ? [
+            `${TAXA_LEGAL_EXAMPLE.heading}: ${TAXA_LEGAL_EXAMPLE.description}`,
+            ...TAXA_LEGAL_EXAMPLE.rows.map(([label, value]) => `${label}: ${value}`),
+            TAXA_LEGAL_EXAMPLE.explanation,
+            TAXA_LEGAL_EXAMPLE.verification,
+          ] : []),
+          ...i.paragraphs.map((p) => `${p.heading}: ${p.body}`),
+        ],
+        ...(i.slug === "taxa-legal" ? {
+          links: {
+            title: "Conferir o exemplo, fontes e guias",
+            items: [
+              { label: "Conferir este exemplo na calculadora", to: TAXA_LEGAL_EXAMPLE_URL },
+              ...TAXA_LEGAL_SOURCES,
+              ...GUIAS.map((g) => ({ label: g.h1, to: g.path })),
+            ],
+          },
+        } : {}),
         faq: i.faq,
       } satisfies RouteContent,
     ]),

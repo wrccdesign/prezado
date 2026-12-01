@@ -11,3 +11,4 @@
 - Keep public page H1 titles consistent between React layouts and static route content so visitors and crawlers identify the same page; the guide index shares its heading through `guias.ts`.
 - Correction/interest rules live in pure `supabase/functions/calcular-atualizacao/calculo.ts` (tested with mocked series in `calculo_test.ts`); `index.ts` only reads series and quota, so legal period rules stay testable offline.
 - GA4 `purchase` is sent only server-side from `asaas-webhook` via Measurement Protocol, deduplicated by Asaas payment id in `ga4_purchases_enviados`; `trial_started` is claimed atomically via `profiles.trial_started_tracked_at`, so neither repeats across devices or reloads.
+- Keep Taxa Legal example inputs and sources in shared SEO data used by React and crawler content; calculate results through the existing calculator instead of freezing rates or totals.
