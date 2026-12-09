@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { buildContestacaoState } from "@/lib/contestacao";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { readFunctionError } from "@/lib/usageLimit";
@@ -457,17 +458,7 @@ export default function Index({ embedded = false }: { embedded?: boolean }) {
           onReanalyze={() => void handleAnalyze({ refine: true })}
           onEditText={handleEditText}
           reanalyzing={loading}
-          onGenerateContestacao={() => {
-            const r = result;
-            const lista = (t: string, xs?: string[]) => (xs?.length ? `${t}\n${xs.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n\n` : "");
-            const normas = (xs?: Array<{ lei: string; artigos: string[] }>) => (xs ?? []).map((n) => `${n.lei}${n.artigos?.length ? ` (${n.artigos.join(", ")})` : ""}`);
-            const analise = `Tipo de causa: ${r.tipo_de_causa}\nResumo: ${r.resumo}\nJurisdição: ${r.jurisdicao_competente}\n\n`
-              + lista("PONTOS FRACOS DA INICIAL:", r.pontos_fracos)
-              + lista("RISCOS PROCESSUAIS PARA A PARTE AUTORA:", r.riscos_processuais)
-              + lista("LEGISLAÇÃO APLICÁVEL:", normas(r.legislacao_aplicavel))
-              + lista("DIRECIONAMENTOS:", r.direcionamentos);
-            navigate("/peticao", { state: { contestacao: { inicial: (analyzedText || text).slice(0, 40000), analise: analise.trim(), vara: r.jurisdicao_competente } } });
-          }}
+          onGenerateContestacao={() => navigate("/peticao", { state: buildContestacaoState(result, analyzedText || text) })}
         />
       </main>
     );

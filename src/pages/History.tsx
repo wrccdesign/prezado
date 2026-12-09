@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { buildContestacaoState } from "@/lib/contestacao";
 import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
@@ -26,6 +28,7 @@ type CalculoRecord = {
 };
 
 export default function History() {
+  const navigate = useNavigate();
   const { toast } = useToast();
   const [analyses, setAnalyses] = useState<AnalysisRecord[]>([]);
   const [petitions, setPetitions] = useState<PetitionRecord[]>([]);
@@ -172,7 +175,10 @@ export default function History() {
               )}
             </div>
           )}
-          <AnalysisResult result={selectedAnalysis.result} />
+          <AnalysisResult
+            result={selectedAnalysis.result}
+            onGenerateContestacao={selectedAnalysis.input_text ? () => navigate("/peticao", { state: buildContestacaoState(selectedAnalysis.result, selectedAnalysis.input_text) }) : undefined}
+          />
         </main>
       </div>
     );
