@@ -179,7 +179,7 @@ export default function Inicio() {
             <h1 className="text-h2 text-navy">
               {primeiroNome ? `Olá, ${primeiroNome}.` : "Olá."}
             </h1>
-            <p className="text-note capitalize text-navy/55">{hoje}</p>
+            <p className="text-note text-navy/55">{hoje}</p>
           </div>
           <p className="mt-3 max-w-[60ch] text-body-serif text-navy/70">
             Comece pelo caso que está na sua mesa agora, ou escolha uma das ferramentas abaixo.
