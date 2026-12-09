@@ -206,7 +206,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/modelos-de-minutas/contestacao-civel",
     title: "Modelo de contestação cível | Honorífico",
     description:
-      "Modelo editável de contestação cível (arts. 335 a 342 do CPC) com preliminares, prescrição, impugnação específica dos fatos, pedidos finais e checklist.",
+      "Modelo de contestação cível (arts. 335 a 342 do CPC) e geração da contestação a partir da petição inicial analisada, com preliminares, impugnação específica e pedidos.",
     ogImage: OG_DEFAULT, // TODO: OG própria
     ogType: "article",
   },
@@ -238,7 +238,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/modelos-de-minutas/recurso-apelacao",
     title: "Recurso de apelação | Honorífico",
     description:
-      "Modelo editável de recurso de apelação (arts. 1.009 a 1.014 do CPC): petição de interposição, razões recursais, preliminares e pedido de reforma.",
+      "Modelo de apelação (arts. 1.009 a 1.014 do CPC) e geração da apelação a partir da sentença analisada: interposição, razões, preliminares e pedido de reforma.",
     ogImage: OG_DEFAULT, // TODO: OG própria
     ogType: "article",
   },

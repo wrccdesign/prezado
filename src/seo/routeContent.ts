@@ -357,8 +357,14 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Impugnação específica de cada fato, sob pena de presunção de veracidade, art. 341 do CPC.",
       "Requerimento de provas, de honorários de sucumbência e, quando cabível, de justiça gratuita.",
       "Checklist de conferência e exportação em PDF e Word.",
+      "Com conta, a Análise de documentos lê a petição inicial enviada em PDF ou Word, aponta pontos fracos e riscos processuais e gera a contestação a partir desse resultado, com campos em branco para a versão do réu e os documentos.",
     ],
     faq: [
+      {
+        question: "Dá para gerar a contestação a partir da petição inicial recebida?",
+        answer:
+          "Sim, com conta. Envie a inicial na Análise de documentos: o resultado lista pontos fracos, riscos processuais e legislação aplicável, e o botão Gerar contestação redige a peça com tempestividade do art. 335, preliminares do art. 337 só quando há base concreta e impugnação específica do art. 341. Se o documento enviado for uma sentença, o sistema avisa que a peça adequada é outra antes de gerar. A versão dos fatos do réu e os documentos ficam em campos para preencher; a peça deve ser revisada por advogado.",
+      },
       {
         question: "De quando começa a correr o prazo de contestação?",
         answer:
@@ -502,8 +508,14 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Preliminares e questões resolvidas por decisão interlocutória não agravável, art. 1.009, §1º.",
       "Pedido de efeito suspensivo ou de antecipação da tutela recursal quando houver risco de dano.",
       "Checklist de conferência antes do protocolo e exportação em PDF e Word.",
+      "Com conta, a Análise de documentos lê a sentença enviada, aponta as fragilidades da decisão e gera a apelação em duas partes, interposição e razões, identificando pelo dispositivo a parte vencida.",
     ],
     faq: [
+      {
+        question: "Dá para gerar a apelação a partir da sentença?",
+        answer:
+          "Sim, com conta. Envie a sentença na Análise de documentos: o resultado aponta as fragilidades da decisão e o botão Gerar apelação redige a petição de interposição, com tempestividade e preparo, e as razões ao tribunal, com um tópico para cada fundamento atacado, conforme o art. 1.010 do CPC. O sistema identifica se o documento é sentença; se for petição inicial ou decisão interlocutória, avisa antes de gerar que cabe contestação ou agravo de instrumento. Data da intimação e comprovante de preparo ficam em campos para preencher.",
+      },
       {
         question: "O que precisa constar nas razões de apelação?",
         answer:

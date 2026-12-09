@@ -134,6 +134,10 @@ Requerimento para que a parte saiba se houve uso de ferramenta de inteligência 
 
 - Diagnóstico jurídico: o usuário descreve o caso em linguagem comum e recebe uma análise estruturada com direito envolvido, próximos passos, custos estimados, onde entrar e nível de urgência. A linguagem se adapta ao perfil: técnica para advogado, simples para quem não é da área.
 - Análise de documentos: leitura de PDF, Word, texto e imagem, inclusive print de conversa, com extração de texto por OCR.
+- Análise de documentos identifica o tipo do documento (petição inicial, sentença, decisão interlocutória, acórdão, contrato) e lista resumo, pontos fracos, riscos processuais e legislação aplicável.
+- Contestação a partir da inicial analisada: tempestividade (art. 335 do CPC), preliminares do art. 337 só com base concreta, impugnação específica dos fatos (art. 341), mérito, provas e pedidos com honorários do art. 85. A versão do réu e os documentos ficam em campos para preencher.
+- Apelação a partir da sentença analisada: petição de interposição ao juízo de primeiro grau (arts. 1.003, §5º, 1.007 e 1.010, §§1º e 3º) e razões ao tribunal com impugnação de cada fundamento (art. 1.010, II e III), efeito suspensivo (art. 1.012) e pedidos com o art. 85, §11, e o art. 1.013, §3º. A parte vencida é identificada pelo dispositivo.
+- Antes de gerar, o sistema avisa quando a peça não cabe contra o documento: apelação contra petição inicial (cabe contestação) ou contra decisão interlocutória (cabe agravo de instrumento, art. 1.015). O advogado pode seguir mesmo assim; nenhuma peça inventa fatos, artigos ou precedentes.
 - Geração de petições: fluxo em etapas, com escolha de precedentes do acervo e exportação em PDF e DOCX, com timbre e dados do escritório.
 - Chat jurídico: perguntas sobre direito brasileiro, com precedentes citados apenas quando localizados no acervo.
 
