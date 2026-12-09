@@ -178,6 +178,7 @@ export default function History() {
           <AnalysisResult
             result={selectedAnalysis.result}
             onGenerateContestacao={selectedAnalysis.input_text ? () => navigate("/peticao", { state: buildContestacaoState(selectedAnalysis.result, selectedAnalysis.input_text) }) : undefined}
+            textoAnalisado={selectedAnalysis.input_text ?? ""}
             onGenerateApelacao={selectedAnalysis.input_text ? () => navigate("/peticao", { state: buildApelacaoState(selectedAnalysis.result, selectedAnalysis.input_text) }) : undefined}
           />
         </main>

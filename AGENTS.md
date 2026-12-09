@@ -13,3 +13,4 @@
 - GA4 `purchase` is sent only server-side from `asaas-webhook` via Measurement Protocol, deduplicated by Asaas payment id in `ga4_purchases_enviados`; `trial_started` is claimed atomically via `profiles.trial_started_tracked_at`, so neither repeats across devices or reloads.
 - Keep Taxa Legal example inputs and sources in shared SEO data used by React and crawler content; calculate results through the existing calculator instead of freezing rates or totals.
 - Peças derivadas da Análise (Contestação, Apelação) passam pelo mesmo estado `buildContestacaoState(..., peca)` e prompts dedicados em `generate-petition`, so both entry points (análise e Histórico) send identical content.
+- Contestação/Apelação buttons warn via `avisoPecaIncompativel` (src/lib/contestacao.ts) when the analyzed document type (`tipo_documento`, or text cues for old analyses) does not fit the piece; the user can still proceed, so existing flows never block.

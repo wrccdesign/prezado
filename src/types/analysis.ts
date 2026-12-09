@@ -8,8 +8,12 @@ export interface Esclarecimento {
   esclarecimento: string;
 }
 
+export type TipoDocumento = "sentenca" | "peticao_inicial" | "decisao_interlocutoria" | "contestacao" | "recurso" | "acordao" | "contrato" | "outro";
+
 export interface LegalAnalysis {
   tipo_de_causa: string;
+  /** Natureza do documento (art. 203 do CPC). Ausente em análises antigas. */
+  tipo_documento?: TipoDocumento;
   resumo: string;
   pontos_fracos?: string[];
   fundamentacao_sugerida?: Array<{ lei: string; artigos: string[] }>;

@@ -459,7 +459,8 @@ export default function Index({ embedded = false }: { embedded?: boolean }) {
           onEditText={handleEditText}
           reanalyzing={loading}
           onGenerateContestacao={() => navigate("/peticao", { state: buildContestacaoState(result, analyzedText || text) })}
-          onGenerateApelacao={() => navigate("/peticao", { state: buildApelacaoState(result, analyzedText || text) })}
+          textoAnalisado={analyzedText || text}
+            onGenerateApelacao={() => navigate("/peticao", { state: buildApelacaoState(result, analyzedText || text) })}
         />
       </main>
     );

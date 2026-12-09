@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { avisoPecaIncompativel } from "@/lib/contestacao";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import type { LegalAnalysis } from "@/types/analysis";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -83,8 +85,10 @@ export function AnalysisResult({
   onReanalyze,
   onEditText,
   reanalyzing = false,
-  onGenerateContestacao, onGenerateApelacao,
+  onGenerateContestacao, onGenerateApelacao, textoAnalisado = "",
 }: {
+  /** Texto do documento analisado; usado só para conferir a peça em análises antigas. */
+  textoAnalisado?: string;
   /** Gera a contestação da peça analisada, a partir deste resultado. */
   onGenerateContestacao?: () => void;
   onGenerateApelacao?: () => void;
@@ -113,6 +117,12 @@ export function AnalysisResult({
 }) {
   const { toast } = useToast();
   const [withNote, setWithNote] = useState(false);
+  const [pecaPendente, setPecaPendente] = useState<{ peca: "Contestação" | "Apelação"; aviso: string; go: () => void } | null>(null);
+  const pedirPeca = (peca: "Contestação" | "Apelação", go: () => void) => {
+    const aviso = avisoPecaIncompativel(result, textoAnalisado, peca);
+    if (aviso) setPecaPendente({ peca, aviso, go });
+    else go();
+  };
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
   const clarifications = esclarecimentos ?? {};
   const canClarify = !!onEsclarecimentoChange && !!onReanalyze;
@@ -597,12 +607,12 @@ export function AnalysisResult({
           Copiar JSON
         </Button>
         {onGenerateContestacao && (
-          <Button onClick={onGenerateContestacao}>
+          <Button onClick={() => pedirPeca("Contestação", onGenerateContestacao)}>
             Gerar contestação
           </Button>
         )}
         {onGenerateApelacao && (
-          <Button variant="outline" onClick={onGenerateApelacao}>
+          <Button variant="outline" onClick={() => pedirPeca("Apelação", onGenerateApelacao)}>
             Gerar apelação
           </Button>
         )}
@@ -612,6 +622,18 @@ export function AnalysisResult({
           </Button>
         )}
       </div>
+      <AlertDialog open={!!pecaPendente} onOpenChange={(o) => !o && setPecaPendente(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confira o documento antes de gerar a {pecaPendente?.peca.toLowerCase()}</AlertDialogTitle>
+            <AlertDialogDescription>{pecaPendente?.aviso} Se gerar mesmo assim, a peça conta na cota de petições do plano.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { const p = pecaPendente; setPecaPendente(null); p?.go(); }}>Gerar mesmo assim</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

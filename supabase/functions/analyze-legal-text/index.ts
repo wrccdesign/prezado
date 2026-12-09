@@ -456,6 +456,11 @@ Uma mensagem posterior, entre <dados_de_refinamento> e </dados_de_refinamento>, 
                 type: "object",
                 properties: {
                   tipo_de_causa: { type: "string", description: "Tipo/categoria da causa jurídica" },
+                  tipo_documento: {
+                    type: "string",
+                    enum: ["sentenca", "peticao_inicial", "decisao_interlocutoria", "contestacao", "recurso", "acordao", "contrato", "outro"],
+                    description: "Natureza do documento analisado (art. 203 do CPC). sentenca: decisão do juiz de 1º grau que julga procedente, improcedente ou extingue o processo (arts. 485 e 487). decisao_interlocutoria: decide questão incidente sem encerrar a fase (ex.: liminar, tutela). peticao_inicial: peça de abertura do autor (art. 319). acordao: julgamento colegiado de tribunal. Na dúvida, use outro.",
+                  },
                   resumo: { type: "string", description: "Resumo claro e conciso da situação jurídica, focando nos pontos críticos identificados" },
                   pontos_fracos: {
                     type: "array",
