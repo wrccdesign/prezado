@@ -92,14 +92,14 @@ export default function Petition() {
 
 
   const location = useLocation();
-  const contestacao = (location.state as { contestacao?: { inicial: string; analise: string; vara?: string } } | null)?.contestacao;
+  const contestacao = (location.state as { contestacao?: { inicial: string; analise: string; vara?: string; peca?: string } } | null)?.contestacao;
   const contestacaoIniciada = useRef(false);
   useEffect(() => {
     if (!contestacao || contestacaoIniciada.current) return;
     contestacaoIniciada.current = true;
     // Limpa o state para um recarregamento não gerar (e cobrar) outra contestação.
     navigate(location.pathname, { replace: true, state: null });
-    void handleGenerate({ tipo_acao: "Contestação", vara_juizo: contestacao.vara ?? "", fatos: contestacao.inicial, pedidos: contestacao.analise });
+    void handleGenerate({ tipo_acao: contestacao.peca === "Apelação" ? "Apelação" : "Contestação", vara_juizo: contestacao.vara ?? "", fatos: contestacao.inicial, pedidos: contestacao.analise });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -132,7 +132,7 @@ export default function Petition() {
       setCitationReport(data.citation_report ?? null);
       setReview(data.review ?? null);
       notifyUsageConsumed();
-      toast({ title: override ? "Contestação gerada" : "Petição gerada com sucesso!" });
+      toast({ title: override ? `${override.tipo_acao} gerada` : "Petição gerada com sucesso!" });
     } catch (err: any) {
       const isLimitReached = err?.message?.includes("Limite mensal") || err?.message?.includes("limite mensal") || err?.context?.status === 429;
       if (isLimitReached || (err?.status === 429)) {

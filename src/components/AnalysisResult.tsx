@@ -83,10 +83,11 @@ export function AnalysisResult({
   onReanalyze,
   onEditText,
   reanalyzing = false,
-  onGenerateContestacao,
+  onGenerateContestacao, onGenerateApelacao,
 }: {
   /** Gera a contestação da peça analisada, a partir deste resultado. */
   onGenerateContestacao?: () => void;
+  onGenerateApelacao?: () => void;
   result: LegalAnalysis;
   review?: OutputReview | null;
   onNewAnalysis?: () => void;
@@ -598,6 +599,11 @@ export function AnalysisResult({
         {onGenerateContestacao && (
           <Button onClick={onGenerateContestacao}>
             Gerar contestação
+          </Button>
+        )}
+        {onGenerateApelacao && (
+          <Button variant="outline" onClick={onGenerateApelacao}>
+            Gerar apelação
           </Button>
         )}
         {onNewAnalysis && (

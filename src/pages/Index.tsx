@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { buildContestacaoState } from "@/lib/contestacao";
+import { buildContestacaoState, buildApelacaoState } from "@/lib/contestacao";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { readFunctionError } from "@/lib/usageLimit";
@@ -459,6 +459,7 @@ export default function Index({ embedded = false }: { embedded?: boolean }) {
           onEditText={handleEditText}
           reanalyzing={loading}
           onGenerateContestacao={() => navigate("/peticao", { state: buildContestacaoState(result, analyzedText || text) })}
+          onGenerateApelacao={() => navigate("/peticao", { state: buildApelacaoState(result, analyzedText || text) })}
         />
       </main>
     );

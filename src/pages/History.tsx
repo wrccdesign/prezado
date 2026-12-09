@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { buildContestacaoState } from "@/lib/contestacao";
+import { buildContestacaoState, buildApelacaoState } from "@/lib/contestacao";
 import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
@@ -178,6 +178,7 @@ export default function History() {
           <AnalysisResult
             result={selectedAnalysis.result}
             onGenerateContestacao={selectedAnalysis.input_text ? () => navigate("/peticao", { state: buildContestacaoState(selectedAnalysis.result, selectedAnalysis.input_text) }) : undefined}
+            onGenerateApelacao={selectedAnalysis.input_text ? () => navigate("/peticao", { state: buildApelacaoState(selectedAnalysis.result, selectedAnalysis.input_text) }) : undefined}
           />
         </main>
       </div>
