@@ -83,7 +83,10 @@ export function AnalysisResult({
   onReanalyze,
   onEditText,
   reanalyzing = false,
+  onGenerateContestacao,
 }: {
+  /** Gera a contestação da peça analisada, a partir deste resultado. */
+  onGenerateContestacao?: () => void;
   result: LegalAnalysis;
   review?: OutputReview | null;
   onNewAnalysis?: () => void;
@@ -592,6 +595,11 @@ export function AnalysisResult({
           <Copy className="mr-2 h-4 w-4" />
           Copiar JSON
         </Button>
+        {onGenerateContestacao && (
+          <Button onClick={onGenerateContestacao}>
+            Gerar contestação
+          </Button>
+        )}
         {onNewAnalysis && (
           <Button onClick={onNewAnalysis}>
             Nova Análise

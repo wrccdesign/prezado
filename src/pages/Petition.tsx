@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { consumePeticaoPrefill, prefillLinha } from "@/lib/peticaoPrefill";
 
@@ -91,8 +91,20 @@ export default function Petition() {
 
 
 
-  const handleGenerate = async () => {
-    if (!tipoAcao || !fatos.trim() || !pedidos.trim()) {
+  const location = useLocation();
+  const contestacao = (location.state as { contestacao?: { inicial: string; analise: string; vara?: string } } | null)?.contestacao;
+  const contestacaoIniciada = useRef(false);
+  useEffect(() => {
+    if (!contestacao || contestacaoIniciada.current) return;
+    contestacaoIniciada.current = true;
+    // Limpa o state para um recarregamento não gerar (e cobrar) outra contestação.
+    navigate(location.pathname, { replace: true, state: null });
+    void handleGenerate({ tipo_acao: "Contestação", vara_juizo: contestacao.vara ?? "", fatos: contestacao.inicial, pedidos: contestacao.analise });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleGenerate = async (override?: { tipo_acao: string; vara_juizo: string; fatos: string; pedidos: string }) => {
+    if (!override && (!tipoAcao || !fatos.trim() || !pedidos.trim())) {
       toast({ title: "Campos obrigatórios", description: "Preencha tipo de ação, fatos e pedido principal.", variant: "destructive" });
       return;
     }
@@ -102,7 +114,7 @@ export default function Petition() {
 
     try {
       const { data, error } = await supabase.functions.invoke("generate-petition", {
-        body: {
+        body: override ?? {
           tipo_acao: tipoAcao,
           vara_juizo: varaJuizo,
           fatos: fatos.trim(),
@@ -120,7 +132,7 @@ export default function Petition() {
       setCitationReport(data.citation_report ?? null);
       setReview(data.review ?? null);
       notifyUsageConsumed();
-      toast({ title: "Petição gerada com sucesso!" });
+      toast({ title: override ? "Contestação gerada" : "Petição gerada com sucesso!" });
     } catch (err: any) {
       const isLimitReached = err?.message?.includes("Limite mensal") || err?.message?.includes("limite mensal") || err?.context?.status === 429;
       if (isLimitReached || (err?.status === 429)) {
@@ -290,7 +302,7 @@ export default function Petition() {
             <Button 
               className="w-full" 
               size="lg" 
-              onClick={handleGenerate} 
+              onClick={() => handleGenerate()} 
               disabled={loading || !tipoAcao || !fatos.trim() || !pedidos.trim()}
             >
               {loading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <FileSignature className="mr-2 h-5 w-5" />}
