@@ -1,9 +1,19 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 /** Painel com o documento analisado, para conferir a minuta lado a lado. */
-export function SourcePanel({ peca, texto, analise }: { peca: string; texto: string; analise: string }) {
+export function SourcePanel({ peca, texto, analise, onCitar }: { peca: string; texto: string; analise: string; onCitar?: (trecho: string, origem: string) => void }) {
   const [busca, setBusca] = useState("");
+  const textoRef = useRef<HTMLParagraphElement>(null);
+  const [selecao, setSelecao] = useState<{ trecho: string; top: number; left: number } | null>(null);
+  const lerSelecao = () => {
+    const sel = window.getSelection();
+    const trecho = sel?.toString().trim() ?? "";
+    if (!onCitar || !sel || sel.rangeCount === 0 || trecho.length < 3 || !textoRef.current?.contains(sel.anchorNode)) { setSelecao(null); return; }
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    setSelecao({ trecho, top: Math.max(8, r.top - 44), left: Math.min(window.innerWidth - 160, Math.max(8, r.left + r.width / 2 - 70)) });
+  };
   const termo = busca.trim();
   const { partes, total } = useMemo(() => {
     if (termo.length < 3) return { partes: [texto], total: 0 };
@@ -22,7 +32,8 @@ export function SourcePanel({ peca, texto, analise }: { peca: string; texto: str
         {termo.length >= 3 && <p className="mt-2 text-sm text-muted-foreground tabular-nums" aria-live="polite">{total === 0 ? "Nenhuma ocorrência." : `${total} ${total === 1 ? "ocorrência" : "ocorrências"}.`}</p>}
       </header>
       <div className="flex-1 overflow-y-auto p-4">
-        <p className="whitespace-pre-wrap font-serif text-[0.95rem] leading-relaxed text-navy">
+        {onCitar && <p className="mb-3 text-sm text-muted-foreground">Selecione um trecho para citá-lo na minuta.</p>}
+        <p ref={textoRef} onMouseUp={lerSelecao} onKeyUp={lerSelecao} onTouchEnd={() => setTimeout(lerSelecao, 0)} className="whitespace-pre-wrap font-serif text-[0.95rem] leading-relaxed text-navy">
           {partes.map((p, i) => (i % 2 === 1 ? <mark key={i} className="rounded-sm bg-gold-light/60 text-navy">{p}</mark> : p))}
         </p>
         {analise && (
@@ -32,6 +43,13 @@ export function SourcePanel({ peca, texto, analise }: { peca: string; texto: str
           </details>
         )}
       </div>
+      {selecao && (
+        <Button size="sm" className="fixed z-50 bg-navy text-cream hover:bg-navy-medium" style={{ top: selecao.top, left: selecao.left }}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => { onCitar?.(selecao.trecho, origem); setSelecao(null); window.getSelection()?.removeAllRanges(); }}>
+          Citar na minuta
+        </Button>
+      )}
     </section>
   );
 }

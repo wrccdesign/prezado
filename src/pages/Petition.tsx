@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link, useLocation, useSearchParams } from "react-router-dom";
 import { SourcePanel } from "@/components/petition/SourcePanel";
+import { formatarCitacao, inserirCitacao } from "@/lib/citacao";
+import { cleanPetitionText } from "@/lib/documentText";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { consumePeticaoPrefill, prefillLinha } from "@/lib/peticaoPrefill";
@@ -165,6 +167,19 @@ export default function Petition() {
     }
   };
 
+  const [minuta, setMinuta] = useState("");
+  const cursorRef = useRef<number | null>(null);
+  const [aba, setAba] = useState("minuta");
+  useEffect(() => { setMinuta(generatedText ? cleanPetitionText(generatedText) : ""); cursorRef.current = null; }, [generatedText]);
+  const citar = (trecho: string, origem: string) => {
+    const r = inserirCitacao(minuta, formatarCitacao(trecho, origem), cursorRef.current);
+    setMinuta(r.texto);
+    cursorRef.current = r.cursor;
+    setAba("minuta");
+    toast({ title: "Trecho citado na minuta", description: "Revise a posição da citação antes de exportar." });
+  };
+  const editorProps = { value: minuta, onValueChange: setMinuta, onCursorChange: (p: number) => { cursorRef.current = p; } };
+
   const handleNewPetition = () => {
     setGeneratedText(null);
     setFonte(null);
@@ -188,23 +203,23 @@ export default function Petition() {
             <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6">
               {!documentoOculto && (
                 <aside className="col-span-5 sticky top-4 h-[calc(100vh-2rem)] self-start">
-                  <SourcePanel {...fonte} />
+                  <SourcePanel {...fonte} onCitar={citar} />
                 </aside>
               )}
               <div className={documentoOculto ? "col-span-12 mx-auto w-full max-w-4xl" : "col-span-7 min-w-0"}>
-                <PetitionResult text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+                <PetitionResult {...editorProps} text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
               </div>
             </div>
-            <Tabs defaultValue="minuta" className="lg:hidden">
+            <Tabs value={aba} onValueChange={setAba} className="lg:hidden">
               <TabsList className="mb-4 grid w-full grid-cols-2">
                 <TabsTrigger value="minuta">Minuta gerada</TabsTrigger>
                 <TabsTrigger value="documento">Documento analisado</TabsTrigger>
               </TabsList>
               <TabsContent value="minuta">
-                <PetitionResult text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+                <PetitionResult {...editorProps} text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
               </TabsContent>
               <TabsContent value="documento" className="h-[75vh]">
-                <SourcePanel {...fonte} />
+                <SourcePanel {...fonte} onCitar={citar} />
               </TabsContent>
             </Tabs>
           </main>

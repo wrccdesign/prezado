@@ -35,6 +35,10 @@ interface PetitionResultProps {
   onNewPetition: () => void;
   citationReport?: CitationReport | null;
   review?: OutputReview | null;
+  /** Texto controlado pelo pai, para manter as duas telas da tela dividida iguais. */
+  value?: string;
+  onValueChange?: (v: string) => void;
+  onCursorChange?: (pos: number) => void;
 }
 
 type LineType = "header" | "section-title" | "party" | "body" | "closing" | "empty";
@@ -122,7 +126,7 @@ function brandingNoticeText(
 }
 
 
-export function PetitionResult({ text, petitionType, onNewPetition, citationReport, review }: PetitionResultProps) {
+export function PetitionResult({ text, petitionType, onNewPetition, citationReport, review, value, onValueChange, onCursorChange }: PetitionResultProps) {
   const { toast } = useToast();
   const { user } = useAuth();
   const sub = useSubscription();
@@ -132,7 +136,9 @@ export function PetitionResult({ text, petitionType, onNewPetition, citationRepo
   const isEscritorio = sub.isEscritorio || isAdmin;
   const { isLawyer } = useUserProfile();
 
-  const [editedText, setEditedText] = useState(() => cleanPetitionText(text));
+  const [localText, setLocalText] = useState(() => cleanPetitionText(text));
+  const editedText = value ?? localText;
+  const setEditedText = (v: string) => (onValueChange ? onValueChange(v) : setLocalText(v));
   const [withNote, setWithNote] = useState(false);
   const [branding, setBranding] = useState<PetitionBranding>(EMPTY_BRANDING);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -442,7 +448,8 @@ export function PetitionResult({ text, petitionType, onNewPetition, citationRepo
           <textarea
             ref={textareaRef}
             value={editedText}
-            onChange={(e) => setEditedText(e.target.value)}
+            onChange={(e) => { setEditedText(e.target.value); onCursorChange?.(e.target.selectionStart); }}
+            onSelect={(e) => onCursorChange?.(e.currentTarget.selectionStart)}
             className="w-full min-h-[600px] resize-y rounded-md border border-input bg-background px-4 py-3 text-base leading-[1.65] font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             style={{ whiteSpace: "pre-wrap" }}
           />
