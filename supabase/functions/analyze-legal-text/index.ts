@@ -342,7 +342,7 @@ serve(async (req) => {
       supabaseKey,
       env,
       isRefino
-        ? { skipMeteringFor: (p) => rodada <= 1 + analiseFreeRounds(p) }
+        ? { skipMeteringFor: (p) => rodada <= 1 + analiseFreeRounds(p), freeRoundsPerUse: analiseFreeRounds }
         : undefined,
     );
     if (!allowed) {

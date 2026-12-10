@@ -58,7 +58,7 @@ export default function Auth() {
   }
 
   const nextParam = new URLSearchParams(location.search).get("next");
-  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
+  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") && !nextParam.startsWith("/\\") ? nextParam : null;
   const requestedPath = safeNext
     ?? (typeof location.state === "object" && location.state
       ? ("redirectTo" in location.state

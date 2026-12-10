@@ -153,6 +153,8 @@ export async function checkRateLimit(
      * valendo). Usado pelos refinamentos incluídos na análise.
      */
     skipMeteringFor?: (plan: string) => boolean;
+    /** Refinamentos gratuitos concedidos por uso debitado no mês. */
+    freeRoundsPerUse?: (plan: string) => number;
     /** Só para testes: cliente já construído. */
     client?: any;
   },
@@ -216,8 +218,27 @@ export async function checkRateLimit(
   // Refinamento incluído no plano: libera sem debitar a cota mensal. O registro
   // com sufixo "_refino" só alimenta a trava de rajada.
   if (!unmetered && options?.skipMeteringFor?.(plan)) {
-    await supabase.from("usage_tracking").insert({ user_id: userId, action: `${action}_refino` });
-    return { allowed: true, used: 0, limit, plan, renewsAt, metered: false };
+    // O cliente controla "rodada", então o servidor só concede refinamentos
+    // gratuitos na proporção das análises realmente debitadas neste mês.
+    const monthStart = saoPauloMonthStart().toISOString();
+    const monthEnd = saoPauloMonthEnd().toISOString();
+    const countOf = async (a: string) => {
+      const { count } = await supabase
+        .from("usage_tracking")
+        .select("*", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .eq("action", a)
+        .gte("created_at", monthStart)
+        .lt("created_at", monthEnd);
+      return count ?? 0;
+    };
+    const base = await countOf(action);
+    const refinos = await countOf(`${action}_refino`);
+    const perUse = Math.max(0, options.freeRoundsPerUse?.(plan) ?? 1);
+    if (base > 0 && refinos < base * perUse) {
+      await supabase.from("usage_tracking").insert({ user_id: userId, action: `${action}_refino` });
+      return { allowed: true, used: 0, limit, plan, renewsAt, metered: false };
+    }
   }
 
   // Ação ilimitada: registra o uso (alimenta a trava de rajada) e libera.

@@ -2,7 +2,7 @@ const KEY = "honorifico:post-auth-redirect";
 
 /** Aceita apenas caminhos internos (same-origin), evitando open redirect. */
 export function isSafeInternalPath(path: string | null | undefined): path is string {
-  return typeof path === "string" && path.startsWith("/") && !path.startsWith("//");
+  return typeof path === "string" && path.startsWith("/") && !path.startsWith("//") && !path.startsWith("/\\");
 }
 
 export function setPendingRedirect(path: string) {
