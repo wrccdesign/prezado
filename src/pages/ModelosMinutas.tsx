@@ -58,7 +58,7 @@ export default function ModelosMinutas() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-cream text-navy">
       <AppHeader />
       <SEO
         title="Modelos de Minutas e Peças Jurídicas Editáveis | Honorífico"
@@ -66,9 +66,9 @@ export default function ModelosMinutas() {
         path="/modelos-de-minutas"
         jsonLd={jsonLd}
       />
-      <main className="container py-8 sm:py-12 px-4 sm:px-6 space-y-8">
+      <main className="container max-w-[1120px] px-4 sm:px-6 py-12 md:py-16 space-y-8">
         <header className="max-w-3xl space-y-4">
-          <h1 className="text-2xl sm:text-4xl font-bold font-serif text-foreground">
+          <h1 className="text-h1 text-navy">
             Modelos de minutas e peças jurídicas
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground">

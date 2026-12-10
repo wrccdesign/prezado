@@ -13,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { AppFooter } from "@/components/AppFooter";
 import { Send, Loader2, Scale, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import Logo from "@/components/Logo";
 import { notifyUsageConsumed } from "@/hooks/useUsage";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -222,26 +221,23 @@ export default function Chat() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-cream text-navy">
       <AppHeader />
       <SEO title="Chat Jurídico com IA | Honorífico" description="Converse com a IA jurídica do Honorífico sobre qualquer tema do Direito brasileiro, com respostas fundamentadas." path="/chat" />
       <LegalDisclaimer />
-      <main className="flex flex-1 flex-col container max-w-3xl py-4">
-        <div className="mb-4">
-          <h2 className="text-xl font-bold text-foreground">Chat Jurídico</h2>
-          <p className="text-xs text-muted-foreground">
+      <main className="container max-w-[1120px] px-4 sm:px-6 flex flex-1 flex-col py-10 md:py-12 [&>*]:w-full [&>*]:max-w-3xl">
+        <div className="mb-6">
+          <h1 className="text-h1 text-navy">Chat jurídico</h1>
+          <p className="mt-3 text-note text-navy/70">
             {isLawyer ? "Modo Advogado: respostas técnicas" : "Modo Cidadão: linguagem acessível"}
           </p>
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto pb-4">
           {messages.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
-                <Logo className="h-10 w-10 object-contain" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">Honorífico Chat</h3>
-              <p className="mt-2 max-w-md text-sm text-muted-foreground">
+            <div className="border-t border-cream-dark py-10">
+              <h2 className="text-h3 text-navy">Comece pela sua dúvida</h2>
+              <p className="mt-2 max-w-[60ch] text-navy/70">
                 Tire dúvidas sobre direitos, legislação brasileira, prazos processuais e muito mais.
                 {!isLawyer && " Respostas adaptadas para linguagem acessível."}
               </p>

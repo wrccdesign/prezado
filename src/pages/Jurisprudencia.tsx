@@ -288,7 +288,7 @@ if (!res.ok) {
       <main className="flex-1">
         {/* Busca */}
         <div className="bg-cream text-navy py-12 md:py-16">
-          <div className="container px-4 max-w-3xl mx-auto">
+          <div className="container max-w-[1120px] px-4 sm:px-6 [&>*]:max-w-3xl">
             <h1 className="text-h1 max-w-[18ch]">Consulta processual e jurisprudência</h1>
             <p className="text-body-serif text-navy/80 max-w-[60ch] mt-5">
               Descreva a situação ou cole o número CNJ. A busca cobre o acervo indexado; com conta, também a consulta ao vivo no DataJud.
@@ -369,7 +369,7 @@ if (!res.ok) {
 
 
         {/* Resultados */}
-        <div className="container px-4 max-w-3xl mx-auto py-10 border-t border-cream-dark">
+        <div className="container max-w-[1120px] px-4 sm:px-6 py-10 [&>*]:max-w-3xl border-t border-cream-dark">
           {aiExpansion && (
             <section className="mb-8" aria-labelledby="secao-ia">
               <h2 id="secao-ia" className="text-lg font-medium text-navy">

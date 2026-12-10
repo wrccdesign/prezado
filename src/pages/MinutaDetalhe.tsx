@@ -119,7 +119,7 @@ export default function MinutaDetalhe() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-cream text-navy">
       <AppHeader />
       <SEO
         title={`${minuta.title}, Modelo Editável | Honorífico`}
@@ -128,7 +128,7 @@ export default function MinutaDetalhe() {
         ogType="article"
         jsonLd={jsonLd}
       />
-      <main className="container py-8 sm:py-12 px-4 sm:px-6 space-y-8">
+      <main className="container max-w-[1120px] px-4 sm:px-6 py-12 md:py-16 space-y-8">
         <Link
           to="/modelos-de-minutas"
           className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
@@ -138,7 +138,7 @@ export default function MinutaDetalhe() {
 
         <header className="max-w-3xl space-y-4">
           <Badge variant="secondary">{minuta.category}</Badge>
-          <h1 className="text-2xl sm:text-4xl font-bold font-serif text-foreground">{minuta.title}</h1>
+          <h1 className="text-h1 text-navy">{minuta.title}</h1>
           <p className="text-base text-muted-foreground">{minuta.shortDescription}</p>
           <label className="flex items-start gap-2 text-[0.9375rem] leading-relaxed text-muted-foreground cursor-pointer">
           <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={withNote} onChange={(e) => setWithNote(e.target.checked)} />
