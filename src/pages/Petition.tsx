@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, Link, useLocation } from "react-router-dom";
+import { useNavigate, Link, useLocation, useSearchParams } from "react-router-dom";
+import { SourcePanel } from "@/components/petition/SourcePanel";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { consumePeticaoPrefill, prefillLinha } from "@/lib/peticaoPrefill";
 
@@ -94,9 +96,14 @@ export default function Petition() {
   const location = useLocation();
   const contestacao = (location.state as { contestacao?: { inicial: string; analise: string; vara?: string; peca?: string } } | null)?.contestacao;
   const contestacaoIniciada = useRef(false);
+  const [fonte, setFonte] = useState<{ peca: string; texto: string; analise: string } | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const documentoOculto = searchParams.get("documento") === "oculto";
+  const alternarDocumento = () => setSearchParams(documentoOculto ? {} : { documento: "oculto" }, { replace: true });
   useEffect(() => {
     if (!contestacao || contestacaoIniciada.current) return;
     contestacaoIniciada.current = true;
+    setFonte({ peca: contestacao.peca === "Apelação" ? "Apelação" : "Contestação", texto: contestacao.inicial, analise: contestacao.analise });
     // Limpa o state para um recarregamento não gerar (e cobrar) outra contestação.
     navigate(location.pathname, { replace: true, state: null });
     void handleGenerate({ tipo_acao: contestacao.peca === "Apelação" ? "Apelação" : "Contestação", vara_juizo: contestacao.vara ?? "", fatos: contestacao.inicial, pedidos: contestacao.analise });
@@ -160,6 +167,7 @@ export default function Petition() {
 
   const handleNewPetition = () => {
     setGeneratedText(null);
+    setFonte(null);
     setTipoAcao("");
     setVaraJuizo("");
     setFatos("");
@@ -172,9 +180,39 @@ export default function Petition() {
         <AppHeader />
       <SEO title="Geração de Petições com IA | Honorífico" description="Gere petições jurídicas fundamentadas em segundos. Download em PDF e DOCX, prontas para protocolo." path="/peticao" />
         <LegalDisclaimer />
-        <main className="container max-w-4xl py-8">
-          <PetitionResult text={generatedText} petitionType={tipoAcao} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
-        </main>
+        {fonte ? (
+          <main className="container max-w-7xl py-8">
+            <div className="mb-4 flex justify-end max-lg:hidden">
+              <Button variant="outline" size="sm" onClick={alternarDocumento}>{documentoOculto ? "Mostrar documento ao lado" : "Ocultar documento"}</Button>
+            </div>
+            <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6">
+              {!documentoOculto && (
+                <aside className="col-span-5 sticky top-4 h-[calc(100vh-2rem)] self-start">
+                  <SourcePanel {...fonte} />
+                </aside>
+              )}
+              <div className={documentoOculto ? "col-span-12 mx-auto w-full max-w-4xl" : "col-span-7 min-w-0"}>
+                <PetitionResult text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+              </div>
+            </div>
+            <Tabs defaultValue="minuta" className="lg:hidden">
+              <TabsList className="mb-4 grid w-full grid-cols-2">
+                <TabsTrigger value="minuta">Minuta gerada</TabsTrigger>
+                <TabsTrigger value="documento">Documento analisado</TabsTrigger>
+              </TabsList>
+              <TabsContent value="minuta">
+                <PetitionResult text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+              </TabsContent>
+              <TabsContent value="documento" className="h-[75vh]">
+                <SourcePanel {...fonte} />
+              </TabsContent>
+            </Tabs>
+          </main>
+        ) : (
+          <main className="container max-w-4xl py-8">
+            <PetitionResult text={generatedText} petitionType={tipoAcao} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+          </main>
+        )}
       </div>
     );
   }
