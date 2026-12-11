@@ -23,6 +23,14 @@ class ParserTests(unittest.TestCase):
         rows = parse_html('<p>Art. 1.072. Revogam-se:</p><p>Art. 206-A. Prescrição.</p>', 'cpc')
         self.assertEqual([r['numero'] for r in rows], ['1072', '206-A'])
 
+    def test_official_double_punctuation(self):
+        rows = parse_html('<p>CONSOLIDAÇÃO DAS LEIS DO TRABALHO</p><p>Art. . 154 - Norma.</p>', 'clt')
+        self.assertEqual(rows[0]['numero'], '154')
+
+    def test_no_suffix_from_first_word(self):
+        rows = parse_html('<p>Art. 58 - As regras.</p><p>Art. 58-A. Regime parcial.</p>', 'cc')
+        self.assertEqual([r['numero'] for r in rows], ['58', '58-A'])
+
     def test_duplicate_fails_closed(self):
         with self.assertRaises(ValueError):
             parse_html('<p>Art. 1º A.</p><p>Art. 1º B.</p>', 'cpc')

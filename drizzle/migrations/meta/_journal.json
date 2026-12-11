@@ -29,6 +29,20 @@
       "when": 1796990908824,
       "tag": "0003_pending_plan_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797022609193,
+      "tag": "0004_nucleo_normativo_etapa_um",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797022751827,
+      "tag": "0005_isolar_nucleo_normativo",
+      "breakpoints": true
     }
   ]
 }

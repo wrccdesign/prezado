@@ -14,6 +14,6 @@
 - [ ] Detectar texto fora da página e texto branco (exige ler o PDF bruto)
 
 ## Núcleo normativo
-- [ ] Passo 1: importar CF, CPC, CC e CLT do Planalto, testar estrutura e conferir amostras e acesso.
+- [x] Passo 1: importar CF, CPC, CC e CLT do Planalto, testar estrutura e conferir amostras e acesso.
 - [ ] Passo 2: integrar à Bancada, aguardando aprovação após revisão do Passo 1.
 - [ ] Passo 3: consulta pública, aguardando aprovação após o Passo 2.

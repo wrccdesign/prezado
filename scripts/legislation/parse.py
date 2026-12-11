@@ -9,7 +9,7 @@ SOURCES = {
     'cc': ('Código Civil', '10.406/2002', 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'),
     'clt': ('Consolidação das Leis do Trabalho', '5.452/1943', 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm'),
 }
-ARTICLE = re.compile(r'^Art\.?\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?(?:-([A-Za-z])(?=[\s.]|$))?(?=[\s.\-–:]|$)', re.I)
+ARTICLE = re.compile(r'^Art(?:\.\s*)*\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?(?:-([A-Za-z])(?=[\s.]|$))?(?=[\s.\-–:]|$)', re.I)
 DEVICE = re.compile(r'^(?:§|Par[áa]grafo\s+[úu]nico|[IVXLCDM]+\s*[-–—.]|[a-z]\))', re.I)
 
 def clean(text):

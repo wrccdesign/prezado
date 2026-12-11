@@ -583,6 +583,91 @@ export type Database = {
         }
         Relationships: []
       }
+      legislacao_artigos: {
+        Row: {
+          caput: string
+          dispositivos: NonNullable<Json>
+          fonte_url: string
+          id: string
+          norma_codigo: string
+          numero: string
+          search_tsv: unknown
+          secao: string
+          status_vigencia: string
+          texto: string
+          texto_sha256: string
+        }
+        ComputedFields: never
+        Insert: {
+          caput: string
+          dispositivos?: NonNullable<Json>
+          fonte_url: string
+          id?: string
+          norma_codigo: string
+          numero: string
+          search_tsv?: never
+          secao: string
+          status_vigencia?: string
+          texto: string
+          texto_sha256: string
+        }
+        Update: {
+          caput?: string
+          dispositivos?: NonNullable<Json>
+          fonte_url?: string
+          id?: string
+          norma_codigo?: string
+          numero?: string
+          search_tsv?: never
+          secao?: string
+          status_vigencia?: string
+          texto?: string
+          texto_sha256?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legislacao_artigos_norma_codigo_fkey"
+            columns: ["norma_codigo"]
+            isOneToOne: false
+            referencedRelation: "legislacao_normas"
+            referencedColumns: ["codigo"]
+          },
+        ]
+      }
+      legislacao_normas: {
+        Row: {
+          capturado_em: string
+          codigo: string
+          fonte_sha256: string
+          fonte_url: string
+          identificacao: string
+          observacao: string
+          status_vigencia: string
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          capturado_em?: string
+          codigo: string
+          fonte_sha256: string
+          fonte_url: string
+          identificacao: string
+          observacao?: string
+          status_vigencia?: string
+          titulo: string
+        }
+        Update: {
+          capturado_em?: string
+          codigo?: string
+          fonte_sha256?: string
+          fonte_url?: string
+          identificacao?: string
+          observacao?: string
+          status_vigencia?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
       payment_events: {
         Row: {
           created_at: string

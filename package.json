@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check:seo": "bun scripts/check-jsonld.mjs",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:legislation": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/legislation -p 'test_*.py' -v"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.8",
