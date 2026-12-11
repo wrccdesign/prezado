@@ -286,41 +286,49 @@ if (!res.ok) {
         ]}
       />
       <main className="flex-1">
-        {/* Busca */}
-        <div className="bg-cream text-navy py-12 md:py-16">
-          <div className="container max-w-[1120px] px-4 sm:px-6 [&>*]:max-w-3xl">
-            <h1 className="text-h1 max-w-[18ch]">Consulta processual e jurisprudência</h1>
-            <p className="text-body-serif text-navy/80 max-w-[60ch] mt-5">
-              Descreva a situação ou cole o número CNJ. A busca cobre o acervo indexado; com conta, também a consulta ao vivo no DataJud.
-            </p>
+        <section className="py-12 md:py-16" aria-labelledby="jurisprudencia-heading">
+          <div className="container max-w-[1120px] px-4 sm:px-6">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <h1 id="jurisprudencia-heading" className="text-h1 max-w-[18ch]">Consulta processual e jurisprudência</h1>
+                <p className="text-body-serif text-navy/80 max-w-[60ch] mt-5">
+                  Descreva a situação ou cole o número CNJ. A busca cobre o acervo indexado; com conta, também a consulta ao vivo no DataJud.
+                </p>
+              </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 mt-8">
-              <Input
-                aria-label="Descreva a situação ou cole o número CNJ"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                placeholder="Descreva a situação ou cole o número CNJ"
-                className="h-12 flex-1 bg-white text-navy border border-cream-dark rounded-md placeholder:text-navy/50 font-sans focus-visible:ring-gold"
-              />
-              <Button
-                onClick={() => handleSearch()}
-                disabled={loading || !query.trim()}
-                className="h-12 px-8 bg-gold text-navy hover:bg-gold-light"
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Buscar"}
-              </Button>
-            </div>
+              <div className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6 lg:col-span-5">
 
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="mt-4 text-note text-navy/70 underline underline-offset-4 hover:text-navy"
-            >
+                <form
+                  className="flex flex-col gap-3 sm:flex-row"
+                  onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
+                >
+                  <Input
+                    aria-label="Descreva a situação ou cole o número CNJ"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Descreva a situação ou cole o número CNJ"
+                    className="h-12 min-w-0 flex-1 rounded border-cream-dark bg-white font-sans text-navy placeholder:text-navy/50 focus-visible:ring-gold"
+                  />
+                  <Button
+                    type="submit"
+                    disabled={loading || !query.trim()}
+                    className="h-12 shrink-0 bg-gold px-8 text-navy hover:bg-gold-light"
+                  >
+                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Buscar"}
+                  </Button>
+                </form>
+
+                <button
+                  type="button"
+                  onClick={() => setShowFilters(!showFilters)}
+                  className="mt-4 text-note text-navy/70 underline underline-offset-4 hover:text-navy"
+                  aria-expanded={showFilters}
+                >
               {showFilters ? "Ocultar filtros avançados" : "Filtros avançados"}
             </button>
 
             {showFilters && (
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-cream-dark pt-5">
                 <Select value={tribunal} onValueChange={setTribunal}>
                   <SelectTrigger className="bg-white border-cream-dark text-navy text-sm h-10">
                     <SelectValue placeholder="Tribunal" />
@@ -351,7 +359,7 @@ if (!res.ok) {
                   </SelectContent>
                 </Select>
 
-                <div className="flex items-center gap-2 bg-white border border-cream-dark rounded-md px-3 h-10">
+                    <div className="flex h-10 items-center gap-2 rounded border border-cream-dark bg-white px-3">
                   <Checkbox
                     id="comarca-pequena"
                     checked={comarcaPequena}
@@ -363,16 +371,17 @@ if (!res.ok) {
                   </label>
                 </div>
               </div>
-            )}
+                )}
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-
-        {/* Resultados */}
-        <div className="container max-w-[1120px] px-4 sm:px-6 py-10 [&>*]:max-w-3xl border-t border-cream-dark">
+        <section className="border-t border-cream-dark" aria-label="Resultados da consulta">
+          <div className="container max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
           {aiExpansion && (
-            <section className="mb-8" aria-labelledby="secao-ia">
-              <h2 id="secao-ia" className="text-lg font-medium text-navy">
+            <section className="mb-8 rounded-lg border border-cream-dark bg-white p-5 sm:p-6" aria-labelledby="secao-ia">
+              <h2 id="secao-ia" className="text-h3 text-navy">
                 Busca expandida por IA
               </h2>
 
@@ -432,33 +441,35 @@ if (!res.ok) {
           )}
 
           {!loading && sumulas.length > 0 && (
-            <section aria-labelledby="sumulas-heading" className="mb-10">
-              <h2 id="sumulas-heading" className="text-h3">Súmulas relacionadas</h2>
-              {sumulas.map((s) => (
-                <article key={s.id} className="border-t border-cream-dark pt-4 pb-5 mt-4">
-                  <p className="text-sm font-medium text-navy">
-                    {s.tipo === "vinculante"
-                      ? `Súmula Vinculante ${s.numero} do ${s.tribunal}`
-                      : `Súmula ${s.numero} do ${s.tribunal}`}
-                    {s.area ? `, ${s.area}` : ""}
-                  </p>
-                  <p className="text-body-serif text-navy/80 max-w-[68ch] mt-2">{s.enunciado}</p>
-                  {s.source_url && (
-                    <a
-                      href={s.source_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-note underline underline-offset-4 mt-2 inline-block"
-                    >
-                      Ver no site do tribunal
-                    </a>
-                  )}
-                </article>
-              ))}
+            <section aria-labelledby="sumulas-heading" className="mb-12">
+              <h2 id="sumulas-heading" className="text-h2">Súmulas relacionadas</h2>
+              <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
+                {sumulas.map((s) => (
+                  <article key={s.id} className="bg-white p-5 sm:p-6">
+                    <p className="text-sm font-medium text-navy">
+                      {s.tipo === "vinculante"
+                        ? `Súmula Vinculante ${s.numero} do ${s.tribunal}`
+                        : `Súmula ${s.numero} do ${s.tribunal}`}
+                      {s.area ? `, ${s.area}` : ""}
+                    </p>
+                    <p className="text-body-serif text-navy/80 max-w-[68ch] mt-3">{s.enunciado}</p>
+                    {s.source_url && (
+                      <a
+                        href={s.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-note underline underline-offset-4 mt-3 inline-block"
+                      >
+                        Ver no site do tribunal
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </div>
             </section>
           )}
 
-          <div>
+          <div className="space-y-6">
             {[...decisoes, ...andamentos].map((d, i) => (
               <Fragment key={d.id}>
               {i === decisoes.length && andamentos.length > 0 && (
@@ -469,7 +480,7 @@ if (!res.ok) {
                   </p>
                 </div>
               )}
-              <article className="border-t border-cream-dark pt-5 pb-6">
+              <article className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
                 <p className="text-sm font-medium text-navy">
                   {[
                     d.tribunal,
@@ -483,7 +494,7 @@ if (!res.ok) {
                 <Link to={`/decisao/${d.id}`} className="block mt-2 group">
                   {(d.ementa || d.resumo_ia) ? (
                     <>
-                       <p className={`font-serif text-lg leading-[1.65] text-navy group-hover:text-gold ${expandedId === d.id ? "" : "line-clamp-3"}`}>
+                       <p className={`text-body-serif max-w-[68ch] text-navy transition-colors group-hover:text-gold ${expandedId === d.id ? "" : "line-clamp-3"}`}>
                         {d.ementa || d.resumo_ia}
                       </p>
                       {!d.ementa && (
@@ -578,8 +589,8 @@ if (!res.ok) {
           </div>
 
           {!hasSearched && (
-            <div className="py-10">
-              <h2 className="text-h3 text-navy">Consulte processos e decisões</h2>
+            <div className="rounded-lg border border-cream-dark bg-white p-6 md:p-8">
+              <h2 className="text-h2 text-navy">Consulte processos e decisões</h2>
               <p className="text-navy/70 max-w-[60ch] mt-3">
                 A busca localiza processos nos dados oficiais do CNJ e decisões com ementa já indexadas. Todo resultado traz tribunal, número e link para a fonte.
               </p>
@@ -595,8 +606,8 @@ if (!res.ok) {
               </p>
             </div>
           )}
-        </div>
-
+          </div>
+        </section>
       </main>
       <AppFooter />
     </div>

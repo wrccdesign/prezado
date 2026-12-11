@@ -8,7 +8,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { AppFooter } from "@/components/AppFooter";
 import { Send, Loader2, Scale, User } from "lucide-react";
@@ -82,7 +81,9 @@ export default function Chat() {
   }, [location.search]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
   }, [messages]);
 
   const saveConversationMetadata = async (allMessages: Message[]) => {
@@ -225,19 +226,20 @@ export default function Chat() {
       <AppHeader />
       <SEO title="Chat Jurídico com IA | Honorífico" description="Converse com a IA jurídica do Honorífico sobre qualquer tema do Direito brasileiro, com respostas fundamentadas." path="/chat" />
       <LegalDisclaimer />
-      <main className="container max-w-[1120px] px-4 sm:px-6 flex flex-1 flex-col py-10 md:py-12 [&>*]:w-full [&>*]:max-w-3xl">
-        <div className="mb-6">
+      <main className="container flex max-w-[1120px] flex-1 flex-col px-4 py-12 sm:px-6 md:py-16">
+        <header className="mb-8 max-w-[60ch]">
           <h1 className="text-h1 text-navy">Chat jurídico</h1>
-          <p className="mt-3 text-note text-navy/70">
+          <p className="mt-4 text-note text-navy/70">
             {isLawyer ? "Modo Advogado: respostas técnicas" : "Modo Cidadão: linguagem acessível"}
           </p>
-        </div>
+        </header>
 
-        <div className="flex-1 space-y-4 overflow-y-auto pb-4">
+        <section aria-label="Conversa jurídica" className="flex min-h-[28rem] flex-1 flex-col overflow-hidden rounded-lg border border-cream-dark bg-white sm:min-h-[34rem]">
+        <div className="flex-1 space-y-6 overflow-y-auto p-5 sm:p-8" aria-live="polite">
           {messages.length === 0 && (
-            <div className="border-t border-cream-dark py-10">
-              <h2 className="text-h3 text-navy">Comece pela sua dúvida</h2>
-              <p className="mt-2 max-w-[60ch] text-navy/70">
+            <div className="flex min-h-48 max-w-2xl flex-col justify-center py-8 sm:min-h-72">
+              <h2 className="text-h2 text-navy">Comece pela sua dúvida</h2>
+              <p className="mt-4 max-w-[60ch] text-body-serif text-navy/70">
                 Tire dúvidas sobre direitos, legislação brasileira, prazos processuais e muito mais.
                 {!isLawyer && " Respostas adaptadas para linguagem acessível."}
               </p>
@@ -247,26 +249,26 @@ export default function Chat() {
           {messages.map((msg, i) => (
             <div key={i} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
               {msg.role === "assistant" && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary">
-                  <Scale className="h-4 w-4 text-primary-foreground" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-navy">
+                  <Scale className="h-4 w-4 text-cream" />
                 </div>
               )}
-              <Card className={`max-w-[85%] px-4 py-3 ${msg.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
+              <div className={`max-w-[85%] rounded-lg px-5 py-4 ${msg.role === "user" ? "bg-navy text-cream" : "bg-cream text-navy"}`}>
                 {msg.role === "assistant" ? (
-                  <div className="prose prose-sm max-w-none dark:prose-invert">
+                  <div className="prose prose-sm max-w-none prose-headings:text-navy prose-p:text-navy">
                     <ReactMarkdown components={{
                       a: ({ href, children }) => (
-                        <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-primary/30 hover:decoration-primary font-medium">{children}</a>
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-navy underline decoration-navy/30 hover:decoration-navy">{children}</a>
                       ),
                     }}>{msg.content}</ReactMarkdown>
                   </div>
                 ) : (
-                  <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                  <p className="whitespace-pre-wrap text-sm">{msg.content}</p>
                 )}
-              </Card>
+              </div>
               {msg.role === "user" && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary">
-                  <User className="h-4 w-4 text-secondary-foreground" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-cream-dark">
+                  <User className="h-4 w-4 text-navy" />
                 </div>
               )}
             </div>
@@ -274,22 +276,22 @@ export default function Chat() {
 
           {isLoading && messages[messages.length - 1]?.role !== "assistant" && (
             <div className="flex gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary">
-                <Scale className="h-4 w-4 text-primary-foreground" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-navy">
+                <Scale className="h-4 w-4 text-cream" />
               </div>
-              <Card className="bg-muted px-4 py-3">
-                <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-              </Card>
+              <div className="rounded-lg bg-cream px-5 py-4">
+                <Loader2 className="h-4 w-4 animate-spin text-navy/60" />
+              </div>
             </div>
           )}
 
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="sticky bottom-0 border-t bg-background pt-4">
+        <div className="sticky bottom-0 border-t border-cream-dark bg-white p-4 sm:p-5">
           {!user && guestDone ? (
-            <div className="rounded-lg border border-border bg-card p-4 space-y-3">
-              <p className="text-sm text-foreground">
+            <div className="space-y-3 rounded-lg border border-cream-dark bg-cream p-4">
+              <p className="text-sm text-navy">
                 Esta foi sua pergunta de demonstração. Crie sua conta grátis para continuar a conversa e usar as outras ferramentas. A conta nova começa com 7 dias do plano Profissional, sem cartão.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -298,17 +300,33 @@ export default function Chat() {
               </div>
             </div>
           ) : (
-          <div className="flex gap-2">
-            <Textarea placeholder="Digite sua dúvida jurídica..." value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} disabled={isLoading} className="min-h-[48px] max-h-[120px] resize-none" rows={1} />
-            <Button size="icon" aria-label="Enviar pergunta" onClick={() => handleSend()} disabled={isLoading || !input.trim()} className="h-12 w-12 shrink-0">
-              {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-            </Button>
-          </div>
+            <div className="flex items-end gap-2">
+              <Textarea
+                aria-label="Digite sua dúvida jurídica"
+                placeholder="Digite sua dúvida jurídica..."
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={isLoading}
+                className="min-h-12 max-h-32 resize-none rounded border-cream-dark bg-white text-navy placeholder:text-navy/50 focus-visible:ring-gold"
+                rows={1}
+              />
+              <Button
+                size="icon"
+                aria-label="Enviar pergunta"
+                onClick={() => handleSend()}
+                disabled={isLoading || !input.trim()}
+                className="h-12 w-12 shrink-0 rounded bg-navy text-cream hover:bg-navy-medium"
+              >
+                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+              </Button>
+            </div>
           )}
           {!user && !guestDone && (
-            <p className="mt-2 text-xs text-muted-foreground">Sem conta, você pode fazer 1 pergunta por dia.</p>
+            <p className="mt-2 text-note text-navy/60">Sem conta, você pode fazer 1 pergunta por dia.</p>
           )}
         </div>
+        </section>
       </main>
       <AppFooter />
     </div>

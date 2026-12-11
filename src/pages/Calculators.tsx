@@ -11,18 +11,17 @@ import { CpfCnpjCalc } from "@/components/calculators/CpfCnpjCalc";
 import { DateCalc } from "@/components/calculators/DateCalc";
 import { CustasCalc } from "@/components/calculators/CustasCalc";
 import { AppFooter } from "@/components/AppFooter";
-import { Briefcase, HeartHandshake, TrendingUp, CalendarClock, Scale, ShieldCheck, CalendarDays } from "lucide-react";
 
 type CalculatorType = null | "rescisao" | "pensao" | "prazo" | "correcao" | "cpfcnpj" | "datas" | "custas";
 
 const mainCalculators = [
-  { id: "rescisao" as const, title: "Rescisão trabalhista", desc: "Verbas rescisórias: saldo de salário, férias, 13º, aviso prévio e FGTS.", icon: Briefcase },
-  { id: "pensao" as const, title: "Pensão alimentícia", desc: "Estimativa do valor mensal com base na renda informada.", icon: HeartHandshake },
-  { id: "correcao" as const, title: "Correção monetária e juros", desc: "Atualização por índices oficiais do Banco Central e juros da Lei 14.905/2024.", icon: TrendingUp },
-  { id: "prazo" as const, title: "Prazo processual", desc: "Contagem em dias úteis ou corridos, com feriados oficiais e recesso forense.", icon: CalendarClock },
-  { id: "custas" as const, title: "Custas processuais no TJSP", desc: "Taxa judiciária com UFESP, piso, teto e isenções, com base legal.", icon: Scale },
-  { id: "cpfcnpj" as const, title: "Validador de CPF e CNPJ", desc: "Conferência dos dígitos verificadores, sem consulta à Receita Federal.", icon: ShieldCheck },
-  { id: "datas" as const, title: "Operações com datas", desc: "Soma de dias, diferença entre datas e informações sobre a data escolhida.", icon: CalendarDays },
+  { id: "rescisao" as const, title: "Rescisão trabalhista", desc: "Verbas rescisórias: saldo de salário, férias, 13º, aviso prévio e FGTS." },
+  { id: "pensao" as const, title: "Pensão alimentícia", desc: "Estimativa do valor mensal com base na renda informada." },
+  { id: "correcao" as const, title: "Correção monetária e juros", desc: "Atualização por índices oficiais do Banco Central e juros da Lei 14.905/2024." },
+  { id: "prazo" as const, title: "Prazo processual", desc: "Contagem em dias úteis ou corridos, com feriados oficiais e recesso forense." },
+  { id: "custas" as const, title: "Custas processuais no TJSP", desc: "Taxa judiciária com UFESP, piso, teto e isenções, com base legal." },
+  { id: "cpfcnpj" as const, title: "Validador de CPF e CNPJ", desc: "Conferência dos dígitos verificadores, sem consulta à Receita Federal." },
+  { id: "datas" as const, title: "Operações com datas", desc: "Soma de dias, diferença entre datas e informações sobre a data escolhida." },
 ];
 
 const calcComponents: Record<string, () => JSX.Element> = {
@@ -34,7 +33,6 @@ const calcComponents: Record<string, () => JSX.Element> = {
   datas: DateCalc,
   custas: CustasCalc,
 };
-
 
 export default function Calculators() {
   const [active, setActive] = useState<CalculatorType>(null);
@@ -67,39 +65,40 @@ export default function Calculators() {
         </div>
 
         {!active && (
-          <section className="mt-10">
-            <h2 className="text-h2 text-navy">Escolha uma calculadora</h2>
-            <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {mainCalculators.map(c => {
-                const Icon = c.icon;
-                return (
-                  <li key={c.id}>
-                    <button
-                      type="button"
-                      onClick={() => setActive(c.id)}
-                      className="flex h-full w-full flex-col items-start rounded-lg border border-cream-dark bg-white p-5 text-left transition-colors hover:border-gold/60"
-                    >
-                      <span className="inline-flex items-center justify-center rounded-md bg-cream p-2.5 text-gold">
-                        <Icon className="h-6 w-6" strokeWidth={1.5} />
-                      </span>
-                      <span className="mt-4 text-h3 text-navy">{c.title}</span>
-                      <span className="mt-1 text-sm leading-relaxed text-navy/70">{c.desc}</span>
-                    </button>
-                  </li>
-                );
-              })}
+          <section className="mt-12 md:mt-16" aria-labelledby="calculadoras-heading">
+            <h2 id="calculadoras-heading" className="text-h2 text-navy">Escolha uma calculadora</h2>
+            <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark md:grid-cols-2 lg:grid-cols-3">
+              {mainCalculators.map((c, index) => (
+                <li key={c.id} className="bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setActive(c.id)}
+                    className="flex h-full min-h-56 w-full flex-col items-start bg-white p-6 text-left transition-colors duration-150 hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+                  >
+                    <span className="text-note tabular-nums text-navy/50">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="mt-5 text-h3 text-navy">{c.title}</span>
+                    <span className="mt-3 text-note leading-relaxed text-navy/70">{c.desc}</span>
+                    <span className="mt-auto pt-6 text-sm font-medium text-navy underline underline-offset-4">Abrir calculadora</span>
+                  </button>
+                </li>
+              ))}
+              <li aria-hidden="true" className="hidden bg-white md:block lg:hidden" />
+              <li aria-hidden="true" className="hidden bg-white lg:block" />
+              <li aria-hidden="true" className="hidden bg-white lg:block" />
             </ul>
           </section>
         )}
 
         {active && activeInfo && (
           <div className="mt-10 space-y-6">
-            <Button variant="ghost" size="sm" onClick={() => setActive(null)}>
+            <Button variant="ghost" size="sm" className="-ml-3" onClick={() => setActive(null)}>
               Voltar às calculadoras
             </Button>
-            <section className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
-              <h2 className="text-h3 text-navy">{activeInfo.title}</h2>
-              <div className="mt-5">{ActiveCalc && <ActiveCalc />}</div>
+            <section className="overflow-hidden rounded-lg border border-cream-dark bg-white">
+              <header className="border-b border-cream-dark px-5 py-5 sm:px-6">
+                <h2 className="text-h3 text-navy">{activeInfo.title}</h2>
+              </header>
+              <div className="p-5 sm:p-6">{ActiveCalc && <ActiveCalc />}</div>
             </section>
           </div>
         )}
