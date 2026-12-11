@@ -22,4 +22,4 @@
 - [x] Validar Legislação publicada e menu no celular.
 - [x] Reconhecer citações, conferir referências e trechos explícitos com fonte, sem certificar vigência.
 - [x] Testar revisão e edição nos dois fluxos de Petição e conferir computador/celular.
-- [ ] Solicitar publicação do Radar de Vigência.
+- [x] Solicitar publicação do Radar de Vigência.
