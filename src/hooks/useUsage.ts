@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { requestUsage } from "@/lib/usageRequest";
 
 export interface UsageAction {
   action: string;
@@ -21,22 +22,24 @@ export interface UsageSummaryData {
 }
 
 export function useUsage() {
-  const { user, session } = useAuth();
+  const { user, session, loading } = useAuth();
   const queryClient = useQueryClient();
 
   const query = useQuery({
     queryKey: ["usage-summary", user?.id],
-    enabled: !!user && !!session?.access_token,
+    enabled: !loading && !!user && !!session?.access_token,
     staleTime: 30_000,
     retry: false,
     queryFn: async () => {
-      // Evita chamar a função sem sessão válida (ex.: logo após logout).
-      const { data: { session: current } } = await supabase.auth.getSession();
-      if (!current?.access_token) return null;
-
-      const { data, error } = await supabase.functions.invoke("usage-summary");
-      if (error) throw new Error(error.message);
-      return data as UsageSummaryData;
+      if (!user) return null;
+      return requestUsage<UsageSummaryData>(
+        user.id,
+        () => supabase.auth.getSession(),
+        () => supabase.auth.refreshSession(),
+        (token) => supabase.functions.invoke("usage-summary", {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+      );
     },
   });
 
