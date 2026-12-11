@@ -327,7 +327,7 @@ export default function Planos() {
 
       />
 
-      <main className="container max-w-5xl flex-1 px-4 py-12">
+      <main className="container max-w-[1120px] flex-1 px-4 py-12 sm:px-6 md:py-16">
         <div className="max-w-[60ch] space-y-4">
           <h1 className="text-h1 text-navy">Escolha seu plano</h1>
           <p className="text-body-serif text-navy/80">
@@ -355,11 +355,12 @@ export default function Planos() {
         )}
 
         <div className="mt-8 flex flex-col gap-2">
-          <div className="inline-flex w-fit rounded border border-cream-dark bg-white p-1">
+          <div className="inline-flex w-fit rounded border border-cream-dark bg-white p-1" role="group" aria-label="Ciclo de cobrança">
             <button
               type="button"
               onClick={() => setCycle("mensal")}
-              className={`rounded-sm px-4 py-2 text-sm transition-colors ${
+              aria-pressed={cycle === "mensal"}
+              className={`rounded px-4 py-2 font-sans text-sm transition-colors duration-150 ${
                 cycle === "mensal" ? "bg-navy text-cream" : "text-navy/70 hover:text-navy"
               }`}
             >
@@ -368,7 +369,8 @@ export default function Planos() {
             <button
               type="button"
               onClick={() => setCycle("anual")}
-              className={`rounded-sm px-4 py-2 text-sm transition-colors ${
+              aria-pressed={cycle === "anual"}
+              className={`rounded px-4 py-2 font-sans text-sm transition-colors duration-150 ${
                 cycle === "anual" ? "bg-navy text-cream" : "text-navy/70 hover:text-navy"
               }`}
             >
@@ -405,13 +407,13 @@ export default function Planos() {
                 key={plan.id}
                 className={`flex flex-col rounded-lg border bg-white p-6 ${
                   plan.popular
-                    ? "border-gold shadow-[0_8px_24px_hsl(var(--navy)/0.12)]"
+                    ? "border-navy/30 shadow-[0_8px_24px_hsl(var(--navy)/0.12)]"
                     : "border-cream-dark"
                 }`}
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-h3 text-navy">{plan.name}</h2>
-                  {plan.popular && <span className="text-note text-gold">Mais escolhido</span>}
+                  {plan.popular && <span className="text-note text-navy/60">Mais escolhido</span>}
                   {isCurrent && (
                     <span className="text-note text-navy/60">
                       {isTrial
@@ -426,7 +428,7 @@ export default function Planos() {
 
                 {cycle === "anual" && plan.annualPrice ? (
                   <div className="mt-5">
-                    <span className="tabular text-3xl text-navy">{plan.annualPrice}</span>
+                    <span className="font-sans text-3xl font-medium tabular-nums text-navy">{plan.annualPrice}</span>
                     <span className="text-note text-navy/60">/ano</span>
                     <p className="mt-1 text-note text-navy/60">
                       Equivale a {plan.annualMonthly} por mês, economia de 30%
@@ -434,7 +436,7 @@ export default function Planos() {
                   </div>
                 ) : (
                   <div className="mt-5">
-                    <span className="tabular text-3xl text-navy">{plan.price}</span>
+                    <span className="font-sans text-3xl font-medium tabular-nums text-navy">{plan.price}</span>
                     <span className="text-note text-navy/60">{plan.period}</span>
                   </div>
                 )}
@@ -450,7 +452,7 @@ export default function Planos() {
                 {plan.id === "free" ? (
                   <Button
                     variant="outline"
-                    className="w-full"
+                    className="w-full rounded"
                     disabled={!!user && isCurrent}
                     onClick={() => !user && navigate("/auth?mode=signup")}
                   >
@@ -458,7 +460,7 @@ export default function Planos() {
                   </Button>
                 ) : cycle === "anual" && plan.annualPriceId ? (
                   <Button
-                    className={`w-full ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
+                    className={`w-full rounded ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
                     disabled={isLoading}
                     onClick={() => handleSubscribe(plan)}
                   >
@@ -466,20 +468,20 @@ export default function Planos() {
                   </Button>
                 ) : isTrial ? (
                   <Button
-                    className={`w-full ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
+                    className={`w-full rounded ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
                     disabled={isLoading}
                     onClick={() => handleSubscribe(plan)}
                   >
                     {`Assinar ${plan.name}`}
                   </Button>
                 ) : isCurrent ? (
-                  <Button variant="outline" className="w-full" onClick={() => navigate("/conta")}>
+                  <Button variant="outline" className="w-full rounded" onClick={() => navigate("/conta")}>
                     Gerenciar assinatura
                   </Button>
                 ) : hasPaidPlan ? (
                   <Button
                     variant={plan.id === "escritorio" ? "default" : "outline"}
-                    className="w-full"
+                    className="w-full rounded"
                     disabled={changingPlan !== null}
                     onClick={() => handleSubscribe(plan)}
                   >
@@ -488,7 +490,7 @@ export default function Planos() {
                   </Button>
                 ) : (
                   <Button
-                    className={`w-full ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
+                    className={`w-full rounded ${plan.popular ? "bg-gold text-navy hover:bg-gold-light" : ""}`}
                     disabled={isLoading}
                     onClick={() => handleSubscribe(plan)}
                   >
@@ -500,29 +502,31 @@ export default function Planos() {
           })}
         </div>
 
-        <section className="mt-14">
-          <h2 className="text-h2 text-navy">O que cada plano libera</h2>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b border-cream-dark">
-                  <th scope="col" className="py-2 pr-4 text-note text-navy/60">Recurso</th>
-                  <th scope="col" className="py-2 px-3 text-right text-note text-navy/60">Gratuito</th>
-                  <th scope="col" className="py-2 px-3 text-right text-note text-navy/60">Profissional</th>
-                  <th scope="col" className="py-2 pl-3 text-right text-note text-navy/60">Escritório</th>
-                </tr>
-              </thead>
-              <tbody>
-                {features.map((feat) => (
-                  <tr key={feat.label} className="border-b border-cream-dark">
-                    <td className="py-2 pr-4 text-sm text-navy/80">{feat.label}</td>
-                    <td className="py-2 px-3 text-right text-sm text-navy tabular">{feat.free === 0 ? "" : feat.free}</td>
-                    <td className="py-2 px-3 text-right text-sm text-navy tabular">{feat.profissional === 0 ? "" : feat.profissional}</td>
-                    <td className="py-2 pl-3 text-right text-sm text-navy tabular">{feat.escritorio === 0 ? "" : feat.escritorio}</td>
+        <section className="mt-14 md:mt-16" aria-labelledby="recursos-planos-heading">
+          <h2 id="recursos-planos-heading" className="text-h2 text-navy">O que cada plano libera</h2>
+          <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] border-collapse text-left font-sans">
+                <thead>
+                  <tr className="border-b border-cream-dark bg-cream/60">
+                    <th scope="col" className="px-5 py-4 text-note font-medium text-navy/60">Recurso</th>
+                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Gratuito</th>
+                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Profissional</th>
+                    <th scope="col" className="px-5 py-4 text-right text-note font-medium text-navy/60">Escritório</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {features.map((feat) => (
+                    <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
+                      <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 ? "" : feat.free}</td>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 ? "" : feat.profissional}</td>
+                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 ? "" : feat.escritorio}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -533,7 +537,7 @@ export default function Planos() {
           <p>Sem conta, cada busca de jurisprudência mostra até 3 decisões.</p>
         </div>
 
-        <FaqSection items={faqItems} className="mt-14 max-w-3xl" />
+        <FaqSection items={faqItems} className="mt-14 max-w-[760px] border-t border-cream-dark pt-10" />
 
         <Dialog open={!!pendingPriceId} onOpenChange={(open) => { if (!open) { setPendingPriceId(null); setCpfCnpj(""); setPhone(""); setMonthlyBillingType("CREDIT_CARD"); } }}>
           <DialogContent className="bg-cream text-navy border-cream-dark">

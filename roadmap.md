@@ -1,6 +1,7 @@
 # Roadmap
 - [x] Lote 1: aplicar o padrão editorial em Calculadoras, Jurisprudência e Chat jurídico, sem alterar conteúdo ou funcionalidades.
 - [x] Lote 2: padronizar Modelos de minutas e Guias, incluindo páginas de detalhe, sem alterar conteúdo, identidade visual ou dados de SEO.
+- [x] Lote 3: aplicar o padrão editorial em Planos e Comparativo, preservando preços, cotas, assinatura e conteúdo.
 - [x] Improve the existing Taxa Legal page with a reproducible example, separate correction/interest dates, official sources and existing guide links, preserving approved legal copy.
 - [x] Clarify calculator and guide index headings, and verify one matching page heading on each legal page in React and crawler HTML.
 - [x] Correct outdated pre-30/08/2024 calculator descriptions in the Taxa Legal and IPCA/INPC guides, preserving approved legal explanations.
