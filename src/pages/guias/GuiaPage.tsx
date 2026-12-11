@@ -74,41 +74,43 @@ export default function GuiaPage() {
   const [primary, ...secondary] = g.cta.links;
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream text-navy">
+    <div className="min-h-screen bg-cream text-navy">
       <SEO title={g.title} description={g.description} path={g.path} ogType="article" jsonLd={guiaJsonLd(g.path)} />
       <AppHeader />
-      <main className="flex-1 px-4 py-12 sm:px-6 md:py-20">
-        <article className="mx-auto max-w-[720px]">
-          <nav aria-label="Trilha" className="text-note text-navy/60">
-            <Link to="/" className="hover:underline">Início</Link>
+      <main className="container max-w-[1120px] flex-1 px-4 py-12 sm:px-6 md:py-16">
+        <article className="max-w-[760px]">
+          <nav aria-label="Trilha" className="font-sans text-note text-navy/60">
+            <Link to="/" className="underline-offset-4 hover:underline">Início</Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/guias" className="hover:underline">Guias</Link>
+            <Link to="/guias" className="underline-offset-4 hover:underline">Guias</Link>
           </nav>
-          <h1 className="text-h1 mt-4 text-navy">{g.h1}</h1>
-          <p className="mt-8 border-l-[3px] border-gold pl-5 text-body-serif text-navy/90">{g.resposta}</p>
+          <h1 className="mt-6 text-h1 text-navy">{g.h1}</h1>
+          <p className="mt-8 rounded-lg border border-cream-dark bg-white p-5 text-body-serif text-navy/90 sm:p-6">{g.resposta}</p>
 
-          <div className="mt-4 space-y-5 text-body-serif text-navy/80">
+          <div className="mt-10">
             {g.sections.map((s) => (
-              <section key={s.heading} className="space-y-5">
-                <h2 className="text-h2 pt-8 text-navy">{s.heading}</h2>
-                <Blocks blocks={parseBlocks(s.markdown)} />
+              <section key={s.heading} className="border-t border-cream-dark py-10">
+                <h2 className="text-h2 text-navy">{s.heading}</h2>
+                <div className="mt-6 space-y-5 text-body-serif text-navy/80">
+                  <Blocks blocks={parseBlocks(s.markdown)} />
+                </div>
               </section>
             ))}
 
-            <section className="space-y-5">
-              <h2 className="text-h2 pt-8 text-navy">Perguntas frequentes</h2>
-              <dl>
+            <section className="border-t border-cream-dark py-10">
+              <h2 className="text-h2 text-navy">Perguntas frequentes</h2>
+              <dl className="mt-6 text-body-serif text-navy/80">
                 {g.faq.map((f) => (
-                  <div key={f.question} className="border-t border-cream-dark py-5">
+                  <div key={f.question} className="border-t border-cream-dark py-5 first:border-t-0 first:pt-0">
                     <dt className="text-h3 text-navy">{f.question}</dt>
-                    <dd className="mt-2">{f.answer}</dd>
+                    <dd className="mt-3">{f.answer}</dd>
                   </div>
                 ))}
               </dl>
             </section>
           </div>
 
-          <section className="mt-12 rounded-lg border border-cream-dark bg-white p-6 sm:p-8">
+          <section className="rounded-lg border border-cream-dark bg-white p-6 sm:p-8">
             <h2 className="text-h2 text-navy">Calcule grátis, sem cadastro</h2>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button asChild className="h-11 rounded bg-gold px-6 font-medium text-navy hover:bg-gold-light">
@@ -122,13 +124,13 @@ export default function GuiaPage() {
             </p>
           </section>
 
-          <div className="mt-10 font-sans text-note text-navy/70">
+          <footer className="mt-10 border-t border-cream-dark pt-8 font-sans text-note text-navy/70">
             <p className="font-medium text-navy">Guias relacionados</p>
-            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
               {g.cta.related.map((l) => <li key={l.to}><Link to={l.to} className={linkCls}>{l.label}</Link></li>)}
             </ul>
-            <p className="mt-8 italic text-navy/60">{g.cta.aviso}</p>
-          </div>
+            <p className="mt-8 max-w-[68ch] text-navy/60">{g.cta.aviso}</p>
+          </footer>
         </article>
       </main>
       <AppFooter />

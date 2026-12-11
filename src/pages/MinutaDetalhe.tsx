@@ -5,9 +5,7 @@ import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
 import { FaqSection, buildFaqJsonLd } from "@/components/FaqSection";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, CheckCircle, Copy, Download, FileDown, Sparkles } from "lucide-react";
+import { Copy, Download, FileDown } from "lucide-react";
 import { getMinuta, minutaToPlainText, MINUTAS } from "@/data/minutas";
 import { ROUTE_CONTENT } from "@/seo/routeContent";
 import { exportToPDF, exportToDOCX, slugify, TRANSPARENCY_NOTE } from "@/lib/exportDocument";
@@ -54,7 +52,6 @@ const RELATED_TOOLS: Record<string, { to: string; label: string }[]> = {
     { to: "/planos", label: "Planos do Honorífico" },
   ],
 };
-
 
 export default function MinutaDetalhe() {
   const { slug } = useParams();
@@ -128,30 +125,31 @@ export default function MinutaDetalhe() {
         ogType="article"
         jsonLd={jsonLd}
       />
-      <main className="container max-w-[1120px] px-4 sm:px-6 py-12 md:py-16 space-y-8">
-        <Link
-          to="/modelos-de-minutas"
-          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" /> Todos os modelos
+      <main className="container max-w-[1120px] space-y-10 px-4 py-12 sm:px-6 md:space-y-12 md:py-16">
+        <Link to="/modelos-de-minutas" className="inline-flex font-sans text-sm text-navy/70 underline-offset-4 hover:text-navy hover:underline">
+          Todos os modelos
         </Link>
 
-        <header className="max-w-3xl space-y-4">
-          <Badge variant="secondary">{minuta.category}</Badge>
+        <header className="max-w-[68ch] space-y-4">
+          <p className="font-sans text-note text-navy/50">{minuta.category}</p>
           <h1 className="text-h1 text-navy">{minuta.title}</h1>
-          <p className="text-base text-muted-foreground">{minuta.shortDescription}</p>
-          <label className="flex items-start gap-2 text-[0.9375rem] leading-relaxed text-muted-foreground cursor-pointer">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={withNote} onChange={(e) => setWithNote(e.target.checked)} />
-          Incluir nota de transparência sobre uso de IA, conferência de fontes oficiais e revisão humana
-        </label>
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={handleCopy} variant="outline" size="sm">
+          <p className="text-body-serif text-navy/80">{minuta.shortDescription}</p>
+        </header>
+
+        <section aria-label="Opções do modelo" className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
+          <label className="flex max-w-[68ch] cursor-pointer items-start gap-3 font-sans text-[0.9375rem] leading-relaxed text-navy/70">
+            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-navy" checked={withNote} onChange={(e) => setWithNote(e.target.checked)} />
+            Incluir nota de transparência sobre uso de IA, conferência de fontes oficiais e revisão humana
+          </label>
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-cream-dark pt-5">
+            <Button onClick={handleCopy} variant="outline" size="sm" className="rounded border-cream-dark bg-white text-navy hover:bg-cream hover:text-navy">
               <Copy className="mr-2 h-4 w-4" /> Copiar texto
             </Button>
             <Button
               onClick={() => exportToPDF(minuta.title, sections, filename, { transparencyNote: withNote })}
               variant="outline"
               size="sm"
+              className="rounded border-cream-dark bg-white text-navy hover:bg-cream hover:text-navy"
             >
               <FileDown className="mr-2 h-4 w-4" /> PDF
             </Button>
@@ -159,121 +157,97 @@ export default function MinutaDetalhe() {
               onClick={() => exportToDOCX(minuta.title, sections, filename, { transparencyNote: withNote })}
               variant="outline"
               size="sm"
+              className="rounded border-cream-dark bg-white text-navy hover:bg-cream hover:text-navy"
             >
               <Download className="mr-2 h-4 w-4" /> Word
             </Button>
-            <Button asChild size="sm">
-              <Link to="/peticao">
-                <Sparkles className="mr-2 h-4 w-4" /> Adaptar com IA
-              </Link>
+            <Button asChild size="sm" className="rounded">
+              <Link to="/peticao">Adaptar com IA</Link>
             </Button>
           </div>
-        </header>
+        </section>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-xl font-semibold font-serif text-foreground">Conteúdo do modelo</h2>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+          <article className="overflow-hidden rounded-lg border border-cream-dark bg-white">
+            <header className="border-b border-cream-dark px-5 py-5 sm:px-8 sm:py-6">
+              <h2 className="text-h3 text-navy">Conteúdo do modelo</h2>
+            </header>
             {minuta.sections.map((s) => (
-              <Card key={s.heading}>
-                <CardHeader>
-                  <CardTitle className="text-lg">{s.heading}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <pre className="whitespace-pre-wrap font-sans text-base leading-[1.65] text-foreground">
-                    {s.body}
-                  </pre>
-                </CardContent>
-              </Card>
+              <section key={s.heading} className="border-b border-cream-dark px-5 py-6 last:border-b-0 sm:px-8 sm:py-8">
+                <h3 className="text-h3 text-navy">{s.heading}</h3>
+                <div className="mt-4 whitespace-pre-wrap break-words text-body-serif leading-[1.65] text-navy/85">
+                  {s.body}
+                </div>
+              </section>
             ))}
-          </div>
+          </article>
 
-          <aside className="space-y-6">
-            <Card>
-              <CardHeader>
-                <h2 className="text-lg font-semibold leading-none tracking-tight">Base legal</h2>
-              </CardHeader>
-              <CardContent className="space-y-2">
+          <aside className="overflow-hidden rounded-lg border border-cream-dark bg-white">
+            <section className="p-5 sm:p-6">
+              <h2 className="text-h3 text-navy">Base legal</h2>
+              <div className="mt-4 space-y-3">
                 {minuta.baseLegal.map((b) => (
-                  <p key={b} className="text-base leading-relaxed text-muted-foreground">
-                    {b}
-                  </p>
+                  <p key={b} className="font-sans text-sm leading-relaxed text-navy/70">{b}</p>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </section>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Checklist antes do protocolo</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {minuta.checklist.map((c) => (
-                  <div key={c} className="flex items-start gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                    <span className="text-base leading-relaxed text-muted-foreground">{c}</span>
-                  </div>
+            <section className="border-t border-cream-dark p-5 sm:p-6">
+              <h2 className="text-h3 text-navy">Checklist antes do protocolo</h2>
+              <ol className="mt-4 space-y-3">
+                {minuta.checklist.map((c, index) => (
+                  <li key={c} className="grid grid-cols-[1.5rem_1fr] gap-2 font-sans text-sm leading-relaxed text-navy/70">
+                    <span className="tabular-nums text-navy/45">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{c}</span>
+                  </li>
                 ))}
-              </CardContent>
-            </Card>
+              </ol>
+            </section>
 
             {related.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Modelos relacionados</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
+              <section className="border-t border-cream-dark p-5 sm:p-6">
+                <h2 className="text-h3 text-navy">Modelos relacionados</h2>
+                <ul className="mt-4 space-y-3">
                   {related.map((r) => (
-                    <Link
-                      key={r.slug}
-                      to={`/modelos-de-minutas/${r.slug}`}
-                      className="block text-sm text-primary hover:underline"
-                    >
-                      {r.title}
-                    </Link>
+                    <li key={r.slug}>
+                      <Link to={`/modelos-de-minutas/${r.slug}`} className="font-sans text-sm leading-relaxed text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+                        {r.title}
+                      </Link>
+                    </li>
                   ))}
-                </CardContent>
-              </Card>
+                </ul>
+              </section>
             )}
 
             {minuta.slug === "notificacao-extrajudicial" && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Jurisprudência relacionada</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  <Link
-                    to="/jurisprudencia/tema/contratos-agrarios"
-                    className="block text-sm text-primary hover:underline"
-                  >
-                    Notificação de retomada no arrendamento rural
-                  </Link>
-                </CardContent>
-              </Card>
+              <section className="border-t border-cream-dark p-5 sm:p-6">
+                <h2 className="text-h3 text-navy">Jurisprudência relacionada</h2>
+                <Link to="/jurisprudencia/tema/contratos-agrarios" className="mt-4 block font-sans text-sm leading-relaxed text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+                  Notificação de retomada no arrendamento rural
+                </Link>
+              </section>
             )}
 
             {tools.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Ferramentas para esta peça</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
+              <section className="border-t border-cream-dark p-5 sm:p-6">
+                <h2 className="text-h3 text-navy">Ferramentas para esta peça</h2>
+                <ul className="mt-4 space-y-3">
                   {tools.map((t) => (
-                    <Link
-                      key={t.to}
-                      to={t.to}
-                      className="block text-sm text-primary hover:underline"
-                    >
-                      {t.label}
-                    </Link>
+                    <li key={t.to}>
+                      <Link to={t.to} className="font-sans text-sm leading-relaxed text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+                        {t.label}
+                      </Link>
+                    </li>
                   ))}
-                </CardContent>
-              </Card>
+                </ul>
+              </section>
             )}
           </aside>
         </div>
 
-        {faq.length > 0 && <FaqSection items={faq} className="max-w-3xl" />}
+        {faq.length > 0 && <FaqSection items={faq} className="max-w-[760px] border-t border-cream-dark pt-10" />}
 
-        <p className="text-[0.9375rem] leading-relaxed text-muted-foreground max-w-3xl">
+        <p className="max-w-[68ch] border-t border-cream-dark pt-6 font-sans text-note leading-relaxed text-navy/60">
           Conteúdo informativo. Os campos entre colchetes devem ser preenchidos com os dados do caso
           concreto, e a peça deve ser revisada por advogado(a) habilitado(a) antes do protocolo.
         </p>
