@@ -68,3 +68,6 @@ verify_jwt = false
 
 [functions.admin-scrape]
 verify_jwt = false
+
+[functions.legislacao-publica]
+verify_jwt = false

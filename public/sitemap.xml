@@ -53,4 +53,15 @@
   <url><loc>https://honorifico.com.br/termos</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://honorifico.com.br/reembolso</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://honorifico.com.br/privacidade</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cpc/300</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cpc/335</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cpc/1009</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cpc/1003</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cc/186</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cc/927</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cc/406</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/cf/5</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/clt/477</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://honorifico.com.br/legislacao/clt/482</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

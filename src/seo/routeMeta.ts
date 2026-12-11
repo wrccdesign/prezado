@@ -277,6 +277,72 @@ export const ROUTE_META: RouteMeta[] = [
     ],
   },
   {
+    path: "/legislacao",
+    title: "Consulta de legislação: CF, CPC, Código Civil e CLT | Honorífico",
+    description: "Consulte artigos da Constituição Federal, CPC, Código Civil e CLT com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cpc/300",
+    title: "Art. 300 do CPC: Tutela de urgência | Honorífico",
+    description: "Código de Processo Civil, art. 300 (tutela de urgência): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cpc/335",
+    title: "Art. 335 do CPC: Prazo da contestação | Honorífico",
+    description: "Código de Processo Civil, art. 335 (prazo da contestação): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cpc/1009",
+    title: "Art. 1009 do CPC: Apelação | Honorífico",
+    description: "Código de Processo Civil, art. 1009 (apelação): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cpc/1003",
+    title: "Art. 1003 do CPC: Prazo para recorrer | Honorífico",
+    description: "Código de Processo Civil, art. 1003 (prazo para recorrer): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cc/186",
+    title: "Art. 186 do CC: Ato ilícito | Honorífico",
+    description: "Código Civil, art. 186 (ato ilícito): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cc/927",
+    title: "Art. 927 do CC: Obrigação de indenizar | Honorífico",
+    description: "Código Civil, art. 927 (obrigação de indenizar): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cc/406",
+    title: "Art. 406 do CC: Juros de mora | Honorífico",
+    description: "Código Civil, art. 406 (juros de mora): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/cf/5",
+    title: "Art. 5 do CF: Direitos e garantias fundamentais | Honorífico",
+    description: "Constituição Federal, art. 5 (direitos e garantias fundamentais): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/clt/477",
+    title: "Art. 477 do CLT: Verbas rescisórias | Honorífico",
+    description: "Consolidação das Leis do Trabalho, art. 477 (verbas rescisórias): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
+    path: "/legislacao/clt/482",
+    title: "Art. 482 do CLT: Justa causa | Honorífico",
+    description: "Consolidação das Leis do Trabalho, art. 482 (justa causa): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    ogImage: OG_DEFAULT,
+  },
+  {
     path: "/comparativo",
     title: "Comparativo de ferramentas | Honorífico",
     description:

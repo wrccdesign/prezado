@@ -32,6 +32,7 @@ import LandingPage from "./pages/LandingPage";
 import AdminIngestao from "./pages/AdminIngestao";
 import AdminColeta from "./pages/AdminColeta";
 import Comparativo from "./pages/Comparativo";
+import Legislacao from "./pages/Legislacao";
 import Sobre from "./pages/Sobre";
 import GuiaPage from "./pages/guias/GuiaPage";
 import GuiasIndex from "./pages/guias/GuiasIndex";
@@ -120,6 +121,8 @@ const App = () => (
               <Route path="/modelos-de-minutas" element={<ModelosMinutas />} />
               <Route path="/modelos-de-minutas/:slug" element={<MinutaDetalhe />} />
               <Route path="/comparativo" element={<Comparativo />} />
+              <Route path="/legislacao" element={<Legislacao />} />
+              <Route path="/legislacao/:norma/:artigo" element={<Legislacao />} />
               <Route path="/sobre" element={<Sobre />} />
               <Route path="/guias" element={<GuiasIndex />} />
               <Route path="/guias/:slug" element={<GuiaPage />} />

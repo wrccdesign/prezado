@@ -636,6 +636,50 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     ],
     faq: FAQ_IA_JURIDICA,
   },
+  "/legislacao": {
+    heading: "Consulta de legislação",
+    intro: "Constituição Federal, CPC, Código Civil e CLT, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.",
+  },
+  "/legislacao/cpc/300": {
+    heading: "Código de Processo Civil, art. 300",
+    intro: "Tutela de urgência. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cpc/335": {
+    heading: "Código de Processo Civil, art. 335",
+    intro: "Prazo da contestação. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cpc/1009": {
+    heading: "Código de Processo Civil, art. 1009",
+    intro: "Apelação. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cpc/1003": {
+    heading: "Código de Processo Civil, art. 1003",
+    intro: "Prazo para recorrer. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cc/186": {
+    heading: "Código Civil, art. 186",
+    intro: "Ato ilícito. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cc/927": {
+    heading: "Código Civil, art. 927",
+    intro: "Obrigação de indenizar. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cc/406": {
+    heading: "Código Civil, art. 406",
+    intro: "Juros de mora. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/cf/5": {
+    heading: "Constituição Federal, art. 5",
+    intro: "Direitos e garantias fundamentais. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/clt/477": {
+    heading: "Consolidação das Leis do Trabalho, art. 477",
+    intro: "Verbas rescisórias. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
+  "/legislacao/clt/482": {
+    heading: "Consolidação das Leis do Trabalho, art. 482",
+    intro: "Justa causa. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  },
   "/comparativo": {
     heading: "Comparativo de ferramentas jurídicas",
     intro:
