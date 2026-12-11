@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-export const NORMAS = { cf: "Constituição Federal", cpc: "Código de Processo Civil", cc: "Código Civil", clt: "Consolidação das Leis do Trabalho", cdc: "Código de Defesa do Consumidor", oab: "Estatuto da Advocacia e da OAB", inq: "Lei do Inquilinato" } as const;
+export const NORMAS = { cf: "Constituição Federal", cpc: "Código de Processo Civil", cc: "Código Civil", clt: "Consolidação das Leis do Trabalho", cdc: "Código de Defesa do Consumidor", oab: "Estatuto da Advocacia e da OAB", inq: "Lei do Inquilinato", cp: "Código Penal", cpp: "Código de Processo Penal" } as const;
 type Norma = keyof typeof NORMAS;
 interface Artigo { norma_codigo: Norma; secao: string; numero: string; texto: string; fonte_url: string }
 
@@ -61,7 +61,7 @@ function Busca({ inicial = "", normaInicial = "" }: { inicial?: string; normaIni
       </form>
       {res && (
         <div className="mt-6 overflow-hidden rounded-lg border border-cream-dark">
-          {res.length === 0 ? <p className="bg-white p-5 font-sans text-navy/70">Não encontramos artigo correspondente na base de CF, CPC, CC, CLT, CDC, OAB e Inquilinato.</p> : (
+          {res.length === 0 ? <p className="bg-white p-5 font-sans text-navy/70">Não encontramos artigo correspondente na base de CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP.</p> : (
             <ul className="grid gap-px bg-cream-dark">
               {res.map(a => (
                 <li key={`${a.norma_codigo}-${a.secao}-${a.numero}`} className="bg-white p-5">
@@ -82,10 +82,10 @@ function Busca({ inicial = "", normaInicial = "" }: { inicial?: string; normaIni
 function Indice() {
   return (
     <>
-      <SEO title="Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB e Inquilinato | Honorífico" description="Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB e Lei do Inquilinato com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada." path="/legislacao" />
+      <SEO title="Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP | Honorífico" description="Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada." path="/legislacao" />
       <section className="mx-auto max-w-[1120px] px-6 py-16 md:py-24">
         <h1 className="font-serif text-[2.75rem] font-medium leading-[1.1] text-navy">Consulta de legislação</h1>
-        <p className="mt-4 max-w-[68ch] font-serif text-lg leading-relaxed text-navy/80">Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB e Lei do Inquilinato, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.</p>
+        <p className="mt-4 max-w-[68ch] font-serif text-lg leading-relaxed text-navy/80">Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.</p>
         <div className="mt-8"><Busca /></div>
         <h2 className="mt-16 font-serif text-[1.75rem] font-medium text-navy md:text-[2rem]">Artigos mais consultados</h2>
         <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark sm:grid-cols-2 lg:grid-cols-3">
@@ -133,7 +133,7 @@ function RaioX({ norma, numero }: { norma: Norma; numero: string }) {
           <article className="lg:col-span-8">
             <div className="rounded-lg border border-cream-dark border-t-[3px] border-t-gold bg-white p-6 md:p-8">
               {artigo === undefined && <p className="font-sans text-navy/60">Carregando o texto oficial.</p>}
-              {artigo === null && <p className="font-sans text-navy/70">Não encontramos este artigo na base de CF, CPC, CC, CLT, CDC, OAB e Inquilinato.</p>}
+              {artigo === null && <p className="font-sans text-navy/70">Não encontramos este artigo na base de CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP.</p>}
               {artigo && <div className="max-w-[68ch] whitespace-pre-line font-serif text-lg leading-relaxed text-navy">{artigo.texto}</div>}
             </div>
             {aviso && <p className="mt-4 max-w-[60ch] font-sans text-sm text-navy/60">{aviso}</p>}
@@ -173,7 +173,7 @@ function RaioX({ norma, numero }: { norma: Norma; numero: string }) {
 
 export default function Legislacao() {
   const { norma, artigo } = useParams();
-  const valida = norma && norma in NORMAS && artigo && /^\d{1,4}(-[a-z]{1,2})?$/i.test(artigo);
+  const valida = norma && norma in NORMAS && artigo && /^\d{1,4}(-[a-z]{1,2}){0,2}$/i.test(artigo);
   return (
     <div className="min-h-screen bg-cream">
       <AppHeader />

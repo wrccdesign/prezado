@@ -1,12 +1,12 @@
 import { NORMAS, type ArtigoNormativo, type NormaCodigo } from '../../supabase/functions/_shared/normative';
 
 export interface ReferenciaNormativa { chave: string; numero: string; norma?: NormaCodigo; secao: string; rotulo: string; trecho?: string }
-const numero = '\\d{1,4}(?:\\.\\d{3})?(?:-[a-z]{1,2})?';
+const numero = '\\d{1,4}(?:\\.\\d{3})?(?:-[a-z]{1,2}){0,2}';
 function codigos(texto: string): NormaCodigo[] {
   const t = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   return (Object.keys(NORMAS) as NormaCodigo[]).filter(c => ({
     cf: /\bcf(?:\/88)?\b|constituicao federal|\badct\b/, cpc: /\bcpc\b|codigo de processo civil/,
-    cc: /\bcc\b|codigo civil/, clt: /\bclt\b|consolidacao das leis do trabalho/, cdc: /\bcdc\b|defesa do consumidor|8\.?078/, oab: /estatuto da (?:advocacia|oab)|8\.?906/, inq: /inquilinato|lei de locacoes|8\.?245/,
+    cc: /\bcc\b|codigo civil/, clt: /\bclt\b|consolidacao das leis do trabalho/, cdc: /\bcdc\b|defesa do consumidor|8\.?078/, oab: /estatuto da (?:advocacia|oab)|8\.?906/, inq: /inquilinato|lei de locacoes|8\.?245/, cp: /\bcp\b|codigo penal/, cpp: /\bcpp\b|processo penal/,
   }[c]).test(t));
 }
 /** Only explicit, nearby code names bind an article. Never infer the code from its number. */

@@ -32,7 +32,7 @@ export function NormativeRadar({ minuta, onCitar }: { minuta: string; onCitar: (
   const alterada = snapshot !== null && snapshot !== minuta;
   return <section aria-label="Radar de Vigência" className="mt-5 border-t border-cream-dark pt-5">
     <h3 className="font-serif text-xl font-medium text-navy">Radar de Vigência</h3>
-    <p className="mt-2 text-sm text-muted-foreground">Revisão de referências na minuta atual, limitada a CF, CPC, CC, CLT, CDC, OAB e Inquilinato. Não certifica vigência, não avalia a tese e não altera a peça automaticamente.</p>
+    <p className="mt-2 text-sm text-muted-foreground">Revisão de referências na minuta atual, limitada a CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP. Não certifica vigência, não avalia a tese e não altera a peça automaticamente.</p>
     <Button className="mt-3" variant="outline" disabled={!minuta.trim() || !session || revisao.isFetching} onClick={() => { if (snapshot === minuta) void revisao.refetch(); else setSnapshot(minuta); }}>Revisar artigos citados</Button>
     <div aria-live="polite" className="mt-3 space-y-3">
       {revisao.isFetching && <p className="text-sm">Conferindo referências na compilação...</p>}

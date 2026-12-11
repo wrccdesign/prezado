@@ -278,8 +278,8 @@ export const ROUTE_META: RouteMeta[] = [
   },
   {
     path: "/legislacao",
-    title: "Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB e Inquilinato | Honorífico",
-    description: "Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB e Lei do Inquilinato com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada.",
+    title: "Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP | Honorífico",
+    description: "Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada.",
     ogImage: OG_DEFAULT,
   },
   {

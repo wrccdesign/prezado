@@ -1,9 +1,9 @@
-// Public read of official law text (CF, CPC, CC, CLT, CDC, OAB, Inquilinato). No private data; service-role read stays inside the function.
+// Public read of official law text (CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP, CPP). No private data; service-role read stays inside the function.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@4';
 import { buscarArtigos } from '../_shared/normative-search.ts';
 import { AVISO_NORMATIVO } from '../_shared/normative.ts';
-const schema = z.object({ consulta: z.string().trim().min(1).max(200), norma: z.enum(['cf', 'cpc', 'cc', 'clt', 'cdc', 'oab', 'inq']).optional() });
+const schema = z.object({ consulta: z.string().trim().min(1).max(200), norma: z.enum(['cf', 'cpc', 'cc', 'clt', 'cdc', 'oab', 'inq', 'cp', 'cpp']).optional() });
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' } });
