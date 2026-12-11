@@ -1,3 +1,5 @@
+import { buscarArtigos } from "../_shared/normative-search.ts";
+import { blocoNormativo } from "../_shared/normative.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isPublishableDecision } from "../_shared/decision-visibility.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -388,13 +390,16 @@ ${legislationContext}${precedentsBlock}
 
 INSTRUÇÕES: Com base nos fatos acima, INFIRA e SUGIRA toda a fundamentação jurídica adequada. O advogado NÃO forneceu os fundamentos — isso é seu trabalho.`;
 
+    let normativeBlock: string;
+    try { normativeBlock = blocoNormativo(await buscarArtigos(`${tipo_acao} ${fundamentos || ""} ${fatos} ${pedidos}`)); }
+    catch { normativeBlock = blocoNormativo([], true); }
     const generatedText = await aiChatText({
       model: "main",
       functionName: "generate-petition",
       userId: user.id,
       environment: env,
       messages: [
-        { role: "system", content: isApelacao ? apelacaoSystem : isContestacao ? contestacaoSystem : systemPrompt },
+        { role: "system", content: (isApelacao ? apelacaoSystem : isContestacao ? contestacaoSystem : systemPrompt) + normativeBlock },
         { role: "user", content: isApelacao ? apelacaoUser : isContestacao ? contestacaoUser : userPrompt },
       ],
     });

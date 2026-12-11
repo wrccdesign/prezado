@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link, useLocation, useSearchParams } from "react-router-dom";
+import { LegislationPanel } from "@/components/petition/LegislationPanel";
 import { SourcePanel } from "@/components/petition/SourcePanel";
 import { formatarCitacao, inserirCitacao } from "@/lib/citacao";
 import { cleanPetitionText } from "@/lib/documentText";
@@ -178,6 +179,13 @@ export default function Petition() {
     setAba("minuta");
     toast({ title: "Trecho citado na minuta", description: "Revise a posição da citação antes de exportar." });
   };
+  const citarArtigo = (citacao: string) => {
+    const r = inserirCitacao(minuta, citacao, cursorRef.current);
+    setMinuta(r.texto);
+    cursorRef.current = r.cursor;
+    setAba("minuta");
+    toast({ title: "Artigo citado na minuta", description: "Confira a redação aplicável e revise a posição antes de exportar." });
+  };
   const editorProps = { value: minuta, onValueChange: setMinuta, onCursorChange: (p: number) => { cursorRef.current = p; } };
 
   const handleNewPetition = () => {
@@ -203,7 +211,11 @@ export default function Petition() {
             <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6">
               {!documentoOculto && (
                 <aside className="col-span-5 sticky top-4 h-[calc(100vh-2rem)] self-start">
-                  <SourcePanel {...fonte} onCitar={citar} />
+                  <Tabs defaultValue="documento" className="flex h-full flex-col">
+                    <TabsList className="grid w-full grid-cols-2"><TabsTrigger value="documento">Documento</TabsTrigger><TabsTrigger value="legislacao">Legislação</TabsTrigger></TabsList>
+                    <TabsContent value="documento" className="min-h-0 flex-1"><SourcePanel {...fonte} onCitar={citar} /></TabsContent>
+                    <TabsContent value="legislacao" className="min-h-0 flex-1 overflow-y-auto"><LegislationPanel onCitar={citarArtigo} /></TabsContent>
+                  </Tabs>
                 </aside>
               )}
               <div className={documentoOculto ? "col-span-12 mx-auto w-full max-w-4xl" : "col-span-7 min-w-0"}>
@@ -211,9 +223,10 @@ export default function Petition() {
               </div>
             </div>
             <Tabs value={aba} onValueChange={setAba} className="lg:hidden">
-              <TabsList className="mb-4 grid w-full grid-cols-2">
+              <TabsList className="mb-4 grid w-full grid-cols-3">
                 <TabsTrigger value="minuta">Minuta gerada</TabsTrigger>
                 <TabsTrigger value="documento">Documento analisado</TabsTrigger>
+                <TabsTrigger value="legislacao">Legislação</TabsTrigger>
               </TabsList>
               <TabsContent value="minuta">
                 <PetitionResult {...editorProps} text={generatedText} petitionType={fonte.peca} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
@@ -221,11 +234,13 @@ export default function Petition() {
               <TabsContent value="documento" className="h-[75vh]">
                 <SourcePanel {...fonte} onCitar={citar} />
               </TabsContent>
+              <TabsContent value="legislacao"><LegislationPanel onCitar={citarArtigo} /></TabsContent>
             </Tabs>
           </main>
         ) : (
           <main className="container max-w-4xl py-8">
-            <PetitionResult text={generatedText} petitionType={tipoAcao} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
+            <LegislationPanel onCitar={citarArtigo} />
+            <PetitionResult {...editorProps} text={generatedText} petitionType={tipoAcao} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
           </main>
         )}
       </div>

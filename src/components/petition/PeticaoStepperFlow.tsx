@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { LegislationPanel } from "./LegislationPanel";
+import { inserirCitacao } from "@/lib/citacao";
+import { cleanPetitionText } from "@/lib/documentText";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -181,6 +184,16 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
     }
   };
 
+  const [minuta, setMinuta] = useState("");
+  const cursorRef = useRef<number | null>(null);
+  useEffect(() => { setMinuta(generatedText ? cleanPetitionText(generatedText) : ""); cursorRef.current = null; }, [generatedText]);
+  const citarArtigo = (citacao: string) => {
+    const r = inserirCitacao(minuta, citacao, cursorRef.current);
+    setMinuta(r.texto);
+    cursorRef.current = r.cursor;
+    toast({ title: "Artigo citado na minuta", description: "Confira a redação aplicável antes de exportar." });
+  };
+
   const reset = () => {
     setGeneratedText(null);
     setCitationReport(null);
@@ -193,7 +206,10 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
   };
 
   if (generatedText) {
-    return <PetitionResult text={generatedText} petitionType={tipoAcao} onNewPetition={reset} citationReport={citationReport} review={review} />;
+    return <div className="space-y-6">
+      <LegislationPanel onCitar={citarArtigo} />
+      <PetitionResult value={minuta} onValueChange={setMinuta} onCursorChange={p => { cursorRef.current = p; }} text={generatedText} petitionType={tipoAcao} onNewPetition={reset} citationReport={citationReport} review={review} />
+    </div>;
   }
 
   return (

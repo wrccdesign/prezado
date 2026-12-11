@@ -21,4 +21,4 @@
 - Homepage editorial photography uses uploaded WebP asset pointers; keep product demonstrations as actual app captures so imagery never implies invented UI or team identities.
 
 - Legislation ingestion is deterministic in scripts/legislation; use official Planalto snapshots, separate CF/ADCT numbering, preserve notes and reject duplicates because text capture cannot certify legal vigency.
-- New legislation tables remain service-role-only until the next phase is approved; do not modify existing generators or infer automatic replacement of revoked provisions.
+- Normative tables remain service-role-only; authenticated Bancada lookup uses normative-search, while Chat and petition grounding share bounded retrieval and pure rules in _shared/normative.ts. Never infer legal vigency or automatic replacement of provisions from retrieved text.

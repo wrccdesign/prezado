@@ -15,5 +15,5 @@
 
 ## Núcleo normativo
 - [x] Passo 1: importar CF, CPC, CC e CLT do Planalto, testar estrutura e conferir amostras e acesso.
-- [ ] Passo 2: integrar à Bancada, aguardando aprovação após revisão do Passo 1.
+- [x] Passo 2: conectar Chat e geração à base normativa, permitir consulta e citação na Bancada, testar e conferir.
 - [ ] Passo 3: consulta pública, aguardando aprovação após o Passo 2.

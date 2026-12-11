@@ -6,6 +6,9 @@ import { fetchGroundingContext, buildGroundingBlock, fetchGroundingSumulas, buil
 import { aiChatStream, AIError } from "../_shared/ai.ts";
 import { sanitizeChatMessages } from "../_shared/chat-messages.ts";
 
+import { buscarArtigos } from "../_shared/normative-search.ts";
+import { blocoNormativo } from "../_shared/normative.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-payment-env, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
@@ -157,7 +160,10 @@ serve(async (req) => {
     const sumulas = await fetchGroundingSumulas(groundingQuery, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, 3);
     const groundingBlock = buildGroundingBlock(grounding) + buildSumulasBlock(sumulas);
 
-    const systemContent = SYSTEM_PROMPT + disclaimerInstruction + groundingBlock;
+    let normativeBlock: string;
+    try { normativeBlock = blocoNormativo(await buscarArtigos(groundingQuery)); }
+    catch { normativeBlock = blocoNormativo([], true); }
+    const systemContent = SYSTEM_PROMPT + disclaimerInstruction + groundingBlock + normativeBlock + "\nExceção aos portais fixos: links oficiais recebidos na consulta direta ao núcleo normativo podem ser citados exatamente como fornecidos, sem inventar URLs.";
 
     const stream = await aiChatStream({
       model: "main",
