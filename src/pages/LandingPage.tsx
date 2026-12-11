@@ -11,7 +11,7 @@ import professionalAsset from "@/assets/landing/profissional-escritorio.webp.ass
 import courthouseAsset from "@/assets/landing/fachada-tribunal.png.asset.json";
 import deskAsset from "@/assets/landing/mesa-calculos.png.asset.json";
 import lawyerAsset from "@/assets/landing/advogada-revisao.png.asset.json";
-import panelAsset from "@/assets/email/novo-painel-honorifico.png.asset.json";
+import panelAsset from "@/assets/landing/painel-minuta-e-fonte.webp.asset.json";
 import { HeroEditorial } from "@/components/landing/HeroEditorial";
 import { useFloatParallax } from "@/components/landing/useFloatParallax";
 import { AppHeader } from "@/components/AppHeader";
@@ -296,7 +296,7 @@ export default function LandingPage() {
       <section className="bg-cream text-navy border-y border-cream-dark py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <figure className="lg:col-span-7 overflow-hidden rounded-lg border border-cream-dark bg-card">
-            <img src={panelAsset.url} alt="Tela do painel do Honorífico com busca, ferramentas e histórico" loading="lazy" className="w-full h-auto" />
+            <img src={panelAsset.url} alt="Tela do Honorífico com a minuta de petição ao lado do documento de origem" loading="lazy" className="w-full h-auto" />
           </figure>
           <div className="lg:col-span-5">
             <h2 className="text-h2">O painel do Honorífico</h2>
