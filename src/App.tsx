@@ -97,6 +97,7 @@ const App = () => (
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 
               <Route path="/" element={<HomeRoute />} />
+              <Route path="/inicio" element={<ProtectedRoute><Inicio /></ProtectedRoute>} />
               <Route path="/analise" element={<ProtectedRoute><MeuCaso /></ProtectedRoute>} />
               <Route path="/peticao" element={<ProtectedRoute><Petition /></ProtectedRoute>} />
               <Route path="/chat" element={<Chat />} />

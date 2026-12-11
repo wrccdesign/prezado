@@ -300,7 +300,20 @@ export default function LandingPage() {
           </figure>
           <div className="lg:col-span-5">
             <h2 className="text-h2">O painel do Honorífico</h2>
-            <Button asChild className="home-interaction mt-6 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/inicio">Acessar o painel</Link></Button>
+            <p className="mt-4 text-body-serif text-navy/75 max-w-[48ch]">Análises, petições, consultas e cálculos reunidos num só lugar, para retomar cada caso de onde parou.</p>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
+              {[
+                ["Histórico e continuidade", "Casos, análises e petições salvos para reabrir quando precisar."],
+                ["Bancada de redação", "A minuta ao lado do documento de origem, com busca e citação de trechos."],
+                ["Calculadoras com memória", "Correção, juros e prazos com a memória de cálculo pronta para anexar."],
+              ].map(([t, d]) => (
+                <div key={t} className="bg-card p-5">
+                  <h3 className="text-h3">{t}</h3>
+                  <p className="mt-1 text-note text-navy/70">{d}</p>
+                </div>
+              ))}
+            </div>
+            <Button asChild className="home-interaction mt-8 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/inicio">Acessar meu painel</Link></Button>
           </div>
         </div>
       </section>
