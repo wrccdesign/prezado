@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Check, FileDown } from "lucide-react";
+import { Check, FileDown, Compass, FileSearch, Landmark, PenLine } from "lucide-react";
+import painelAsset from "@/assets/email/novo-painel-honorifico.png.asset.json";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
@@ -41,24 +42,28 @@ const etapas = [
     body: "Descreva o caso em linguagem comum e receba o enquadramento jurídico, em texto sem jargão.",
     cta: "Fazer um diagnóstico",
     href: "/diagnostico",
+    icon: Compass,
   },
   {
     title: "Análise de documentos",
     body: "Cole a petição ou a decisão e veja pontos fracos, riscos processuais e a fundamentação que faltou.",
     cta: "Analisar um documento",
     href: "/analise",
+    icon: FileSearch,
   },
   {
     title: "Consulta processual",
     body: "Consulte andamentos e decisões por tribunal, com o número CNJ.",
     cta: "Consultar processos",
     href: "/jurisprudencia",
+    icon: Landmark,
   },
   {
     title: "Petição",
     body: "Informe fatos e pedidos; a peça sai montada, com a fundamentação inferida a partir do que você descreveu.",
     cta: "Gerar uma petição",
     href: "/peticao",
+    icon: PenLine,
   },
 ];
 
@@ -98,27 +103,38 @@ export default function LandingPage() {
 
       {/* HERO */}
       <section className="bg-cream text-navy pt-16 pb-14 md:pt-[128px] md:pb-24 border-b border-cream-dark">
-        <div className="mx-auto max-w-[880px] px-4 sm:px-6 text-center">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
           <p>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-cream-dark bg-white px-4 py-1.5 font-sans text-sm font-medium text-navy">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
               Para advogados no Brasil
             </span>
           </p>
-          <h1 className="text-display-hero text-navy mx-auto max-w-[26ch] mt-5">
+          <h1 className="text-display-hero text-navy max-w-[22ch] mt-5">
             Pergunte, calcule e fundamente com fonte oficial.
           </h1>
-          <p className="font-sans text-lg leading-relaxed text-navy/75 mx-auto max-w-[58ch] mt-5">
+          <p className="font-sans text-lg leading-relaxed text-navy/75 max-w-[58ch] mt-5">
             Respostas com precedentes reais do CNJ, cálculos pelas séries do Banco Central e petições prontas para revisar.
           </p>
           <div className="mt-8 md:mt-10">
             <HeroAskConsole />
           </div>
-          <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-x-8 gap-y-1.5 text-note text-navy/65">
+          <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1.5 text-note text-navy/65">
             <li>Precedentes do CNJ/DataJud</li>
             <li>Índices do Banco Central</li>
             <li>Memória de cálculo mês a mês</li>
           </ul>
+          </div>
+          <article aria-label="Decisão real do acervo" className="lg:col-span-5 lg:-mr-6 rounded-lg border border-cream-dark border-t-[3px] border-t-gold bg-white p-6 md:p-8 text-left">
+            <p className="font-sans text-sm font-medium text-navy">{heroDecision.tribunal}, {heroDecision.tipo}</p>
+            <p className="font-mono text-note text-navy/65 mt-1">{heroDecision.numeroCnj}</p>
+            <p className="font-serif text-lg leading-relaxed text-navy mt-5 line-clamp-4">{heroDecision.ementa}</p>
+            <p className="text-note text-navy/60 mt-4">{heroDecision.relatoria}</p>
+            <div className="mt-6 border-t border-cream-dark pt-4 text-note">
+              <a href={heroDecision.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-navy underline underline-offset-4 hover:text-gold">Ver fonte no tribunal</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -132,14 +148,15 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <ol className="mt-12 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2">
+          <ol className="mt-12 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2 lg:grid-cols-4">
             {etapas.map((e, i) => (
-              <li key={e.title} className="flex flex-col bg-card p-6 md:p-10">
+              <li key={e.title} className="flex flex-col bg-card p-6 md:p-8">
+                <span aria-hidden="true" className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded border border-cream-dark text-navy"><e.icon className="h-5 w-5" strokeWidth={1.5} /></span>
                 <div className="flex items-baseline justify-between gap-4 border-b border-cream-dark pb-5">
                   <h3 className="text-h3 text-navy">{e.title}</h3>
                   <span className="font-serif text-3xl leading-none text-navy/20 tabular">0{i + 1}</span>
                 </div>
-                <p className="text-body-serif text-navy/75 mt-5 max-w-[46ch] flex-1">{e.body}</p>
+                <p className="text-body text-navy/75 mt-5 max-w-[46ch] flex-1">{e.body}</p>
                 <Link
                   to={e.href}
                   className="self-start text-navy text-sm font-medium mt-8 border-b border-navy/30 hover:border-gold hover:text-gold transition-colors"
@@ -154,6 +171,17 @@ export default function LandingPage() {
             O chat jurídico acompanha todas as etapas para dúvidas de legislação e jurisprudência.{" "}
             <Link to="/chat" className="text-navy underline underline-offset-4 hover:text-gold">Abrir o chat</Link>
           </p>
+
+          <figure className="mt-16 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 overflow-hidden rounded-lg border border-cream-dark bg-white">
+              <img src={painelAsset.url} alt="Tela inicial do Honorífico com busca de jurisprudência, histórico e ferramentas" loading="lazy" className="w-full h-auto" />
+            </div>
+            <figcaption className="lg:col-span-5">
+              <h3 className="text-h3 text-navy">O painel do Honorífico</h3>
+              <p className="text-body text-navy/70 mt-3 max-w-[46ch]">Busca de jurisprudência, histórico de análises e petições e as ferramentas na mesma tela.</p>
+              <Link to="/auth" className="inline-block mt-6 text-navy text-sm font-medium border-b border-navy/30 hover:border-gold hover:text-gold transition-colors">Criar conta grátis</Link>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
