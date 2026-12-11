@@ -243,15 +243,15 @@ export default function LandingPage() {
                   if (!q) return;
                   navigate(heroMode === "chat" ? `/chat?q=${encodeURIComponent(q)}` : `/jurisprudencia?q=${encodeURIComponent(q)}`);
                 }}
-                className="mt-6 flex max-w-[600px] flex-col sm:flex-row items-stretch rounded border border-navy/30 bg-card focus-within:border-navy transition-colors duration-150"
+                className="mt-6 flex max-w-[600px] flex-col items-stretch rounded border border-navy/30 bg-card focus-within:border-navy transition-colors duration-150"
               >
                 <label htmlFor="hero-modo" className="sr-only">Tipo de consulta</label>
-                <div className="relative shrink-0 border-b sm:border-b-0 sm:border-r border-cream-dark">
+                <div className="relative shrink-0 border-b border-cream-dark">
                 <select
                   id="hero-modo"
                   value={heroMode}
                   onChange={(e) => setHeroMode(e.target.value as "fonte" | "chat")}
-                  className="h-12 sm:h-14 w-full sm:w-auto appearance-none bg-transparent pl-4 pr-10 text-sm leading-none font-medium text-navy focus:outline-none cursor-pointer"
+                  className="h-12 w-full appearance-none bg-transparent pl-4 pr-10 text-sm leading-none font-medium text-navy focus:outline-none cursor-pointer"
                 >
                   <option value="fonte">Consulta com fonte</option>
                   <option value="chat">Dúvida sem conta</option>

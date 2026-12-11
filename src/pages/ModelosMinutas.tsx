@@ -83,7 +83,7 @@ export default function ModelosMinutas() {
         </header>
 
         <section aria-label="Filtrar modelos" className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
-          <div className="relative max-w-md">
+          <div className="relative max-w-2xl">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/50" />
             <Input
               value={query}

@@ -289,14 +289,14 @@ if (!res.ok) {
         <section className="py-12 md:py-16" aria-labelledby="jurisprudencia-heading">
           <div className="container max-w-[1120px] px-4 sm:px-6">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-12">
                 <h1 id="jurisprudencia-heading" className="text-h1 max-w-[18ch]">Consulta processual e jurisprudência</h1>
                 <p className="text-body-serif text-navy/80 max-w-[60ch] mt-5">
                   Descreva a situação ou cole o número CNJ. A busca cobre o acervo indexado; com conta, também a consulta ao vivo no DataJud.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6 lg:col-span-5">
+              <div className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6 lg:col-span-12 lg:max-w-[880px]">
 
                 <form
                   className="flex flex-col gap-3 sm:flex-row"
