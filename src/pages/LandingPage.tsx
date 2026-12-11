@@ -8,6 +8,9 @@ import booksAsset from "@/assets/landing/livros-juridicos.webp.asset.json";
 import justiceAsset from "@/assets/landing/justica-fontes.webp.asset.json";
 import writingAsset from "@/assets/landing/redacao-peticao.webp.asset.json";
 import professionalAsset from "@/assets/landing/profissional-escritorio.webp.asset.json";
+import courthouseAsset from "@/assets/landing/fachada-tribunal.png.asset.json";
+import deskAsset from "@/assets/landing/mesa-calculos.png.asset.json";
+import lawyerAsset from "@/assets/landing/advogada-revisao.png.asset.json";
 import panelAsset from "@/assets/email/novo-painel-honorifico.png.asset.json";
 import { HeroEditorial } from "@/components/landing/HeroEditorial";
 import { AppHeader } from "@/components/AppHeader";
@@ -68,7 +71,7 @@ const etapas = [
     body: "Informe fatos e pedidos; a peça sai montada, com a fundamentação inferida a partir do que você descreveu.",
     cta: "Gerar uma petição",
     href: "/peticao",
-    image: writingAsset.url,
+    image: deskAsset.url,
   },
 ];
 
@@ -187,7 +190,7 @@ export default function LandingPage() {
 
           <figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 overflow-hidden rounded-lg bg-cream-dark aspect-[3/2]">
-              <img src={meetingAsset.url} alt="Revisão de documentos em uma mesa de trabalho" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
+              <img src={lawyerAsset.url} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
             </div>
             <figcaption className="lg:col-span-6">
               <h3 className="text-h2 text-navy">O documento de origem ao lado da minuta.</h3>
@@ -200,7 +203,7 @@ export default function LandingPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {["Cível e consumidor", "Bancário", "Trabalhista", "Previdenciário"].map((area, index) => (
                 <Link key={area} to={`/jurisprudencia?q=${encodeURIComponent(area)}`} className="home-interaction group overflow-hidden rounded-lg border border-cream-dark bg-card hover:border-navy/40">
-                  <img src={[meetingAsset.url, writingAsset.url, booksAsset.url, justiceAsset.url][index]} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
+                  <img src={[deskAsset.url, courthouseAsset.url, booksAsset.url, lawyerAsset.url][index]} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
                   <span className="block min-h-16 px-3 py-4 font-serif text-base font-medium text-navy">{area}</span>
                 </Link>
               ))}
