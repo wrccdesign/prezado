@@ -133,6 +133,7 @@ export default function LandingPage() {
             {[
               { label: "Consultar um processo", to: "/jurisprudencia" },
               { label: "Calcular correção e juros", to: "/calculadoras" },
+              { label: "Consultar lei ou artigo", to: "/legislacao" },
               { label: "Descrever um caso", to: "/diagnostico" },
               { label: "Gerar uma petição", to: "/peticao" },
             ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5"><Link to={item.to}>{item.label}</Link></Button>)}

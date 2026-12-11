@@ -32,6 +32,7 @@ export function AppFooter() {
             <ul className="space-y-2">
               {[
                 { label: "Jurisprudência", to: "/jurisprudencia" },
+                { label: "Legislação oficial (CF, CPC, CC, CLT)", to: "/legislacao" },
                 { label: "Diagnóstico jurídico", to: "/diagnostico" },
                 { label: "Petições", to: "/peticao" },
                 { label: "Chat Jurídico", to: "/chat" },

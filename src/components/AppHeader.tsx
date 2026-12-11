@@ -38,6 +38,7 @@ const analiseItem: NavItem = { path: "/analise", label: "Meu caso", icon: Plus, 
 const publicNav: NavItem[] = [
   { path: "/calculadoras", label: "Calculadoras", icon: Calculator, hint: "Correção, prazos, rescisão, pensão e custas." },
   { path: "/jurisprudencia", label: "Jurisprudência", icon: Scale, hint: "Decisões com link para a fonte no tribunal." },
+  { path: "/legislacao", label: "Legislação", icon: FileText, hint: "Constituição, CPC, Código Civil e CLT com texto oficial." },
 ];
 
 const toolsNav: NavItem[] = [
