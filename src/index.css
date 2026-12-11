@@ -243,6 +243,24 @@
   }
 }
 
+@layer components {
+  .home-interaction {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+  .home-interaction:active {
+    transform: translateY(1px);
+  }
+  .home-source-link {
+    transition: text-decoration-color 150ms ease;
+  }
+  .home-source-link:hover {
+    text-decoration-color: hsl(var(--gold));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-interaction:active { transform: none; }
+  }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }

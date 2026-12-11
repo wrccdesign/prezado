@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Home: aplicar composição aprovada com fotografias reais, busca compacta, bancada, áreas e equipe.
+- [x] Home: movimento discreto, microinterações e verificação desktop/mobile.
 - [x] Lote 1: aplicar o padrão editorial em Calculadoras, Jurisprudência e Chat jurídico, sem alterar conteúdo ou funcionalidades.
 - [x] Lote 2: padronizar Modelos de minutas e Guias, incluindo páginas de detalhe, sem alterar conteúdo, identidade visual ou dados de SEO.
 - [x] Lote 3: aplicar o padrão editorial em Planos e Comparativo, preservando preços, cotas, assinatura e conteúdo.

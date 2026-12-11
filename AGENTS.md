@@ -15,3 +15,4 @@
 - Peças derivadas da Análise (Contestação, Apelação) passam pelo mesmo estado `buildContestacaoState(..., peca)` e prompts dedicados em `generate-petition`, so both entry points (análise e Histórico) send identical content.
 - Contestação/Apelação buttons warn via `avisoPecaIncompativel` (src/lib/contestacao.ts) when the analyzed document type (`tipo_documento`, or text cues for old analyses) does not fit the piece; the user can still proceed, so existing flows never block.
 - Public pages group comparable items in hairline-divided grids (rounded-lg border cream-dark, gap-px, white cells) inside the 1120px container, so the editorial block pattern stays consistent without shadows or new colors.
+- Keep homepage scroll motion isolated in HeroEditorial, frame-throttled and disabled on mobile or reduced-motion preferences, to preserve reading and touch performance.
