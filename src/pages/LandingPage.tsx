@@ -13,6 +13,7 @@ import deskAsset from "@/assets/landing/mesa-calculos.png.asset.json";
 import lawyerAsset from "@/assets/landing/advogada-revisao.png.asset.json";
 import panelAsset from "@/assets/email/novo-painel-honorifico.png.asset.json";
 import { HeroEditorial } from "@/components/landing/HeroEditorial";
+import { useFloatParallax } from "@/components/landing/useFloatParallax";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
@@ -84,6 +85,7 @@ const plans: { name: string; price: string; period: string; desc: string; featur
 ];
 
 export default function LandingPage() {
+  useFloatParallax();
   const navigate = useNavigate();
   const [heroMode, setHeroMode] = useState<"fonte" | "chat">("fonte");
   const [heroQuery, setHeroQuery] = useState("");
@@ -169,15 +171,15 @@ export default function LandingPage() {
 
           <ol className="mt-8 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2 lg:grid-cols-4">
             {etapas.map((e, i) => (
-              <li key={e.title} className="grid grid-cols-[104px_minmax(0,1fr)] bg-card sm:flex sm:flex-col">
-                <img src={e.image} alt="" width={1344} height={756} loading="lazy" className="h-full min-h-40 w-full object-cover sm:aspect-[4/3] sm:h-auto sm:min-h-0" />
+              <li key={e.title} className="home-step group relative grid grid-cols-[104px_minmax(0,1fr)] bg-card sm:flex sm:flex-col">
+                <div className="overflow-hidden sm:aspect-[4/3]"><img src={e.image} alt="" width={1344} height={756} loading="lazy" className="h-full min-h-40 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:min-h-0" /></div>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-h3 text-navy">{e.title}</h3>
-                    <span className="font-serif text-xl leading-none text-navy/30 tabular">0{i + 1}</span>
+                    <span className="font-serif text-xl leading-none text-navy/30 tabular transition-colors duration-300 group-hover:text-gold">0{i + 1}</span>
                   </div>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/75 max-w-[46ch]">{e.body}</p>
-                  <Link to={e.href} className="self-start text-navy text-sm font-medium mt-4 border-b border-navy/30 hover:border-navy transition-colors">{e.cta}</Link>
+                  <Link to={e.href} className="home-step-link self-start text-navy text-sm font-medium mt-4">{e.cta}</Link>
                 </div>
               </li>
             ))}
@@ -188,11 +190,11 @@ export default function LandingPage() {
             <Link to="/chat" className="text-navy underline underline-offset-4 hover:text-gold">Abrir o chat</Link>
           </p>
 
-          <figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
+          <figure data-float-figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 overflow-hidden rounded-lg bg-cream-dark aspect-[3/2]">
-              <img src={lawyerAsset.url} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
+              <img data-float-photo src={lawyerAsset.url} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
             </div>
-            <figcaption className="lg:col-span-6">
+            <figcaption data-float-caption className="lg:col-span-6 relative z-10 rounded-lg lg:bg-card lg:border lg:border-cream-dark lg:p-8 lg:-ml-24 will-change-transform">
               <h3 className="text-h2 text-navy">O documento de origem ao lado da minuta.</h3>
               <p className="text-body text-navy/70 mt-4 max-w-[46ch]">Cole a petição ou a decisão e veja pontos fracos, riscos processuais e a fundamentação que faltou.</p>
               <Button asChild className="home-interaction mt-6 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/analise">Analisar um documento</Link></Button>

@@ -20,15 +20,30 @@ export function HeroEditorial({ children }: { children: ReactNode }) {
       const rect = container.current.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       const distance = Math.max(-200, Math.min(600, window.scrollY));
-      photo.current.style.transform = `translate3d(0, ${distance * 0.045}px, 0) scale(1.08)`;
-      document.current.style.transform = `translate3d(0, ${distance * -0.025}px, 0)`;
+      const { x, y } = pointer;
+      photo.current.style.transform = `translate3d(${x * -10}px, ${distance * 0.045 + y * -8}px, 0) scale(1.1)`;
+      document.current.style.transform = `perspective(1000px) translate3d(${x * 14}px, ${distance * -0.025 + y * 10}px, 0) rotateX(${y * -3}deg) rotateY(${x * 3}deg)`;
     };
+    const pointer = { x: 0, y: 0 };
+    const move = (event: PointerEvent) => {
+      if (!container.current) return;
+      const rect = container.current.getBoundingClientRect();
+      pointer.x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      pointer.y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+      schedule();
+    };
+    const leave = () => { pointer.x = 0; pointer.y = 0; schedule(); };
+    const section = container.current?.closest("section") ?? container.current;
+    section?.addEventListener("pointermove", move);
+    section?.addEventListener("pointerleave", leave);
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     preference.addEventListener("change", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
+      section?.removeEventListener("pointermove", move);
+      section?.removeEventListener("pointerleave", leave);
       preference.removeEventListener("change", schedule);
       cancelAnimationFrame(frame);
     };
@@ -37,9 +52,9 @@ export function HeroEditorial({ children }: { children: ReactNode }) {
   return (
     <div ref={container} className="relative pb-0 lg:pb-4" aria-label="Fotografia editorial e decisão com fonte">
       <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-square overflow-hidden rounded-lg bg-cream-dark">
-        <img ref={photo} src={professional.url} alt="Profissional em um escritório moderno" width={768} height={1024} fetchPriority="high" className="h-full w-full object-cover object-[center_25%]" />
+        <img ref={photo} src={professional.url} alt="Profissional em um escritório moderno" width={768} height={1024} fetchPriority="high" className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out will-change-transform" />
       </div>
-      <div ref={document} className="relative -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:-ml-10 lg:mr-12">
+      <div ref={document} className="home-float-card relative transition-transform duration-500 ease-out will-change-transform -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:-ml-10 lg:mr-12">
         {children}
       </div>
     </div>

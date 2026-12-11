@@ -244,6 +244,20 @@
 }
 
 @layer components {
+  .home-step { transition: background-color 300ms ease, box-shadow 300ms ease; }
+  .home-step::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: hsl(var(--gold)); transform: scaleX(0); transform-origin: left;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-step:hover { background-color: hsl(var(--cream) / 0.6); }
+  .home-step:hover::after { transform: scaleX(1); }
+  .home-step-link { background: linear-gradient(currentColor, currentColor) left bottom / 30% 1px no-repeat; padding-bottom: 2px; transition: background-size 300ms ease; }
+  .home-step:hover .home-step-link, .home-step-link:focus-visible { background-size: 100% 1px; }
+  @media (prefers-reduced-motion: reduce) {
+    .home-step::after, .home-step-link, .home-step img { transition: none; }
+    .home-step:hover img { transform: none; }
+  }
   .home-interaction {
     transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   }
