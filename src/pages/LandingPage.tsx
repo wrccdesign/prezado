@@ -124,7 +124,7 @@ export default function LandingPage() {
 
       {/* DO FATO AO FUNDAMENTO */}
       <section id="recursos" className="bg-cream text-navy py-14 md:py-20">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="text-h2 text-navy md:col-span-5">Do fato ao fundamento</h2>
             <p className="text-body-serif text-navy/75 max-w-[52ch] md:col-span-7">
@@ -132,15 +132,17 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <ol className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4 mt-12">
+          <ol className="mt-12 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2">
             {etapas.map((e, i) => (
-              <li key={e.title} className="relative border-t border-navy/25 pt-6">
-                <span className="font-serif text-5xl leading-none text-navy/15 tabular">0{i + 1}</span>
-                <h3 className="text-h3 text-navy mt-5">{e.title}</h3>
-                <p className="text-navy/70 text-reading mt-3 md:min-h-[5.5rem]">{e.body}</p>
+              <li key={e.title} className="flex flex-col bg-card p-6 md:p-10">
+                <div className="flex items-baseline justify-between gap-4 border-b border-cream-dark pb-5">
+                  <h3 className="text-h3 text-navy">{e.title}</h3>
+                  <span className="font-serif text-3xl leading-none text-navy/20 tabular">0{i + 1}</span>
+                </div>
+                <p className="text-body-serif text-navy/75 mt-5 max-w-[46ch] flex-1">{e.body}</p>
                 <Link
                   to={e.href}
-                  className="inline-block text-navy text-sm font-medium mt-5 border-b border-navy/30 hover:border-gold hover:text-gold transition-colors"
+                  className="self-start text-navy text-sm font-medium mt-8 border-b border-navy/30 hover:border-gold hover:text-gold transition-colors"
                 >
                   {e.cta}
                 </Link>
@@ -157,7 +159,7 @@ export default function LandingPage() {
 
       {/* POR QUE A FONTE IMPORTA */}
       <section id="fonte" className="bg-cream text-navy py-14 md:py-20">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <FonteTable
             title="Por que a fonte importa"
             intro="Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos."
@@ -227,7 +229,7 @@ export default function LandingPage() {
 
       {/* MEMÓRIA DE CÁLCULO E CALCULADORA */}
       <section id="calcular" className="bg-cream text-navy py-14 md:py-20">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="text-h2 md:col-span-7">Calcule e leve a memória para a petição</h2>
             <p className="text-body-serif text-navy/75 max-w-[48ch] md:col-span-5">
@@ -309,15 +311,25 @@ export default function LandingPage() {
 
       <section className="bg-cream text-navy py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row gap-6 sm:items-center border-t border-cream-dark pt-8">
-            <div className="flex gap-4 shrink-0">
-              <img src={wagnerPhoto} alt="Wagner Rosati" width={96} height={120} loading="lazy" className="aspect-[4/5] w-24 rounded-lg object-cover object-[center_30%]" />
-              <img src={antonioPhoto} alt="Antônio Paulo da Costa Carvalho" width={96} height={120} loading="lazy" className="aspect-[4/5] w-24 rounded-lg object-cover object-[center_30%]" />
-            </div>
-            <div>
+          <div className="grid gap-10 border-t border-cream-dark pt-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-5">
               <h2 className="text-h2 text-navy">Quem faz o Honorífico</h2>
-              <p className="text-reading text-navy/70 max-w-[60ch] mt-3">Criado por {WAGNER_FULL_NAME}, com o conteúdo jurídico acompanhado por Antônio Paulo da Costa Carvalho, advogado (OAB/SP 29.106) e Juiz de Direito aposentado.</p>
-              <Link to="/sobre" className="inline-block mt-4 text-navy underline underline-offset-4 hover:text-gold">Conhecer a equipe</Link>
+              <p className="text-body-serif text-navy/75 max-w-[52ch] mt-4">Criado por {WAGNER_FULL_NAME}, com o conteúdo jurídico acompanhado por Antônio Paulo da Costa Carvalho, advogado (OAB/SP 29.106) e Juiz de Direito aposentado.</p>
+              <Link to="/sobre" className="inline-block mt-6 text-navy text-sm font-medium border-b border-navy/30 hover:border-gold hover:text-gold transition-colors">Conhecer a equipe</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:col-span-7">
+              {[
+                { photo: wagnerPhoto, name: WAGNER_FULL_NAME, role: "Criador do Honorífico" },
+                { photo: antonioPhoto, name: "Antônio Paulo da Costa Carvalho", role: "Conteúdo jurídico e metodologia" },
+              ].map((m) => (
+                <figure key={m.name}>
+                  <img src={m.photo} alt={m.name} width={320} height={400} loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
+                  <figcaption className="mt-4 border-t border-cream-dark pt-3">
+                    <span className="block font-serif text-lg font-medium text-navy">{m.name}</span>
+                    <span className="block text-note text-navy/60 mt-1">{m.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
@@ -325,7 +337,7 @@ export default function LandingPage() {
 
       {/* PLANOS */}
       <section id="planos" className="bg-navy py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="text-h2 text-cream md:col-span-5">A assinatura libera a IA</h2>
             <div className="md:col-span-7">
@@ -374,7 +386,7 @@ export default function LandingPage() {
 
       {/* CTA FINAL */}
       <section className="bg-navy border-t border-cream/15 py-16 md:py-20">
-        <div className="container mx-auto px-4 sm:px-6 text-center">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
           <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional, sem cartão.</p>
           <div className="mt-8 flex flex-wrap gap-6 justify-center items-center">
