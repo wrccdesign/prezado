@@ -2,9 +2,13 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Check, FileDown, Compass, FileSearch, Landmark, PenLine } from "lucide-react";
-import reviewAsset from "@/assets/landing/revisao-documento.jpg.asset.json";
-import deskAsset from "@/assets/landing/mesa-juridica.jpg.asset.json";
+import { Check, FileDown } from "lucide-react";
+import meetingAsset from "@/assets/landing/reuniao-documentos.webp.asset.json";
+import booksAsset from "@/assets/landing/livros-juridicos.webp.asset.json";
+import justiceAsset from "@/assets/landing/justica-fontes.webp.asset.json";
+import writingAsset from "@/assets/landing/redacao-peticao.webp.asset.json";
+import professionalAsset from "@/assets/landing/profissional-escritorio.webp.asset.json";
+import panelAsset from "@/assets/email/novo-painel-honorifico.png.asset.json";
 import { HeroEditorial } from "@/components/landing/HeroEditorial";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
@@ -43,28 +47,28 @@ const etapas = [
     body: "Descreva o caso em linguagem comum e receba o enquadramento jurídico, em texto sem jargão.",
     cta: "Fazer um diagnóstico",
     href: "/diagnostico",
-    icon: Compass,
+    image: meetingAsset.url,
   },
   {
     title: "Análise de documentos",
     body: "Cole a petição ou a decisão e veja pontos fracos, riscos processuais e a fundamentação que faltou.",
     cta: "Analisar um documento",
     href: "/analise",
-    icon: FileSearch,
+    image: writingAsset.url,
   },
   {
     title: "Consulta processual",
     body: "Consulte andamentos e decisões por tribunal, com o número CNJ.",
     cta: "Consultar processos",
     href: "/jurisprudencia",
-    icon: Landmark,
+    image: booksAsset.url,
   },
   {
     title: "Petição",
     body: "Informe fatos e pedidos; a peça sai montada, com a fundamentação inferida a partir do que você descreveu.",
     cta: "Gerar uma petição",
     href: "/peticao",
-    icon: PenLine,
+    image: writingAsset.url,
   },
 ];
 
@@ -162,19 +166,16 @@ export default function LandingPage() {
 
           <ol className="mt-8 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2 lg:grid-cols-4">
             {etapas.map((e, i) => (
-              <li key={e.title} className="grid grid-cols-[32px_1fr] gap-x-3 bg-card p-4 sm:flex sm:flex-col sm:p-6">
-                <span aria-hidden="true" className="sm:mb-4 inline-flex h-8 w-8 items-center justify-center rounded border border-cream-dark text-navy"><e.icon className="h-5 w-5" strokeWidth={1.5} /></span>
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-h3 text-navy">{e.title}</h3>
-                  <span className="font-serif text-xl leading-none text-navy/20 tabular">0{i + 1}</span>
+              <li key={e.title} className="grid grid-cols-[104px_minmax(0,1fr)] bg-card sm:flex sm:flex-col">
+                <img src={e.image} alt="" width={1344} height={756} loading="lazy" className="h-full min-h-40 w-full object-cover sm:aspect-[4/3] sm:h-auto sm:min-h-0" />
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-h3 text-navy">{e.title}</h3>
+                    <span className="font-serif text-xl leading-none text-navy/30 tabular">0{i + 1}</span>
+                  </div>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/75 max-w-[46ch]">{e.body}</p>
+                  <Link to={e.href} className="self-start text-navy text-sm font-medium mt-4 border-b border-navy/30 hover:border-navy transition-colors">{e.cta}</Link>
                 </div>
-                <p className="col-start-2 text-sm leading-relaxed text-navy/75 mt-2 max-w-[46ch] sm:flex-1">{e.body}</p>
-                <Link
-                  to={e.href}
-                  className="col-start-2 self-start justify-self-start text-navy text-sm font-medium mt-3 sm:mt-5 border-b border-navy/30 hover:border-gold hover:text-gold transition-colors"
-                >
-                  {e.cta}
-                </Link>
               </li>
             ))}
           </ol>
@@ -186,7 +187,7 @@ export default function LandingPage() {
 
           <figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 overflow-hidden rounded-lg bg-cream-dark aspect-[3/2]">
-              <img src={reviewAsset.url} alt="Revisão de documentos em uma mesa de trabalho" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
+              <img src={meetingAsset.url} alt="Revisão de documentos em uma mesa de trabalho" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
             </div>
             <figcaption className="lg:col-span-6">
               <h3 className="text-h2 text-navy">O documento de origem ao lado da minuta.</h3>
@@ -199,7 +200,7 @@ export default function LandingPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {["Cível e consumidor", "Bancário", "Trabalhista", "Previdenciário"].map((area, index) => (
                 <Link key={area} to={`/jurisprudencia?q=${encodeURIComponent(area)}`} className="home-interaction group overflow-hidden rounded-lg border border-cream-dark bg-card hover:border-navy/40">
-                  <img src={index % 2 === 0 ? reviewAsset.url : deskAsset.url} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
+                  <img src={[meetingAsset.url, writingAsset.url, booksAsset.url, justiceAsset.url][index]} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
                   <span className="block min-h-16 px-3 py-4 font-serif text-base font-medium text-navy">{area}</span>
                 </Link>
               ))}
@@ -211,12 +212,21 @@ export default function LandingPage() {
       {/* POR QUE A FONTE IMPORTA */}
       <section id="fonte" className="bg-cream text-navy py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
+          <div className="grid gap-8 md:grid-cols-12 md:items-center mb-8">
+            <div className="md:col-span-8">
+              <h2 className="text-h2">Por que a fonte importa</h2>
+              <p className="text-body-serif text-navy/80 max-w-[60ch] mt-3">Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos.</p>
+            </div>
+            <img src={justiceAsset.url} alt="Estátua da Justiça diante de livros jurídicos" width={1344} height={756} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover md:col-span-4" />
+          </div>
+          <div className="[&>h2]:sr-only [&>p:first-of-type]:sr-only">
           <FonteTable
             title="Por que a fonte importa"
             intro="Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos."
             linkLabel="Consultar processos"
             linkTo="/jurisprudencia"
           />
+          </div>
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-10">
             <div className="lg:col-span-6">
               <h3 className="text-h3 text-navy">Teste com um caso seu</h3>
@@ -228,7 +238,7 @@ export default function LandingPage() {
                   if (!q) return;
                   navigate(heroMode === "chat" ? `/chat?q=${encodeURIComponent(q)}` : `/jurisprudencia?q=${encodeURIComponent(q)}`);
                 }}
-                className="mt-6 flex max-w-[600px] flex-col sm:flex-row items-stretch rounded border border-navy/30 bg-white focus-within:border-navy transition-colors duration-150"
+                className="mt-6 flex max-w-[600px] flex-col sm:flex-row items-stretch rounded border border-navy/30 bg-card focus-within:border-navy transition-colors duration-150"
               >
                 <label htmlFor="hero-modo" className="sr-only">Tipo de consulta</label>
                 <div className="relative shrink-0 border-b sm:border-b-0 sm:border-r border-cream-dark">
@@ -278,6 +288,18 @@ export default function LandingPage() {
       </section>
 
 
+      <section className="bg-cream text-navy border-y border-cream-dark py-14 md:py-20">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <figure className="lg:col-span-7 overflow-hidden rounded-lg border border-cream-dark bg-card">
+            <img src={panelAsset.url} alt="Tela do painel do Honorífico com busca, ferramentas e histórico" loading="lazy" className="w-full h-auto" />
+          </figure>
+          <div className="lg:col-span-5">
+            <h2 className="text-h2">O painel do Honorífico</h2>
+            <Button asChild className="home-interaction mt-6 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/inicio">Acessar o painel</Link></Button>
+          </div>
+        </div>
+      </section>
+
       {/* MEMÓRIA DE CÁLCULO E CALCULADORA */}
       <section id="calcular" className="bg-cream text-navy py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
@@ -288,7 +310,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div id="memoria" className="mt-10 bg-white rounded-lg border border-cream-dark overflow-hidden">
+          <div id="memoria" className="mt-10 bg-card rounded-lg border border-cream-dark overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-base">
                 <thead>
@@ -329,7 +351,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-6 bg-white rounded-lg border border-navy/20 p-5 sm:p-8">
+          <div className="mt-6 bg-card rounded-lg border border-navy/20 p-5 sm:p-8">
             <CorrecaoCalc
               usarValorLabel="Gerar petição com este valor"
               usarValorVariant="ghost"
@@ -360,13 +382,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-navy text-cream py-16 md:py-24">
+      <section className="bg-cream text-navy py-16 md:py-24">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-10 md:grid-cols-12 md:items-center">
             <div className="md:col-span-5">
-              <h2 className="text-h2 text-cream">Quem faz o Honorífico</h2>
-              <p className="text-body-serif text-cream/72 max-w-[52ch] mt-4">Criado por {WAGNER_FULL_NAME}, com o conteúdo jurídico acompanhado por Antônio Paulo da Costa Carvalho, advogado (OAB/SP 29.106) e Juiz de Direito aposentado.</p>
-              <Link to="/sobre" className="inline-block mt-6 text-cream text-sm font-medium border-b border-cream/30 hover:border-gold hover:text-gold transition-colors">Conhecer a equipe</Link>
+              <h2 className="text-h2 text-navy">Quem faz o Honorífico</h2>
+              <p className="text-body-serif text-navy/72 max-w-[52ch] mt-4">Criado por {WAGNER_FULL_NAME}, com o conteúdo jurídico acompanhado por Antônio Paulo da Costa Carvalho, advogado (OAB/SP 29.106) e Juiz de Direito aposentado.</p>
+              <Link to="/sobre" className="inline-block mt-6 text-navy text-sm font-medium border-b border-navy/30 hover:border-gold hover:text-gold transition-colors">Conhecer a equipe</Link>
             </div>
             <div className="grid grid-cols-2 gap-4 sm:gap-6 md:col-span-7">
               {[
@@ -375,9 +397,9 @@ export default function LandingPage() {
               ].map((m) => (
                 <figure key={m.name}>
                   <img src={m.photo} alt={m.name} width={320} height={400} loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
-                  <figcaption className="mt-4 border-t border-cream/15 pt-3">
-                    <span className="block font-serif text-lg font-medium text-cream">{m.name}</span>
-                    <span className="block text-note text-cream/50 mt-1">{m.role}</span>
+                  <figcaption className="mt-4 border-t border-navy/15 pt-3">
+                    <span className="block font-serif text-lg font-medium text-navy">{m.name}</span>
+                    <span className="block text-note text-navy/50 mt-1">{m.role}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -437,16 +459,15 @@ export default function LandingPage() {
 
       {/* CTA FINAL */}
       <section className="bg-navy border-t border-cream/15 py-16 md:py-20">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
-          <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional, sem cartão.</p>
-          <div className="mt-8 flex flex-wrap gap-6 justify-center items-center">
-            <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded-md" asChild>
-              <Link to="/auth">Criar conta grátis</Link>
-            </Button>
-            <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-gold">
-              Ver planos
-            </Link>
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
+          <img src={professionalAsset.url} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[3/2] md:aspect-[4/3] w-full rounded-lg object-cover object-[center_30%] md:col-span-5" />
+          <div className="md:col-span-7">
+            <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
+            <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional, sem cartão.</p>
+            <div className="mt-8 flex flex-wrap gap-6 items-center">
+              <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth">Criar conta grátis</Link></Button>
+              <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-cream">Ver planos</Link>
+            </div>
           </div>
         </div>
       </section>

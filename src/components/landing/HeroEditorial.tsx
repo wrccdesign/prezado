@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import professional from "@/assets/landing/profissional-home.jpg.asset.json";
+import professional from "@/assets/landing/profissional-escritorio.webp.asset.json";
 
 export function HeroEditorial({ children }: { children: ReactNode }) {
   const container = useRef<HTMLDivElement>(null);
@@ -35,9 +35,9 @@ export function HeroEditorial({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={container} className="relative pb-8 lg:pb-14" aria-label="Fotografia editorial e decisão com fonte">
-      <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-lg bg-cream-dark">
-        <img ref={photo} src={professional.url} alt="Profissional com um computador em ambiente de trabalho" width={768} height={1151} fetchPriority="high" className="h-full w-full object-cover object-[center_35%]" />
+    <div ref={container} className="relative pb-0 lg:pb-4" aria-label="Fotografia editorial e decisão com fonte">
+      <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-square overflow-hidden rounded-lg bg-cream-dark">
+        <img ref={photo} src={professional.url} alt="Profissional em um escritório moderno" width={768} height={1024} fetchPriority="high" className="h-full w-full object-cover object-[center_25%]" />
       </div>
       <div ref={document} className="relative -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:-ml-10 lg:mr-12">
         {children}

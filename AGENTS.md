@@ -17,3 +17,5 @@
 - Public pages group comparable items in hairline-divided grids (rounded-lg border cream-dark, gap-px, white cells) inside the 1120px container, so the editorial block pattern stays consistent without shadows or new colors.
 - Keep homepage scroll motion isolated in HeroEditorial, frame-throttled and disabled on mobile or reduced-motion preferences, to preserve reading and touch performance.
 - Usage requests send the current account's explicit bearer token and refresh at most once on 401; never query another account after a session change.
+
+- Homepage editorial photography uses uploaded WebP asset pointers; keep product demonstrations as actual app captures so imagery never implies invented UI or team identities.

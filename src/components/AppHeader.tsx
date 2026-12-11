@@ -319,22 +319,8 @@ export function AppHeader() {
           {user ? accountMenu : guestActions}
         </nav>
 
-        {/* Tablet (md–lg) */}
-        <nav className="hidden md:flex lg:hidden items-center gap-1">
-          {primaryNav.map((item) => (
-            <NavButton key={item.path} item={item} active={isActive(item.path)} onClick={() => go(item)} locked={isLocked(item)} />
-          ))}
-          {toolsMenu}
-          {!user && <NavButton item={planosItem} active={isActive(planosItem.path)} onClick={() => navigate(planosItem.path)} />}
-          {fontScaleMenu()}
-          <div className="w-px h-5 bg-cream/15 mx-3" />
-          {user ? accountMenu : guestActions}
-
-        </nav>
-
-
-        {/* Mobile (<768px) */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Compact navigation below desktop width */}
+        <div className="flex lg:hidden items-center gap-2">
           {profileBadge("small")}
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>

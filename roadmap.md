@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Home: integrar as cinco imagens enviadas, composição editorial e conferir computador/celular.
 - [x] Home: aplicar composição aprovada com fotografias reais, busca compacta, bancada, áreas e equipe.
 - [x] Home: movimento discreto, microinterações e verificação desktop/mobile.
 - [x] Lote 1: aplicar o padrão editorial em Calculadoras, Jurisprudência e Chat jurídico, sem alterar conteúdo ou funcionalidades.
