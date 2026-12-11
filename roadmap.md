@@ -17,3 +17,9 @@
 - [x] Passo 1: importar CF, CPC, CC e CLT do Planalto, testar estrutura e conferir amostras e acesso.
 - [x] Passo 2: conectar Chat e geração à base normativa, permitir consulta e citação na Bancada, testar e conferir.
 - [x] Passo 3: consulta pública em /legislacao com páginas de artigos-chave.
+
+## Revisão normativa na Bancada
+- [x] Validar Legislação publicada e menu no celular.
+- [x] Reconhecer citações, conferir referências e trechos explícitos com fonte, sem certificar vigência.
+- [x] Testar revisão e edição nos dois fluxos de Petição e conferir computador/celular.
+- [ ] Solicitar publicação do Radar de Vigência.

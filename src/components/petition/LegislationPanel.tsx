@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NormativeRadar } from './NormativeRadar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -7,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { AVISO_NORMATIVO, NORMAS, citacaoNormativa, type ArtigoNormativo, type NormaCodigo } from '../../../supabase/functions/_shared/normative';
 
 /** Authenticated, bounded lookup; never reads internal legislation tables from the browser. */
-export function LegislationPanel({ onCitar }: { onCitar: (texto: string) => void }) {
+export function LegislationPanel({ onCitar, minuta }: { onCitar: (texto: string) => void; minuta?: string }) {
   const { user, session } = useAuth();
   const [consulta, setConsulta] = useState('');
   const [norma, setNorma] = useState<NormaCodigo>('cpc');
@@ -46,5 +47,6 @@ export function LegislationPanel({ onCitar }: { onCitar: (texto: string) => void
         </div>
       </article>)}
     </div>
+    {minuta !== undefined && <NormativeRadar minuta={minuta} onCitar={onCitar} />}
   </section>;
 }

@@ -447,6 +447,7 @@ export function PetitionResult({ text, petitionType, onNewPetition, citationRepo
         <CardContent className="space-y-4">
           <textarea
             ref={textareaRef}
+            aria-label="Texto da petição"
             value={editedText}
             onChange={(e) => { setEditedText(e.target.value); onCursorChange?.(e.target.selectionStart); }}
             onSelect={(e) => onCursorChange?.(e.currentTarget.selectionStart)}

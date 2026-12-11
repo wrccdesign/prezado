@@ -207,7 +207,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
 
   if (generatedText) {
     return <div className="space-y-6">
-      <LegislationPanel onCitar={citarArtigo} />
+      <LegislationPanel minuta={minuta} onCitar={citarArtigo} />
       <PetitionResult value={minuta} onValueChange={setMinuta} onCursorChange={p => { cursorRef.current = p; }} text={generatedText} petitionType={tipoAcao} onNewPetition={reset} citationReport={citationReport} review={review} />
     </div>;
   }

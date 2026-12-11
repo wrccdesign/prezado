@@ -214,7 +214,7 @@ export default function Petition() {
                   <Tabs defaultValue="documento" className="flex h-full flex-col">
                     <TabsList className="grid w-full grid-cols-2"><TabsTrigger value="documento">Documento</TabsTrigger><TabsTrigger value="legislacao">Legislação</TabsTrigger></TabsList>
                     <TabsContent value="documento" className="min-h-0 flex-1"><SourcePanel {...fonte} onCitar={citar} /></TabsContent>
-                    <TabsContent value="legislacao" className="min-h-0 flex-1 overflow-y-auto"><LegislationPanel onCitar={citarArtigo} /></TabsContent>
+                    <TabsContent value="legislacao" className="min-h-0 flex-1 overflow-y-auto"><LegislationPanel minuta={minuta} onCitar={citarArtigo} /></TabsContent>
                   </Tabs>
                 </aside>
               )}
@@ -234,12 +234,12 @@ export default function Petition() {
               <TabsContent value="documento" className="h-[75vh]">
                 <SourcePanel {...fonte} onCitar={citar} />
               </TabsContent>
-              <TabsContent value="legislacao"><LegislationPanel onCitar={citarArtigo} /></TabsContent>
+              <TabsContent value="legislacao"><LegislationPanel minuta={minuta} onCitar={citarArtigo} /></TabsContent>
             </Tabs>
           </main>
         ) : (
           <main className="container max-w-4xl py-8">
-            <LegislationPanel onCitar={citarArtigo} />
+            <LegislationPanel minuta={minuta} onCitar={citarArtigo} />
             <PetitionResult {...editorProps} text={generatedText} petitionType={tipoAcao} onNewPetition={handleNewPetition} citationReport={citationReport} review={review} />
           </main>
         )}

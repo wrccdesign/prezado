@@ -23,3 +23,5 @@
 - Legislation ingestion is deterministic in scripts/legislation; use official Planalto snapshots, separate CF/ADCT numbering, preserve notes and reject duplicates because text capture cannot certify legal vigency.
 - Public law pages (/legislacao) read through the anonymous `legislacao-publica` function returning only official text, so tables stay service-role-only.
 - Normative tables remain service-role-only; authenticated Bancada lookup uses normative-search, while Chat and petition grounding share bounded retrieval and pure rules in _shared/normative.ts. Never infer legal vigency or automatic replacement of provisions from retrieved text.
+
+- Normative Radar uses pure explicit-reference extraction in src/lib/normativeReview.ts and authenticated normative-search; compare only explicit quotations, bind reviews to the current draft, and never infer vigency or rewrite legal grounds.
