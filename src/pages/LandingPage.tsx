@@ -295,7 +295,7 @@ export default function LandingPage() {
 
       <section className="bg-cream text-navy border-y border-cream-dark py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <figure className="lg:col-span-7 overflow-hidden rounded-lg border border-cream-dark bg-card">
+          <figure className="lg:col-span-7">
             <img src={panelAsset.url} alt="Tela do Honorífico com a minuta de petição ao lado do documento de origem" loading="lazy" className="w-full h-auto" />
           </figure>
           <div className="lg:col-span-5">
