@@ -6,7 +6,7 @@ function codigos(texto: string): NormaCodigo[] {
   const t = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   return (Object.keys(NORMAS) as NormaCodigo[]).filter(c => ({
     cf: /\bcf(?:\/88)?\b|constituicao federal|\badct\b/, cpc: /\bcpc\b|codigo de processo civil/,
-    cc: /\bcc\b|codigo civil/, clt: /\bclt\b|consolidacao das leis do trabalho/,
+    cc: /\bcc\b|codigo civil/, clt: /\bclt\b|consolidacao das leis do trabalho/, cdc: /\bcdc\b|defesa do consumidor|8\.?078/, oab: /estatuto da (?:advocacia|oab)|8\.?906/, inq: /inquilinato|lei de locacoes|8\.?245/,
   }[c]).test(t));
 }
 /** Only explicit, nearby code names bind an article. Never infer the code from its number. */

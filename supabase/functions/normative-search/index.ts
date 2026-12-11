@@ -3,7 +3,7 @@ import { z } from 'npm:zod@4';
 import { requireUser } from '../_shared/auth.ts';
 import { buscarArtigos } from '../_shared/normative-search.ts';
 import { AVISO_NORMATIVO } from '../_shared/normative.ts';
-const schema = z.object({ consulta: z.string().trim().min(2).max(2000), norma: z.enum(['cf', 'cpc', 'cc', 'clt']).optional() });
+const schema = z.object({ consulta: z.string().trim().min(2).max(2000), norma: z.enum(['cf', 'cpc', 'cc', 'clt', 'cdc', 'oab', 'inq']).optional() });
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });

@@ -8,6 +8,9 @@ SOURCES = {
     'cpc': ('Código de Processo Civil', '13.105/2015', 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm'),
     'cc': ('Código Civil', '10.406/2002', 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'),
     'clt': ('Consolidação das Leis do Trabalho', '5.452/1943', 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm'),
+    'cdc': ('Código de Defesa do Consumidor', '8.078/1990', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'),
+    'oab': ('Estatuto da Advocacia e da OAB', '8.906/1994', 'https://www.planalto.gov.br/ccivil_03/leis/l8906.htm'),
+    'inq': ('Lei do Inquilinato', '8.245/1991', 'https://www.planalto.gov.br/ccivil_03/leis/l8245.htm'),
 }
 ARTICLE = re.compile(r'^Art(?:\.\s*)*\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?(?:-([A-Za-z])(?=[\s.]|$))?(?=[\s.\-–:]|$)', re.I)
 DEVICE = re.compile(r'^(?:§|Par[áa]grafo\s+[úu]nico|[IVXLCDM]+\s*[-–—.]|[a-z]\))', re.I)

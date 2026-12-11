@@ -638,7 +638,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   },
   "/legislacao": {
     heading: "Consulta de legislação",
-    intro: "Constituição Federal, CPC, Código Civil e CLT, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.",
+    intro: "Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB e Lei do Inquilinato, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.",
   },
   "/legislacao/cpc/300": {
     heading: "Código de Processo Civil, art. 300",
