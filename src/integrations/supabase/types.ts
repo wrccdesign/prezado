@@ -623,6 +623,28 @@ export type Database = {
         }
         Relationships: []
       }
+      pending_plan_grants: {
+        Row: {
+          created_at: string
+          email: string
+          note: string | null
+          plan_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          note?: string | null
+          plan_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          note?: string | null
+          plan_id?: string
+        }
+        Relationships: []
+      }
       petition_templates: {
         Row: {
           area: string | null
