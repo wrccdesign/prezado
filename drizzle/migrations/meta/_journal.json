@@ -64,6 +64,13 @@
       "when": 1797048337388,
       "tag": "0008_protect_usage_metering_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797062396740,
+      "tag": "0009_gate_office_branding_to_escritorio",
+      "breakpoints": true
     }
   ]
 }

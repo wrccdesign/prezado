@@ -75,12 +75,25 @@ export function LogoUploadField({ userId, value, onChange, inputId = "logo-uploa
     toast({ title: "Logo enviado", description: "Clique em Salvar para aplicá-lo às petições." });
   };
 
+  const handleRemove = async () => {
+    if (value) {
+      // Apaga o arquivo guardado, para que links antigos deixem de exibir o logo.
+      const { error } = await supabase.storage.from(LOGO_BUCKET).remove([value]);
+      if (error) {
+        toast({ title: "Erro ao remover o logo", description: error.message, variant: "destructive" });
+        return;
+      }
+    }
+    onChange(null);
+    toast({ title: "Logo removido", description: "Clique em Salvar para atualizar o timbre." });
+  };
+
   return (
     <div className="space-y-4">
       {preview ? (
         <div className="flex items-center gap-4">
           <img src={preview} alt="Logo do timbre" className="h-16 w-16 object-contain rounded border" />
-          <Button variant="ghost" size="sm" onClick={() => onChange(null)}>
+          <Button variant="ghost" size="sm" onClick={handleRemove}>
             <X className="mr-1 h-4 w-4" /> Remover
           </Button>
         </div>
