@@ -26,3 +26,7 @@
 
 - Normative Radar uses pure explicit-reference extraction in src/lib/normativeReview.ts and authenticated normative-search; compare only explicit quotations, bind reviews to the current draft, and never infer vigency or rewrite legal grounds.
 - Links to Planalto without an official anchor use a Text Fragment built from the caput (src/lib/linkPlanalto.ts), because old laws lack per-article anchors.
+
+- Experience termination uses the isolated pure rescisaoExperiencia calculation and dedicated UI; general termination stays unchanged to avoid cross-scenario regressions. Export links capture successful inputs with results.
+- Unknown calculator situation slugs render NotFound, never redirect to a valid page; the 404 removes inherited canonicals and sets noindex, follow. Static 404.html does not override Lovable hosting’s HTTP 200 SPA fallback.
+- Fail publishing builds when static prerender fails, and cap the finite route registry; SEO validation checks every registered public route.

@@ -17,12 +17,7 @@ const DIST = path.resolve(__dirname, "..", "dist");
 /** Blocos que vêm do index.html base e devem existir em todas as rotas. */
 const BASE_TYPES = ["Organization", "WebSite"];
 
-const ROUTES_TO_CHECK = [
-  "/planos",
-  "/diagnostico",
-  "/calculadoras/correcao-monetaria-juros-lei-14905",
-  "/calculadoras/prazo-processual",
-];
+const ROUTES_TO_CHECK = ROUTE_META.map(meta => meta.path);
 
 function htmlPathFor(route) {
   return route === "/"

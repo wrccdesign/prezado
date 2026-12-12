@@ -114,6 +114,18 @@ function staticRouteMeta(): Plugin {
         const templatePath = path.join(distDir, "index.html");
         const template = fs.readFileSync(templatePath, "utf-8");
 
+        // Registro finito: não gerar uma página para cada consulta ou registro.
+        if (ROUTE_META.length > 5000) throw new Error("Limite de páginas estáticas excedido");
+        const notFound = template
+          .replace(/<title>[\s\S]*?<\/title>/i, "<title>Página não encontrada | Honorífico</title>")
+          .replace(/<meta[^>]*(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/gi, "")
+          .replace(/<link\s+rel="canonical"[^>]*>/gi, "")
+          .replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
+          .replace("</head>", '<meta name="robots" content="noindex, follow" /></head>')
+          .replace(/<div id="root">\s*<\/div>/, '<div id="root"><main><h1>Página não encontrada</h1><p>Erro 404. Este endereço não existe.</p><a href="/">Voltar ao início</a></main></div>');
+        // Documento dedicado; a hospedagem Lovable não o usa automaticamente
+        // para URLs desconhecidas. O HTTP do fallback continua sob controle dela.
+        fs.writeFileSync(path.join(distDir, "404.html"), notFound);
         for (const meta of ROUTE_META) {
           const html = applyMeta(template, meta);
           if (meta.path === "/") {
@@ -126,9 +138,7 @@ function staticRouteMeta(): Plugin {
         }
         console.log(`static-route-meta: ${ROUTE_META.length} rotas geradas`);
       } catch (error) {
-        console.warn(
-          `static-route-meta: pré-renderização de meta tags ignorada — ${(error as Error).message}`,
-        );
+        throw error;
       }
     },
   };

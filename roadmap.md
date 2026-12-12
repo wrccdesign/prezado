@@ -23,3 +23,9 @@
 - [x] Reconhecer citações, conferir referências e trechos explícitos com fonte, sem certificar vigência.
 - [x] Testar revisão e edição nos dois fluxos de Petição e conferir computador/celular.
 - [x] Solicitar publicação do Radar de Vigência.
+
+## Contrato de experiência e páginas inexistentes
+- [x] Corrigir textos, FAQ e SEO de experiência com fontes oficiais.
+- [x] Implementar cálculo dedicado e validar cenários, limites, exportação e caso fornecido.
+- [x] Conferir desktop, celular e SEO estático de calculadoras e guias.
+- [x] Página inexistente com noindex e sem canonical da home; documentar limite HTTP da hospedagem. O fallback HTTP 200 e HTML inicial da home continuam controlados pela hospedagem; 404.html dedicado não substitui esse fallback.

@@ -1,5 +1,7 @@
-import { Navigate, useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { CalculatorLanding } from "@/components/calculators/CalculatorLanding";
+import NotFound from "@/pages/NotFound";
+import { RescisaoExperienciaCalc } from "@/components/calculators/RescisaoExperienciaCalc";
 import { RescisaoCalc } from "@/components/calculators/RescisaoCalc";
 import { RESCISAO_SITUACOES, rescisaoPath } from "@/seo/rescisaoSituacoes";
 
@@ -8,7 +10,7 @@ export default function RescisaoSituacaoLanding() {
   const dados = RESCISAO_SITUACOES.find(s => s.slug === situacao);
 
   if (!dados) {
-    return <Navigate to="/calculadoras/rescisao-trabalhista" replace />;
+    return <NotFound />;
   }
 
   const outras = RESCISAO_SITUACOES.filter(s => s.slug !== dados.slug);
@@ -31,6 +33,15 @@ export default function RescisaoSituacaoLanding() {
             </div>
           ))}
 
+          {dados.slug === "contrato-de-experiencia" && <div>
+            <h2 className="text-h3 text-navy">Fontes oficiais</h2>
+            <ul className="space-y-3">
+              <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener noreferrer">CLT: arts. 445, 477, 479, 480 e 481</a></li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm" target="_blank" rel="noopener noreferrer">Lei 8.036/1990: depósitos, multa e saque do FGTS</a></li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm" target="_blank" rel="noopener noreferrer">Decreto 99.684/1990: art. 14</a></li>
+              <li><a href="https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474" target="_blank" rel="noopener noreferrer">TST: cumulação da multa do FGTS com a indenização do art. 479</a></li>
+            </ul>
+          </div>}
           <h2 className="text-h3 text-navy">Outras situações de rescisão</h2>
           <ul>
             {outras.map(s => (
@@ -56,7 +67,7 @@ export default function RescisaoSituacaoLanding() {
       }
       faq={dados.faq}
     >
-      <RescisaoCalc />
+      {dados.slug === "contrato-de-experiencia" ? <RescisaoExperienciaCalc /> : <RescisaoCalc />}
     </CalculatorLanding>
   );
 }

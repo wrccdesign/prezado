@@ -289,10 +289,10 @@ export const RESCISAO_SITUACOES: RescisaoSituacao[] = [
     slug: "contrato-de-experiencia",
     title: "Cálculo de rescisão no contrato de experiência",
     description:
-      "No término normal do contrato de experiência são devidos saldo de salário, 13º e férias proporcionais com um terço e a multa de 40% do FGTS. Não há aviso prévio. Na quebra antecipada aplicam-se as indenizações dos arts. 479 e 480 da CLT.",
+      "No término normal do contrato de experiência são devidos saldo de salário, 13º e férias proporcionais com um terço. Há possibilidade de saque do FGTS, sem multa de 40%. Não há aviso prévio. Na quebra antecipada aplicam-se as indenizações dos arts. 479 e 480 da CLT.",
     seoTitle: "Rescisão de contrato de experiência, cálculo grátis",
     seoDescription:
-      "Calcule a rescisão do contrato de experiência: término normal, quebra pelo empregador (art. 479) e pelo empregado (art. 480), com 13º e férias proporcionais.",
+      "Calcule contrato de experiência: término normal sem multa do FGTS, rescisão antecipada, arts. 479 e 480 da CLT e cláusula assecuratória, com memória de cálculo.",
     keywords: [
       "contrato de experiência",
       "rescisão antecipada",
@@ -303,23 +303,23 @@ export const RESCISAO_SITUACOES: RescisaoSituacao[] = [
     features: [
       "Saldo de salário pelos dias trabalhados",
       "13º e férias proporcionais com um terço",
-      "FGTS do mês e multa de 40% no término do contrato",
+      "FGTS: término normal sem multa; demissão antecipada pelo empregador sem justa causa com multa de 40%",
       "Indenização do art. 479: metade da remuneração do período restante",
-      "Indenização do art. 480 quando a quebra parte do empregado",
+      "Desconto do art. 480 somente com prejuízo comprovado, sujeito aos limites legais",
       "Memória de cálculo exportável em PDF e Word",
     ],
     paragraphs: [
       {
         heading: "Término no prazo combinado",
-        body: "O contrato de experiência é espécie de contrato por prazo determinado, limitado a 90 dias, com uma única prorrogação (art. 445, parágrafo único, da CLT). Chegando ao termo final, são devidos saldo de salário, 13º proporcional, férias proporcionais com um terço e o FGTS do período, com multa de 40%. Não há aviso prévio, porque a data de encerramento já era conhecida.",
+        body: "O contrato de experiência é espécie de contrato por prazo determinado, limitado a 90 dias, com uma única prorrogação (art. 445, parágrafo único, da CLT). Chegando ao termo final, são devidos saldo de salário, 13º proporcional, férias proporcionais com um terço e o FGTS do período. O art. 20, IX, da Lei 8.036/1990 prevê o saque no término normal, sem multa de 40%. A disponibilidade do saldo depende também da modalidade de saque e das condições da conta. Não há aviso prévio, porque a data de encerramento já era conhecida.",
       },
       {
         heading: "Quebra antecipada pelo empregador",
-        body: "Se o empregador encerra antes do prazo sem justa causa, paga, além das verbas do término, a indenização do art. 479 da CLT: metade da remuneração a que o empregado teria direito até o fim do contrato. Havendo cláusula assecuratória de rescisão antecipada (art. 481), aplicam-se as regras do contrato por prazo indeterminado, inclusive aviso prévio.",
+        body: "Se o empregador encerra antes do prazo sem justa causa, paga multa de 40% sobre os depósitos do FGTS (art. 18, § 1º, da Lei 8.036/1990 e art. 14 do Decreto 99.684/1990) e, sem cláusula assecuratória, a indenização do art. 479 da CLT: metade da remuneração a que o empregado teria direito até o fim do contrato. Havendo cláusula assecuratória de rescisão antecipada (art. 481), aplicam-se as regras do contrato por prazo indeterminado, inclusive aviso prévio.",
       },
       {
         heading: "Quebra antecipada pelo empregado",
-        body: "Quando é o empregado que rompe antes do prazo, o art. 480 da CLT permite ao empregador cobrar indenização pelos prejuízos, limitada ao valor que o empregado receberia até o término. Nesse cenário não há multa do FGTS nem saque da conta vinculada.",
+        body: "Quando é o empregado que rompe antes do prazo, o art. 480 da CLT permite ao empregador cobrar indenização pelos prejuízos comprovados, limitada à metade da remuneração do período restante (art. 480, § 1º, combinado com o art. 479). A compensação na rescisão fica limitada a um mês de remuneração (art. 477, § 5º). Sem prejuízo comprovado, a calculadora não aplica desconto. Nesse cenário não há multa do FGTS nem saque da conta vinculada.",
       },
     ],
     faq: [
@@ -331,7 +331,7 @@ export const RESCISAO_SITUACOES: RescisaoSituacao[] = [
       {
         question: "Recebo a multa de 40% do FGTS?",
         answer:
-          "Sim, no término normal do contrato e na quebra antecipada por iniciativa do empregador sem justa causa. Não há multa quando a saída parte do empregado ou quando há justa causa.",
+          "No término normal, não há multa de 40%, embora a lei preveja o saque do FGTS (art. 20, IX, da Lei 8.036/1990). Na demissão antecipada pelo empregador sem justa causa, a multa de 40% é devida, conforme o art. 18, § 1º, dessa lei e o art. 14 do Decreto 99.684/1990. Não há multa quando a saída parte do empregado ou quando há justa causa.",
       },
       {
         question: "Qual o prazo máximo da experiência?",
@@ -341,7 +341,7 @@ export const RESCISAO_SITUACOES: RescisaoSituacao[] = [
       {
         question: "Como se calcula a indenização do art. 479?",
         answer:
-          "Metade da remuneração que o empregado receberia do dia da dispensa até a data final combinada no contrato.",
+          "Metade da remuneração que o empregado receberia pelos dias restantes após a dispensa até a data final combinada no contrato. O dia do desligamento entra no saldo de salário e não é contado novamente na indenização. Com cláusula assecuratória acionada, aplica-se o art. 481, e não o art. 479.",
       },
       {
         question: "Tenho direito ao seguro-desemprego?",
