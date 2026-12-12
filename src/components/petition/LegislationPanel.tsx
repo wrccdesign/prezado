@@ -1,3 +1,4 @@
+import { linkArtigoPlanalto } from '@/lib/linkPlanalto';
 import { useState } from 'react';
 import { NormativeRadar } from './NormativeRadar';
 import { useAuth } from '@/contexts/AuthContext';
@@ -43,7 +44,7 @@ export function LegislationPanel({ onCitar, minuta }: { onCitar: (texto: string)
         <p className="mt-3 max-h-80 overflow-y-auto whitespace-pre-wrap font-serif text-sm leading-relaxed text-navy">{a.texto}</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <Button size="sm" variant="outline" onClick={() => onCitar(citacaoNormativa(a))}>Citar artigo na minuta</Button>
-          <a className="text-sm underline underline-offset-4" href={a.fonte_url} target="_blank" rel="noopener noreferrer">Conferir no Planalto</a>
+          <a className="text-sm underline underline-offset-4" href={linkArtigoPlanalto(a.fonte_url, a.texto)} target="_blank" rel="noopener noreferrer">Conferir no Planalto</a>
         </div>
       </article>)}
     </div>

@@ -25,3 +25,4 @@
 - Normative tables remain service-role-only; authenticated Bancada lookup uses normative-search, while Chat and petition grounding share bounded retrieval and pure rules in _shared/normative.ts. Never infer legal vigency or automatic replacement of provisions from retrieved text.
 
 - Normative Radar uses pure explicit-reference extraction in src/lib/normativeReview.ts and authenticated normative-search; compare only explicit quotations, bind reviews to the current draft, and never infer vigency or rewrite legal grounds.
+- Links to Planalto without an official anchor use a Text Fragment built from the caput (src/lib/linkPlanalto.ts), because old laws lack per-article anchors.

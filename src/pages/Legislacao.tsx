@@ -1,3 +1,4 @@
+import { linkArtigoPlanalto } from '@/lib/linkPlanalto';
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AppHeader } from "@/components/AppHeader";
@@ -144,7 +145,7 @@ function RaioX({ norma, numero }: { norma: Norma; numero: string }) {
                 <div className="bg-white p-5">
                   <h2 className="font-serif text-xl font-semibold text-navy">Conferir e citar</h2>
                   <div className="mt-4 flex flex-col gap-2">
-                    {artigo && <a href={artigo.fonte_url} target="_blank" rel="noopener noreferrer" className="font-sans text-navy underline underline-offset-4">Conferir no Planalto</a>}
+                    {artigo && <a href={linkArtigoPlanalto(artigo.fonte_url, artigo.texto)} target="_blank" rel="noopener noreferrer" className="font-sans text-navy underline underline-offset-4">Conferir no Planalto</a>}
                     <Button variant="outline" className="rounded" disabled={!artigo} onClick={copiar}>Copiar citação</Button>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { linkArtigoPlanalto } from '@/lib/linkPlanalto';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
@@ -48,7 +49,7 @@ export function NormativeRadar({ minuta, onCitar }: { minuta: string; onCitar: (
           {resultado.artigo && <>
             <details className="mt-3 text-sm"><summary className="cursor-pointer text-navy">Ver texto da compilação</summary><p className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap font-serif leading-relaxed">{resultado.artigo.texto}</p></details>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <a href={resultado.artigo.fonte_url} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">Conferir fonte oficial</a>
+              <a href={linkArtigoPlanalto(resultado.artigo.fonte_url, resultado.artigo.texto)} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">Conferir fonte oficial</a>
               <Button size="sm" variant="outline" disabled={alterada} onClick={() => onCitar(citacaoNormativa(resultado.artigo!))}>Inserir texto oficial</Button>
             </div>
           </>}
