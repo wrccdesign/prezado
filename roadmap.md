@@ -29,3 +29,9 @@
 - [x] Implementar cálculo dedicado e validar cenários, limites, exportação e caso fornecido.
 - [x] Conferir desktop, celular e SEO estático de calculadoras e guias.
 - [x] Página inexistente com noindex e sem canonical da home; documentar limite HTTP da hospedagem. O fallback HTTP 200 e HTML inicial da home continuam controlados pela hospedagem; 404.html dedicado não substitui esse fallback.
+
+## Publicação e proteção das cotas
+- [x] Impedir registros falsificados de análises, preservando o registro da prévia do Diagnóstico.
+- [x] Testar refinamentos legítimos, bloqueio de escrita com sessão e falhas de contagem/registro. Os 154 testes do site e 11 testes de cotas passaram; inserções falsas foram recusadas em sessão real.
+- [x] Preparar a publicação após validar a correção de segurança e atualizar a função de Análise em produção.
+- [ ] HTTP 404 real: depende de mudança na forma de hospedagem, não disponível no fallback SPA atual.

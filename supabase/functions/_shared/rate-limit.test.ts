@@ -4,7 +4,7 @@ import {
 } from "./rate-limit.ts";
 
 /** Cliente falso: só o suficiente para checkRateLimit. */
-function fakeClient(opts: { admin: boolean; plan: string; usedMonth: number; usedHour: number }) {
+function fakeClient(opts: { admin: boolean; plan: string; usedMonth: number; usedHour: number; counts?: Record<string, number>; countErrorAction?: string; insertError?: boolean }) {
   const inserts: Array<Record<string, unknown>> = [];
   const client = {
     inserts,
@@ -16,13 +16,14 @@ function fakeClient(opts: { admin: boolean; plan: string; usedMonth: number; use
       }
       // usage_tracking
       let byAction = false;
+      let action = "";
       const q: any = {
-        insert: async (row: Record<string, unknown>) => { inserts.push(row); return { error: null }; },
+        insert: async (row: Record<string, unknown>) => { inserts.push(row); return { error: opts.insertError ? { message: "failed" } : null }; },
         select: () => q,
-        eq: (col: string) => { if (col === "action") byAction = true; return q; },
+        eq: (col: string, value: string) => { if (col === "action") { byAction = true; action = value; } return q; },
         lt: () => q,
         gte: () => q,
-        then: (res: (v: unknown) => void) => res({ count: byAction ? opts.usedMonth : opts.usedHour, error: null }),
+        then: (res: (v: unknown) => void) => res({ count: byAction ? opts.counts?.[action] ?? opts.usedMonth : opts.usedHour, error: opts.countErrorAction === action ? { message: "failed" } : null }),
       };
       return q;
     },
@@ -80,4 +81,38 @@ Deno.test("mensagem mensal: concordância, sem travessão e sem /planos", () => 
 
 Deno.test("mensagem de rajada sem travessão", () => {
   assertEquals(burstLimitMessage().includes("—"), false);
+});
+
+const refinementOptions = { skipMeteringFor: () => true, freeRoundsPerUse: () => 5 };
+
+Deno.test("refinamento sem análise debitada consome uma análise, mesmo com rodada enviada pelo cliente", async () => {
+  const c = fakeClient({ admin: false, plan: "profissional", usedMonth: 0, usedHour: 0 });
+  const r = await checkRateLimit("u1", "analise", "", "", "live", { ...refinementOptions, client: c });
+  assertEquals(r.metered, true);
+  assertEquals(c.inserts, [{ user_id: "u1", action: "analise" }]);
+});
+
+Deno.test("análise debitada permite os cinco refinamentos incluídos do Profissional", async () => {
+  const c = fakeClient({ admin: false, plan: "profissional", usedMonth: 1, usedHour: 1, counts: { analise: 1, analise_refino: 4 } });
+  const r = await checkRateLimit("u1", "analise", "", "", "live", { ...refinementOptions, client: c });
+  assertEquals(r.allowed, true);
+  assertEquals(r.metered, false);
+  assertEquals(c.inserts, [{ user_id: "u1", action: "analise_refino" }]);
+});
+
+Deno.test("refinamentos esgotados não contornam a cota mensal", async () => {
+  const c = fakeClient({ admin: false, plan: "profissional", usedMonth: 40, usedHour: 1, counts: { analise: 40, analise_refino: 200 } });
+  const r = await checkRateLimit("u1", "analise", "", "", "live", { ...refinementOptions, client: c });
+  assertEquals(r.allowed, false);
+  assertEquals(c.inserts.length, 0);
+});
+
+Deno.test("falha ao contar ou registrar refinamentos nunca libera trabalho gratuito", async () => {
+  for (const failure of [{ countErrorAction: "analise_refino" }, { insertError: true }]) {
+    const c = fakeClient({ admin: false, plan: "profissional", usedMonth: 1, usedHour: 1, counts: { analise: 1, analise_refino: 0 }, ...failure });
+    let rejected = false;
+    try { await checkRateLimit("u1", "analise", "", "", "live", { ...refinementOptions, client: c }); }
+    catch { rejected = true; }
+    assertEquals(rejected, true);
+  }
 });

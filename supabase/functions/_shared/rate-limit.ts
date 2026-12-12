@@ -223,20 +223,22 @@ export async function checkRateLimit(
     const monthStart = saoPauloMonthStart().toISOString();
     const monthEnd = saoPauloMonthEnd().toISOString();
     const countOf = async (a: string) => {
-      const { count } = await supabase
+      const { count, error } = await supabase
         .from("usage_tracking")
         .select("*", { count: "exact", head: true })
         .eq("user_id", userId)
         .eq("action", a)
         .gte("created_at", monthStart)
         .lt("created_at", monthEnd);
+      if (error) throw new Error("Não foi possível verificar os refinamentos incluídos.");
       return count ?? 0;
     };
     const base = await countOf(action);
     const refinos = await countOf(`${action}_refino`);
     const perUse = Math.max(0, options.freeRoundsPerUse?.(plan) ?? 1);
     if (base > 0 && refinos < base * perUse) {
-      await supabase.from("usage_tracking").insert({ user_id: userId, action: `${action}_refino` });
+      const { error } = await supabase.from("usage_tracking").insert({ user_id: userId, action: `${action}_refino` });
+      if (error) throw new Error("Não foi possível registrar o refinamento.");
       return { allowed: true, used: 0, limit, plan, renewsAt, metered: false };
     }
   }
