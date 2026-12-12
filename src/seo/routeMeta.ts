@@ -2,7 +2,7 @@
 // Consumido no cliente (páginas via Helmet/SEO) e no build (plugin
 // "static-route-meta" em vite.config.ts). Sem imports de React ou de
 // APIs de browser, este arquivo roda também em Node.
-// Ao alterar as rotas aqui, atualize também public/sitemap.xml.
+// O sitemap é gerado deste registro na compilação (src/seo/sitemap.ts).
 
 import {
   buildFaqJsonLd,
@@ -135,6 +135,34 @@ export const ROUTE_META: RouteMeta[] = [
     description:
       "Saldo de salário, aviso prévio, 13º e férias proporcionais, FGTS e multa, na dispensa sem justa causa, no pedido de demissão e no acordo do art. 484-A.",
     ogImage: OG_DEFAULT, // TODO: OG própria
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Calculadoras", item: `${SITE_URL}/calculadoras` },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Calculadora de Rescisão Trabalhista",
+            item: `${SITE_URL}/calculadoras/rescisao-trabalhista`,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Calculadora de Rescisão Trabalhista",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: `${SITE_URL}/calculadoras/rescisao-trabalhista`,
+        description:
+          "Saldo de salário, aviso prévio, 13º e férias proporcionais, FGTS e multa, na dispensa sem justa causa, no pedido de demissão e no acordo do art. 484-A.",
+        inLanguage: "pt-BR",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+      },
+    ],
   },
   {
     path: "/calculadoras/pensao-alimenticia",
@@ -281,6 +309,25 @@ export const ROUTE_META: RouteMeta[] = [
     title: "Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP | Honorífico",
     description: "Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada.",
     ogImage: OG_DEFAULT,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Legislação", item: `${SITE_URL}/legislacao` },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Consulta de legislação",
+        url: `${SITE_URL}/legislacao`,
+        inLanguage: "pt-BR",
+        description:
+          "Artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP, com o texto da compilação oficial do Planalto e link para a fonte.",
+      },
+    ],
   },
   {
     path: "/legislacao/cpc/300",
@@ -353,7 +400,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/planos",
     title: "Planos e preços | Honorífico",
     description:
-      "Gratuito, Profissional a R$ 49/mês e Escritório. Sete dias de teste no Profissional, sem cartão, cobrança em reais e cancelamento a qualquer momento.",
+      "Gratuito, Profissional a R$ 49/mês e Escritório. Teste de 7 dias a partir da primeira Análise ou Diagnóstico, sem cartão, cobrança em reais.",
     ogImage: `${SITE_URL}/og/planos.jpg`,
     jsonLd: [
       {

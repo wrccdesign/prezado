@@ -40,7 +40,8 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-BYDBC1Q8MD');
+      // Navegador automatizado não entra na medição.
+      if (!navigator.webdriver) gtag('config', 'G-BYDBC1Q8MD');
     </script>
   </head>
 

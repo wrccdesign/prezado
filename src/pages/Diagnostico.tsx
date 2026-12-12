@@ -182,6 +182,8 @@ export default function Diagnostico({ embedded = false }: { embedded?: boolean }
       );
 
       const data = await response.json();
+      // O primeiro Diagnóstico inicia o teste de 7 dias: atualiza o plano exibido.
+      window.dispatchEvent(new Event("refetch-subscription"));
 
       if (!response.ok) {
         if (response.status === 401 || data?.auth_required) {

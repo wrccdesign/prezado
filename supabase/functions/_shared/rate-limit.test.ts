@@ -4,11 +4,22 @@ import {
 } from "./rate-limit.ts";
 
 /** Cliente falso: só o suficiente para checkRateLimit. */
-function fakeClient(opts: { admin: boolean; plan: string; usedMonth: number; usedHour: number; counts?: Record<string, number>; countErrorAction?: string; insertError?: boolean }) {
+function fakeClient(opts: { admin: boolean; plan: string; usedMonth: number; usedHour: number; counts?: Record<string, number>; countErrorAction?: string; insertError?: boolean; trialError?: boolean; trialUsed?: boolean }) {
   const inserts: Array<Record<string, unknown>> = [];
+  const rpcs: Array<{ name: string; args: Record<string, unknown> }> = [];
+  let trialStarted = false;
   const client = {
     inserts,
-    rpc: async () => ({ data: opts.plan, error: null }),
+    rpcs,
+    rpc: async (name: string, args: Record<string, unknown>) => {
+      rpcs.push({ name, args });
+      if (name === "start_trial_if_eligible") {
+        if (opts.trialError) return { data: null, error: { message: "failed" } };
+        trialStarted = opts.plan === "free" && !opts.trialUsed;
+        return { data: trialStarted, error: null };
+      }
+      return { data: trialStarted ? "profissional" : opts.plan, error: null };
+    },
     from(table: string) {
       if (table === "user_roles") {
         const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: opts.admin ? { role: "admin" } : null, error: null }) };
@@ -48,8 +59,8 @@ Deno.test("não-admin no free continua barrado em petição (limite 0)", async (
   assertEquals(c.inserts.length, 0);
 });
 
-Deno.test("não-admin no free com 1 diagnóstico usado é barrado", async () => {
-  const c = fakeClient({ admin: false, plan: "free", usedMonth: 1, usedHour: 1 });
+Deno.test("não-admin no free, com o teste já usado e 1 diagnóstico no mês, é barrado", async () => {
+  const c = fakeClient({ admin: false, plan: "free", usedMonth: 1, usedHour: 1, trialUsed: true });
   const r = await checkRateLimit("u3", "diagnostico", "", "", "live", { client: c });
   assertEquals(r.allowed, false);
   assertEquals(r.limit, 1);
@@ -115,4 +126,33 @@ Deno.test("falha ao contar ou registrar refinamentos nunca libera trabalho gratu
     catch { rejected = true; }
     assertEquals(rejected, true);
   }
+});
+
+Deno.test("primeira Análise de conta gratuita inicia o teste e já usa a cota do Profissional", async () => {
+  const c = fakeClient({ admin: false, plan: "free", usedMonth: 3, usedHour: 0 });
+  const r = await checkRateLimit("u20", "analise", "", "", "live", { client: c });
+  assertEquals(c.rpcs[0], { name: "start_trial_if_eligible", args: { p_user_id: "u20", p_env: "live" } });
+  assertEquals(r.plan, "profissional");
+  assertEquals(r.allowed, true);
+});
+
+Deno.test("Diagnóstico também inicia o teste", async () => {
+  const c = fakeClient({ admin: false, plan: "free", usedMonth: 0, usedHour: 0 });
+  await checkRateLimit("u21", "diagnostico", "", "", "live", { client: c });
+  assertEquals(c.rpcs.some((x) => x.name === "start_trial_if_eligible"), true);
+});
+
+Deno.test("Chat, Petição, busca e cálculo não iniciam o teste", async () => {
+  for (const action of ["chat", "peticao", "search", "calculo", "documento"]) {
+    const c = fakeClient({ admin: false, plan: "free", usedMonth: 0, usedHour: 0 });
+    await checkRateLimit("u22", action, "", "", "live", { client: c });
+    assertEquals(c.rpcs.some((x) => x.name === "start_trial_if_eligible"), false, action);
+  }
+});
+
+Deno.test("falha ao iniciar o teste mantém a conta no plano gratuito", async () => {
+  const c = fakeClient({ admin: false, plan: "free", usedMonth: 3, usedHour: 0, trialError: true });
+  const r = await checkRateLimit("u23", "analise", "", "", "live", { client: c });
+  assertEquals(r.plan, "free");
+  assertEquals(r.allowed, false);
 });

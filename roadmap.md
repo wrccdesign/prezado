@@ -35,3 +35,11 @@
 - [x] Testar refinamentos legítimos, bloqueio de escrita com sessão e falhas de contagem/registro. Os 154 testes do site e 11 testes de cotas passaram; inserções falsas foram recusadas em sessão real.
 - [x] Preparar a publicação após validar a correção de segurança e atualizar a função de Análise em produção.
 - [ ] HTTP 404 real: depende de mudança na forma de hospedagem, não disponível no fallback SPA atual.
+
+## Plano de 90 dias, Fase 1
+- [x] Dados estruturados na página geral de rescisão e em /legislacao.
+- [x] Medição: primeira origem gravada na conta, sessão na compra, sinal de sessão humana, navegador automatizado fora da medição.
+- [ ] Dois guias de contrato de experiência: aguardam o texto final ou autorização para redigir.
+- [x] Gatilho do teste: começa na primeira Análise ou Diagnóstico; contas com teste já expirado ganham um novo no primeiro uso.
+- [x] Sitemap gerado na compilação, com índice e arquivos por tipo.
+- [ ] Registro único de rotas públicas (título, texto estático e mapa do site na mesma fonte): fica para a Fase 2.

@@ -89,8 +89,9 @@ export function useSubscription() {
 
   // trial_started: linha de trial recém-criada (ainda com quase 7 dias pela frente).
   useEffect(() => {
+    // O teste nasce na primeira Análise ou Diagnóstico; a marca atômica abaixo
+    // garante um único evento por conta enquanto o teste está ativo.
     if (!user?.id || !trialEndsAt) return;
-    if (new Date(trialEndsAt).getTime() - Date.now() < 6.9 * 86_400_000) return;
     // Marca no banco de forma atômica: só quem gravar a data primeiro dispara.
     // Assim o evento sai uma vez por conta, em qualquer aparelho ou login.
     void supabase

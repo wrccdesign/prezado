@@ -6,6 +6,7 @@ import { componentTagger } from "lovable-tagger";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import { ROUTE_META, SITE_URL, type RouteMeta } from "./src/seo/routeMeta";
 import { renderRouteContent } from "./src/seo/routeContent";
+import { buildSitemaps } from "./src/seo/sitemap";
 
 function escapeHtml(value: string) {
   return value
@@ -135,6 +136,10 @@ function staticRouteMeta(): Plugin {
           const outDir = path.join(distDir, meta.path.replace(/^\//, ""));
           fs.mkdirSync(outDir, { recursive: true });
           fs.writeFileSync(path.join(outDir, "index.html"), html);
+        }
+        // Sitemap: índice e um arquivo por tipo, do mesmo registro de rotas.
+        for (const [file, xml] of Object.entries(buildSitemaps(ROUTE_META))) {
+          fs.writeFileSync(path.join(distDir, file), xml);
         }
         console.log(`static-route-meta: ${ROUTE_META.length} rotas geradas`);
       } catch (error) {

@@ -71,6 +71,20 @@
       "when": 1797062396740,
       "tag": "0009_gate_office_branding_to_escritorio",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797118256172,
+      "tag": "0010_profile_first_touch_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797118387857,
+      "tag": "0011_trial_starts_on_first_analysis",
+      "breakpoints": true
     }
   ]
 }

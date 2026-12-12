@@ -698,7 +698,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Gratuito: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico, 3 análises de documentos e 5 leituras com OCR por mês.",
       "Profissional: R$ 49 por mês, ou R$ 409 por ano à vista, equivalente a R$ 34,08 por mês, sem renovação automática no anual.",
       "Escritório: R$ 149 por mês.",
-      "Sete dias de teste no Profissional, sem cartão. Cobrança em reais e cancelamento a qualquer momento.",
+      "Sete dias de teste no Profissional a partir da primeira Análise ou Diagnóstico, sem cartão. Cobrança em reais e cancelamento a qualquer momento.",
       "Garantia de reembolso de 30 dias, além do arrependimento de 7 dias do art. 49 do CDC.",
     ],
     faq: FAQ_PLANOS,

@@ -54,6 +54,13 @@ export const PLAN_LIMITS: Record<string, Record<string, number>> = {
 export const UNMETERED_ACTIONS = new Set(["calculo", "peticao_preview"]);
 
 /**
+ * Ações que iniciam o teste de 7 dias do Profissional. O relógio começa no
+ * primeiro uso real da IA, não no cadastro: quem cria conta só para exportar
+ * um cálculo não gasta o teste.
+ */
+export const TRIAL_START_ACTIONS = new Set(["analise", "diagnostico", "diagnostico_completo_free"]);
+
+/**
  * Refinamentos incluídos em CADA análise: reanalisar o mesmo caso depois de
  * esclarecer um apontamento é a mesma tarefa, não uma análise nova. Passando
  * deste número, a rodada seguinte debita uma unidade de "analise".
@@ -179,6 +186,18 @@ export async function checkRateLimit(
   if (await isAdminUser(supabase, userId)) {
     await supabase.from("usage_tracking").insert({ user_id: userId, action });
     return { allowed: true, used: 0, limit: UNLIMITED, plan: ADMIN_PLAN, renewsAt, metered: false };
+  }
+
+  // Primeiro uso de Análise ou Diagnóstico: cria o teste antes de ler o plano.
+  // A função do banco é idempotente e só age em conta gratuita sem teste; se
+  // falhar, a chamada segue com o plano atual, nunca com acesso a mais.
+  if (TRIAL_START_ACTIONS.has(action)) {
+    try {
+      const { error } = await supabase.rpc("start_trial_if_eligible", { p_user_id: userId, p_env: env });
+      if (error) console.error("[rate-limit] start_trial_if_eligible falhou", error.message ?? error);
+    } catch (e) {
+      console.error("[rate-limit] start_trial_if_eligible falhou", e);
+    }
   }
 
   const { data: planData } = await supabase.rpc("get_user_plan", {

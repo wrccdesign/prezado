@@ -31,3 +31,7 @@
 - Unknown calculator situation slugs render NotFound, never redirect to a valid page; the 404 removes inherited canonicals and sets noindex, follow. Static 404.html does not override Lovable hosting’s HTTP 200 SPA fallback.
 - Fail publishing builds when static prerender fails, and cap the finite route registry; SEO validation checks every registered public route.
 - Metered usage writes are service-role-only; client inserts permit only the own diagnosis teaser with server timestamps, so fabricated analysis rows cannot unlock refinements. Refinement count/write failures must stop generation.
+- First-touch attribution is captured once per browser in `src/lib/track.ts` and written to `profiles` at sign-up only when empty; GA4 human traffic is the `sessao_humana` event fired on the first trusted gesture, because GA4 cannot filter bots by country at collection.
+- The Profissional trial row is created only by `start_trial_if_eligible` (service-role RPC called from `_shared/rate-limit.ts` for `TRIAL_START_ACTIONS`), never at sign-up or from the client, so the trial clock starts at first real AI use and cannot be self-granted.
+- The sitemap index and per-type files are generated at build from `ROUTE_META` by `src/seo/sitemap.ts`; never hand-edit a sitemap, and add `lastmod` only for a real content change.
+

@@ -283,7 +283,7 @@ export default function LandingPage() {
                   : "Sem conta, cada busca mostra até 3 decisões, com link para o tribunal."}
               </p>
               <p className="text-note text-navy/60 mt-6 max-w-[60ch] border-t border-cream-dark pt-4">
-                A conta grátis começa com 7 dias do plano Profissional, sem cartão.
+                O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -436,7 +436,7 @@ export default function LandingPage() {
               <p className="text-body-serif text-cream/72 max-w-[52ch]">
                 Petições, análise de documentos, diagnóstico e chat, com histórico salvo e volume de consulta processual. As calculadoras seguem livres em todos os planos.
               </p>
-              <p className="text-note text-cream/50 mt-2">Conta nova começa com 7 dias no plano Profissional, sem cartão.</p>
+              <p className="text-note text-cream/50 mt-2">O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão.</p>
             </div>
           </div>
 
@@ -482,7 +482,7 @@ export default function LandingPage() {
           <img src={professionalAsset.url} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[3/2] md:aspect-[4/3] w-full rounded-lg object-cover object-[center_30%] md:col-span-5" />
           <div className="md:col-span-7">
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
-            <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional, sem cartão.</p>
+            <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional a partir da primeira Análise ou Diagnóstico, sem cartão.</p>
             <div className="mt-8 flex flex-wrap gap-6 items-center">
               <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth">Criar conta grátis</Link></Button>
               <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-cream">Ver planos</Link>

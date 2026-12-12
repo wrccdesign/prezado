@@ -167,7 +167,7 @@ URL: https://honorifico.com.br/planos
 - Profissional: R$ 49 por mês, ou R$ 409 por ano à vista no cartão, equivalente a R$ 34,08 por mês. O anual é pagamento único, sem renovação automática.
 - Escritório: R$ 149 por mês.
 
-Toda conta nova começa com 7 dias no plano Profissional, sem cartão. As cotas são mensais, renovadas no primeiro dia de cada mês no horário de Brasília, e não acumulam. As calculadoras são ilimitadas em todos os planos, inclusive sem conta. Garantia de reembolso de 30 dias, além do direito de arrependimento de 7 dias do art. 49 do CDC. Cobrança em reais; como o processamento é internacional, o banco pode aplicar IOF.
+O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão. As cotas são mensais, renovadas no primeiro dia de cada mês no horário de Brasília, e não acumulam. As calculadoras são ilimitadas em todos os planos, inclusive sem conta. Garantia de reembolso de 30 dias, além do direito de arrependimento de 7 dias do art. 49 do CDC. Cobrança em reais; como o processamento é internacional, o banco pode aplicar IOF.
 
 ---
 
@@ -195,7 +195,7 @@ P: As calculadoras são gratuitas?
 R: Sim, o cálculo e a memória mês a mês são gratuitos e não exigem login. A conta gratuita é necessária apenas para exportar em PDF ou Word, gerar o .ics e salvar o histórico.
 
 P: Preciso de cartão para testar o plano Profissional?
-R: Não. Toda conta nova começa com 7 dias no Profissional, sem cartão. Ao fim do período a conta passa ao Gratuito, sem cobrança.
+R: Não. O teste de 7 dias do Profissional começa na primeira Análise ou Diagnóstico, sem cartão. Ao fim do período a conta passa ao Gratuito, sem cobrança.
 
 P: Posso enviar um print do WhatsApp para análise?
 R: Sim. É possível arrastar o arquivo, colar com Ctrl+V ou escolher a imagem no aparelho. São aceitos JPG, PNG, WEBP e HEIC até 10 MB, PDF até 5 MB, Word e texto.

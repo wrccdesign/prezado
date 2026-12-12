@@ -341,6 +341,8 @@ export default function Index({ embedded = false }: { embedded?: boolean }) {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
+      // A primeira Análise inicia o teste de 7 dias: atualiza o plano exibido.
+      window.dispatchEvent(new Event("refetch-subscription"));
       setAnalyzedText((data.input_text as string) ?? currentText);
       setResult(data.result as LegalAnalysis);
       setReview((data.review as OutputReview) ?? null);

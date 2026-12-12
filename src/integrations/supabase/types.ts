@@ -806,9 +806,17 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string | null
+          first_landing_path: string | null
+          first_ref: string | null
+          first_referrer_host: string | null
+          first_touch_at: string | null
+          first_utm_campaign: string | null
+          first_utm_medium: string | null
+          first_utm_source: string | null
           formatting_preferences: Json | null
           full_name: string | null
           ga4_client_id: string | null
+          ga4_session_id: string | null
           id: string
           oab_number: string | null
           oab_state: string | null
@@ -827,9 +835,17 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string | null
+          first_landing_path?: string | null
+          first_ref?: string | null
+          first_referrer_host?: string | null
+          first_touch_at?: string | null
+          first_utm_campaign?: string | null
+          first_utm_medium?: string | null
+          first_utm_source?: string | null
           formatting_preferences?: Json | null
           full_name?: string | null
           ga4_client_id?: string | null
+          ga4_session_id?: string | null
           id?: string
           oab_number?: string | null
           oab_state?: string | null
@@ -847,9 +863,17 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
+          first_landing_path?: string | null
+          first_ref?: string | null
+          first_referrer_host?: string | null
+          first_touch_at?: string | null
+          first_utm_campaign?: string | null
+          first_utm_medium?: string | null
+          first_utm_source?: string | null
           formatting_preferences?: Json | null
           full_name?: string | null
           ga4_client_id?: string | null
+          ga4_session_id?: string | null
           id?: string
           oab_number?: string | null
           oab_state?: string | null
@@ -1282,6 +1306,10 @@ export type Database = {
           tipo: string
           tribunal: string
         }[]
+      }
+      start_trial_if_eligible: {
+        Args: { p_env: string; p_user_id: string }
+        Returns: boolean
       }
       unschedule_backfill_embeddings: {
         Args: Record<PropertyKey, never>

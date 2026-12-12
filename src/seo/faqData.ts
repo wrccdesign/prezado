@@ -30,7 +30,7 @@ export const FAQ_PLANOS: FaqItem[] = [
   {
     question: "Preciso de cartão para testar o plano Profissional?",
     answer:
-      "Não. Toda conta nova começa com 7 dias no plano Profissional, sem cartão. Terminado o período, a conta passa ao plano Gratuito automaticamente, sem cobrança.",
+      "Não. O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão. Terminado o período, a conta passa ao plano Gratuito automaticamente, sem cobrança.",
   },
 
   {
@@ -190,6 +190,6 @@ export const FAQ_IA_JURIDICA: FaqItem[] = [
   {
     question: "Preciso pagar para testar?",
     answer:
-      "Não. As calculadoras são livres e ilimitadas, inclusive sem conta. A consulta processual e os recursos de IA têm cota mensal no plano gratuito, e o plano Profissional tem sete dias de teste sem cartão.",
+      "Não. As calculadoras são livres e ilimitadas, inclusive sem conta. A consulta processual e os recursos de IA têm cota mensal no plano gratuito, e o plano Profissional tem sete dias de teste sem cartão, contados a partir da primeira Análise ou Diagnóstico.",
   },
 ];

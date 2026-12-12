@@ -54,7 +54,7 @@ async function sendGa4Purchase(payment: any, userId: string, plano: string | nul
       .select("payment_id");
     if (error || !claimed || claimed.length === 0) return;
     const { data: prof } = await getSupabase()
-      .from("profiles").select("ga4_client_id").eq("user_id", userId).maybeSingle();
+      .from("profiles").select("ga4_client_id, ga4_session_id").eq("user_id", userId).maybeSingle();
     const clientId = (prof?.ga4_client_id as string | null) || `srv.${userId}`;
     const res = await fetch(
       `https://www.google-analytics.com/mp/collect?measurement_id=${GA4_MEASUREMENT_ID}&api_secret=${apiSecret}`,
@@ -65,7 +65,11 @@ async function sendGa4Purchase(payment: any, userId: string, plano: string | nul
           user_id: userId,
           events: [{
             name: "purchase",
-            params: { transaction_id: payment.id, value, currency: "BRL", plano: plano ?? undefined },
+            // Com a sessão, a compra herda a origem da visita em vez de aparecer sem origem.
+            params: {
+              transaction_id: payment.id, value, currency: "BRL", plano: plano ?? undefined,
+              ...(prof?.ga4_session_id ? { session_id: String(prof.ga4_session_id), engagement_time_msec: 1 } : {}),
+            },
           }],
         }),
       },

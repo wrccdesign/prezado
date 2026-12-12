@@ -187,7 +187,7 @@ if (!res.ok) {
             title: "Crie sua conta grátis para continuar",
             description:
               errData?.error ||
-              "As buscas de demonstração acabaram. A conta gratuita já vem com 7 dias do plano Profissional.",
+              "As buscas de demonstração acabaram. Com a conta gratuita, o teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico.",
             action: (
               <Button variant="outline" size="sm" onClick={() => navigate("/auth")}>
                 Criar conta

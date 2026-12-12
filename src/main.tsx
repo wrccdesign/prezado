@@ -1,9 +1,10 @@
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
-import { captureAttribution } from "./lib/track";
+import { captureAttribution, initHumanSignal } from "./lib/track";
 
 captureAttribution();
+initHumanSignal();
 import "./index.css";
 import { applyFontScale, getStoredFontScale } from "./hooks/useFontScale.ts";
 
