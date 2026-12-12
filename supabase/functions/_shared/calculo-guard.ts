@@ -166,7 +166,7 @@ export async function consumeGuestQuota(
     return new Response(
       JSON.stringify({
         error: windowMs >= 24 * 60 * 60 * 1000
-          ? "Você usou suas consultas gratuitas de demonstração. Crie sua conta grátis para continuar. O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico."
+          ? "Você usou suas consultas gratuitas de demonstração. Crie sua conta grátis para continuar. O teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição."
           : `Muitas requisições em pouco tempo (limite de ${guestLimit} por hora). Aguarde alguns minutos ou crie sua conta grátis.`,
         guest_limit: true,
         upgrade_url: "/auth",

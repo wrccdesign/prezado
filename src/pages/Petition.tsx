@@ -141,6 +141,7 @@ export default function Petition() {
       setGeneratedText(data.generated_text);
       setCitationReport(data.citation_report ?? null);
       setReview(data.review ?? null);
+      window.dispatchEvent(new Event("refetch-subscription"));
       notifyUsageConsumed();
       toast({ title: override ? `${override.tipo_acao} gerada` : "Petição gerada com sucesso!" });
     } catch (err: any) {

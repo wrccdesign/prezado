@@ -292,7 +292,7 @@ export default function Chat() {
           {!user && guestDone ? (
             <div className="space-y-3 rounded-lg border border-cream-dark bg-cream p-4">
               <p className="text-sm text-navy">
-                Esta foi sua pergunta de demonstração. Crie sua conta grátis para continuar a conversa e usar as outras ferramentas. O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão.
+                Esta foi sua pergunta de demonstração. Crie sua conta grátis para continuar a conversa e usar as outras ferramentas. O teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button onClick={() => navigate("/auth?mode=signup")}>Criar conta grátis</Button>

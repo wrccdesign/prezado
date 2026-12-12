@@ -109,7 +109,7 @@ export default function DiagnosticoLanding() {
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              O teste de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão.
+              O teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
             </p>
           </div>
         </section>

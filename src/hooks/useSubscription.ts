@@ -89,7 +89,7 @@ export function useSubscription() {
 
   // trial_started: linha de trial recém-criada (ainda com quase 7 dias pela frente).
   useEffect(() => {
-    // O teste nasce na primeira Análise ou Diagnóstico; a marca atômica abaixo
+    // O teste nasce na primeira Análise, Diagnóstico ou Petição; a marca atômica abaixo
     // garante um único evento por conta enquanto o teste está ativo.
     if (!user?.id || !trialEndsAt) return;
     // Marca no banco de forma atômica: só quem gravar a data primeiro dispara.

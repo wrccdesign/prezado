@@ -58,7 +58,7 @@ export const UNMETERED_ACTIONS = new Set(["calculo", "peticao_preview"]);
  * primeiro uso real da IA, não no cadastro: quem cria conta só para exportar
  * um cálculo não gasta o teste.
  */
-export const TRIAL_START_ACTIONS = new Set(["analise", "diagnostico", "diagnostico_completo_free"]);
+export const TRIAL_START_ACTIONS = new Set(["analise", "diagnostico", "diagnostico_completo_free", "peticao", "peticao_preview"]);
 
 /**
  * Refinamentos incluídos em CADA análise: reanalisar o mesmo caso depois de
@@ -188,7 +188,7 @@ export async function checkRateLimit(
     return { allowed: true, used: 0, limit: UNLIMITED, plan: ADMIN_PLAN, renewsAt, metered: false };
   }
 
-  // Primeiro uso de Análise ou Diagnóstico: cria o teste antes de ler o plano.
+  // Primeiro uso de Análise, Diagnóstico ou Petição: cria o teste antes de ler o plano.
   // A função do banco é idempotente e só age em conta gratuita sem teste; se
   // falhar, a chamada segue com o plano atual, nunca com acesso a mais.
   if (TRIAL_START_ACTIONS.has(action)) {

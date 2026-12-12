@@ -400,7 +400,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/planos",
     title: "Planos e preços | Honorífico",
     description:
-      "Gratuito, Profissional a R$ 49/mês e Escritório. Teste de 7 dias a partir da primeira Análise ou Diagnóstico, sem cartão, cobrança em reais.",
+      "Gratuito, Profissional a R$ 49/mês e Escritório. Teste de 7 dias a partir da primeira Análise, Diagnóstico ou Petição, sem cartão, cobrança em reais.",
     ogImage: `${SITE_URL}/og/planos.jpg`,
     jsonLd: [
       {

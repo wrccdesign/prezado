@@ -108,6 +108,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
     });
     if (error) throw error;
     if (data?.error) throw new Error(data.error);
+    window.dispatchEvent(new Event("refetch-subscription"));
     return data;
   };
 

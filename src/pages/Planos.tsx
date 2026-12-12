@@ -278,7 +278,7 @@ export default function Planos() {
 
       <SEO
         title="Planos e Preços | Honorífico"
-        description="Gratuito, Profissional (R$ 49/mês) e Escritório. 7 dias grátis no Profissional a partir da primeira Análise ou Diagnóstico, sem cartão. Pagamento em reais."
+        description="Gratuito, Profissional (R$ 49/mês) e Escritório. 7 dias grátis no Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão. Pagamento em reais."
         path="/planos"
         image="/og/planos.jpg"
         imageAlt="Planos e preços do Honorífico a partir de R$ 49 por mês"
@@ -337,7 +337,7 @@ export default function Planos() {
             primeiro dia de cada mês.
           </p>
           <p className="text-note text-navy/70">
-            O teste grátis de 7 dias do plano Profissional começa na primeira Análise ou Diagnóstico, sem cartão.
+            O teste grátis de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
           </p>
         </div>
 
