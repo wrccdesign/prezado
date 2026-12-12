@@ -50,6 +50,13 @@
       "when": 1797033372585,
       "tag": "0006_carga_cdc_oab_inquilinato",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797033644889,
+      "tag": "0007_carga_cp_cpp",
+      "breakpoints": true
     }
   ]
 }
