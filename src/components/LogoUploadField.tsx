@@ -77,15 +77,30 @@ export function LogoUploadField({ userId, value, onChange, inputId = "logo-uploa
 
   const handleRemove = async () => {
     if (value) {
-      // Apaga o arquivo guardado, para que links antigos deixem de exibir o logo.
+      // A remoção vale na hora e por inteiro: primeiro o cadastro deixa de
+      // apontar para o logo, depois o arquivo é apagado. Assim o timbre nunca
+      // fica apontando para um arquivo que não existe mais.
+      const { error: profileError } = await supabase
+        .from("profiles")
+        .update({ office_logo_url: null, updated_at: new Date().toISOString() } as never)
+        .eq("user_id", userId);
+      if (profileError) {
+        toast({ title: "Erro ao remover o logo", description: profileError.message, variant: "destructive" });
+        return;
+      }
       const { error } = await supabase.storage.from(LOGO_BUCKET).remove([value]);
       if (error) {
-        toast({ title: "Erro ao remover o logo", description: error.message, variant: "destructive" });
+        onChange(null);
+        toast({
+          title: "Logo retirado do timbre",
+          description: "O arquivo não pôde ser apagado agora. Tente remover de novo mais tarde.",
+          variant: "destructive",
+        });
         return;
       }
     }
     onChange(null);
-    toast({ title: "Logo removido", description: "Clique em Salvar para atualizar o timbre." });
+    toast({ title: "Logo removido", description: "O timbre já está sem logo." });
   };
 
   return (
@@ -93,7 +108,13 @@ export function LogoUploadField({ userId, value, onChange, inputId = "logo-uploa
       {preview ? (
         <div className="flex items-center gap-4">
           <img src={preview} alt="Logo do timbre" className="h-16 w-16 object-contain rounded border" />
-          <Button variant="ghost" size="sm" onClick={handleRemove}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              if (window.confirm("Remover o logo do timbre? A remoção vale na hora.")) void handleRemove();
+            }}
+          >
             <X className="mr-1 h-4 w-4" /> Remover
           </Button>
         </div>
