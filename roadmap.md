@@ -51,5 +51,6 @@
 - [x] Novas páginas de situação que reutilizam calculadoras, com conteúdo e dados estruturados compartilhados.
 - [x] Testes, conferência no computador/celular e validação do HTML sem JavaScript.
 - [ ] Medir indexação por quatro semanas após publicação antes de ampliar para as demais leis.
+- [x] Limpar os links genéricos de busca do STJ de registros de outros tribunais: 6.502 links removidos, textos preservados e registros mantidos como não verificados. Fontes diretas e correspondências com artigos continuam pendentes de validação.
 
 - [ ] Decisões associadas aos artigos: validar fontes antes de exibir correspondências. Amostra de citações da CLT aponta a consulta do STJ para processos trabalhistas; nenhuma citação com link direto TRT/TST foi encontrada. Mantida busca por tema, sem anunciar correspondência confirmada.
