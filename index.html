@@ -41,7 +41,7 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       // Navegador automatizado não entra na medição.
-      if (!navigator.webdriver) gtag('config', 'G-BYDBC1Q8MD');
+      if (!navigator.webdriver && window.location.pathname !== '/email/descadastro') gtag('config', 'G-BYDBC1Q8MD');
     </script>
   </head>
 

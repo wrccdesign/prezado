@@ -56,6 +56,7 @@ export function TrialBanner() {
           <span className="text-muted-foreground">
             Nada será cobrado: a conta volta sozinha ao plano Gratuito.
           </span>
+          <Link to="/conta" className="underline">Preferências de e-mails do teste</Link>
           <Link to="/planos" className="font-semibold text-gold hover:underline">
             Ver planos
           </Link>

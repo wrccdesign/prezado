@@ -1,0 +1,18 @@
+ALTER TABLE public.profiles ADD COLUMN trial_email_consented_at timestamptz, ADD COLUMN trial_email_opted_out_at timestamptz;
+CREATE TABLE public.trial_email_settings (id boolean PRIMARY KEY DEFAULT true CHECK(id), enabled boolean NOT NULL DEFAULT false, activated_at timestamptz);
+GRANT ALL ON public.trial_email_settings TO service_role;
+ALTER TABLE public.trial_email_settings ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.trial_email_settings(id) VALUES(true);
+CREATE TABLE public.trial_email_deliveries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), trial_id uuid NOT NULL REFERENCES public.subscriptions(id) ON DELETE CASCADE, user_id uuid NOT NULL, stage integer NOT NULL CHECK(stage IN (1,5,7)), status text NOT NULL DEFAULT 'claimed' CHECK(status IN ('claimed','sent','unknown','cancelled')), claimed_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz, provider_id text, UNIQUE(trial_id,stage));
+CREATE INDEX trial_email_deliveries_user_idx ON public.trial_email_deliveries(user_id);
+GRANT ALL ON public.trial_email_deliveries TO service_role;
+ALTER TABLE public.trial_email_deliveries ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.trial_email_tokens (token_hash text PRIMARY KEY, user_id uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX trial_email_tokens_user_idx ON public.trial_email_tokens(user_id);
+GRANT ALL ON public.trial_email_tokens TO service_role;
+ALTER TABLE public.trial_email_tokens ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.set_trial_email_preference(p_enabled boolean) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Authentication required'; END IF; UPDATE public.profiles SET trial_email_consented_at=CASE WHEN p_enabled THEN now() ELSE trial_email_consented_at END, trial_email_opted_out_at=CASE WHEN p_enabled THEN NULL ELSE now() END WHERE user_id=auth.uid(); IF NOT FOUND THEN RAISE EXCEPTION 'Profile not found'; END IF; END $$;
+REVOKE ALL ON FUNCTION public.set_trial_email_preference(boolean) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.set_trial_email_preference(boolean) TO authenticated;
+CREATE FUNCTION public.protect_trial_email_preference() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF current_user NOT IN ('postgres','supabase_admin','service_role') AND (NEW.trial_email_consented_at IS DISTINCT FROM OLD.trial_email_consented_at OR NEW.trial_email_opted_out_at IS DISTINCT FROM OLD.trial_email_opted_out_at) THEN RAISE EXCEPTION 'Use preference function'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER protect_trial_email_preference BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.protect_trial_email_preference();

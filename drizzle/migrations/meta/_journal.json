@@ -85,6 +85,13 @@
       "when": 1797118387857,
       "tag": "0011_trial_starts_on_first_analysis",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797129024725,
+      "tag": "0012_trial_email_delivery",
+      "breakpoints": true
     }
   ]
 }

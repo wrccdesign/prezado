@@ -134,6 +134,7 @@ export function getAttribution(): Record<string, string> {
 }
 
 export function track(evento: string, params: Params = {}) {
+  if (window.location.pathname === "/email/descadastro") return;
   try {
     const clean: Record<string, string | number | boolean> = {};
     for (const [k, v] of Object.entries({ ...getAttribution(), ...params, ...embedEventContext(window.location.pathname, window.location.search) })) {

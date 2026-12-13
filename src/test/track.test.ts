@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  track,
   captureAttribution,
   firstTouchColumns,
   getFirstTouch,
@@ -10,6 +11,7 @@ import {
 
 describe("medição", () => {
   beforeEach(() => {
+    window.history.replaceState({}, "", "/");
     window.sessionStorage.clear();
     window.localStorage.clear();
     window.gtag = vi.fn();
@@ -27,6 +29,12 @@ describe("medição", () => {
       first_utm_campaign: "apelacao",
       first_ref: null,
     });
+  });
+
+  it("não envia eventos com o link privado de descadastro", () => {
+    window.history.replaceState({}, "", "/email/descadastro?token=privado");
+    track("sessao_humana");
+    expect(window.gtag).not.toHaveBeenCalled();
   });
 
   it("ignora o próprio site como origem", () => {

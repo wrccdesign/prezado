@@ -45,6 +45,7 @@ import Planos from "./pages/Planos";
 import ModelosMinutas from "./pages/ModelosMinutas";
 import MinutaDetalhe from "./pages/MinutaDetalhe";
 import Conta from "./pages/Conta";
+import EmailUnsubscribe from "./pages/EmailUnsubscribe";
 import NotFound from "./pages/NotFound";
 import Termos from "./pages/Termos";
 import MapaDoSite from "./pages/MapaDoSite";
@@ -86,7 +87,7 @@ function DiagnosticoRoute() {
 
 function AccountDialogs() {
   const { pathname } = useLocation();
-  if (pathname.startsWith("/incorporar/")) return null;
+  if (pathname.startsWith("/incorporar/") || pathname === "/email/descadastro") return null;
   return <><PostAuthRedirect /><ProfileOnboardingDialog /></>;
 }
 
@@ -103,6 +104,7 @@ const App = () => (
             <Routes>
 
               <Route path="/auth" element={<Auth />} />
+              <Route path="/email/descadastro" element={<EmailUnsubscribe />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 

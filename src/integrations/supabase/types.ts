@@ -828,6 +828,8 @@ export type Database = {
           onboarding_completed: boolean
           profile_type: string
           specialties: string[] | null
+          trial_email_consented_at: string | null
+          trial_email_opted_out_at: string | null
           trial_started_tracked_at: string | null
           updated_at: string | null
           user_id: string
@@ -857,6 +859,8 @@ export type Database = {
           onboarding_completed?: boolean
           profile_type?: string
           specialties?: string[] | null
+          trial_email_consented_at?: string | null
+          trial_email_opted_out_at?: string | null
           trial_started_tracked_at?: string | null
           updated_at?: string | null
           user_id: string
@@ -885,6 +889,8 @@ export type Database = {
           onboarding_completed?: boolean
           profile_type?: string
           specialties?: string[] | null
+          trial_email_consented_at?: string | null
+          trial_email_opted_out_at?: string | null
           trial_started_tracked_at?: string | null
           updated_at?: string | null
           user_id?: string
@@ -1075,6 +1081,86 @@ export type Database = {
           sistema?: string
           status?: string | null
           tribunal?: string
+        }
+        Relationships: []
+      }
+      trial_email_deliveries: {
+        Row: {
+          claimed_at: string
+          finished_at: string | null
+          id: string
+          provider_id: string | null
+          stage: number
+          status: string
+          trial_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          claimed_at?: string
+          finished_at?: string | null
+          id?: string
+          provider_id?: string | null
+          stage: number
+          status?: string
+          trial_id: string
+          user_id: string
+        }
+        Update: {
+          claimed_at?: string
+          finished_at?: string | null
+          id?: string
+          provider_id?: string | null
+          stage?: number
+          status?: string
+          trial_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trial_email_deliveries_trial_id_fkey"
+            columns: ["trial_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trial_email_settings: {
+        Row: {
+          activated_at: string | null
+          enabled: boolean
+          id: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string | null
+          enabled?: boolean
+          id?: boolean
+        }
+        Update: {
+          activated_at?: string | null
+          enabled?: boolean
+          id?: boolean
+        }
+        Relationships: []
+      }
+      trial_email_tokens: {
+        Row: {
+          created_at: string
+          token_hash: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          token_hash?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1306,6 +1392,10 @@ export type Database = {
           tipo: string
           tribunal: string
         }[]
+      }
+      set_trial_email_preference: {
+        Args: { p_enabled: boolean }
+        Returns: undefined
       }
       start_trial_if_eligible: {
         Args: { p_env: string; p_user_id: string }

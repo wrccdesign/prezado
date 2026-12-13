@@ -60,7 +60,8 @@
 - [ ] Conferir incorporação no domínio publicado após atualizar o site; não prometer suporte a todos os editores de parceiros.
 - [x] E-mails dos dias 1, 5 e 7: prévia preparada para aprovação, sem enviar; Brevo conectado e remetente oficial conferido.
 - [x] Textos e regras dos e-mails aprovados para preparar e testar. Brevo confirmou o remetente oficial ativo; regras de prazo, exclusão, simulação e reserva por etapa testadas com provedor isolado, sem disparos reais.
-- [ ] Ativação dos e-mails: ligar consentimento e descadastro individual ao registro persistente e agendamento de produção. A preparação isolada não é automação de produção; não ativar nem enviar aos usuários nesta etapa de testes.
+- [x] Ligar consentimento explícito na Minha conta, descadastro sem login, histórico persistente e agendamento autenticado horário. Nenhum e-mail enviado nos testes.
+- [ ] Liberar disparos de novos testes somente após publicar e conferir a página de descadastro no domínio oficial. Configuração de envio permanece desativada, com data de corte ainda não definida.
 - [x] Explicar ao Wagner o acesso institucional: benefício gratuito do Escritório, sem cobrança ou acesso de administrador.
 - [ ] Concessão institucional com validade: aguarda instituição, pessoas beneficiadas e prazo definidos pelo Wagner.
 - [ ] Cotas e posicionamento: manter os atuais até aprovação explícita de mudanças.
