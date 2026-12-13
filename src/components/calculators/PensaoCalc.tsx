@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { exportToPDF, urlConferencia, type ExportSection } from "@/lib/exportDocument";
 import { track } from "@/lib/track";
 import { useGuestExportGate } from "@/components/calculators/shared/GuestExportGate";
-import { UsarNaPeticaoButton } from "@/components/calculators/shared/UsarNaPeticaoButton";
+import { CalculoIAActions } from "@/components/calculators/shared/CalculoIAActions";
 
 function pct(v: number) {
   return `${v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -39,12 +39,12 @@ interface Resultado {
   percentualMax: number;
 }
 
-export function PensaoCalc() {
+export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } = {}) {
   const { requireAccount } = useGuestExportGate("pensao");
   const [sp] = useSearchParams();
   const numP = (v: string | null) => (v && /^\d+(\.\d+)?$/.test(v) ? v : "");
   const [renda, setRenda] = useState(numP(sp.get("renda")));
-  const [filhos, setFilhos] = useState(numP(sp.get("filhos")) || "1");
+  const [filhos, setFilhos] = useState(numP(sp.get("filhos")) || filhosInicial);
   const [moradia, setMoradia] = useState<Moradia>(
     (["nao", "sim", "parcial"] as string[]).includes(sp.get("moradia") ?? "") ? (sp.get("moradia") as Moradia) : "nao",
   );
@@ -55,6 +55,8 @@ export function PensaoCalc() {
   const autoCalcFeito = useRef(false);
   const [result, setResult] = useState<Resultado | null>(null);
   const [erros, setErros] = useState<Record<string, string>>({});
+
+  const [dadosCalculados, setDadosCalculados] = useState<{ renda: string; filhos: string } | null>(null);
 
   const calcular = () => {
     const r = parseFloat(renda);
@@ -87,6 +89,7 @@ export function PensaoCalc() {
     const sugerido = r * baseSug;
     const maximo = r * baseMax;
 
+    setDadosCalculados({ renda, filhos });
     setResult({
       minimo, sugerido, maximo,
       porFilhoMin: minimo / f, porFilhoSug: sugerido / f, porFilhoMax: maximo / f,
@@ -234,7 +237,7 @@ export function PensaoCalc() {
             <Button variant="outline" onClick={() => requireAccount(gerarPDF, "baixar o relatório em PDF")} className="h-11 w-full sm:w-auto">
               Gerar Relatório PDF
             </Button>
-            <UsarNaPeticaoButton
+            <CalculoIAActions
               size="default"
               label={`Gerar ação de alimentos com este cálculo (${fmt(result.sugerido)})`}
               payload={{
@@ -243,8 +246,8 @@ export function PensaoCalc() {
                 varaJuizo: "Família",
                 origem: "calculadora de pensão alimentícia",
                 fatos: [
-                  `Renda líquida informada do alimentante: ${fmt(parseFloat(renda) || 0)}.`,
-                  `Número de filhos: ${Math.max(1, parseInt(filhos) || 1)}.`,
+                  `Renda líquida informada do alimentante: ${fmt(parseFloat(dadosCalculados!.renda) || 0)}.`,
+                  `Número de filhos: ${Math.max(1, parseInt(dadosCalculados!.filhos) || 1)}.`,
                   `Faixa de referência: de ${fmt(result.minimo)} (${pct(result.percentualMin)}) a ${fmt(result.maximo)} (${pct(result.percentualMax)}) da renda.`,
                   `Valor sugerido: ${fmt(result.sugerido)}, equivalente a ${pct(result.percentualSug)} da renda.`,
                 ].join(" "),

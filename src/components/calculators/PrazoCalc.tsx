@@ -1,3 +1,4 @@
+import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { Link } from "react-router-dom";
 import { track } from "@/lib/track";
 import { useEffect, useMemo, useState } from "react";
@@ -76,14 +77,15 @@ function gerarICS(dataVencimento: string, dataPublicacao: string, tipoPrazo: str
   ].join("\r\n");
 }
 
-export function PrazoCalc() {
+export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInicial?: string } = {}) {
+  const preset = PRAZOS_TIPO.find(p => p.id === tipoPrazoInicial) ?? PRAZOS_TIPO[0];
   const [dataReferencia, setDataReferencia] = useState("");
   const [erroForm, setErroForm] = useState<string | null>(null);
   const [processoEletronico, setProcessoEletronico] = useState(true);
-  const [tipoPrazo, setTipoPrazo] = useState("contestacao");
+  const [tipoPrazo, setTipoPrazo] = useState(preset.id);
   const [diasPersonalizado, setDiasPersonalizado] = useState("");
-  const [materia, setMateria] = useState("civel");
-  const [contagem, setContagem] = useState("uteis");
+  const [materia, setMateria] = useState(preset.materia);
+  const [contagem, setContagem] = useState(preset.materia === "penal" ? "corridos" : "uteis");
   const [uf, setUf] = useState("SP");
   const [codigoIbge, setCodigoIbge] = useState<string>("");
   const [municipios, setMunicipios] = useState<Municipio[]>([]);
@@ -413,6 +415,7 @@ export function PrazoCalc() {
                 Adicionar ao calendário (.ics)
               </Button>
 
+              <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de prazo processual', fatos: `Referência: ${result.data_referencia}. Publicação: ${result.data_publicacao}. Início: ${result.data_inicio_contagem}. Vencimento: ${result.data_vencimento}. Matéria: ${result.materia}. Contagem: ${result.contagem}. Dias excluídos: ${result.dias_excluidos.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Base legal: ${result.base_legal.join('; ')}. Confira o calendário oficial do tribunal e a regra aplicável ao ato.` }} />
               {RECURSOS_COM_PREPARO.includes(tipoPrazo) && (
                 <p className="pt-2 text-note text-navy/60">
                   Recurso sujeito a preparo: o comprovante deve acompanhar a petição.{" "}

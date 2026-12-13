@@ -39,7 +39,17 @@
 ## Plano de 90 dias, Fase 1
 - [x] Dados estruturados na página geral de rescisão e em /legislacao.
 - [x] Medição: primeira origem gravada na conta, sessão na compra, sinal de sessão humana, navegador automatizado fora da medição.
-- [x] Dois guias de contrato de experiência: texto original com fontes oficiais, exemplos conferidos na calculadora, navegação desktop/mobile, HTML completo, FAQ e sitemap validados. Publicação não solicitada.
+- [x] Dois guias de contrato de experiência: texto refinado com fontes oficiais, exemplos conferidos, navegação, HTML completo, FAQ e sitemap validados. Publicados na Fase 1.
 - [x] Gatilho do teste: começa na primeira Análise, Diagnóstico ou Petição; contas com teste já expirado ganham um novo no primeiro uso.
 - [x] Sitemap gerado na compilação, com índice e arquivos por tipo.
-- [ ] Registro único de rotas públicas (título, texto estático e mapa do site na mesma fonte): fica para a Fase 2.
+- [x] Mapa do site e descoberta derivados do registro público; legislação e novas situações compartilham título, conteúdo e dados estruturados na Fase 2.
+
+## Plano de 90 dias, Fase 2
+- [x] Captura pública da CLT e artigos-chave, HTML completo, fontes, relações curadas e navegação.
+- [x] Registro compartilhado de legislação, sitemap e llms, com limite explícito de páginas.
+- [x] Ponte dos resultados para o Chat jurídico e Petição, sem enviar automaticamente nem alterar fórmulas.
+- [x] Novas páginas de situação que reutilizam calculadoras, com conteúdo e dados estruturados compartilhados.
+- [x] Testes, conferência no computador/celular e validação do HTML sem JavaScript.
+- [ ] Medir indexação por quatro semanas após publicação antes de ampliar para as demais leis.
+
+- [ ] Decisões associadas aos artigos: validar fontes antes de exibir correspondências. Amostra de citações da CLT aponta a consulta do STJ para processos trabalhistas; nenhuma citação com link direto TRT/TST foi encontrada. Mantida busca por tema, sem anunciar correspondência confirmada.

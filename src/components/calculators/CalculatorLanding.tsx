@@ -4,6 +4,8 @@ import { SEO } from "@/components/SEO";
 import { FaqSection, buildFaqJsonLd } from "@/components/FaqSection";
 import { Link } from "react-router-dom";
 
+import { CALCULADORA_SITUACOES } from '@/seo/calculadoraSituacoes';
+
 export interface CalculatorFaq {
   question: string;
   answer: string;
@@ -225,6 +227,7 @@ export function CalculatorLanding({
               </Link>
             </section>
 
+            {CALCULADORA_SITUACOES.some(s => s.base === path) && <section className="border-t border-cream-dark pt-6"><h2 className="text-h3 text-navy">Calcular por situação</h2><ul className="mt-4">{CALCULADORA_SITUACOES.filter(s => s.base === path).map(s => <li key={s.path} className="border-t border-cream-dark py-3 text-sm"><Link to={s.path} className="text-navy underline underline-offset-4">{s.title}</Link></li>)}</ul></section>}
             {relatedMinutas.length > 0 && (
               <section className="border-t border-cream-dark pt-6">
                 <h2 className="text-h3 text-navy">Modelos que acompanham este cálculo</h2>

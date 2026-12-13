@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useGuestExportGate } from "@/components/calculators/shared/GuestExportGate";
-import { UsarNaPeticaoButton } from "@/components/calculators/shared/UsarNaPeticaoButton";
+import { CalculoIAActions } from "@/components/calculators/shared/CalculoIAActions";
 
 function fmt(v: number) {
   return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -60,12 +60,15 @@ export function RescisaoCalc() {
   const autoCalcFeito = useRef(false);
   const [res, setRes] = useState<ResultadoRescisao | null>(null);
 
+  const [dadosCalculados, setDadosCalculados] = useState<{ salario: string; admissao: Date; demissao: Date; tipo: TipoDemissao } | null>(null);
+
   const calcular = () => {
     const sal = parseFloat(salario) || 0;
     if (!sal || !admissao || !demissao) { toast.error("Preencha salário, data de admissão e demissão."); return; }
     if (demissao <= admissao) { toast.error("A data de demissão deve ser posterior à admissão."); return; }
     const he = parseFloat(horasExtras) || 0;
     const com = possuiComissoes ? (parseFloat(comissoes) || 0) : 0;
+    setDadosCalculados({ salario, admissao, demissao, tipo });
     setRes(calcularRescisao({
       remuneracao: sal + he + com,
       admissao, demissao, tipo,
@@ -190,7 +193,7 @@ export function RescisaoCalc() {
           <p className="text-note text-navy/60">Valores brutos, sem desconto de INSS e IRRF. Aviso prévio projetado até {format(res!.dataProjetada, "dd/MM/yyyy")} (art. 487, § 1º, da CLT).</p>
           <div className="flex flex-col sm:flex-row gap-3 items-start">
             <Button onClick={() => requireAccount(gerarPDF, "baixar o relatório em PDF")} variant="outline" className="gap-2">Gerar Relatório PDF</Button>
-            <UsarNaPeticaoButton
+            <CalculoIAActions
               size="default"
               label={`Gerar petição com estas verbas (${fmt(total)})`}
               payload={{
@@ -199,9 +202,9 @@ export function RescisaoCalc() {
                 varaJuizo: "Trabalho",
                 origem: "calculadora de rescisão trabalhista",
                 fatos: [
-                  `Contrato de trabalho de ${admissao ? format(admissao, "dd/MM/yyyy") : ""} a ${demissao ? format(demissao, "dd/MM/yyyy") : ""}.`,
-                  `Modalidade de rescisão: ${TIPO_LABEL[tipo]}.`,
-                  `Salário informado: ${fmt(parseFloat(salario) || 0)}.`,
+                  `Contrato de trabalho de ${dadosCalculados?.admissao ? format(dadosCalculados.admissao, "dd/MM/yyyy") : ""} a ${dadosCalculados?.demissao ? format(dadosCalculados.demissao, "dd/MM/yyyy") : ""}.`,
+                  `Modalidade de rescisão: ${TIPO_LABEL[dadosCalculados!.tipo]}.`,
+                  `Salário informado: ${fmt(parseFloat(dadosCalculados!.salario) || 0)}.`,
                   `Verbas apuradas: ${verbas.map(v => `${v.label} ${fmt(v.valor)}`).join(", ")}.`,
                 ].join(" "),
                 pedidos: `Pagamento das verbas rescisórias no total estimado de ${fmt(total)}, conforme demonstrativo em anexo: ${verbas

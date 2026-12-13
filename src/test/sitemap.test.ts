@@ -18,7 +18,7 @@ describe("sitemap gerado", () => {
   });
 
   it("separa por tipo e não inventa data de alteração", () => {
-    expect(sitemapFileFor("/legislacao/clt/477")).toBe("sitemap-legislacao.xml");
+    expect(sitemapFileFor("/legislacao/clt/477")).toBe("sitemap-legislacao-clt.xml");
     expect(sitemapFileFor("/guias")).toBe("sitemap-guias.xml");
     expect(sitemapFileFor("/planos")).toBe("sitemap-paginas.xml");
     const semData = buildSitemaps([{ path: "/planos" }], {});

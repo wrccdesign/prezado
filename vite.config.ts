@@ -7,6 +7,7 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import { ROUTE_META, SITE_URL, type RouteMeta } from "./src/seo/routeMeta";
 import { renderRouteContent } from "./src/seo/routeContent";
 import { buildSitemaps } from "./src/seo/sitemap";
+import { withDiscoveryIndex } from "./src/seo/discovery";
 
 function escapeHtml(value: string) {
   return value
@@ -105,6 +106,8 @@ function applyMeta(template: string, meta: RouteMeta) {
 }
 
 /** Gera dist/<rota>/index.html com meta tags próprias por rota. */
+const MAX_PRERENDER_PAGES = 5000; // Below the hosting limit, independent of database growth.
+
 function staticRouteMeta(): Plugin {
   return {
     name: "static-route-meta",
@@ -116,7 +119,7 @@ function staticRouteMeta(): Plugin {
         const template = fs.readFileSync(templatePath, "utf-8");
 
         // Registro finito: não gerar uma página para cada consulta ou registro.
-        if (ROUTE_META.length > 5000) throw new Error("Limite de páginas estáticas excedido");
+        if (ROUTE_META.length > MAX_PRERENDER_PAGES) throw new Error("Limite de páginas estáticas excedido");
         const notFound = template
           .replace(/<title>[\s\S]*?<\/title>/i, "<title>Página não encontrada | Honorífico</title>")
           .replace(/<meta[^>]*(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/gi, "")
@@ -140,6 +143,10 @@ function staticRouteMeta(): Plugin {
         // Sitemap: índice e um arquivo por tipo, do mesmo registro de rotas.
         for (const [file, xml] of Object.entries(buildSitemaps(ROUTE_META))) {
           fs.writeFileSync(path.join(distDir, file), xml);
+        }
+        for (const name of ['llms.txt', 'llms-full.txt']) {
+          const file = path.join(distDir, name);
+          fs.writeFileSync(file, withDiscoveryIndex(fs.readFileSync(file, 'utf-8'), ROUTE_META));
         }
         console.log(`static-route-meta: ${ROUTE_META.length} rotas geradas`);
       } catch (error) {

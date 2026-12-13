@@ -57,6 +57,7 @@ const GROUPS: Array<{ file: string; prefix: string }> = [
 const DEFAULT_FILE = "sitemap-paginas.xml";
 
 export function sitemapFileFor(path: string): string {
+  if (path === '/legislacao/clt' || path.startsWith('/legislacao/clt/')) return 'sitemap-legislacao-clt.xml';
   const group = GROUPS.find((g) => path === g.prefix || path.startsWith(`${g.prefix}/`));
   return group?.file ?? DEFAULT_FILE;
 }

@@ -1,3 +1,4 @@
+import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
@@ -119,7 +120,7 @@ export function CpfCnpjCalc() {
       </Button>
 
       {valido !== null && (
-        <div className={"rounded-lg border border-cream-dark bg-white " + valido ? "border-green-500/30 bg-green-50 " : "border-destructive/30 bg-destructive/5"}>
+        <div className={cn("rounded-lg border", valido ? "border-green-500/30 bg-green-50" : "border-destructive/30 bg-destructive/5")}>
           <div className="p-5 flex items-start gap-4">
             {valido ? (
               <CheckCircle className="h-6 w-6 text-green-600  shrink-0" />
@@ -137,6 +138,7 @@ export function CpfCnpjCalc() {
                 <Button variant="outline" size="sm" onClick={copiar}>
                   <Copy className="mr-1.5 h-4 w-4" /> Copiar formatado
                 </Button>
+                <ExplicarCalculoButton origem="validador de CPF e CNPJ" resumo={`A conferência dos dígitos verificadores de um ${tipo.toUpperCase()} resultou em número ${valido ? 'válido' : 'inválido'}. Explique o alcance da validação sem consultar a Receita Federal nem inferir titularidade ou situação cadastral. O número não foi enviado.`} />
                 <Button variant="ghost" size="sm" onClick={() => { setValor(""); setValido(null); }}>
                   Limpar
                 </Button>

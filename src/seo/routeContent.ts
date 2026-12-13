@@ -17,6 +17,12 @@ import { JURISPRUDENCIA_TEMAS, jurisTemaPath } from "./jurisprudenciaTemas";
 import { renderGuiaHtml, GUIAS } from "./guias";
 import { TAXA_LEGAL_EXAMPLE, TAXA_LEGAL_EXAMPLE_URL, TAXA_LEGAL_SOURCES } from "./taxaLegalExample";
 
+import snapshot from './legislacaoSnapshot.json';
+import { ROUTE_META } from './routeMeta';
+import { LEGISLACAO_CATALOG, artigoPath, artigoHeading, renderArtigoHtml } from './legislacao';
+
+import { CALCULADORA_SITUACOES } from './calculadoraSituacoes';
+
 export type RouteContent = {
   /** Título principal em texto, equivalente ao H1 da página. */
   heading: string;
@@ -31,6 +37,7 @@ export type RouteContent = {
 };
 
 export const ROUTE_CONTENT: Record<string, RouteContent> = {
+  ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
   "/": {
     heading: "Pergunte, calcule e fundamente com fonte oficial.",
     intro:
@@ -640,45 +647,10 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     heading: "Consulta de legislação",
     intro: "Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.",
   },
-  "/legislacao/cpc/300": {
-    heading: "Código de Processo Civil, art. 300",
-    intro: "Tutela de urgência. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cpc/335": {
-    heading: "Código de Processo Civil, art. 335",
-    intro: "Prazo da contestação. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cpc/1009": {
-    heading: "Código de Processo Civil, art. 1009",
-    intro: "Apelação. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cpc/1003": {
-    heading: "Código de Processo Civil, art. 1003",
-    intro: "Prazo para recorrer. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cc/186": {
-    heading: "Código Civil, art. 186",
-    intro: "Ato ilícito. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cc/927": {
-    heading: "Código Civil, art. 927",
-    intro: "Obrigação de indenizar. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cc/406": {
-    heading: "Código Civil, art. 406",
-    intro: "Juros de mora. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/cf/5": {
-    heading: "Constituição Federal, art. 5",
-    intro: "Direitos e garantias fundamentais. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/clt/477": {
-    heading: "Consolidação das Leis do Trabalho, art. 477",
-    intro: "Verbas rescisórias. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
-  },
-  "/legislacao/clt/482": {
-    heading: "Consolidação das Leis do Trabalho, art. 482",
-    intro: "Justa causa. Texto da compilação oficial do Planalto, com link para conferir a fonte, busca de jurisprudência relacionada e citação para a petição. A coleta não certifica vigência.",
+  '/legislacao/clt': {
+    heading: 'CLT: artigos com texto oficial',
+    intro: 'Texto da compilação oficial capturada em 11/12/2026. A captura não certifica vigência. Confira a redação e as notas no Planalto.',
+    links: { title: 'Artigos da CLT', items: LEGISLACAO_CATALOG.filter(a => a.norma === 'clt').map(a => ({ to: artigoPath(a), label: artigoHeading(a) })) },
   },
   "/comparativo": {
     heading: "Comparativo de ferramentas jurídicas",
@@ -794,9 +766,16 @@ function escapeHtml(value: string) {
  * pelo React na hidratação; serve apenas a quem não executa JavaScript.
  */
 export function renderRouteContent(path: string): string | null {
+  const artigo = snapshot.find(a => artigoPath(a) === path);
+  if (artigo) return renderArtigoHtml(artigo);
   const guia = renderGuiaHtml(path);
   if (guia) return guia;
-  const content = ROUTE_CONTENT[path];
+  const original = ROUTE_CONTENT[path];
+  const situations = CALCULADORA_SITUACOES.filter(s => s.base === path);
+  const content = path === '/mapa-do-site' ? {
+    ...ROUTE_CONTENT[path],
+    links: { title: 'Páginas públicas', items: ROUTE_META.map(m => ({ to: m.path, label: m.title.replace(/ \| Honorífico$/, '') })) },
+  } : situations.length && original ? { ...original, links: { title: 'Calcular por situação', items: situations.map(s => ({ to: s.path, label: s.title })) } } : original;
   if (!content) return null;
 
   const parts: string[] = [

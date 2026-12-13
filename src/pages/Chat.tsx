@@ -51,6 +51,14 @@ export default function Chat() {
   const perguntaConsumed = useRef(false);
   const [guestDone, setGuestDone] = useState(false);
 
+  // A completed calculation pre-fills a question, never sends or charges on navigation.
+  useEffect(() => {
+    const state = location.state as { calculationPrompt?: unknown } | null;
+    if (typeof state?.calculationPrompt !== 'string' || !state.calculationPrompt.trim()) return;
+    setInput(state.calculationPrompt.slice(0, 12000));
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.state, location.pathname, navigate]);
+
   // Pre-populate messages from Diagnóstico navigation
   useEffect(() => {
     const state = location.state as {

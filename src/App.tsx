@@ -12,6 +12,8 @@ import Chat from "./pages/Chat";
 import Calculators from "./pages/Calculators";
 import CorrecaoMonetariaLanding from "./pages/calculators/CorrecaoMonetariaLanding";
 import CorrecaoIndiceLanding from "./pages/calculators/CorrecaoIndiceLanding";
+import CalculadoraSituacaoLanding from "./pages/calculators/CalculadoraSituacaoLanding";
+import { CALCULADORA_SITUACOES } from "./seo/calculadoraSituacoes";
 import PrazoProcessualLanding from "./pages/calculators/PrazoProcessualLanding";
 import CpfCnpjLanding from "./pages/calculators/CpfCnpjLanding";
 import OperacoesDatasLanding from "./pages/calculators/OperacoesDatasLanding";
@@ -106,6 +108,7 @@ const App = () => (
               <Route path="/calculadoras" element={<Calculators />} />
               <Route path="/calculadoras/correcao-monetaria-juros-lei-14905" element={<CorrecaoMonetariaLanding />} />
               <Route path="/calculadoras/correcao-monetaria-juros-lei-14905/:indice" element={<CorrecaoIndiceLanding />} />
+              {CALCULADORA_SITUACOES.map(s => <Route key={s.path} path={s.path} element={<CalculadoraSituacaoLanding />} />)}
               <Route path="/calculadoras/prazo-processual" element={<PrazoProcessualLanding />} />
               <Route path="/calculadoras/validador-cpf-cnpj" element={<CpfCnpjLanding />} />
               <Route path="/calculadoras/operacoes-datas" element={<OperacoesDatasLanding />} />
@@ -122,6 +125,7 @@ const App = () => (
               <Route path="/modelos-de-minutas/:slug" element={<MinutaDetalhe />} />
               <Route path="/comparativo" element={<Comparativo />} />
               <Route path="/legislacao" element={<Legislacao />} />
+              <Route path="/legislacao/:norma" element={<Legislacao />} />
               <Route path="/legislacao/:norma/:artigo" element={<Legislacao />} />
               <Route path="/sobre" element={<Sobre />} />
               <Route path="/guias" element={<GuiasIndex />} />

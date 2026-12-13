@@ -34,4 +34,8 @@
 - First-touch attribution is captured once per browser in `src/lib/track.ts` and written to `profiles` at sign-up only when empty; GA4 human traffic is the `sessao_humana` event fired on the first trusted gesture, because GA4 cannot filter bots by country at collection.
 - The Profissional trial row is created only by `start_trial_if_eligible` (service-role RPC called from `_shared/rate-limit.ts` for `TRIAL_START_ACTIONS`, including final petition generation and AI preparation stages), never at sign-up or from the client, so the trial clock starts at first real AI use and cannot be self-granted.
 - The sitemap index and per-type files are generated at build from `ROUTE_META` by `src/seo/sitemap.ts`; never hand-edit a sitemap, and add `lastmod` only for a real content change.
+- Public article pages share `src/seo/legislacao.ts`, a hash-verified reviewed Planalto snapshot and a text-free catalog; keep builds offline, cap generated pages and never infer vigency or associate judgments without explicit citation evidence.
+- Calculator AI handoffs describe completed results and captured inputs; Chat only pre-fills for deliberate submission, never auto-sends, and CPF/CNPJ explanation omits the identifier to minimize disclosure.
+- Calculator situation pages share `calculadoraSituacoes.ts` for routes, presets, copy and JSON-LD; preserve the existing engines because a landing page must not introduce a new calculation rule.
+- The human site map and generated llms indexes derive from `ROUTE_META`; retain approved editorial llms content and replace only the generated index to avoid drift.
 

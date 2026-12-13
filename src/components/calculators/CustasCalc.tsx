@@ -1,3 +1,4 @@
+import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { track } from "@/lib/track";
@@ -559,6 +560,7 @@ export function CustasCalc() {
           }
           actions={
             <>
+              <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de custas processuais', fatos: `Tribunal: ${result.tribunal}. Ato: ${result.tipo_ato}. Base: ${fmt(result.valor_base)}. Custas estimadas: ${fmt(result.valor_devido)}. Memória: ${result.memoria.map(l => `${l.rotulo}: ${l.detalhe}`).join('; ')}. Base legal: ${result.base_legal.join('; ')}. ${result.rodape_legal || RODAPE_PADRAO}`, pedidos: 'Considerar as custas calculadas como informação de preparo, não como valor da causa nem pagamento já realizado.' }} />
               <Button
                 variant="outline"
                 className="h-11 w-full sm:w-auto"

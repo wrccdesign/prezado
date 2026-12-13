@@ -52,7 +52,7 @@ interface Resultado {
   avisos?: string[];
 }
 
-import { UsarNaPeticaoButton } from "@/components/calculators/shared/UsarNaPeticaoButton";
+import { CalculoIAActions } from "@/components/calculators/shared/CalculoIAActions";
 
 const pctBR = (v: number) => `${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 const fatorBR = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 6, maximumFractionDigits: 6 });
@@ -120,6 +120,7 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
   const [honorarios, setHonorarios] = useState(p("honorarios"));
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Resultado | null>(null);
+  const [resultParams, setResultParams] = useState<Record<string, string>>({});
   const [memoriaAberta, setMemoriaAberta] = useState(false);
   const [gerandoImagem, setGerandoImagem] = useState(false);
   const { isAuthenticated, requireAccount } = useGuestExportGate("correcao");
@@ -198,6 +199,7 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
       }
       if ((data as { error?: string })?.error) throw new Error((data as { error: string }).error);
       setResult(data as Resultado);
+      setResultParams(buildParams());
       track("calc_completed", { calculadora: "correcao", regime: regimeJuros });
       syncUrl();
       notifyUsageConsumed();
@@ -210,7 +212,7 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
   }, [
     valor, dataInicial, dataFinal, indice, proRata, manterIndiceContratual, regimeJuros,
     tipoJuros, taxaFixa, usarDatasJuros, jurosInicio, jurosFim, multa, multaSobreJuros,
-    honorarios, syncUrl,
+    honorarios, syncUrl, buildParams,
   ]);
 
   // Link compartilhado: calcula sozinho ao abrir a página já preenchida.
@@ -267,8 +269,8 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
       heading: "Resumo do cálculo",
       body: [
         `Valor original: ${fmt(r.valor_original)}`,
-        `Período: ${formatDateBR(dataInicial)} a ${formatDateBR(dataFinal)}`,
-        `Índice de correção: ${INDICES.find(i => i.id === indice)?.label ?? indice}`,
+        `Período: ${formatDateBR(resultParams.data_inicial)} a ${formatDateBR(resultParams.data_final)}`,
+        `Índice de correção: ${INDICES.find(i => i.id === resultParams.indice)?.label ?? resultParams.indice}`,
         `Valor corrigido: ${fmt(r.valor_corrigido)}`,
         `Juros de mora: ${fmt(r.juros)}`,
         `Multa: ${fmt(r.multa)}`,
@@ -301,10 +303,10 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
       return;
     }
     const title = "Memória de Cálculo, Atualização Monetária";
-    const filename = slugify(`memoria-calculo-${dataInicial}-${dataFinal}`);
+    const filename = slugify(`memoria-calculo-${resultParams.data_inicial}-${resultParams.data_final}`);
     const sections = buildSections(result);
     const verificacao = {
-      url: urlConferencia(CORRECAO_BASE_PATH, buildParams()),
+      url: urlConferencia(CORRECAO_BASE_PATH, resultParams),
       geradoEm: new Date().toISOString(),
       sincronizadoEm: result.ultima_sincronizacao ?? undefined,
       fonte: result.fonte || undefined,
@@ -487,22 +489,22 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
               <Button
                 variant={usarValorVariant}
                 size="sm"
-                onClick={() => onUsarValor(result.total, { dataInicial, dataFinal, indice })}
+                onClick={() => onUsarValor(result.total, { dataInicial: resultParams.data_inicial, dataFinal: resultParams.data_final, indice: resultParams.indice })}
               >
                 {usarValorLabel} ({fmt(result.total)})
               </Button>
             ) : (
-              <UsarNaPeticaoButton
+              <CalculoIAActions
                 label={`Gerar petição com este cálculo (${fmt(result.total)})`}
                 payload={{
                   valor: result.total,
-                  dataInicial,
-                  dataFinal,
-                  indice,
+                  dataInicial: resultParams.data_inicial,
+                  dataFinal: resultParams.data_final,
+                  indice: resultParams.indice,
                   origem: "calculadora de correção monetária e juros",
                   fatos: [
-                    `Valor original de ${fmt(result.valor_original)}, atualizado de ${dataInicial} a ${dataFinal}.`,
-                    `Índice aplicado: ${INDICES.find(i => i.id === indice)?.label ?? indice}.`,
+                    `Valor original de ${fmt(result.valor_original)}, atualizado de ${resultParams.data_inicial} a ${resultParams.data_final}.`,
+                    `Índice aplicado: ${INDICES.find(i => i.id === resultParams.indice)?.label ?? resultParams.indice}.`,
                     `Correção monetária de ${fmt(result.valor_corrigido - result.valor_original)} e juros de mora de ${fmt(result.juros)}.`,
                     `Total apurado: ${fmt(result.total)}, com memória de cálculo mês a mês em anexo.`,
                   ].join(" "),

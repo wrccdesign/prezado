@@ -16,6 +16,10 @@ import { CORRECAO_INDICES, CORRECAO_BASE_PATH, correcaoPath } from "./correcaoIn
 import { JURISPRUDENCIA_TEMAS, jurisTemaPath } from "./jurisprudenciaTemas";
 import { GUIAS, guiaJsonLd } from "./guias";
 
+import { LEGISLACAO_CATALOG, artigoMeta } from './legislacao';
+
+import { CALCULADORA_SITUACOES } from './calculadoraSituacoes';
+
 export type RouteMeta = {
   path: string;
   title: string;
@@ -329,64 +333,20 @@ export const ROUTE_META: RouteMeta[] = [
       },
     ],
   },
+  ...CALCULADORA_SITUACOES.map(s => ({ path: s.path, title: `${s.title} | Honorífico`, description: s.description, ogImage: OG_DEFAULT, jsonLd: [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Calculadoras', item: `${SITE_URL}/calculadoras` },
+      { '@type': 'ListItem', position: 3, name: s.title, item: `${SITE_URL}${s.path}` },
+    ] },
+    { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: s.title, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } },
+    buildFaqJsonLd(s.faq),
+  ] })),
+  ...LEGISLACAO_CATALOG.map(a => artigoMeta(a, SITE_URL)),
   {
-    path: "/legislacao/cpc/300",
-    title: "Art. 300 do CPC: Tutela de urgência | Honorífico",
-    description: "Código de Processo Civil, art. 300 (tutela de urgência): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cpc/335",
-    title: "Art. 335 do CPC: Prazo da contestação | Honorífico",
-    description: "Código de Processo Civil, art. 335 (prazo da contestação): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cpc/1009",
-    title: "Art. 1009 do CPC: Apelação | Honorífico",
-    description: "Código de Processo Civil, art. 1009 (apelação): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cpc/1003",
-    title: "Art. 1003 do CPC: Prazo para recorrer | Honorífico",
-    description: "Código de Processo Civil, art. 1003 (prazo para recorrer): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cc/186",
-    title: "Art. 186 do CC: Ato ilícito | Honorífico",
-    description: "Código Civil, art. 186 (ato ilícito): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cc/927",
-    title: "Art. 927 do CC: Obrigação de indenizar | Honorífico",
-    description: "Código Civil, art. 927 (obrigação de indenizar): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cc/406",
-    title: "Art. 406 do CC: Juros de mora | Honorífico",
-    description: "Código Civil, art. 406 (juros de mora): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/cf/5",
-    title: "Art. 5 do CF: Direitos e garantias fundamentais | Honorífico",
-    description: "Constituição Federal, art. 5 (direitos e garantias fundamentais): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/clt/477",
-    title: "Art. 477 do CLT: Verbas rescisórias | Honorífico",
-    description: "Consolidação das Leis do Trabalho, art. 477 (verbas rescisórias): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
-    ogImage: OG_DEFAULT,
-  },
-  {
-    path: "/legislacao/clt/482",
-    title: "Art. 482 do CLT: Justa causa | Honorífico",
-    description: "Consolidação das Leis do Trabalho, art. 482 (justa causa): texto da compilação oficial do Planalto, link para conferir a fonte e jurisprudência relacionada.",
+    path: '/legislacao/clt',
+    title: 'CLT: artigos com texto oficial | Honorífico',
+    description: 'Consulte os artigos da CLT na captura oficial do Planalto, com fontes, artigos vizinhos e calculadoras relacionadas. A captura não certifica vigência.',
     ogImage: OG_DEFAULT,
   },
   {

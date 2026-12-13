@@ -36,6 +36,18 @@ describe("correction export interest-date round trip", () => {
   });
   afterEach(cleanup);
 
+  it("editing fields after calculation does not change the exported result's dates", async () => {
+    open();
+    await screen.findByRole("button", { name: "Exportar PDF" });
+    fireEvent.change(screen.getByLabelText("Data Final"), { target: { value: "2026-10-31" } });
+    fireEvent.click(screen.getByRole("button", { name: "Exportar PDF" }));
+    const call = vi.mocked(exportToPDF).mock.calls.at(-1)!;
+    const params = new URL(call[3]!.verificacao!.url).searchParams;
+    expect(params.get("data_final")).toBe("2025-10-31");
+    expect(call[1][0].body).toContain("31/10/2025");
+    expect(call[1][0].body).not.toContain("31/10/2026");
+  });
+
   it("sends the Taxa Legal example's distinct correction and interest periods to the calculator", async () => {
     open(TAXA_LEGAL_EXAMPLE_URL);
     await screen.findByRole("button", { name: "Exportar PDF" });
