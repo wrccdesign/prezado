@@ -59,7 +59,8 @@
 - [x] Calculadoras incorporáveis: correção monetária e rescisão, atribuição, medição por identificador e abertura do resultado no Honorífico. Testadas em duas origens locais, desktop e celular; correção com resposta simulada.
 - [ ] Conferir incorporação no domínio publicado após atualizar o site; não prometer suporte a todos os editores de parceiros.
 - [x] E-mails dos dias 1, 5 e 7: prévia preparada para aprovação, sem enviar; Brevo conectado e remetente oficial conferido.
-- [ ] Automação dos e-mails: aguarda aprovação da prévia; incluir consentimento, descadastro, registro de envio, prevenção de duplicidade e exclusão de pagantes e testes antigos.
+- [x] Textos e regras dos e-mails aprovados para preparar e testar. Brevo confirmou o remetente oficial ativo; regras de prazo, exclusão, simulação e reserva por etapa testadas com provedor isolado, sem disparos reais.
+- [ ] Ativação dos e-mails: ligar consentimento e descadastro individual ao registro persistente e agendamento de produção. A preparação isolada não é automação de produção; não ativar nem enviar aos usuários nesta etapa de testes.
 - [x] Explicar ao Wagner o acesso institucional: benefício gratuito do Escritório, sem cobrança ou acesso de administrador.
 - [ ] Concessão institucional com validade: aguarda instituição, pessoas beneficiadas e prazo definidos pelo Wagner.
 - [ ] Cotas e posicionamento: manter os atuais até aprovação explícita de mudanças.

@@ -42,4 +42,4 @@
 
 - Calculator embeds share the existing engines, accept only finite slugs and sanitized partner identifiers, and open captured results on the fixed Honorífico origin; omit auth/AI inside the frame to avoid third-party-session dependence.
 - Emit embed HTML as noindex outside ROUTE_META and sitemaps; the partner instructions page stays in the shared public registry so discovery remains consistent.
-- Trial email copy lives in `_shared/trial-emails.ts` as inert drafts until owner approval; never add sending or scheduling as a side effect of importing a template.
+- Trial email copy lives in `_shared/trial-emails.ts`; imports never send or schedule. Eligibility and orchestration stay pure/injected in `_shared/trial-email-workflow.ts`, so approved timing and exclusion rules can be tested without live delivery. Production requires durable atomic stage claims and account rechecks, never an in-memory store.

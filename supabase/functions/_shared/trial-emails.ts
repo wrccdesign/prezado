@@ -1,4 +1,4 @@
-/** Drafts only. No sending, scheduling or provider calls until owner approval. */
+/** Owner-approved copy. Importing templates never sends or schedules messages. */
 export const TRIAL_EMAIL_DAYS = [1, 5, 7] as const;
 export type TrialEmailDay = typeof TRIAL_EMAIL_DAYS[number];
 export const TRIAL_EMAILS = {
