@@ -237,4 +237,179 @@ export const GUIAS: GuiaData[] = [
       "aviso": "Conteúdo informativo, atualizado em novembro de 2026. Não substitui a análise de um advogado sobre o caso concreto."
     }
   }
+,
+  {
+    "path": "/guias/demissao-antecipada-contrato-de-experiencia",
+    "title": "Demissão antecipada no contrato de experiência: como calcular",
+    "description": "Entenda a indenização do art. 479 da CLT, a multa de FGTS e a cláusula do art. 481, com exemplo e calculadora gratuita.",
+    "h1": "Demissão antecipada no contrato de experiência: o que receber",
+    "resposta": "Se a empresa encerra o contrato de experiência antes do prazo, sem justa causa e sem acionar cláusula assecuratória, o art. 479 da CLT prevê indenização de metade da remuneração que faltava receber até o término. Ela não substitui saldo de salário, 13º e férias proporcionais com um terço. A multa de 40% do FGTS é apurada separadamente. Com cláusula do art. 481 acionada, muda o regime e pode haver aviso prévio.",
+    "sections": [
+      {
+        "heading": "Antes da conta, confira o contrato",
+        "markdown": "O contrato de experiência é uma modalidade de contrato por prazo determinado, prevista no art. 443, § 2º, alínea c, da CLT. O prazo total não pode exceder 90 dias (art. 445, parágrafo único). Mais de uma prorrogação pode transformá-lo em contrato por prazo indeterminado (art. 451).\n\nConfira a data final, inclusive eventual prorrogação, quem tomou a iniciativa e se o contrato contém cláusula assecuratória de direito recíproco de rescisão. Não confunda encerramento antecipado com término na data combinada. As regras abaixo tratam da dispensa antecipada sem justa causa.\n\nFonte: [CLT no Planalto](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm)."
+      },
+      {
+        "heading": "O que entra na rescisão",
+        "markdown": "| Parcela | Tratamento na dispensa antecipada sem cláusula acionada |\n|---|---|\n| Saldo de salário | Dias trabalhados no mês do desligamento |\n| 13º salário proporcional | Avos devidos no ano, consideradas as regras de fração mensal |\n| Férias proporcionais e um terço | Período de serviço computável |\n| Indenização do art. 479 | Metade da remuneração até a data final prevista |\n| FGTS e multa de 40% | Apuração separada das verbas pagas diretamente |\n| Aviso prévio | Não se soma automaticamente à indenização do art. 479 |\n\nO valor líquido pode mudar por INSS, imposto de renda, adiantamentos e outros descontos cabíveis. A calculadora apresenta uma estimativa bruta, não um demonstrativo de folha definitivo."
+      },
+      {
+        "heading": "Como calcular a indenização do art. 479",
+        "markdown": "Para remuneração mensal constante, a estimativa usa: remuneração / 30 x dias restantes x 50%.\n\nCom R$ 2.400,00 por mês e 40 dias restantes: R$ 2.400,00 / 30 x 40 x 50% = R$ 1.600,00. Conta-se o intervalo após a data do desligamento até a data final prevista, sem contar novamente o dia já incluído no saldo de salário.\n\nA metade incide sobre a remuneração restante, não sobre todo o valor da rescisão. Comissões, adicionais e parcelas variáveis exigem conferir a base remuneratória do caso. O exemplo considera remuneração constante."
+      },
+      {
+        "heading": "Exemplo completo para conferir na calculadora",
+        "markdown": "Exemplo hipotético para reproduzir na calculadora: remuneração mensal de R$ 2.400,00, admissão em 01/09/2026, término previsto em 29/11/2026 e desligamento em 20/10/2026. O contrato tem 90 dias e restam 40 dias após o desligamento. Não há cláusula assecuratória. Considere salário de setembro já pago, sem adicionais, adiantamentos ou descontos tributários.\n\n| Parcela | Conta | Valor |\n|---|---|---|\n| Saldo de salário de outubro | R$ 2.400,00 / 30 x 20 | R$ 1.600,00 |\n| 13º proporcional | R$ 2.400,00 x 2/12 | R$ 400,00 |\n| Férias proporcionais | R$ 2.400,00 x 2/12 | R$ 400,00 |\n| Terço de férias | R$ 400,00 / 3 | R$ 133,33 |\n| Indenização do art. 479 | R$ 2.400,00 / 30 x 40 x 50% | R$ 1.600,00 |\n| Total bruto das verbas | Soma das parcelas acima | R$ 4.133,33 |\n\nNa estimativa simplificada da calculadora, os depósitos de FGTS do vínculo são R$ 352,00: 8% de R$ 4.000,00 em salários e R$ 400,00 em 13º. A multa estimada é R$ 140,80, calculada à parte. Esses valores não integram o total bruto de R$ 4.133,33. Para a multa real, confira o extrato e informe a base dos depósitos devidos no vínculo."
+      },
+      {
+        "heading": "FGTS e indenização não são a mesma verba",
+        "markdown": "A dispensa antecipada sem justa causa pode gerar a indenização do art. 479 e a multa de 40% do FGTS, sem que uma substitua a outra. A indenização usa a remuneração restante; a multa usa os depósitos devidos no vínculo, com os critérios legais próprios.\n\nUm [acórdão publicado pelo TST](https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474) trata expressamente dessa cumulação. A referência ilustra o fundamento, não garante o resultado de qualquer processo.\n\nSaque é assunto distinto da multa. A liberação efetiva depende das regras do FGTS e da modalidade escolhida, inclusive saque-aniversário. Não trate o saldo inteiro como dinheiro necessariamente disponível na rescisão."
+      },
+      {
+        "heading": "Quando existe cláusula do art. 481",
+        "markdown": "Se o contrato contém cláusula assecuratória de direito recíproco de rescisão e ela é exercida antes do prazo, o art. 481 manda aplicar os princípios da rescisão dos contratos por prazo indeterminado. Nesse regime, não se acumula automaticamente a indenização do art. 479 com o aviso prévio.\n\nA Súmula 163 do TST remete a esse regime para o aviso na rescisão antecipada do contrato de experiência. A simples existência da cláusula não transforma o término normal, na data prevista, em dispensa antecipada.\n\nFonte: [coletânea de súmulas do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690)."
+      },
+      {
+        "heading": "Documentos e situações que pedem atenção",
+        "markdown": "1. Separe o contrato e a prorrogação assinada, se houver.\n2. Confira a comunicação de desligamento e a data efetiva da saída.\n3. Reúna contracheques, termo de rescisão e extrato de FGTS.\n4. Confira a convenção ou o acordo coletivo aplicável.\n5. Compare cada parcela da memória de cálculo, sem misturar FGTS com o pagamento direto.\n\nGestação, acidente de trabalho, outras garantias de emprego, validade do prazo e alegação de justa causa podem mudar a análise. A calculadora não decide esses conflitos."
+      },
+      {
+        "heading": "Fontes e base legal",
+        "markdown": "[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 443, 445, 451, 479 e 481. [Súmula 163 do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): aviso prévio no regime do art. 481. [Acórdão do TST sobre art. 479 e multa de FGTS](https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474).\n\nSe a saída foi iniciativa de quem trabalha, leia o [guia de pedido de demissão no contrato de experiência](/guias/pedido-de-demissao-contrato-de-experiencia). O art. 480 exige outra análise."
+      }
+    ],
+    "faq": [
+      {
+        "question": "A empresa pode encerrar a experiência antes de 90 dias?",
+        "answer": "Pode haver encerramento antes da data prevista, mas ele não elimina as obrigações da rescisão. Na dispensa sem justa causa, confira o art. 479 e eventual cláusula do art. 481, além de garantias de emprego."
+      },
+      {
+        "question": "A indenização é metade de toda a rescisão?",
+        "answer": "Não. O art. 479 considera metade da remuneração que seria devida até o término do contrato. As demais verbas são calculadas separadamente."
+      },
+      {
+        "question": "Recebo art. 479 e aviso prévio juntos?",
+        "answer": "Não automaticamente. Sem cláusula do art. 481 acionada, aplica-se o art. 479. Com a cláusula exercida antes do prazo, a rescisão segue os princípios dos contratos por prazo indeterminado, inclusive o aviso cabível."
+      },
+      {
+        "question": "A multa de 40% do FGTS substitui o art. 479?",
+        "answer": "Não. São parcelas com bases diferentes e podem ser devidas na mesma dispensa antecipada sem justa causa. O FGTS fica separado das verbas brutas na calculadora."
+      },
+      {
+        "question": "Se o contrato acabou na data prevista, há art. 479?",
+        "answer": "Não. A indenização do art. 479 é relativa à dispensa antecipada sem justa causa. O término normal não gera essa indenização, aviso prévio ou multa de 40% do FGTS pelo simples encerramento do prazo."
+      },
+      {
+        "question": "A calculadora e o PDF são pagos?",
+        "answer": "Não. O cálculo é gratuito e funciona sem cadastro. A exportação em PDF ou Word também é gratuita, com uma conta. Os recursos de IA pertencem aos planos pagos, com teste de 7 dias iniciado na primeira Análise, Diagnóstico ou Petição."
+      }
+    ],
+    "cta": {
+      "links": [
+        {
+          "label": "Calcular rescisão de experiência",
+          "to": "/calculadoras/rescisao-trabalhista/contrato-de-experiencia"
+        }
+      ],
+      "plano": "A calculadora e a exportação em PDF ou Word são gratuitas. Para exportar, entre na conta gratuita. Análise de documentos, Diagnóstico e Petição usam IA dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.",
+      "related": [
+        {
+          "label": "Pedido de demissão no contrato de experiência",
+          "to": "/guias/pedido-de-demissao-contrato-de-experiencia"
+        },
+        {
+          "label": "Todas as calculadoras",
+          "to": "/calculadoras"
+        }
+      ],
+      "aviso": "Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Estabilidade, justa causa e rescisão indireta exigem avaliação específica."
+    }
+  },
+  {
+    "path": "/guias/pedido-de-demissao-contrato-de-experiencia",
+    "title": "Pedido de demissão no contrato de experiência: descontos e cálculo",
+    "description": "Saiba quando há desconto do art. 480 da CLT, quais são os limites e como a cláusula do art. 481 muda o cálculo. Exemplo e calculadora grátis.",
+    "h1": "Pedido de demissão no contrato de experiência: o que pode ser descontado",
+    "resposta": "Pedir demissão antes do fim da experiência não autoriza descontar automaticamente metade dos dias restantes. Sem cláusula assecuratória acionada, o art. 480 da CLT trata dos prejuízos causados ao empregador, que precisam ser demonstrados, e limita a indenização ao valor equivalente ao art. 479. Na compensação do acerto, também se observa o art. 477, § 5º. Com a cláusula do art. 481 exercida, a análise passa ao regime do aviso prévio.",
+    "sections": [
+      {
+        "heading": "Primeiro, identifique o tipo de saída",
+        "markdown": "O pedido de demissão é iniciativa de quem trabalha. Não é a mesma situação que dispensa sem justa causa pela empresa, acordo de rescisão ou rescisão indireta. Também não se confunde com deixar o contrato terminar na data combinada.\n\nConfira as datas de início, término previsto e saída, incluindo eventual prorrogação. O contrato de experiência não pode exceder 90 dias. Confira ainda a cláusula assecuratória de direito recíproco de rescisão: se exercida antes do prazo, ela altera as regras aplicáveis."
+      },
+      {
+        "heading": "Art. 480: prejuízo não é desconto automático",
+        "markdown": "O art. 480 da CLT prevê indenização pelos prejuízos que a saída antecipada causar ao empregador. Seu § 1º limita o valor ao que seria devido ao empregado em situação equivalente pelo art. 479. Isso não transforma o limite em valor automaticamente devido.\n\nÉ preciso identificar e demonstrar o prejuízo e sua relação com a saída. A mera indicação de que faltavam dias para o término não comprova uma perda nesse valor.\n\nEm [notícia de julgamento publicada pelo TST](https://www.tst.jus.br/-/trabalhadora-nao-sera-descontada-por-rescindir-contrato-antes-do-prazo), o tribunal relata a devolução de desconto porque o prejuízo não foi comprovado. É um caso concreto, não uma garantia de resultado para outras situações.\n\nFonte normativa: [CLT no Planalto](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm)."
+      },
+      {
+        "heading": "Quais limites conferir no acerto",
+        "markdown": "Na estimativa do Honorífico, o desconto do art. 480 considera o menor valor entre o prejuízo comprovado informado, metade da remuneração dos dias restantes e um mês de remuneração para a compensação no pagamento rescisório (art. 477, § 5º).\n\nO limite do art. 480 e o limite de compensação no acerto são coisas diferentes. A calculadora estima o desconto no acerto; não decide se existe prejuízo nem resolve uma eventual cobrança judicial.\n\nSem prejuízo comprovado informado, ela não aplica desconto do art. 480. Isso não significa certificar que nunca existiu prejuízo: significa não inventar um valor para a conta."
+      },
+      {
+        "heading": "Exemplo: o teto não é o desconto devido",
+        "markdown": "Exemplo hipotético para reproduzir na calculadora: remuneração mensal de R$ 2.400,00, admissão em 01/09/2026, término previsto em 29/11/2026 e desligamento em 20/10/2026. O contrato tem 90 dias e restam 40 dias após o desligamento. Não há cláusula assecuratória. Considere salário de setembro já pago, sem adicionais, adiantamentos ou descontos tributários.\n\n| Parcela | Conta | Valor |\n|---|---|---|\n| Saldo de salário de outubro | R$ 2.400,00 / 30 x 20 | R$ 1.600,00 |\n| 13º proporcional | R$ 2.400,00 x 2/12 | R$ 400,00 |\n| Férias proporcionais | R$ 2.400,00 x 2/12 | R$ 400,00 |\n| Terço de férias | R$ 400,00 / 3 | R$ 133,33 |\n| Verbas brutas antes de eventual desconto | Soma das parcelas acima | R$ 2.533,33 |\n\nOs 40 dias restantes correspondem a um teto de R$ 1.600,00 pelo art. 480, § 1º: R$ 2.400,00 / 30 x 40 x 50%. O limite de um mês de remuneração é R$ 2.400,00.\n\n| Prejuízo comprovado informado | Desconto estimado | Verbas após esse desconto, antes de tributos |\n|---|---|---|\n| R$ 0,00 | R$ 0,00 | R$ 2.533,33 |\n| R$ 600,00 | R$ 600,00 | R$ 1.933,33 |\n| R$ 2.000,00 | R$ 1.600,00 | R$ 933,33 |\n\nA tabela mostra hipóteses distintas, não prova prejuízo real. Informe o valor somente após conferir os documentos. O total ainda pode mudar por tributos, adiantamentos e outros descontos cabíveis."
+      },
+      {
+        "heading": "O que permanece devido e o que muda no FGTS",
+        "markdown": "Em regra, o pedido de demissão preserva saldo de salário, 13º proporcional e férias proporcionais com um terço, observadas as regras de apuração. Eventual desconto deve aparecer em linha separada, com fundamento e valor identificáveis.\n\nO pedido de demissão, por si só, não gera multa de 40% do FGTS nem autoriza o saque-rescisão. Os depósitos devidos continuam vinculados à conta do FGTS. Outras hipóteses legais de movimentação devem ser verificadas separadamente.\n\nNa calculadora, os depósitos estimados ficam fora do total das verbas. Não acrescente o saldo do FGTS ao valor que a empresa pagará diretamente."
+      },
+      {
+        "heading": "Quando pode haver aviso prévio",
+        "markdown": "Se a cláusula assecuratória do art. 481 existe e é exercida antes do prazo, aplicam-se os princípios da rescisão dos contratos por prazo indeterminado. Nessa hipótese, o aviso passa a ser relevante, conforme a Súmula 163 do TST e o art. 487 da CLT.\n\nA calculadora estima desconto de 30 dias quando o pedido aciona esse regime, sem cumprimento ou dispensa do aviso. Se houve aviso trabalhado, dispensa expressa ou regra coletiva própria, confira o ajuste do caso antes de usar esse resultado.\n\nSem cláusula acionada, não se deve substituir automaticamente o exame do art. 480 por desconto de aviso prévio, nem somar os dois regimes.\n\nFonte: [coletânea de súmulas do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690)."
+      },
+      {
+        "heading": "Como conferir um desconto apresentado pela empresa",
+        "markdown": "1. Peça o termo de rescisão com as parcelas discriminadas.\n2. Confira o contrato, a prorrogação e a cláusula de rescisão antecipada.\n3. Solicite a identificação do prejuízo alegado e os documentos que o sustentam.\n4. Compare o valor com a metade da remuneração restante e o limite de compensação no acerto.\n5. Confira se não houve soma indevida de desconto de aviso e art. 480.\n6. Guarde o pedido de demissão e a comunicação sobre cumprimento ou dispensa de aviso.\n\nSe o desconto for controvertido, a memória ajuda a organizar a discussão, mas não substitui a análise jurídica das provas. Não presuma que assinar um termo esclarece ou resolve toda divergência."
+      },
+      {
+        "heading": "Fontes e base legal",
+        "markdown": "[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 445, 451, 477, § 5º, 479, 480, 481 e 487, § 2º. [Súmula 163 do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): aviso no regime do art. 481. [Notícia de julgamento do TST sobre prejuízo não comprovado](https://www.tst.jus.br/-/trabalhadora-nao-sera-descontada-por-rescindir-contrato-antes-do-prazo).\n\nSe foi a empresa quem encerrou o contrato, consulte o [guia de demissão antecipada no contrato de experiência](/guias/demissao-antecipada-contrato-de-experiencia)."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Pedir demissão na experiência gera multa automática de 50%?",
+        "answer": "Não. Sem cláusula do art. 481 acionada, o art. 480 trata de indenização pelos prejuízos causados ao empregador. Metade da remuneração restante é um limite, não prova do prejuízo nem desconto automático."
+      },
+      {
+        "question": "E se a empresa não demonstrar prejuízo?",
+        "answer": "Não basta aplicar o teto como se fosse dívida certa. A necessidade de comprovação deve ser examinada. Na calculadora, sem prejuízo comprovado informado, o desconto do art. 480 fica zerado."
+      },
+      {
+        "question": "O desconto pode superar um salário no acerto?",
+        "answer": "O art. 477, § 5º, limita a compensação no pagamento rescisório a um mês de remuneração. Esse limite é diferente do teto da indenização do art. 480. A calculadora aplica ambos à estimativa do desconto no acerto."
+      },
+      {
+        "question": "Tenho que cumprir aviso prévio na experiência?",
+        "answer": "Depende do contrato e do regime da saída. Com cláusula assecuratória do art. 481 exercida antes do prazo, aplicam-se os princípios dos contratos por prazo indeterminado. Sem ela acionada, o exame é do art. 480, e não de aviso automático."
+      },
+      {
+        "question": "Posso sacar o FGTS ao pedir demissão?",
+        "answer": "O pedido de demissão, por si só, não autoriza saque-rescisão nem gera multa de 40%. Outras hipóteses legais de saque devem ser verificadas separadamente."
+      },
+      {
+        "question": "A IA precisa ser usada para calcular?",
+        "answer": "Não. A calculadora gratuita faz as contas sem IA. A exportação em PDF ou Word exige apenas conta gratuita. Análise de documentos, Diagnóstico e Petição são recursos dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações."
+      }
+    ],
+    "cta": {
+      "links": [
+        {
+          "label": "Calcular rescisão de experiência",
+          "to": "/calculadoras/rescisao-trabalhista/contrato-de-experiencia"
+        }
+      ],
+      "plano": "A calculadora e a exportação em PDF ou Word são gratuitas. Para exportar, entre na conta gratuita. Análise de documentos, Diagnóstico e Petição usam IA dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.",
+      "related": [
+        {
+          "label": "Demissão antecipada pela empresa",
+          "to": "/guias/demissao-antecipada-contrato-de-experiencia"
+        },
+        {
+          "label": "Todas as calculadoras",
+          "to": "/calculadoras"
+        }
+      ],
+      "aviso": "Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Estabilidade, justa causa e rescisão indireta exigem avaliação específica."
+    }
+  }
 ];

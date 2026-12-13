@@ -429,9 +429,9 @@ export const ROUTE_META: RouteMeta[] = [
   },
   {
     path: "/guias",
-    title: "Guias de correção monetária e juros | Honorífico",
+    title: "Guias de cálculo jurídico e direitos trabalhistas | Honorífico",
     description:
-      "Guias sobre taxa legal da Lei 14.905/2024, índice de correção em ação cível e termo inicial de correção e juros, com base legal e exemplos.",
+      "Guias de correção monetária, juros e contrato de experiência, com fontes oficiais, exemplos e calculadoras gratuitas.",
     ogImage: OG_DEFAULT,
   },
   ...GUIAS.map((g) => ({

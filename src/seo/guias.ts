@@ -3,7 +3,7 @@ import { blocksHtml, escapeGuiaHtml as esc, parseBlocks } from "./guiasMarkdown"
 
 export { GUIAS };
 export const GUIAS_PATH = "/guias";
-export const GUIAS_HEADING = "Guias de correção monetária e juros após a Lei 14.905/2024";
+export const GUIAS_HEADING = "Guias de cálculo jurídico e direitos trabalhistas";
 export const GUIAS_SITE_URL = "https://honorifico.com.br";
 export const getGuia = (path: string) => GUIAS.find((g) => g.path === path);
 

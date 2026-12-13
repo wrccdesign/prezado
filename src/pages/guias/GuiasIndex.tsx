@@ -7,12 +7,12 @@ import { GUIAS, GUIAS_HEADING } from "@/seo/guias";
 export default function GuiasIndex() {
   return (
     <div className="min-h-screen bg-cream text-navy">
-      <SEO title="Guias | Honorífico" description="Guias sobre correção monetária e juros." path="/guias" />
+      <SEO title="Guias | Honorífico" description="Guias de correção monetária, juros e contrato de experiência, com fontes oficiais, exemplos e calculadoras gratuitas." path="/guias" />
       <AppHeader />
       <main className="container max-w-[1120px] flex-1 px-4 py-12 sm:px-6 md:py-16">
         <header className="max-w-[68ch]">
           <h1 className="text-h1 text-navy">{GUIAS_HEADING}</h1>
-          <p className="mt-4 text-body-serif text-navy/80">Correção monetária e juros depois da Lei 14.905/2024, com base legal e exemplos.</p>
+          <p className="mt-4 text-body-serif text-navy/80">Correção monetária, juros e contrato de experiência, com fontes oficiais e exemplos para conferir nas calculadoras gratuitas.</p>
         </header>
         <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark md:mt-16 md:grid-cols-2">
           {GUIAS.map((g, index) => (

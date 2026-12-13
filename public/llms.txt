@@ -39,6 +39,9 @@ Versão detalhada, com fórmulas, base legal e perguntas respondidas: /llms-full
 - [Planos](/planos): Gratuito, Profissional (R$ 49/mês) e Escritório, com 7 dias de teste sem cartão.
 - [Mapa do Site](/mapa-do-site): Todas as páginas públicas.
 
+- [Demissão antecipada no contrato de experiência](/guias/demissao-antecipada-contrato-de-experiencia): Art. 479, FGTS, cláusula do art. 481 e exemplo reproduzível.
+- [Pedido de demissão no contrato de experiência](/guias/pedido-de-demissao-contrato-de-experiencia): Prejuízo comprovado, limites do art. 480 e da compensação no acerto, aviso prévio.
+
 ## Optional
 
 - [Diagnóstico Jurídico](/diagnostico): Análise estruturada de um caso (requer conta).

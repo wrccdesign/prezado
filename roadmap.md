@@ -39,7 +39,7 @@
 ## Plano de 90 dias, Fase 1
 - [x] Dados estruturados na página geral de rescisão e em /legislacao.
 - [x] Medição: primeira origem gravada na conta, sessão na compra, sinal de sessão humana, navegador automatizado fora da medição.
-- [ ] Dois guias de contrato de experiência: aguardam o texto final ou autorização para redigir.
+- [x] Dois guias de contrato de experiência: texto original com fontes oficiais, exemplos conferidos na calculadora, navegação desktop/mobile, HTML completo, FAQ e sitemap validados. Publicação não solicitada.
 - [x] Gatilho do teste: começa na primeira Análise, Diagnóstico ou Petição; contas com teste já expirado ganham um novo no primeiro uso.
 - [x] Sitemap gerado na compilação, com índice e arquivos por tipo.
 - [ ] Registro único de rotas públicas (título, texto estático e mapa do site na mesma fonte): fica para a Fase 2.
