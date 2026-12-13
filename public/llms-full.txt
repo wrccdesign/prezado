@@ -213,10 +213,10 @@ R: Não. As respostas são informativas e orientam a procurar um profissional pa
 ### Demissão antecipada no contrato de experiência: o que receber
 URL: https://honorifico.com.br/guias/demissao-antecipada-contrato-de-experiencia
 
-Se a empresa encerra o contrato de experiência antes do prazo, sem justa causa e sem acionar cláusula assecuratória, o art. 479 da CLT prevê indenização de metade da remuneração que faltava receber até o término. Ela não substitui saldo de salário, 13º e férias proporcionais com um terço. A multa de 40% do FGTS é apurada separadamente. Com cláusula do art. 481 acionada, muda o regime e pode haver aviso prévio.
+Se a empresa encerra o contrato de experiência antes do prazo, sem justa causa e sem acionar cláusula assecuratória, o art. 479 da CLT prevê indenização de metade da remuneração que faltava receber até o término. Ela não substitui saldo de salário, 13º e férias proporcionais com um terço. A multa de 40% do FGTS é apurada separadamente. Com cláusula do art. 481 acionada, o regime é outro: cabe aviso prévio no lugar da indenização do art. 479.
 
 #### Antes da conta, confira o contrato
-O contrato de experiência é uma modalidade de contrato por prazo determinado, prevista no art. 443, § 2º, alínea c, da CLT. O prazo total não pode exceder 90 dias (art. 445, parágrafo único). Mais de uma prorrogação pode transformá-lo em contrato por prazo indeterminado (art. 451).
+O contrato de experiência é uma modalidade de contrato por prazo determinado, prevista no art. 443, § 2º, alínea c, da CLT. O prazo total não pode exceder 90 dias (art. 445, parágrafo único). Prorrogado mais de uma vez, o contrato passa a vigorar sem determinação de prazo (art. 451).
 
 Confira a data final, inclusive eventual prorrogação, quem tomou a iniciativa e se o contrato contém cláusula assecuratória de direito recíproco de rescisão. Não confunda encerramento antecipado com término na data combinada. As regras abaixo tratam da dispensa antecipada sem justa causa.
 
@@ -230,7 +230,9 @@ Fonte: [CLT no Planalto](https://www.planalto.gov.br/ccivil_03/decreto-lei/del54
 | Férias proporcionais e um terço | Período de serviço computável |
 | Indenização do art. 479 | Metade da remuneração até a data final prevista |
 | FGTS e multa de 40% | Apuração separada das verbas pagas diretamente |
-| Aviso prévio | Não se soma automaticamente à indenização do art. 479 |
+| Aviso prévio | Não é devido neste regime. Entra no lugar do art. 479 quando a cláusula do art. 481 é acionada |
+
+O pagamento das verbas e a entrega dos documentos da rescisão devem ocorrer em até dez dias contados do término do contrato (art. 477, § 6º). O atraso sujeita a empresa a multa em favor de quem trabalha, em valor equivalente ao salário, salvo quando o trabalhador comprovadamente der causa à mora (art. 477, § 8º).
 
 O valor líquido pode mudar por INSS, imposto de renda, adiantamentos e outros descontos cabíveis. A calculadora apresenta uma estimativa bruta, não um demonstrativo de folha definitivo.
 
@@ -253,17 +255,23 @@ Exemplo hipotético para reproduzir na calculadora: remuneração mensal de R$ 2
 | Indenização do art. 479 | R$ 2.400,00 / 30 x 40 x 50% | R$ 1.600,00 |
 | Total bruto das verbas | Soma das parcelas acima | R$ 4.133,33 |
 
+O saldo usa o divisor 30, adotado pela calculadora para remuneração mensal, também em mês de 31 dias.
+
 Na estimativa simplificada da calculadora, os depósitos de FGTS do vínculo são R$ 352,00: 8% de R$ 4.000,00 em salários e R$ 400,00 em 13º. A multa estimada é R$ 140,80, calculada à parte. Esses valores não integram o total bruto de R$ 4.133,33. Para a multa real, confira o extrato e informe a base dos depósitos devidos no vínculo.
 
 #### FGTS e indenização não são a mesma verba
 A dispensa antecipada sem justa causa pode gerar a indenização do art. 479 e a multa de 40% do FGTS, sem que uma substitua a outra. A indenização usa a remuneração restante; a multa usa os depósitos devidos no vínculo, com os critérios legais próprios.
 
+A multa de 40% na despedida sem justa causa está no art. 18, § 1º, da [Lei 8.036/1990](https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm). O art. 14 do [Decreto 99.684/1990](https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm) equipara a ela a rescisão antecipada do contrato a termo, sem prejuízo do art. 479 da CLT.
+
 Um [acórdão publicado pelo TST](https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474) trata expressamente dessa cumulação. A referência ilustra o fundamento, não garante o resultado de qualquer processo.
 
-Saque é assunto distinto da multa. A liberação efetiva depende das regras do FGTS e da modalidade escolhida, inclusive saque-aniversário. Não trate o saldo inteiro como dinheiro necessariamente disponível na rescisão.
+Saque é assunto distinto da multa. No término normal do contrato a termo não há multa de 40%, mas a lei prevê a movimentação da conta (art. 20, IX, da Lei 8.036/1990). A liberação efetiva depende das regras do FGTS e da modalidade escolhida, inclusive saque-aniversário. Não trate o saldo inteiro como dinheiro necessariamente disponível na rescisão.
 
 #### Quando existe cláusula do art. 481
-Se o contrato contém cláusula assecuratória de direito recíproco de rescisão e ela é exercida antes do prazo, o art. 481 manda aplicar os princípios da rescisão dos contratos por prazo indeterminado. Nesse regime, não se acumula automaticamente a indenização do art. 479 com o aviso prévio.
+Se o contrato contém cláusula assecuratória de direito recíproco de rescisão e ela é exercida antes do prazo, o art. 481 manda aplicar os princípios da rescisão dos contratos por prazo indeterminado. Os dois regimes não se somam: sem cláusula acionada, incide o art. 479 e não há aviso prévio; com a cláusula exercida, cabe aviso prévio e não incide o art. 479.
+
+O aviso prévio indenizado integra o tempo de serviço (art. 487, § 1º), o que pode acrescentar avos de 13º e de férias, e sobre ele há depósito de FGTS (Súmula 305 do TST). A calculadora considera essa projeção.
 
 A Súmula 163 do TST remete a esse regime para o aviso na rescisão antecipada do contrato de experiência. A simples existência da cláusula não transforma o término normal, na data prevista, em dispensa antecipada.
 
@@ -276,33 +284,35 @@ Fonte: [coletânea de súmulas do TST](https://www.tst.jus.br/documents/10157/cc
 4. Confira a convenção ou o acordo coletivo aplicável.
 5. Compare cada parcela da memória de cálculo, sem misturar FGTS com o pagamento direto.
 
-Gestação, acidente de trabalho, outras garantias de emprego, validade do prazo e alegação de justa causa podem mudar a análise. A calculadora não decide esses conflitos.
+Há garantia provisória de emprego também no contrato por prazo determinado para a gestante (art. 10, II, b, do ADCT e Súmula 244, III, do TST) e para quem sofreu acidente de trabalho (art. 118 da [Lei 8.213/1991](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm) e Súmula 378, III, do TST). Nesses casos, pagar a indenização do art. 479 não encerra a discussão.
+
+Outras garantias de emprego, a validade do prazo e a alegação de justa causa também podem mudar a análise. A calculadora não decide esses conflitos.
 
 #### Fontes e base legal
-[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 443, 445, 451, 479 e 481. [Súmula 163 do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): aviso prévio no regime do art. 481. [Acórdão do TST sobre art. 479 e multa de FGTS](https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474).
+[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 443, 445, 451, 477, §§ 6º e 8º, 479, 481 e 487, § 1º. [Lei 8.036/1990](https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm): arts. 18, § 1º, e 20, IX. [Decreto 99.684/1990](https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm): art. 14. [Lei 8.213/1991](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm): art. 118. [Súmulas do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): 163 (aviso prévio no regime do art. 481), 244, III (gestante), 305 (FGTS sobre aviso prévio) e 378, III (acidente de trabalho). [Acórdão do TST sobre art. 479 e multa de FGTS](https://jurisprudencia-backend2.tst.jus.br/rest/documentos/39e6b832b579d170f6304c333f340474).
 
 Se a saída foi iniciativa de quem trabalha, leia o [guia de pedido de demissão no contrato de experiência](/guias/pedido-de-demissao-contrato-de-experiencia). O art. 480 exige outra análise.
 
 A empresa pode encerrar a experiência antes de 90 dias?
-Pode haver encerramento antes da data prevista, mas ele não elimina as obrigações da rescisão. Na dispensa sem justa causa, confira o art. 479 e eventual cláusula do art. 481, além de garantias de emprego.
+Pode haver encerramento antes da data prevista, mas ele não elimina as obrigações da rescisão. Na dispensa sem justa causa, aplica-se o art. 479 ou, se a cláusula do art. 481 for acionada, o regime do aviso prévio. Gestante e quem sofreu acidente de trabalho têm garantia provisória de emprego também na experiência.
 
 A indenização é metade de toda a rescisão?
 Não. O art. 479 considera metade da remuneração que seria devida até o término do contrato. As demais verbas são calculadas separadamente.
 
 Recebo art. 479 e aviso prévio juntos?
-Não automaticamente. Sem cláusula do art. 481 acionada, aplica-se o art. 479. Com a cláusula exercida antes do prazo, a rescisão segue os princípios dos contratos por prazo indeterminado, inclusive o aviso cabível.
+Não. São regimes que se excluem. Sem cláusula do art. 481 acionada, aplica-se o art. 479, sem aviso prévio. Com a cláusula exercida antes do prazo, a rescisão segue os princípios dos contratos por prazo indeterminado: cabe aviso prévio, sem a indenização do art. 479.
 
 A multa de 40% do FGTS substitui o art. 479?
 Não. São parcelas com bases diferentes e podem ser devidas na mesma dispensa antecipada sem justa causa. O FGTS fica separado das verbas brutas na calculadora.
 
 Se o contrato acabou na data prevista, há art. 479?
-Não. A indenização do art. 479 é relativa à dispensa antecipada sem justa causa. O término normal não gera essa indenização, aviso prévio ou multa de 40% do FGTS pelo simples encerramento do prazo.
+Não. A indenização do art. 479 é relativa à dispensa antecipada sem justa causa. O término normal não gera essa indenização, aviso prévio ou multa de 40% do FGTS pelo simples encerramento do prazo. O saque do FGTS, porém, é previsto para a extinção normal do contrato a termo (art. 20, IX, da Lei 8.036/1990).
 
 A calculadora e o PDF são pagos?
 Não. O cálculo é gratuito e funciona sem cadastro. A exportação em PDF ou Word também é gratuita, com uma conta. Os recursos de IA pertencem aos planos pagos, com teste de 7 dias iniciado na primeira Análise, Diagnóstico ou Petição.
 
 A calculadora e a exportação em PDF ou Word são gratuitas. Para exportar, entre na conta gratuita. Análise de documentos, Diagnóstico e Petição usam IA dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.
-Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Estabilidade, justa causa e rescisão indireta exigem avaliação específica.
+Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Garantias de emprego, como as da gestante e de quem sofreu acidente de trabalho, justa causa e rescisão indireta exigem avaliação específica.
 
 ### Pedido de demissão no contrato de experiência: o que pode ser descontado
 URL: https://honorifico.com.br/guias/pedido-de-demissao-contrato-de-experiencia
@@ -318,6 +328,8 @@ Confira as datas de início, término previsto e saída, incluindo eventual pror
 O art. 480 da CLT prevê indenização pelos prejuízos que a saída antecipada causar ao empregador. Seu § 1º limita o valor ao que seria devido ao empregado em situação equivalente pelo art. 479. Isso não transforma o limite em valor automaticamente devido.
 
 É preciso identificar e demonstrar o prejuízo e sua relação com a saída. A mera indicação de que faltavam dias para o término não comprova uma perda nesse valor.
+
+Confira também o que o contrato prevê. O art. 462, § 1º, da CLT só admite desconto por dano causado pelo empregado quando essa possibilidade foi acordada ou quando há dolo. Como essa regra se combina com o art. 480 é ponto a examinar no caso concreto.
 
 Em [notícia de julgamento publicada pelo TST](https://www.tst.jus.br/-/trabalhadora-nao-sera-descontada-por-rescindir-contrato-antes-do-prazo), o tribunal relata a devolução de desconto porque o prejuízo não foi comprovado. É um caso concreto, não uma garantia de resultado para outras situações.
 
@@ -359,9 +371,9 @@ O pedido de demissão, por si só, não gera multa de 40% do FGTS nem autoriza o
 Na calculadora, os depósitos estimados ficam fora do total das verbas. Não acrescente o saldo do FGTS ao valor que a empresa pagará diretamente.
 
 #### Quando pode haver aviso prévio
-Se a cláusula assecuratória do art. 481 existe e é exercida antes do prazo, aplicam-se os princípios da rescisão dos contratos por prazo indeterminado. Nessa hipótese, o aviso passa a ser relevante, conforme a Súmula 163 do TST e o art. 487 da CLT.
+Se a cláusula assecuratória do art. 481 existe e é exercida antes do prazo, aplicam-se os princípios da rescisão dos contratos por prazo indeterminado. Nessa hipótese, o aviso passa a ser relevante, conforme a Súmula 163 do TST e o art. 487 da CLT. A cláusula precisa constar do contrato: sem ela, valem os arts. 479 e 480.
 
-A calculadora estima desconto de 30 dias quando o pedido aciona esse regime, sem cumprimento ou dispensa do aviso. Se houve aviso trabalhado, dispensa expressa ou regra coletiva própria, confira o ajuste do caso antes de usar esse resultado.
+A calculadora estima desconto de 30 dias quando o pedido aciona esse regime, sem cumprimento ou dispensa do aviso (art. 487, § 2º). O acréscimo da Lei 12.506/2011 depende de anos completos de serviço na mesma empresa e não se forma em um contrato de até 90 dias. Se houve aviso trabalhado, dispensa expressa ou regra coletiva própria, confira o ajuste do caso antes de usar esse resultado.
 
 Sem cláusula acionada, não se deve substituir automaticamente o exame do art. 480 por desconto de aviso prévio, nem somar os dois regimes.
 
@@ -377,8 +389,12 @@ Fonte: [coletânea de súmulas do TST](https://www.tst.jus.br/documents/10157/cc
 
 Se o desconto for controvertido, a memória ajuda a organizar a discussão, mas não substitui a análise jurídica das provas. Não presuma que assinar um termo esclarece ou resolve toda divergência.
 
+A gestante (art. 10, II, b, do ADCT e Súmula 244, III, do TST) e quem sofreu acidente de trabalho (art. 118 da [Lei 8.213/1991](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm) e Súmula 378, III, do TST) têm garantia provisória de emprego também na experiência. Antes de pedir demissão nessas situações, avalie o que se deixa de ter.
+
+Menor de 18 anos não pode dar quitação da rescisão sem assistência dos responsáveis legais (art. 439 da CLT). Pedido de demissão obtido por coação ou outro vício de consentimento pode ser questionado.
+
 #### Fontes e base legal
-[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 445, 451, 477, § 5º, 479, 480, 481 e 487, § 2º. [Súmula 163 do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): aviso no regime do art. 481. [Notícia de julgamento do TST sobre prejuízo não comprovado](https://www.tst.jus.br/-/trabalhadora-nao-sera-descontada-por-rescindir-contrato-antes-do-prazo).
+[CLT oficial](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm): arts. 439, 445, 451, 462, § 1º, 477, § 5º, 479, 480, 481 e 487, § 2º. [Lei 8.213/1991](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm): art. 118. [Súmulas do TST](https://www.tst.jus.br/documents/10157/cc23ec94-9e08-47e3-8ed6-2e662cee7690): 163 (aviso no regime do art. 481), 244, III (gestante) e 378, III (acidente de trabalho). [Notícia de julgamento do TST sobre prejuízo não comprovado](https://www.tst.jus.br/-/trabalhadora-nao-sera-descontada-por-rescindir-contrato-antes-do-prazo).
 
 Se foi a empresa quem encerrou o contrato, consulte o [guia de demissão antecipada no contrato de experiência](/guias/demissao-antecipada-contrato-de-experiencia).
 
@@ -401,4 +417,4 @@ A IA precisa ser usada para calcular?
 Não. A calculadora gratuita faz as contas sem IA. A exportação em PDF ou Word exige apenas conta gratuita. Análise de documentos, Diagnóstico e Petição são recursos dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.
 
 A calculadora e a exportação em PDF ou Word são gratuitas. Para exportar, entre na conta gratuita. Análise de documentos, Diagnóstico e Petição usam IA dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.
-Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Estabilidade, justa causa e rescisão indireta exigem avaliação específica.
+Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Garantias de emprego, como as da gestante e de quem sofreu acidente de trabalho, justa causa e rescisão indireta exigem avaliação específica.
