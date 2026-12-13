@@ -64,6 +64,8 @@ export default function Calculators() {
           </p>
         </div>
 
+        <p className="mt-6 text-note"><Link to="/calculadoras/para-seu-site" className="underline underline-offset-4">Usar as calculadoras no seu site</Link></p>
+
         {!active && (
           <section className="mt-12 md:mt-16" aria-labelledby="calculadoras-heading">
             <h2 id="calculadoras-heading" className="text-h2 text-navy">Escolha uma calculadora</h2>

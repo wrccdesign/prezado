@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
+import { EMBED_CALCULATORS } from "./src/lib/calculatorEmbed";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
@@ -139,6 +140,18 @@ function staticRouteMeta(): Plugin {
           const outDir = path.join(distDir, meta.path.replace(/^\//, ""));
           fs.mkdirSync(outDir, { recursive: true });
           fs.writeFileSync(path.join(outDir, "index.html"), html);
+        }
+        // Embeds are deliberately noindex and omitted from discovery/sitemaps.
+        for (const [slug, calculator] of Object.entries(EMBED_CALCULATORS)) {
+          const html = template
+            .replace(/<title>[\s\S]*?<\/title>/i, `<title>${calculator.title}, calculadora gratuita | Honorífico</title>`)
+            .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
+            .replace(/<meta[^>]*(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/gi, '')
+            .replace('</head>', '<meta name="robots" content="noindex, follow" /></head>')
+            .replace(/<div id="root">\s*<\/div>/, `<div id="root"><main><h1>${calculator.title}</h1><p>Calculadora gratuita do Honorífico. Ative o JavaScript para calcular.</p><a href="${SITE_URL}${calculator.path}">Abrir no Honorífico</a></main></div>`);
+          const dir = path.join(distDir, 'incorporar', slug);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, 'index.html'), html);
         }
         // Sitemap: índice e um arquivo por tipo, do mesmo registro de rotas.
         for (const [file, xml] of Object.entries(buildSitemaps(ROUTE_META))) {

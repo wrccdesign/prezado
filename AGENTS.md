@@ -39,3 +39,7 @@
 - Calculator situation pages share `calculadoraSituacoes.ts` for routes, presets, copy and JSON-LD; preserve the existing engines because a landing page must not introduce a new calculation rule.
 - The human site map and generated llms indexes derive from `ROUTE_META`; retain approved editorial llms content and replace only the generated index to avoid drift.
 
+
+- Calculator embeds share the existing engines, accept only finite slugs and sanitized partner identifiers, and open captured results on the fixed Honorífico origin; omit auth/AI inside the frame to avoid third-party-session dependence.
+- Emit embed HTML as noindex outside ROUTE_META and sitemaps; the partner instructions page stays in the shared public registry so discovery remains consistent.
+- Trial email copy lives in `_shared/trial-emails.ts` as inert drafts until owner approval; never add sending or scheduling as a side effect of importing a template.

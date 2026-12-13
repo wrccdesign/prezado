@@ -1,3 +1,4 @@
+import { PARTNER_PAGE } from "../lib/calculatorEmbed";
 // Conteúdo textual de cada rota pública, injetado no HTML gerado no build
 // (plugin "static-route-meta" em vite.config.ts) para que robôs que não
 // executam JavaScript, incluindo os das IAs de busca, leiam o conteúdo.
@@ -37,6 +38,7 @@ export type RouteContent = {
 };
 
 export const ROUTE_CONTENT: Record<string, RouteContent> = {
+  [PARTNER_PAGE.path]: { heading: PARTNER_PAGE.heading, intro: 'Use as calculadoras de correção monetária e rescisão em blogs, sites de escritórios e instituições. Os cálculos continuam gratuitos e usam as mesmas regras do Honorífico.', bullets: ['Escolha a calculadora e um identificador opcional para agrupar eventos de uso, sem dados pessoais.', 'Copie o código e cole na área de HTML do seu site. Mantenha o link de atribuição.', 'Para exportar a memória, abra o resultado no Honorífico e crie uma conta gratuita. A IA é separada e usa as cotas do plano ou do teste.'] },
   ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
   "/": {
     heading: "Pergunte, calcule e fundamente com fonte oficial.",

@@ -10,6 +10,8 @@ import History from "./pages/History";
 import Petition from "./pages/Petition";
 import Chat from "./pages/Chat";
 import Calculators from "./pages/Calculators";
+import CalculatorEmbed from "./pages/calculators/CalculatorEmbed";
+import CalculatorPartners from "./pages/calculators/CalculatorPartners";
 import CorrecaoMonetariaLanding from "./pages/calculators/CorrecaoMonetariaLanding";
 import CorrecaoIndiceLanding from "./pages/calculators/CorrecaoIndiceLanding";
 import CalculadoraSituacaoLanding from "./pages/calculators/CalculadoraSituacaoLanding";
@@ -82,6 +84,12 @@ function DiagnosticoRoute() {
 }
 
 
+function AccountDialogs() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/incorporar/")) return null;
+  return <><PostAuthRedirect /><ProfileOnboardingDialog /></>;
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -91,8 +99,7 @@ const App = () => (
         <AuthProvider>
           <UserProfileProvider>
             <ScrollToTop />
-            <PostAuthRedirect />
-            <ProfileOnboardingDialog />
+            <AccountDialogs />
             <Routes>
 
               <Route path="/auth" element={<Auth />} />
@@ -105,6 +112,8 @@ const App = () => (
               <Route path="/peticao" element={<ProtectedRoute><Petition /></ProtectedRoute>} />
               <Route path="/chat" element={<Chat />} />
               <Route path="/historico" element={<ProtectedRoute><History /></ProtectedRoute>} />
+              <Route path="/incorporar/:calculadora" element={<CalculatorEmbed />} />
+              <Route path="/calculadoras/para-seu-site" element={<CalculatorPartners />} />
               <Route path="/calculadoras" element={<Calculators />} />
               <Route path="/calculadoras/correcao-monetaria-juros-lei-14905" element={<CorrecaoMonetariaLanding />} />
               <Route path="/calculadoras/correcao-monetaria-juros-lei-14905/:indice" element={<CorrecaoIndiceLanding />} />

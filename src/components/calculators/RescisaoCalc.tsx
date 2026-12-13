@@ -1,3 +1,4 @@
+import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
@@ -42,7 +43,7 @@ function isoParaData(v: string | null): Date | undefined {
   return new Date(y, m - 1, d);
 }
 
-export function RescisaoCalc() {
+export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) {
   const { requireAccount } = useGuestExportGate("rescisao");
   const [sp] = useSearchParams();
   const [salario, setSalario] = useState(num(sp.get("salario")));
@@ -58,6 +59,7 @@ export function RescisaoCalc() {
   const [comissoes, setComissoes] = useState(num(sp.get("comissoes")));
   const [periodosVencidos, setPeriodosVencidos] = useState(num(sp.get("ferias_vencidas")) || "0");
   const autoCalcFeito = useRef(false);
+  const [resultParams, setResultParams] = useState<Record<string, string>>({});
   const [res, setRes] = useState<ResultadoRescisao | null>(null);
 
   const [dadosCalculados, setDadosCalculados] = useState<{ salario: string; admissao: Date; demissao: Date; tipo: TipoDemissao } | null>(null);
@@ -69,6 +71,7 @@ export function RescisaoCalc() {
     const he = parseFloat(horasExtras) || 0;
     const com = possuiComissoes ? (parseFloat(comissoes) || 0) : 0;
     setDadosCalculados({ salario, admissao, demissao, tipo });
+    setResultParams(paramsCalculo());
     setRes(calcularRescisao({
       remuneracao: sal + he + com,
       admissao, demissao, tipo,
@@ -191,7 +194,7 @@ export function RescisaoCalc() {
             </div>
           </div>
           <p className="text-note text-navy/60">Valores brutos, sem desconto de INSS e IRRF. Aviso prévio projetado até {format(res!.dataProjetada, "dd/MM/yyyy")} (art. 487, § 1º, da CLT).</p>
-          <div className="flex flex-col sm:flex-row gap-3 items-start">
+          {embedded ? <a href={calculatorSiteUrl('rescisao', resultParams, partnerCode(sp.get('parceiro')))} target="_blank" rel="noopener noreferrer" className="inline-block text-note underline underline-offset-4" onClick={() => track('embed_result_opened', { calculadora: 'rescisao' })}>Abrir este resultado no Honorífico para exportar ou usar IA</a> : <div className="flex flex-col sm:flex-row gap-3 items-start">
             <Button onClick={() => requireAccount(gerarPDF, "baixar o relatório em PDF")} variant="outline" className="gap-2">Gerar Relatório PDF</Button>
             <CalculoIAActions
               size="default"
@@ -212,7 +215,7 @@ export function RescisaoCalc() {
                   .join(", ")}.`,
               }}
             />
-          </div>
+          </div>}
           <div className="flex items-start gap-2 rounded-md border border-yellow-500/30 bg-yellow-50  p-3 text-sm text-yellow-800 ">
             <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" /><span>Cálculo estimado. Consulte um advogado trabalhista para valores exatos.</span>
           </div>

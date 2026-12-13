@@ -1,3 +1,4 @@
+import { PARTNER_PAGE } from "../lib/calculatorEmbed";
 // Fonte única de verdade das meta tags por rota pública.
 // Consumido no cliente (páginas via Helmet/SEO) e no build (plugin
 // "static-route-meta" em vite.config.ts). Sem imports de React ou de
@@ -36,6 +37,7 @@ export const SITE_URL = "https://honorifico.com.br";
 const OG_DEFAULT = `${SITE_URL}/og/home.jpg`;
 
 export const ROUTE_META: RouteMeta[] = [
+  { path: PARTNER_PAGE.path, title: `${PARTNER_PAGE.heading} | Honorífico`, description: PARTNER_PAGE.description, ogImage: OG_DEFAULT },
   {
     path: "/",
     title: "Honorífico | IA jurídica com fonte oficial e calculadoras grátis",

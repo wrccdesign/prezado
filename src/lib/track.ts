@@ -1,3 +1,4 @@
+import { embedEventContext } from "./calculatorEmbed";
 /**
  * Eventos GA4 (gtag G-BYDBC1Q8MD, carregado no index.html).
  * Nunca quebra quando o gtag não existe (bloqueador, ambiente local).
@@ -135,7 +136,7 @@ export function getAttribution(): Record<string, string> {
 export function track(evento: string, params: Params = {}) {
   try {
     const clean: Record<string, string | number | boolean> = {};
-    for (const [k, v] of Object.entries({ ...getAttribution(), ...params })) {
+    for (const [k, v] of Object.entries({ ...getAttribution(), ...params, ...embedEventContext(window.location.pathname, window.location.search) })) {
       if (v !== undefined && v !== null && v !== "") clean[k] = v;
     }
     window.gtag?.("event", evento, clean);

@@ -54,3 +54,13 @@
 - [x] Limpar os links genéricos de busca do STJ de registros de outros tribunais: 6.502 links removidos, textos preservados e registros mantidos como não verificados. Fontes diretas e correspondências com artigos continuam pendentes de validação.
 
 - [ ] Decisões associadas aos artigos: validar fontes antes de exibir correspondências. Amostra de citações da CLT aponta a consulta do STJ para processos trabalhistas; nenhuma citação com link direto TRT/TST foi encontrada. Mantida busca por tema, sem anunciar correspondência confirmada.
+
+## Plano de 90 dias, Fase 3
+- [x] Calculadoras incorporáveis: correção monetária e rescisão, atribuição, medição por identificador e abertura do resultado no Honorífico. Testadas em duas origens locais, desktop e celular; correção com resposta simulada.
+- [ ] Conferir incorporação no domínio publicado após atualizar o site; não prometer suporte a todos os editores de parceiros.
+- [x] E-mails dos dias 1, 5 e 7: prévia preparada para aprovação, sem enviar; Brevo conectado e remetente oficial conferido.
+- [ ] Automação dos e-mails: aguarda aprovação da prévia; incluir consentimento, descadastro, registro de envio, prevenção de duplicidade e exclusão de pagantes e testes antigos.
+- [x] Explicar ao Wagner o acesso institucional: benefício gratuito do Escritório, sem cobrança ou acesso de administrador.
+- [ ] Concessão institucional com validade: aguarda instituição, pessoas beneficiadas e prazo definidos pelo Wagner.
+- [ ] Cotas e posicionamento: manter os atuais até aprovação explícita de mudanças.
+- [ ] HTTP 404 real: decisão de hospedagem externa aguarda acompanhamento da indexação e aprovação, sem alterar DNS.

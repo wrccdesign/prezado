@@ -1,3 +1,4 @@
+import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -91,6 +92,7 @@ function mesLabel(mesRef: string) {
 }
 
 interface CorrecaoCalcProps {
+  embedded?: boolean;
   /** Quando informado, exibe um botão para devolver o total atualizado ao fluxo que abriu a calculadora. */
   onUsarValor?: (valor: number, meta?: { dataInicial: string; dataFinal: string; indice: string }) => void;
   usarValorLabel?: string;
@@ -98,7 +100,7 @@ interface CorrecaoCalcProps {
   usarValorVariant?: "default" | "ghost" | "outline";
 }
 
-export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", usarValorVariant = "default" }: CorrecaoCalcProps = {}) {
+export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "Usar este valor", usarValorVariant = "default" }: CorrecaoCalcProps = {}) {
   const [searchParams, setSearchParams] = useSearchParams();
   const p = (k: string) => searchParams.get(k) ?? "";
 
@@ -154,10 +156,10 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
     // Mantém utm_* e ref que já estiverem na barra.
     setSearchParams((prev) => {
       const params = buildParams();
-      for (const k of ATTR_KEYS) { const v = prev.get(k); if (v) params[k] = v; }
+      for (const k of [...ATTR_KEYS, ...(embedded ? ["parceiro"] : [])]) { const v = prev.get(k); if (v) params[k] = v; }
       return params;
     }, { replace: true });
-  }, [buildParams, setSearchParams]);
+  }, [buildParams, setSearchParams, embedded]);
 
   const calcular = useCallback(async () => {
     const faltas: string[] = [];
@@ -470,7 +472,7 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
           </table>
 
 
-          <div className="flex flex-wrap gap-2">
+          {embedded ? <a href={calculatorSiteUrl('correcao', resultParams, partnerCode(searchParams.get('parceiro')))} target="_blank" rel="noopener noreferrer" className="inline-block text-note underline underline-offset-4" onClick={() => track('embed_result_opened', { calculadora: 'correcao' })}>Abrir este resultado no Honorífico para exportar ou usar IA</a> : <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => exportar("pdf")}>
               Exportar PDF
             </Button>
@@ -512,7 +514,7 @@ export function CorrecaoCalc({ onUsarValor, usarValorLabel = "Usar este valor", 
               />
             )}
 
-          </div>
+          </div>}
 
           <Collapsible open={memoriaAberta} onOpenChange={setMemoriaAberta}>
             <CollapsibleTrigger asChild>
