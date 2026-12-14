@@ -58,13 +58,13 @@
 
 ## Plano de 90 dias, Fase 3
 - [x] Calculadoras incorporáveis: correção monetária e rescisão, atribuição, medição por identificador e abertura do resultado no Honorífico. Testadas em duas origens locais, desktop e celular; correção com resposta simulada.
-- [ ] Conferir incorporação no domínio publicado após atualizar o site; não prometer suporte a todos os editores de parceiros.
+- [x] Conferir incorporação no domínio publicado: rescisão e correção em outra origem, resultado da rescisão em nova aba e correção com séries reais. Não prometer suporte a todos os editores.
 - [x] E-mails dos dias 1, 5 e 7: prévia preparada para aprovação, sem enviar; Brevo conectado e remetente oficial conferido.
 - [x] Textos e regras dos e-mails aprovados para preparar e testar. Brevo confirmou o remetente oficial ativo; regras de prazo, exclusão, simulação e reserva por etapa testadas com provedor isolado, sem disparos reais.
 - [x] Ligar consentimento explícito na Minha conta, descadastro sem login, histórico persistente e agendamento autenticado horário. Nenhum e-mail enviado nos testes.
 - [x] Disparos liberados em 14/12/2026 para testes iniciados a partir dessa data, após conferir o descadastro no domínio oficial e os três e-mails de teste chegarem na caixa de entrada do Wagner. Sem envio retroativo.
 - [x] Opção de e-mails no cadastro e nas boas-vindas de quem entra com Google, desmarcada por padrão; cancelamento pelo botão do aplicativo de e-mail.
-- [ ] Publicar o site para a opção de e-mails aparecer no cadastro e os artigos curtos saírem do sitemap.
+- [x] Publicação informada pelo Wagner em 14/12/2026; cadastro publicado com consentimento desmarcado e calculadoras conferidas no domínio oficial.
 - [x] Explicar ao Wagner o acesso institucional: benefício gratuito do Escritório, sem cobrança ou acesso de administrador.
 - [x] Concessão institucional: 3 vagas por instituição (até 5 sob pedido), Escritório por 6 meses, volta automática ao Gratuito. Regras testadas no banco com simulação desfeita.
 - [ ] Primeira liberação institucional: aguarda o nome da instituição e os e-mails das pessoas.
@@ -73,7 +73,8 @@
 
 ## Correções da revisão de 13/12/2026 (rascunho, sem publicar)
 - [x] Fase A: cadastro abre direto com mode=signup, vírgula solta, "Seu plano" para visitante, selo do Profissional, linha de palavras-chave, sentence case, "Não incluso", atalho da correção no exemplo da home
-- [ ] Fase B: imagens responsivas e divisão do JavaScript por rota
+- [x] Fase B: fotos aprovadas com variantes menores, páginas secundárias e bibliotecas de exportação sob demanda. Arquivo inicial de 3.026.438 para 1.264.883 bytes (58% menor); gzip de 864.389 para 350.515 bytes. Navegação compilada desktop/mobile, conta, Petição sem gerar, PDF e Word reais conferidos. 224 testes e 1.081 páginas SEO validados.
+- [ ] Publicar Fase B e comparar desempenho real após acumular novas leituras; arquivo inicial ainda supera 500 kB, em parte pelo registro público de metadados. Não separar esse registro sem preservar coerência SEO.
 - [ ] Fase C: links calculadora, guia e IA; Article nos guias sem linha "Revisado por" até o Dr. Antônio revisar; noindex nas páginas privadas; dados estruturados das minutas; origem da visita até a assinatura
 - [ ] Fase D: hero com abas e bloco de teste logo abaixo (opções em imagem antes); medição do GA4 só após o primeiro gesto real (decidido)
 - [ ] Fase E: painel e fim do teste com o preço anual atual (decidido); loops; indicação aguarda regras

@@ -1,6 +1,4 @@
-import jsPDF from "jspdf";
-import { Document, Packer, Paragraph, TextRun, HeadingLevel, Footer, ExternalHyperlink, ImageRun } from "docx";
-import QRCode from "qrcode";
+import type { Paragraph } from "docx";
 import { cleanDocumentText } from "./documentText";
 
 export interface ExportSection {
@@ -85,6 +83,7 @@ export async function exportToPDF(title: string, sections: ExportSection[], file
 
 /** Monta o PDF sem baixar (usado também para gerar exemplos). */
 export async function buildPDF(title: string, sections: ExportSection[], options: ExportOptions = {}) {
+  const [{ default: jsPDF }, { default: QRCode }] = await Promise.all([import("jspdf"), import("qrcode")]);
   title = cleanDocumentText(title);
   sections = sections.map((s) => ({ heading: cleanDocumentText(s.heading), body: cleanDocumentText(s.body) }));
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -203,6 +202,7 @@ export async function buildPDF(title: string, sections: ExportSection[], options
 
 /** Monta o Word sem baixar. */
 export async function buildDOCX(title: string, sections: ExportSection[], options: ExportOptions = {}) {
+  const [{ Document, Paragraph, TextRun, HeadingLevel, Footer, ExternalHyperlink, ImageRun }, { default: QRCode }] = await Promise.all([import("docx"), import("qrcode")]);
   title = cleanDocumentText(title);
   sections = sections.map((s) => ({ heading: cleanDocumentText(s.heading), body: cleanDocumentText(s.body) }));
   const children: Paragraph[] = [];
@@ -298,6 +298,7 @@ export async function buildDOCX(title: string, sections: ExportSection[], option
 
 export async function exportToDOCX(title: string, sections: ExportSection[], filename: string, options: ExportOptions = {}) {
   const doc = await buildDOCX(title, sections, options);
+  const { Packer } = await import("docx");
   const blob = await Packer.toBlob(doc);
   triggerDownload(blob, filename);
 }

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -5,54 +6,54 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { UserProfileProvider } from "@/contexts/UserProfileContext";
-import Auth from "./pages/Auth";
-import History from "./pages/History";
-import Petition from "./pages/Petition";
-import Chat from "./pages/Chat";
-import Calculators from "./pages/Calculators";
-import CalculatorEmbed from "./pages/calculators/CalculatorEmbed";
-import CalculatorPartners from "./pages/calculators/CalculatorPartners";
-import CorrecaoMonetariaLanding from "./pages/calculators/CorrecaoMonetariaLanding";
-import CorrecaoIndiceLanding from "./pages/calculators/CorrecaoIndiceLanding";
-import CalculadoraSituacaoLanding from "./pages/calculators/CalculadoraSituacaoLanding";
+const Auth = lazy(() => import("./pages/Auth"));
+const History = lazy(() => import("./pages/History"));
+const Petition = lazy(() => import("./pages/Petition"));
+const Chat = lazy(() => import("./pages/Chat"));
+const Calculators = lazy(() => import("./pages/Calculators"));
+const CalculatorEmbed = lazy(() => import("./pages/calculators/CalculatorEmbed"));
+const CalculatorPartners = lazy(() => import("./pages/calculators/CalculatorPartners"));
+const CorrecaoMonetariaLanding = lazy(() => import("./pages/calculators/CorrecaoMonetariaLanding"));
+const CorrecaoIndiceLanding = lazy(() => import("./pages/calculators/CorrecaoIndiceLanding"));
+const CalculadoraSituacaoLanding = lazy(() => import("./pages/calculators/CalculadoraSituacaoLanding"));
 import { CALCULADORA_SITUACOES } from "./seo/calculadoraSituacoes";
-import PrazoProcessualLanding from "./pages/calculators/PrazoProcessualLanding";
-import CpfCnpjLanding from "./pages/calculators/CpfCnpjLanding";
-import OperacoesDatasLanding from "./pages/calculators/OperacoesDatasLanding";
-import CustasTjspLanding from "./pages/calculators/CustasTjspLanding";
-import RescisaoTrabalhistaLanding from "./pages/calculators/RescisaoTrabalhistaLanding";
-import RescisaoSituacaoLanding from "./pages/calculators/RescisaoSituacaoLanding";
-import PensaoAlimenticiaLanding from "./pages/calculators/PensaoAlimenticiaLanding";
-import LawyerDashboard from "./pages/LawyerDashboard";
-import Diagnostico from "./pages/Diagnostico";
-import MeuCaso from "./pages/MeuCaso";
-import Inicio from "./pages/Inicio";
-import DiagnosticoLanding from "./pages/DiagnosticoLanding";
+const PrazoProcessualLanding = lazy(() => import("./pages/calculators/PrazoProcessualLanding"));
+const CpfCnpjLanding = lazy(() => import("./pages/calculators/CpfCnpjLanding"));
+const OperacoesDatasLanding = lazy(() => import("./pages/calculators/OperacoesDatasLanding"));
+const CustasTjspLanding = lazy(() => import("./pages/calculators/CustasTjspLanding"));
+const RescisaoTrabalhistaLanding = lazy(() => import("./pages/calculators/RescisaoTrabalhistaLanding"));
+const RescisaoSituacaoLanding = lazy(() => import("./pages/calculators/RescisaoSituacaoLanding"));
+const PensaoAlimenticiaLanding = lazy(() => import("./pages/calculators/PensaoAlimenticiaLanding"));
+const LawyerDashboard = lazy(() => import("./pages/LawyerDashboard"));
+const Diagnostico = lazy(() => import("./pages/Diagnostico"));
+const MeuCaso = lazy(() => import("./pages/MeuCaso"));
+const Inicio = lazy(() => import("./pages/Inicio"));
+const DiagnosticoLanding = lazy(() => import("./pages/DiagnosticoLanding"));
 
-import Jurisprudencia from "./pages/Jurisprudencia";
-import DecisaoDetalhe from "./pages/DecisaoDetalhe";
-import JurisprudenciaTemaLanding from "./pages/JurisprudenciaTemaLanding";
+const Jurisprudencia = lazy(() => import("./pages/Jurisprudencia"));
+const DecisaoDetalhe = lazy(() => import("./pages/DecisaoDetalhe"));
+const JurisprudenciaTemaLanding = lazy(() => import("./pages/JurisprudenciaTemaLanding"));
 import LandingPage from "./pages/LandingPage";
-import AdminIngestao from "./pages/AdminIngestao";
-import AdminColeta from "./pages/AdminColeta";
-import Comparativo from "./pages/Comparativo";
-import Legislacao from "./pages/Legislacao";
+const AdminIngestao = lazy(() => import("./pages/AdminIngestao"));
+const AdminColeta = lazy(() => import("./pages/AdminColeta"));
+const Comparativo = lazy(() => import("./pages/Comparativo"));
+const Legislacao = lazy(() => import("./pages/Legislacao"));
 import Sobre from "./pages/Sobre";
-import GuiaPage from "./pages/guias/GuiaPage";
-import GuiasIndex from "./pages/guias/GuiasIndex";
-import ChatgptJuridico from "./pages/ChatgptJuridico";
-import Planos from "./pages/Planos";
-import ModelosMinutas from "./pages/ModelosMinutas";
-import MinutaDetalhe from "./pages/MinutaDetalhe";
-import Conta from "./pages/Conta";
-import EmailUnsubscribe from "./pages/EmailUnsubscribe";
-import NotFound from "./pages/NotFound";
-import Termos from "./pages/Termos";
-import MapaDoSite from "./pages/MapaDoSite";
-import Reembolso from "./pages/Reembolso";
-import Privacidade from "./pages/Privacidade";
-import ResetPassword from "./pages/ResetPassword";
-import OAuthConsent from "./pages/OAuthConsent";
+const GuiaPage = lazy(() => import("./pages/guias/GuiaPage"));
+const GuiasIndex = lazy(() => import("./pages/guias/GuiasIndex"));
+const ChatgptJuridico = lazy(() => import("./pages/ChatgptJuridico"));
+const Planos = lazy(() => import("./pages/Planos"));
+const ModelosMinutas = lazy(() => import("./pages/ModelosMinutas"));
+const MinutaDetalhe = lazy(() => import("./pages/MinutaDetalhe"));
+const Conta = lazy(() => import("./pages/Conta"));
+const EmailUnsubscribe = lazy(() => import("./pages/EmailUnsubscribe"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Termos = lazy(() => import("./pages/Termos"));
+const MapaDoSite = lazy(() => import("./pages/MapaDoSite"));
+const Reembolso = lazy(() => import("./pages/Reembolso"));
+const Privacidade = lazy(() => import("./pages/Privacidade"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
 import { PostAuthRedirect } from "@/components/PostAuthRedirect";
 import { ProfileOnboardingDialog } from "@/components/ProfileOnboardingDialog";
@@ -101,6 +102,7 @@ const App = () => (
           <UserProfileProvider>
             <ScrollToTop />
             <AccountDialogs />
+            <Suspense fallback={<div role="status" className="flex min-h-screen items-center justify-center text-muted-foreground">Carregando página...</div>}>
             <Routes>
 
               <Route path="/auth" element={<Auth />} />
@@ -154,6 +156,7 @@ const App = () => (
               <Route path="/privacidade" element={<Privacidade />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </UserProfileProvider>
         </AuthProvider>
       </BrowserRouter>

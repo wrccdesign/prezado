@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { landingImageProps } from "@/lib/landingImages";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -173,7 +174,7 @@ export default function LandingPage() {
           <ol className="mt-8 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2 lg:grid-cols-4">
             {etapas.map((e, i) => (
               <li key={e.title} className="home-step group relative grid grid-cols-[104px_minmax(0,1fr)] bg-card sm:flex sm:flex-col">
-                <div className="overflow-hidden sm:aspect-[4/3]"><img src={e.image} alt="" width={1344} height={756} loading="lazy" className="h-full min-h-40 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:min-h-0" /></div>
+                <div className="overflow-hidden sm:aspect-[4/3]"><img {...landingImageProps(e.image, "(min-width: 1024px) 267px, (min-width: 640px) 50vw, calc(100vw - 32px)")} alt="" width={1344} height={756} loading="lazy" className="h-full min-h-40 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:min-h-0" /></div>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-h3 text-navy">{e.title}</h3>
@@ -193,7 +194,7 @@ export default function LandingPage() {
 
           <figure data-float-figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 overflow-hidden rounded-lg bg-cream-dark aspect-[3/2]">
-              <img data-float-photo src={lawyerAsset.url} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
+              <img data-float-photo {...landingImageProps(lawyerAsset.url, "(min-width: 1024px) 520px, calc(100vw - 32px)")} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
             </div>
             <figcaption data-float-caption className="lg:col-span-6 relative z-10 rounded-lg lg:bg-card lg:border lg:border-cream-dark lg:p-8 lg:-ml-24 will-change-transform">
               <h3 className="text-h2 text-navy">O documento de origem ao lado da minuta.</h3>
@@ -206,7 +207,7 @@ export default function LandingPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {["Cível e consumidor", "Bancário", "Trabalhista", "Previdenciário"].map((area, index) => (
                 <Link key={area} to={`/jurisprudencia?q=${encodeURIComponent(area)}`} className="home-interaction group overflow-hidden rounded-lg border border-cream-dark bg-card hover:border-navy/40">
-                  <img src={[deskAsset.url, courthouseAsset.url, booksAsset.url, lawyerAsset.url][index]} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
+                  <img {...landingImageProps([deskAsset.url, courthouseAsset.url, booksAsset.url, lawyerAsset.url][index], "(min-width: 1024px) 250px, (min-width: 640px) 50vw, calc(100vw - 32px)")} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
                   <span className="block min-h-16 px-3 py-4 font-serif text-base font-medium text-navy">{area}</span>
                 </Link>
               ))}
@@ -223,7 +224,7 @@ export default function LandingPage() {
               <h2 className="text-h2">Por que a fonte importa</h2>
               <p className="text-body-serif text-navy/80 max-w-[60ch] mt-3">Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos.</p>
             </div>
-            <img src={justiceAsset.url} alt="Estátua da Justiça diante de livros jurídicos" width={1344} height={756} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover md:col-span-4" />
+            <img {...landingImageProps(justiceAsset.url, "(min-width: 768px) 360px, calc(100vw - 32px)")} alt="Estátua da Justiça diante de livros jurídicos" width={1344} height={756} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover md:col-span-4" />
           </div>
           <div className="[&>h2]:sr-only [&>p:first-of-type]:sr-only">
           <FonteTable
@@ -297,7 +298,7 @@ export default function LandingPage() {
       <section className="bg-cream text-navy border-y border-cream-dark py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <figure className="lg:col-span-7">
-            <img src={panelAsset.url} alt="Painel do Honorífico em um tablet, com a saudação ao usuário, as ferramentas de consulta e o histórico de análises" loading="lazy" className="mx-auto h-auto w-full lg:h-[600px] lg:w-auto" />
+            <img {...landingImageProps(panelAsset.url, "(min-width: 1024px) 467px, (min-width: 640px) 640px, calc(100vw - 32px)")} width={1000} height={1287} alt="Painel do Honorífico em um tablet, com a saudação ao usuário, as ferramentas de consulta e o histórico de análises" loading="lazy" className="mx-auto h-auto w-full lg:h-[600px] lg:w-auto" />
           </figure>
           <div className="lg:col-span-5">
             <h2 className="text-h2">O painel do Honorífico</h2>
@@ -479,7 +480,7 @@ export default function LandingPage() {
       {/* CTA FINAL */}
       <section className="bg-navy border-t border-cream/15 py-16 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
-          <img src={professionalAsset.url} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[3/2] md:aspect-[4/3] w-full rounded-lg object-cover object-[center_30%] md:col-span-5" />
+          <img {...landingImageProps(professionalAsset.url, "(min-width: 768px) 360px, calc(100vw - 32px)")} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[3/2] md:aspect-[4/3] w-full rounded-lg object-cover object-[center_30%] md:col-span-5" />
           <div className="md:col-span-7">
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
             <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão.</p>
