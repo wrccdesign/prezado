@@ -3,11 +3,8 @@ import { requireServiceRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { generateEmbedding } from "../_shared/embeddings.ts";
 import { aiChat, toOpenAITool } from "../_shared/ai.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-payment-env, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { searchFirecrawl } from "../_shared/firecrawl-search.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 // TJ Próprio tribunal domain mapping
 const TJ_PROPRIO_URLS: Record<string, string> = {
@@ -137,32 +134,7 @@ serve(async (req) => {
     const searchQuery = `site:${tribunalDomain} ${query} acórdão ementa`;
     console.log(`[scrape-tj-proprio] Searching via Firecrawl: "${searchQuery}" (size=${size})`);
 
-    const firecrawlResponse = await fetch("https://api.firecrawl.dev/v1/search", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${FIRECRAWL_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        query: searchQuery,
-        limit: Math.min(size, 4),
-        lang: "pt-br",
-        country: "BR",
-        scrapeOptions: {
-          formats: ["markdown"],
-          onlyMainContent: true,
-        },
-      }),
-    });
-
-    if (!firecrawlResponse.ok) {
-      const errText = await firecrawlResponse.text();
-      console.error("[scrape-tj-proprio] Firecrawl error:", firecrawlResponse.status, errText);
-      throw new Error(`Firecrawl retornou ${firecrawlResponse.status}: ${errText}`);
-    }
-
-    const firecrawlData = await firecrawlResponse.json();
-    const searchResults = firecrawlData.data || [];
+    const searchResults = await searchFirecrawl(FIRECRAWL_API_KEY, searchQuery, Math.min(size, 4));
 
     if (!searchResults.length) {
       // Mark tribunal as no_index when Firecrawl finds nothing
