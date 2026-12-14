@@ -7,6 +7,7 @@ import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { ChevronDown } from "lucide-react";
 
 import { useQuery } from '@tanstack/react-query';
 import NotFound from './NotFound';
@@ -39,12 +40,15 @@ function Busca({ inicial = "", normaInicial = "" }: { inicial?: string; normaIni
   };
   return (
     <div>
-      <form onSubmit={enviar} className="grid gap-3 md:grid-cols-[220px_1fr_auto]">
+      <form onSubmit={enviar} className="grid gap-3 lg:grid-cols-[340px_minmax(0,1fr)_auto]">
         <label className="sr-only" htmlFor="lei-norma">Norma</label>
-        <select id="lei-norma" value={norma} onChange={e => setNorma(e.target.value)} className="h-12 rounded border border-cream-dark bg-white px-3 font-sans text-navy">
-          <option value="">Todas as normas</option>
-          {Object.entries(NORMAS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
+        <div className="relative min-w-0">
+          <select id="lei-norma" value={norma} onChange={e => setNorma(e.target.value)} className="h-12 w-full min-w-0 appearance-none rounded border border-cream-dark bg-white pl-3 pr-10 font-sans text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+            <option value="">Todas as normas</option>
+            {Object.entries(NORMAS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-navy" />
+        </div>
         <label className="sr-only" htmlFor="lei-q">Artigo ou termo</label>
         <input id="lei-q" value={q} onChange={e => setQ(e.target.value)} placeholder="Ex.: art. 300 do CPC, ou tutela de urgência" className="h-12 rounded border border-cream-dark bg-white px-4 font-sans text-navy" />
         <Button type="submit" disabled={carregando} className="h-12 rounded bg-gold px-6 text-navy hover:bg-gold-light">{carregando ? "Consultando" : "Consultar"}</Button>
