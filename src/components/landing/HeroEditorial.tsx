@@ -53,7 +53,7 @@ export function HeroEditorial({ children }: { children: ReactNode }) {
   return (
     <div ref={container} className="relative pb-0 lg:pb-4" aria-label="Fotografia editorial e decisão com fonte">
       <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-square overflow-hidden rounded-lg bg-cream-dark">
-        <img ref={photo} {...landingImageProps(professional.url, "(min-width: 1024px) 420px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)")} alt="Profissional em um escritório moderno" width={768} height={1024} {...{ fetchpriority: "high" }} className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out will-change-transform" />
+        <img ref={photo} {...landingImageProps(professional.url, "(min-width: 1024px) 520px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)")} alt="Profissional em um escritório moderno" width={768} height={1024} {...{ fetchpriority: "high" }} className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out will-change-transform" />
       </div>
       <div ref={document} className="home-float-card relative transition-transform duration-500 ease-out will-change-transform -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:-ml-10 lg:mr-12">
         {children}
