@@ -1,4 +1,17 @@
-# Realinhar a seção de planos da página inicial
+# Corrigir o fundo da imagem do tablet e realinhar a seção de planos
+
+## Parte 1: imagem do tablet com cantos escuros
+
+Causa confirmada: quando criei as versões leves das fotos, a versão pequena da imagem do tablet (480 px) foi salva sem transparência, com fundo preto. A imagem original continua correta, com fundo vazado. Telas que recebem a versão pequena, como celulares e janelas estreitas, mostram os cantos escuros em volta do tablet.
+
+Correção:
+
+1. Gerar de novo a versão pequena a partir da imagem original, preservando o fundo transparente, e trocar a referência usada pela página.
+2. Remover a versão defeituosa do projeto.
+3. Conferir as outras versões leves para garantir que nenhuma outra imagem com fundo vazado perdeu a transparência. As demais são fotografias sem transparência, então a expectativa é que só o tablet tenha sido afetado.
+4. Abrir a página inicial no celular e no computador e confirmar que o tablet aparece sobre o fundo creme, sem cantos escuros.
+
+## Parte 2: realinhar a seção de planos da página inicial
 
 ## Leitura de direção de arte
 
@@ -42,7 +55,7 @@ O que a referência tem e não entra, por conflitar com a identidade do Honoríf
 ## Mudanças
 
 1. Selo de recomendação
-   - Duas posições possíveis, mostradas nas prévias em imagem: opção A, selo acima do nome "Profissional", alinhado à esquerda com o texto; opção B, faixa ocupando o topo inteiro da coluna. A escolhida na pergunta é a que será aplicada.
+   - Será aplicada a opção A das prévias: selo acima do nome "Profissional", alinhado à esquerda com o texto. Se preferir a opção B, faixa ocupando o topo inteiro da coluna, basta dizer ao revisar este plano.
    - Nas duas, deixa de ser dourado: fundo navy com texto creme. O único dourado do bloco fica sendo o botão "Assinar".
    - As outras duas colunas reservam a mesma altura no topo, para os três nomes de plano ficarem na mesma linha no computador. No celular, esse espaço vazio some.
 
@@ -72,6 +85,8 @@ Preços, limites, textos dos recursos, nomes dos botões, links e a ordem das se
 Abrir a página inicial e a página Planos no computador, no tablet e no celular e verificar: selo sem encostar em nada, nomes e botões na mesma linha, texto legível nas três colunas e nenhuma rolagem lateral.
 
 ## Detalhes técnicos
+
+- Tablet: `painel-honorifico-tablet-480.webp` está em modo RGB (cantos 0,0,0 opacos); o original de 1000 px é RGBA com cantos transparentes. Regerar com Pillow mantendo RGBA (WebP com alfa), subir com `lovable-assets create`, atualizar `src/lib/landingImages.ts` e apagar o ponteiro antigo. Verificar o modo de cada variante em `src/assets/landing/optimized/`.
 
 - `src/pages/LandingPage.tsx`, bloco `#planos`: cada célula vira `flex flex-col`; selo em fluxo com `lg:min-h` reservado nas células sem selo; `mt-auto` no botão; `border-t` entre preço e lista; classes de cor por `p.highlight`.
 - A nota anual sai de uma string única em `plans` para dois campos curtos, mantendo os valores atuais.
