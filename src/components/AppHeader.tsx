@@ -57,7 +57,15 @@ const accountNav: NavItem[] = [
 ];
 
 
-function NavButton({ item, active, onClick, locked }: { item: NavItem; active: boolean; onClick: () => void; compact?: boolean; locked?: boolean }) {
+// O cabeçalho tem largura fixa em pixels e o texto cresce com o ajuste de
+// acessibilidade. Com texto ampliado, os itens ficam mais juntos para caber em
+// uma linha, sem quebrar o botão de cadastro.
+const navItemSize = (compact?: boolean) =>
+  compact
+    ? "px-1.5 xl:px-2.5 text-sm after:inset-x-1.5 xl:after:inset-x-2.5"
+    : "px-2 xl:px-3 text-sm xl:text-[0.9375rem] after:inset-x-2 xl:after:inset-x-3";
+
+function NavButton({ item, active, onClick, locked, compact }: { item: NavItem; active: boolean; onClick: () => void; compact?: boolean; locked?: boolean }) {
   return (
     <Link
       to={locked ? "/auth" : item.path}
@@ -67,7 +75,7 @@ function NavButton({ item, active, onClick, locked }: { item: NavItem; active: b
         onClick();
       }}
       aria-current={active ? "page" : undefined}
-      className={`relative inline-flex items-center gap-1.5 px-3 h-16 text-[0.9375rem] font-medium transition-colors duration-150 after:absolute after:inset-x-3 after:bottom-0 after:h-px after:transition-colors ${
+      className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap h-16 font-medium transition-colors duration-150 after:absolute after:bottom-0 after:h-px after:transition-colors ${navItemSize(compact)} ${
         active ? "text-cream after:bg-gold" : "text-cream/72 hover:text-cream after:bg-transparent"
       }`}
     >
@@ -91,6 +99,9 @@ export function AppHeader() {
     { value: "large", label: "Texto grande", sample: "A" },
     { value: "larger", label: "Texto maior", sample: "A" },
   ];
+
+  const compact = scale !== "default";
+  const guestButtonSize = compact ? "px-2.5 xl:px-3.5 text-sm" : "px-3 xl:px-4 text-sm xl:text-[0.9375rem]";
 
   const currentFontScaleLabel = fontScaleOptions.find((option) => option.value === scale)?.label ?? "Tamanho padrão";
 
@@ -200,7 +211,7 @@ export function AppHeader() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className={`relative inline-flex items-center gap-1.5 px-3 h-16 text-[0.9375rem] font-medium transition-colors duration-150 after:absolute after:inset-x-3 after:bottom-0 after:h-px ${
+          className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap h-16 font-medium transition-colors duration-150 after:absolute after:bottom-0 after:h-px ${navItemSize(compact)} ${
             groupActive(tools) ? "text-cream after:bg-gold" : "text-cream/72 hover:text-cream after:bg-transparent"
           }`}
         >
@@ -259,16 +270,16 @@ export function AppHeader() {
   );
 
   const guestActions = (
-    <div className="flex items-center gap-2">
+    <div className={`flex shrink-0 items-center ${compact ? "gap-1.5 xl:gap-2" : "gap-2"}`}>
       <button
         onClick={() => navigate("/auth")}
-        className="h-9 px-4 rounded text-[0.9375rem] font-medium text-cream border border-cream/25 hover:border-cream/60 transition-colors duration-150"
+        className={`h-9 shrink-0 whitespace-nowrap rounded font-medium ${guestButtonSize} text-cream border border-cream/25 hover:border-cream/60 transition-colors duration-150`}
       >
         Entrar
       </button>
       <button
         onClick={() => navigate("/auth?mode=signup")}
-        className="h-9 px-4 rounded text-[0.9375rem] font-medium bg-gold text-navy hover:bg-gold-light transition-colors duration-150"
+        className={`h-9 shrink-0 whitespace-nowrap rounded font-medium ${guestButtonSize} bg-gold text-navy hover:bg-gold-light transition-colors duration-150`}
       >
         Criar conta grátis
       </button>
@@ -309,14 +320,14 @@ export function AppHeader() {
         </Link>
 
         {/* Desktop (lg+) */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className={`hidden lg:flex items-center ${compact ? "gap-0.5 xl:gap-1" : "gap-1"}`}>
           {primaryNav.map((item) => (
-            <NavButton key={item.path} item={item} active={isActive(item.path)} onClick={() => go(item)} locked={isLocked(item)} />
+            <NavButton key={item.path} item={item} active={isActive(item.path)} onClick={() => go(item)} locked={isLocked(item)} compact={compact} />
           ))}
           {toolsMenu}
-          {!user && <NavButton item={planosItem} active={isActive(planosItem.path)} onClick={() => navigate(planosItem.path)} />}
+          {!user && <NavButton item={planosItem} active={isActive(planosItem.path)} onClick={() => navigate(planosItem.path)} compact={compact} />}
           {fontScaleMenu()}
-          <div className="w-px h-5 bg-cream/15 mx-3" />
+          <div className={`w-px h-5 shrink-0 bg-cream/15 ${compact ? "mx-1.5 xl:mx-2.5" : "mx-2 xl:mx-3"}`} />
           {user ? accountMenu : guestActions}
         </nav>
 
