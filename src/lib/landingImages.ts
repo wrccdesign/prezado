@@ -27,7 +27,7 @@ import image7_0 from "@/assets/landing/optimized/advogada-revisao-480.webp.asset
 import image7_1 from "@/assets/landing/optimized/advogada-revisao-960.webp.asset.json";
 import image7_2 from "@/assets/landing/optimized/advogada-revisao-1344.webp.asset.json";
 import original8 from "@/assets/landing/painel-honorifico-tablet.webp.asset.json";
-import image8_0 from "@/assets/landing/optimized/painel-honorifico-tablet-480.webp.asset.json";
+import image8_0 from "@/assets/landing/optimized/painel-honorifico-tablet-transparente-480.webp.asset.json";
 
 // Immutable variants of the approved images; browsers select for slot width and pixel density.
 const images: Record<string, { src: string; srcSet: string }> = {

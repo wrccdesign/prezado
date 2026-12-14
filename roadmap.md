@@ -86,3 +86,7 @@
 - [ ] Fase D: hero com abas e bloco de teste logo abaixo (opções em imagem antes); medição do GA4 só após o primeiro gesto real (decidido)
 - [ ] Fase E: painel e fim do teste com o preço anual atual (decidido); loops; indicação aguarda regras
 - [ ] FGTS do contrato de experiência: aguardar validação do Dr. Antônio, sem alteração
+
+## Tablet e alinhamento dos planos
+- [x] Preservar transparência da versão pequena do tablet e conferir demais variantes; arquivo anterior preservado fora do projeto para não quebrar a versão publicada.
+- [x] Realinhar selo, preços e botões de planos; conferir computador, tablet e celular. 256 testes passaram.

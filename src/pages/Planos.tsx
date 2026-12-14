@@ -411,9 +411,11 @@ export default function Planos() {
                     : "border-cream-dark"
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
+                <div className={`${plan.popular ? "mb-4" : "hidden md:block md:mb-4"} md:min-h-14`}>
+                  {plan.popular && <span className="inline-block rounded-sm bg-navy px-2 py-1 text-note font-medium text-cream">Recomendado para advogados autônomos</span>}
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-h3 text-navy">{plan.name}</h2>
-                  {plan.popular && <span className="text-note text-navy/60">Recomendado para advogados autônomos</span>}
                   {isCurrent && (
                     <span className="text-note text-navy/60">
                       {isTrial

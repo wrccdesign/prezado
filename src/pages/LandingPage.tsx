@@ -79,10 +79,10 @@ const etapas = [
 
 
 
-const plans: { name: string; price: string; period: string; desc: string; features: string[]; cta: string; highlight: boolean; annualNote?: string; limitationNote?: string }[] = [
-  { name: "Gratuito", price: "R$ 0", period: "/mês", desc: "Para conhecer a plataforma", features: ["Calculadoras ilimitadas", "20 consultas processuais/mês", "10 mensagens de chat/mês", "1 diagnóstico jurídico/mês"], limitationNote: "Petições não estão incluídas neste plano.", cta: "Começar grátis", highlight: false },
-  { name: "Profissional", price: "R$ 49", period: "/mês", desc: "Para advogados autônomos", annualNote: "ou R$ 409/ano à vista no cartão (R$ 34,08/mês, -30%)", features: ["Calculadoras ilimitadas", "400 consultas e 200 mensagens/mês", "60 petições e 60 diagnósticos/mês", "40 análises de documentos/mês", "Painel do advogado"], cta: "Assinar", highlight: true },
-  { name: "Escritório", price: "R$ 149", period: "/mês", desc: "Para escritórios de advocacia", annualNote: "ou R$ 1.249/ano à vista no cartão (R$ 104,08/mês, -30%)", features: ["Calculadoras ilimitadas", "1500 consultas e 800 mensagens/mês", "200 petições e 150 análises/mês", "300 leituras/OCR de documentos/mês", "Gestão de clientes e modelos"], cta: "Assinar Escritório", highlight: false },
+const plans: { name: string; price: string; period: string; desc: string; features: string[]; cta: string; highlight: boolean; annualNote?: string; annualEquivalent?: string; limitationNote?: string }[] = [
+  { name: "Gratuito", price: "R$ 0", period: "/mês", desc: "Para conhecer a plataforma", annualNote: "Sem cartão", features: ["Calculadoras ilimitadas", "20 consultas processuais/mês", "10 mensagens de chat/mês", "1 diagnóstico jurídico/mês"], limitationNote: "Petições não estão incluídas neste plano.", cta: "Começar grátis", highlight: false },
+  { name: "Profissional", price: "R$ 49", period: "/mês", desc: "Para advogados autônomos", annualNote: "ou R$ 409 por ano à vista no cartão", annualEquivalent: "R$ 34,08 por mês, 30% a menos", features: ["Calculadoras ilimitadas", "400 consultas e 200 mensagens/mês", "60 petições e 60 diagnósticos/mês", "40 análises de documentos/mês", "Painel do advogado"], cta: "Assinar", highlight: true },
+  { name: "Escritório", price: "R$ 149", period: "/mês", desc: "Para escritórios de advocacia", annualNote: "ou R$ 1.249 por ano à vista no cartão", annualEquivalent: "R$ 104,08 por mês, 30% a menos", features: ["Calculadoras ilimitadas", "1500 consultas e 800 mensagens/mês", "200 petições e 150 análises/mês", "300 leituras/OCR de documentos/mês", "Gestão de clientes e modelos"], cta: "Assinar Escritório", highlight: false },
 ];
 
 export default function LandingPage() {
@@ -441,26 +441,30 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px mt-12 overflow-hidden rounded-lg border border-cream/15 bg-cream/15">
+          <div className="grid lg:grid-cols-3 gap-px mt-12 overflow-hidden rounded-lg border border-cream/15 bg-cream/15">
             {plans.map((p) => (
               <div
                 key={p.name}
-                className={`relative p-7 md:p-8 ${p.highlight ? "bg-cream text-navy" : "bg-navy-medium text-cream"}`}
+                className={`flex flex-col p-7 md:p-8 ${p.highlight ? "bg-cream text-navy" : "bg-navy-medium text-cream"}`}
               >
-                {p.highlight && (
-                  <span className="absolute top-4 right-4 bg-gold text-navy text-xs font-medium rounded-md px-2 py-0.5">Recomendado para advogados autônomos</span>
-                )}
+                <div className={`${p.highlight ? "mb-4" : "hidden lg:block lg:mb-4"} lg:min-h-14`}>
+                  {p.highlight && <span className="inline-block rounded-sm bg-navy px-2 py-1 text-note font-medium text-cream">Recomendado para advogados autônomos</span>}
+                </div>
                 <h3 className="text-h3">{p.name}</h3>
-                <p className={`text-reading mt-1 mb-4 ${p.highlight ? "text-navy/70" : "text-cream/50"}`}>{p.desc}</p>
+                <p className={`text-reading mt-1 mb-4 ${p.highlight ? "text-navy/80" : "text-cream/72"}`}>{p.desc}</p>
                 <div className="mb-2">
                   <span className="text-h2 tabular">{p.price}</span>
                   <span className={`text-note ${p.highlight ? "text-navy/70" : "text-cream/50"}`}>{p.period}</span>
                 </div>
-                <p className={`mb-6 text-note min-h-[3rem] ${p.highlight ? "text-navy/60" : "text-cream/50"}`}>{p.annualNote ?? ""}</p>
+                <p className={`mb-6 text-note lg:min-h-[4.25rem] ${p.highlight ? "text-navy/70" : "text-cream/72"}`}>
+                  {p.annualNote}
+                  {p.annualEquivalent && <span className="block">{p.annualEquivalent}</span>}
+                </p>
+                <div className={`mb-6 border-t ${p.highlight ? "border-cream-dark" : "border-cream/15"}`} />
                 <ul className="space-y-3 mb-7">
                   {p.features.map((f) => (
                     <li key={f} className={`flex items-start gap-2 text-reading ${p.highlight ? "text-navy/80" : "text-cream/72"}`}>
-                      <Check className="h-4 w-4 text-gold shrink-0" aria-hidden />
+                      <Check className={`mt-1 h-4 w-4 shrink-0 ${p.highlight ? "text-navy" : "text-cream/72"}`} aria-hidden />
                       {f}
                     </li>
                   ))}
@@ -468,7 +472,8 @@ export default function LandingPage() {
                 {p.limitationNote && (
                   <p className={`mb-7 text-note ${p.highlight ? "text-navy/60" : "text-cream/50"}`}>{p.limitationNote}</p>
                 )}
-                <Button className={`w-full font-medium rounded-md ${p.highlight ? "bg-gold text-navy hover:bg-gold-light" : "border border-cream/25 bg-transparent text-cream hover:bg-cream/10"}`} asChild>
+                <div className="mt-auto pt-2" />
+                <Button className={`w-full font-medium rounded-sm ${p.highlight ? "bg-gold text-navy hover:bg-gold-light" : "border border-cream/25 bg-transparent text-cream hover:bg-cream/10"}`} asChild>
                   <Link to="/planos">{p.cta}</Link>
                 </Button>
               </div>
