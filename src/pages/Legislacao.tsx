@@ -74,11 +74,11 @@ function Indice() {
     <>
       <SEO title="Consulta de legislação: CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP e CPP | Honorífico" description="Consulte artigos da Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP com o texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada." path="/legislacao" />
       <section className="mx-auto max-w-[1120px] px-6 py-16 md:py-24">
-        <h1 className="font-serif text-[2.75rem] font-medium leading-[1.1] text-navy">Consulta de legislação</h1>
+        <h1 className="text-h1 text-navy">Consulta de legislação</h1>
         <p className="mt-4 max-w-[68ch] font-serif text-lg leading-relaxed text-navy/80">Constituição Federal, CPC, Código Civil, CLT, CDC, Estatuto da OAB, Lei do Inquilinato, Código Penal e CPP, com o texto da compilação oficial do Planalto e o link para conferir. A coleta não certifica vigência: confira a redação aplicável ao caso.</p>
         <div className="mt-8"><Busca /></div>
         <p className="mt-6 font-sans text-navy"><Link to="/legislacao/clt" className="underline underline-offset-4">Consultar todos os artigos da CLT</Link></p>
-        <h2 className="mt-16 font-serif text-[1.75rem] font-medium text-navy md:text-[2rem]">Artigos em destaque</h2>
+        <h2 className="mt-16 text-h2 text-navy">Artigos em destaque</h2>
         <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark sm:grid-cols-2 lg:grid-cols-3">
           {ARTIGOS_CHAVE.map(a => (
             <Link key={`${a.norma}-${a.numero}`} to={`/legislacao/${a.norma}/${a.numero}`} className="bg-white p-5 transition-colors duration-150 hover:bg-cream">
@@ -124,7 +124,7 @@ function RaioX({ norma, numero }: { norma: Norma; numero: string }) {
       <SEO title={`Art. ${numero.toUpperCase()} do ${norma === "cf" ? "CF" : norma.toUpperCase()}${tema ? `: ${tema}` : ""} | Honorífico`} description={`${nome}: texto da compilação oficial do Planalto, link para a fonte e jurisprudência relacionada no Honorífico.`} path={`/legislacao/${norma}/${numero}`} ogType="article" />
       <section className="mx-auto max-w-[1120px] px-6 py-16 md:py-24">
         <p className="font-sans text-sm text-navy/60"><Link to="/legislacao" className="underline-offset-4 hover:underline">Consulta de legislação</Link>, {NORMAS[norma]}</p>
-        <h1 className="mt-3 font-serif text-[2.75rem] font-medium leading-[1.1] text-navy">{nome}</h1>
+        <h1 className="mt-3 text-h1 text-navy">{nome}</h1>
         {tema && <p className="mt-2 font-serif text-xl text-navy/70">{tema}</p>}
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <article className="lg:col-span-8">

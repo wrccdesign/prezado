@@ -126,12 +126,12 @@ export default function ModelosMinutas() {
                 <li key={m.slug} className="bg-white">
                   <Link
                     to={`/modelos-de-minutas/${m.slug}`}
-                    className="flex h-full min-h-60 flex-col p-6 transition-colors duration-150 hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+                    className="group flex h-full min-h-60 flex-col p-6 transition-colors duration-150 hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
                   >
-                    <span className="text-note text-navy/50">{m.category}</span>
+                    <span className="text-note text-navy/70">{m.category}</span>
                     <span className="mt-5 text-h3 text-navy">{m.title}</span>
                     <span className="mt-3 text-note leading-relaxed text-navy/70">{m.shortDescription}</span>
-                    <span className="mt-auto pt-6 font-sans text-sm font-medium text-navy underline underline-offset-4">Abrir modelo</span>
+                    <span className="mt-auto pt-6 font-sans text-sm font-medium text-navy underline-offset-4 group-hover:underline group-focus-visible:underline">Abrir modelo</span>
                   </Link>
                 </li>
               ))}

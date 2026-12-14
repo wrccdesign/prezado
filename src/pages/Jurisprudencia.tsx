@@ -328,9 +328,9 @@ if (!res.ok) {
             </button>
 
             {showFilters && (
-                  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-cream-dark pt-5">
+                  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-cream-dark pt-5 sm:grid-cols-4">
                 <Select value={tribunal} onValueChange={setTribunal}>
-                  <SelectTrigger className="bg-white border-cream-dark text-navy text-sm h-10">
+                  <SelectTrigger className="h-12 rounded border-cream-dark bg-white text-sm text-navy focus:ring-gold">
                     <SelectValue placeholder="Tribunal" />
                   </SelectTrigger>
                   <SelectContent>
@@ -340,7 +340,7 @@ if (!res.ok) {
                 </Select>
 
                 <Select value={uf} onValueChange={setUf}>
-                  <SelectTrigger className="bg-white border-cream-dark text-navy text-sm h-10">
+                  <SelectTrigger className="h-12 rounded border-cream-dark bg-white text-sm text-navy focus:ring-gold">
                     <SelectValue placeholder="UF" />
                   </SelectTrigger>
                   <SelectContent>
@@ -350,7 +350,7 @@ if (!res.ok) {
                 </Select>
 
                 <Select value={instancia} onValueChange={setInstancia}>
-                  <SelectTrigger className="bg-white border-cream-dark text-navy text-sm h-10">
+                  <SelectTrigger className="h-12 rounded border-cream-dark bg-white text-sm text-navy focus:ring-gold">
                     <SelectValue placeholder="Instância" />
                   </SelectTrigger>
                   <SelectContent>
@@ -359,7 +359,7 @@ if (!res.ok) {
                   </SelectContent>
                 </Select>
 
-                    <div className="flex h-10 items-center gap-2 rounded border border-cream-dark bg-white px-3">
+                    <div className="flex h-12 items-center gap-2 rounded border border-cream-dark bg-white px-3">
                   <Checkbox
                     id="comarca-pequena"
                     checked={comarcaPequena}
