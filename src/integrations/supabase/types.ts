@@ -385,6 +385,8 @@ export type Database = {
           legislacao_citada: string[] | null
           numero_processo: string | null
           orgao_julgador: string | null
+          privacy_checked_at: string | null
+          privacy_status: string
           ramos_direito: string[] | null
           relator: string | null
           resultado: string | null
@@ -424,6 +426,8 @@ export type Database = {
           legislacao_citada?: string[] | null
           numero_processo?: string | null
           orgao_julgador?: string | null
+          privacy_checked_at?: string | null
+          privacy_status?: string
           ramos_direito?: string[] | null
           relator?: string | null
           resultado?: string | null
@@ -462,6 +466,8 @@ export type Database = {
           legislacao_citada?: string[] | null
           numero_processo?: string | null
           orgao_julgador?: string | null
+          privacy_checked_at?: string | null
+          privacy_status?: string
           ramos_direito?: string[] | null
           relator?: string | null
           resultado?: string | null
@@ -1315,6 +1321,10 @@ export type Database = {
       apply_institutional_access: {
         Args: { p_grant_id: string; p_user_id: string }
         Returns: undefined
+      }
+      decision_privacy_requires_review: {
+        Args: { doc: Json }
+        Returns: boolean
       }
       get_user_plan: {
         Args: { p_env?: string; p_user_id: string }

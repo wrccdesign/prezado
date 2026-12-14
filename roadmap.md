@@ -1,7 +1,10 @@
 # Roadmap
 - [x] Project monitoring: corrigir Firecrawl v1 retirado nos dois coletores estaduais; compartilhar busca v2/data.web, testar seis cenários e publicar as funções.
 - [x] Pausar cron-ingest-phase2 para revisar anonimização antes da retomada; e-mails e índices financeiros preservados.
-- [ ] Proteção de dados das decisões: implementar a revisão e só então retomar a coleta, aguardando aprovação do plano.
+- [x] Confirmar revisão exclusivamente local, sem envio contextual ao Gemini; casos duvidosos ficam pendentes e a coleta automática segue pausada.
+- [x] Conferir políticas, entradas e acervo: 6.777 registros, sem CPFs nos padrões iniciais; checagem local em lotes liberou 6.775 e manteve 2 pendentes, sem apagar textos.
+- [x] Publicar proteção local comum nos coletores e consulta ao vivo, com bloqueio nos leitores, busca e pesquisa vetorial; 244 testes, testes transacionais e tela real conferidos.
+- Dois registros permanecem ocultos aguardando revisão contextual local. Nenhum texto foi apagado; a coleta estadual automática continua pausada por decisão do usuário, sem envio contextual ao Gemini.
 - [x] Home: integrar as cinco imagens enviadas, composição editorial e conferir computador/celular.
 - [x] Home: aplicar composição aprovada com fotografias reais, busca compacta, bancada, áreas e equipe.
 - [x] Home: movimento discreto, microinterações e verificação desktop/mobile.

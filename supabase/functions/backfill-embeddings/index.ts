@@ -29,6 +29,7 @@ serve(async (req) => {
     const { data: records, error: fetchError } = await supabase
       .from("decisions")
       .select("id, ementa, resumo_ia")
+      .in("privacy_status", ["local_checked", "ai_checked"])
       .is("embedding", null)
       .limit(batchSize);
 

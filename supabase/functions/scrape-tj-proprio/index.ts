@@ -4,6 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { generateEmbedding } from "../_shared/embeddings.ts";
 import { aiChat, toOpenAITool } from "../_shared/ai.ts";
 import { searchFirecrawl } from "../_shared/firecrawl-search.ts";
+import { requireLocallySafeText, requireProtectedDecision } from "../_shared/decision-privacy.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 // TJ Próprio tribunal domain mapping
@@ -131,7 +132,7 @@ serve(async (req) => {
 
     // Step 1: Use Firecrawl search to find indexed jurisprudence via Google
     const tribunalDomain = new URL(portalUrl).hostname;
-    const searchQuery = `site:${tribunalDomain} ${query} acórdão ementa`;
+    const searchQuery = requireLocallySafeText(`site:${tribunalDomain} ${query} acórdão ementa`);
     console.log(`[scrape-tj-proprio] Searching via Firecrawl: "${searchQuery}" (size=${size})`);
 
     const searchResults = await searchFirecrawl(FIRECRAWL_API_KEY, searchQuery, Math.min(size, 4));
@@ -153,10 +154,10 @@ serve(async (req) => {
     }
 
     // Combine all scraped content, truncating each result to 3000 chars to avoid timeouts
-    const combinedMarkdown = searchResults
+    const combinedMarkdown = requireLocallySafeText(searchResults
       .filter((r: any) => r.markdown && r.markdown.length > 50)
       .map((r: any) => `--- RESULTADO DE: ${r.url || "unknown"} ---\n${r.markdown.substring(0, 3000)}`)
-      .join("\n\n");
+      .join("\n\n"));
 
     console.log(`[scrape-tj-proprio] Firecrawl returned ${searchResults.length} results, combined ${combinedMarkdown.length} chars`);
 
@@ -230,7 +231,7 @@ serve(async (req) => {
       try {
         const externalId = `tjproprio_${tribunalUpper}_${dec.numero_processo || Date.now()}`;
 
-        const decisionData = {
+        const decisionData = requireProtectedDecision({
           external_id: externalId,
           source: "scraping_tj_proprio",
           tribunal: tribunalUpper,
@@ -250,7 +251,7 @@ serve(async (req) => {
           full_text: dec.ementa || null,
           comarca: dec.comarca || null,
           source_url: dec.url_decisao || null,
-        };
+        });
 
         if (decisionData.numero_processo) {
           const { error: upsertError } = await supabase

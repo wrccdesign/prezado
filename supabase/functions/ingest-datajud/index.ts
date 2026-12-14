@@ -3,6 +3,7 @@ import { requireUser } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { generateEmbeddings } from "../_shared/embeddings.ts";
 import { aiChatTool } from "../_shared/ai.ts";
+import { requireLocallySafeText, requireProtectedDecision } from "../_shared/decision-privacy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -185,7 +186,8 @@ serve(async (req) => {
   }
 
   try {
-    const { tribunal, query, size: rawSize = 10 } = await req.json();
+    const { tribunal, query: rawQuery, size: rawSize = 10 } = await req.json();
+    const query = typeof rawQuery === "string" ? requireLocallySafeText(rawQuery) : "";
 
     if (!tribunal || !query) {
       return new Response(JSON.stringify({ error: "tribunal e query são obrigatórios" }), {
@@ -303,7 +305,7 @@ serve(async (req) => {
           ...(source.assuntos || []).map((a: any) => `Assunto: ${a.nome || ""} (código ${a.codigo || ""})`),
         ].filter(Boolean);
 
-        const rawText = rawParts.join("\n");
+        const rawText = requireLocallySafeText(rawParts.join("\n"));
 
         // Step 3: AI metadata extraction via tool calling
         let metadata: any = null;
@@ -331,8 +333,7 @@ serve(async (req) => {
 
 
         // Step 4: Upsert into decisions table (ON CONFLICT numero_processo)
-        const decisionData = buildDecisionData(metadata, source, tribunal, externalId);
-        decisionData.full_text = rawText;
+        const decisionData = requireProtectedDecision({ ...buildDecisionData(metadata, source, tribunal, externalId), full_text: rawText });
 
         if (!decisionData.numero_processo) {
           // No numero_processo — do a simple insert (can't upsert without the conflict key)

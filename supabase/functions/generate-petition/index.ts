@@ -187,7 +187,7 @@ serve(async (req) => {
       if (approvedPrecedentIds && approvedPrecedentIds.length > 0) {
         const { data } = await supabase
           .from("decisions")
-          .select("id, tribunal, numero_processo, comarca, data_decisao, ementa, resumo_ia, resultado, resultado_descricao, temas_juridicos, tipo_decisao, orgao_julgador, source_url")
+          .select("id, tribunal, numero_processo, comarca, data_decisao, ementa, resumo_ia, resultado, resultado_descricao, temas_juridicos, tipo_decisao, orgao_julgador, source_url, privacy_status")
           .in("id", approvedPrecedentIds);
         precedents = ((data ?? []) as Array<Record<string, unknown>>).filter(isPublishableDecision).map((d) => ({
           ...d,

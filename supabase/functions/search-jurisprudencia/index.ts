@@ -5,6 +5,7 @@ import { generateEmbeddings, generateQueryEmbedding, toVectorLiteral } from "../
 import { extractEnv } from "../_shared/rate-limit.ts";
 import { aiChatText } from "../_shared/ai.ts";
 import { normalizeTermKey, searchDatajudLive } from "../_shared/datajud-live.ts";
+import { protectDecisionRecord, PRIVACY_READABLE_STATUSES } from "../_shared/decision-privacy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -222,12 +223,15 @@ serve(async (req) => {
         .in("numero_processo", numeros);
       const jaTem = new Set((existentes || []).map((r: any) => r.numero_processo));
 
-      const novos = liveResults.filter((d) => !jaTem.has(d.numero_processo));
+      const novos = liveResults.filter((d) => !jaTem.has(d.numero_processo))
+        .map((d) => protectDecisionRecord({ ...d }))
+        .filter((d) => d.privacy_status !== "pending");
       if (novos.length > 0) {
         const { data: inseridos, error: insErr } = await admin
           .from("decisions")
           .insert(novos)
-          .select("id, tribunal, instancia, uf, comarca, numero_processo, data_decisao, orgao_julgador, tipo_decisao, temas_juridicos, ramos_direito, ementa, resumo_ia, source_url, created_at, cached_at");
+          .select("id, tribunal, instancia, uf, comarca, numero_processo, data_decisao, orgao_julgador, tipo_decisao, temas_juridicos, ramos_direito, ementa, resumo_ia, source_url, created_at, cached_at")
+          .in("privacy_status", [...PRIVACY_READABLE_STATUSES]);
         if (insErr) {
           console.error("[search] erro ao gravar resultados ao vivo:", insErr.message);
         } else {

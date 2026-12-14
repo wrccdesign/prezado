@@ -1,6 +1,8 @@
 # Rules for this folder
 
 - State-court Firecrawl collectors share `_shared/firecrawl-search.ts`, using the existing direct server key with v2 search and `data.web`; malformed/provider failures must throw rather than mark a court `no_index`.
+- Decision privacy is locally screened in `_shared/decision-privacy.ts` before extraction, storage and embeddings; contextual cases fail closed. Keep the SQL guard `decision_privacy_requires_review` aligned and never claim certification from a local pass.
+- Only `local_checked`/`ai_checked` decisions are readable; preserve the SQL RLS/RPC guard and service-role by-id checks so pending versions cannot leak or overwrite checked text.
 
 - Institutional access is granted or ended only through the service-role `grant_institutional_access`/`revoke_institutional_access` functions, as dated `one_time` Escritório rows, so expiry needs no job and seat limits cannot be bypassed.
 - The mail app's unsubscribe button posts to the `trial-email-unsubscribe` function with the token in the address, because the static site cannot record a POST.

@@ -3,6 +3,7 @@ import { requireServiceRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { generateEmbedding } from "../_shared/embeddings.ts";
 import { aiChatTool, toOpenAITool } from "../_shared/ai.ts";
+import { requireLocallySafeText, requireProtectedDecision } from "../_shared/decision-privacy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -122,7 +123,8 @@ serve(async (req) => {
   if (_svcErr) return _svcErr;
 
   try {
-    const { tribunal, query, size = 20 } = await req.json();
+    const { tribunal, query: rawQuery, size = 20 } = await req.json();
+    const query = typeof rawQuery === "string" ? requireLocallySafeText(rawQuery) : "";
 
     if (!tribunal || !query) {
       return new Response(JSON.stringify({ error: "tribunal e query são obrigatórios" }), {
@@ -216,7 +218,7 @@ serve(async (req) => {
           ...(source.assuntos || []).map((a: any) => `Assunto: ${a.nome || ""} (código ${a.codigo || ""})`),
         ].filter(Boolean);
 
-        const rawText = rawParts.join("\n");
+        const rawText = requireLocallySafeText(rawParts.join("\n"));
 
         // Extração via IA (API direta do Google, ver _shared/ai.ts)
         let metadata: any = null;
@@ -267,7 +269,7 @@ serve(async (req) => {
           ? `https://processo.stj.jus.br/processo/pesquisa/?tipoPesquisa=tipoPesquisaNumeroUnico&termo=${source.numeroProcesso}`
           : null;
 
-        const decisionData = {
+        const decisionData = requireProtectedDecision({
           external_id: externalId,
           source: "datajud_fallback",
           source_url: sourceUrl,
@@ -294,7 +296,7 @@ serve(async (req) => {
           jurisprudencias_citadas: metadata.jurisprudencias_citadas || [],
           autor_recorrente: metadata.autor_recorrente || null,
           reu_recorrido: metadata.reu_recorrido || null,
-        };
+        });
 
         if (decisionData.numero_processo) {
           const { error: upsertError } = await supabase
