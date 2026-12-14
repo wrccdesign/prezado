@@ -23,7 +23,7 @@ import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
-import antonioPhoto from "@/assets/equipe/antonio-paulo-da-costa-carvalho.webp";
+import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
 import wagnerPhoto from "@/assets/equipe/wagner-rosati.webp";
 
 // Registro real da tabela `decisions`, id 2247d42f-1f63-44e9-b884-eda515070ff6
@@ -412,11 +412,11 @@ export default function LandingPage() {
             </div>
             <div className="grid grid-cols-2 gap-4 sm:gap-6 md:col-span-7">
               {[
-                { photo: wagnerPhoto, name: WAGNER_FULL_NAME, role: "Criador do Honorífico" },
-                { photo: antonioPhoto, name: "Antônio Paulo da Costa Carvalho", role: "Conteúdo jurídico e metodologia" },
+                { photo: wagnerPhoto, srcSet: undefined as string | undefined, name: WAGNER_FULL_NAME, role: "Criador do Honorífico" },
+                { photo: antonioPhoto, srcSet: antonioPhotoSrcSet, name: "Antônio Paulo da Costa Carvalho", role: "Conteúdo jurídico e metodologia" },
               ].map((m) => (
                 <figure key={m.name}>
-                  <img src={m.photo} alt={m.name} width={320} height={400} loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
+                  <img src={m.photo} srcSet={m.srcSet} sizes={m.srcSet ? "(min-width: 768px) 300px, 45vw" : undefined} alt={m.name} width={320} height={400} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
                   <figcaption className="mt-4 border-t border-navy/15 pt-3">
                     <span className="block font-serif text-lg font-medium text-navy">{m.name}</span>
                     <span className="block text-note text-navy/50 mt-1">{m.role}</span>

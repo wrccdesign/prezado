@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import antonioPhoto from "@/assets/equipe/antonio-paulo-da-costa-carvalho.webp";
+import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
 import wagnerPhoto from "@/assets/equipe/wagner-rosati.webp";
 
 const description = "Conheça quem está por trás do Honorífico e como a plataforma trabalha: fonte rastreável, transparência quando não encontra decisão e conferência automática.";
@@ -17,15 +17,16 @@ interface TeamMemberProps {
   role: string;
   text: string;
   photo?: string;
+  photoSrcSet?: string;
 }
 
-function TeamMember({ name, credential, role, text, photo }: TeamMemberProps) {
+function TeamMember({ name, credential, role, text, photo, photoSrcSet }: TeamMemberProps) {
   const [aberto, setAberto] = useState(false);
   const id = `bio-${name.replace(/\W+/g, "-").toLowerCase()}`;
   return (
     <article className="flex flex-col">
       {photo && (
-        <img src={photo} alt={name} width={480} height={600} className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
+        <img src={photo} srcSet={photoSrcSet} sizes={photoSrcSet ? "(min-width: 640px) 330px, 92vw" : undefined} alt={name} width={480} height={600} className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
       )}
       <div className="mt-5 border-t border-cream-dark pt-4">
         <h3 className="text-h3 text-navy">{name}</h3>
@@ -79,7 +80,7 @@ export default function Sobre() {
               </div>
               <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
                 <TeamMember name={WAGNER_FULL_NAME} role="Criador do Honorífico" photo={wagnerPhoto} text="Profissional de UX/UI Design com mais de 20 anos de experiência no desenvolvimento de produtos digitais, unindo design, tecnologia e inovação. Atua na criação de experiências digitais intuitivas e acessíveis, com experiência recente no uso de inteligência artificial para desenvolver soluções que simplificam tarefas complexas e aproximam a tecnologia das necessidades reais das pessoas." />
-                <TeamMember name="Antônio Paulo da Costa Carvalho" credential="Advogado, OAB/SP 29.106" role="Conteúdo jurídico e metodologia" photo={antonioPhoto} text="Mestre em Direito, com título de Master Universitario em Teorias Críticas del Derecho y la Democracia en Iberoamérica pela Universidad Internacional de Andalucía, Espanha (1999), e mestre em Instituições Jurídico-Políticas pela UFSC (2002). Foi Defensor Público em Mato Grosso do Sul (1982 a 1984) e Juiz de Direito em Mato Grosso, nas comarcas de Sinop, Rondonópolis e Cuiabá (1985 a 1997). Acompanha o conteúdo jurídico e o método de verificação de fontes da plataforma." />
+                <TeamMember name="Antônio Paulo da Costa Carvalho" credential="Advogado, OAB/SP 29.106" role="Conteúdo jurídico e metodologia" photo={antonioPhoto} photoSrcSet={antonioPhotoSrcSet} text="Mestre em Direito, com título de Master Universitario em Teorias Críticas del Derecho y la Democracia en Iberoamérica pela Universidad Internacional de Andalucía, Espanha (1999), e mestre em Instituições Jurídico-Políticas pela UFSC (2002). Foi Defensor Público em Mato Grosso do Sul (1982 a 1984) e Juiz de Direito em Mato Grosso, nas comarcas de Sinop, Rondonópolis e Cuiabá (1985 a 1997). Acompanha o conteúdo jurídico e o método de verificação de fontes da plataforma." />
               </div>
             </div>
           </div>
