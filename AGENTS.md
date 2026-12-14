@@ -45,4 +45,4 @@
 
 - Trial emails: explicit consent stamped by the server (RPC, or the signup trigger from the opt-in checkbox), hash-only opt-out, unique trial/stage claims, no automatic retry after ambiguous sends. Managed hourly callbacks remain send-disabled until opt-out is published; omit GA on its private URL.
 
-- Keep the public home eager and lazy-load other routes under one Suspense; export libraries load on demand. Approved photo variants in landingImages preserve originals and browser-selected sizes.
+- Keep the public home eager and lazy-load other routes under one Suspense; export libraries load on demand. landingImages holds only sized photo variants, keyed by the largest; originals stay out of the project.
