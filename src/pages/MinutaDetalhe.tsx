@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Copy, Download, FileDown } from "lucide-react";
 import { getMinuta, minutaToPlainText, MINUTAS } from "@/data/minutas";
 import { ROUTE_CONTENT } from "@/seo/routeContent";
+import { getRouteMeta } from "@/seo/routeMeta";
+import { minutaJsonLd } from "@/seo/minutasSeo";
 import { exportToPDF, exportToDOCX, slugify, TRANSPARENCY_NOTE } from "@/lib/exportDocument";
 import { useToast } from "@/hooks/use-toast";
 import NotFound from "./NotFound";
@@ -77,39 +79,10 @@ export default function MinutaDetalhe() {
   const tools = RELATED_TOOLS[minuta.category] ?? [];
   const faq = ROUTE_CONTENT[`/modelos-de-minutas/${minuta.slug}`]?.faq ?? [];
 
-  const jsonLd: Record<string, unknown>[] = [
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: minuta.title,
-      description: minuta.metaDescription,
-      step: minuta.sections.map((s, i) => ({
-        "@type": "HowToStep",
-        position: i + 1,
-        name: s.heading,
-        text: s.body.slice(0, 300),
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: "https://honorifico.com.br/" },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Modelos de minutas",
-          item: "https://honorifico.com.br/modelos-de-minutas",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: minuta.title,
-          item: `https://honorifico.com.br/modelos-de-minutas/${minuta.slug}`,
-        },
-      ],
-    },
-  ];
+  const minutaPath = `/modelos-de-minutas/${minuta.slug}`;
+  const jsonLd: Record<string, unknown>[] = minutaJsonLd(
+    getRouteMeta(minutaPath) ?? { path: minutaPath, title: minuta.title, description: minuta.metaDescription },
+  );
 
   if (faq.length) {
     jsonLd.push(buildFaqJsonLd(faq));

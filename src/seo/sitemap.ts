@@ -1,50 +1,7 @@
 import { SITE_URL, type RouteMeta } from "./routeMeta";
 
-/**
- * Datas de alteração herdadas do sitemap anterior, mantido à mão. Só entra
- * data nova quando houver alteração relevante de conteúdo daquela página;
- * nunca a data da compilação.
- */
-export const SITEMAP_LASTMOD: Record<string, string> = {
-  "/calculadoras/correcao-monetaria-juros-lei-14905": "2026-09-24",
-  "/calculadoras/correcao-monetaria-juros-lei-14905/ipca": "2026-09-24",
-  "/calculadoras/correcao-monetaria-juros-lei-14905/inpc": "2026-09-24",
-  "/calculadoras/correcao-monetaria-juros-lei-14905/igpm": "2026-09-24",
-  "/calculadoras/correcao-monetaria-juros-lei-14905/selic": "2026-09-24",
-  "/calculadoras/correcao-monetaria-juros-lei-14905/taxa-legal": "2026-09-24",
-  "/calculadoras/validador-cpf-cnpj": "2026-09-20",
-  "/calculadoras/operacoes-datas": "2026-09-20",
-  "/calculadoras/custas-tjsp": "2026-09-20",
-  "/calculadoras/rescisao-trabalhista": "2026-09-22",
-  "/calculadoras/rescisao-trabalhista/demissao-sem-justa-causa": "2026-09-22",
-  "/calculadoras/rescisao-trabalhista/pedido-de-demissao": "2026-09-22",
-  "/calculadoras/rescisao-trabalhista/acordo-484a": "2026-09-22",
-  "/calculadoras/rescisao-trabalhista/justa-causa": "2026-09-22",
-  "/calculadoras/rescisao-trabalhista/contrato-de-experiencia": "2026-09-22",
-  "/calculadoras/pensao-alimenticia": "2026-09-20",
-  "/jurisprudencia/tema/dano-moral": "2026-09-30",
-  "/jurisprudencia/tema/dano-material": "2026-09-30",
-  "/jurisprudencia/tema/plano-de-saude": "2026-09-30",
-  "/jurisprudencia/tema/usucapiao": "2026-09-30",
-  "/jurisprudencia/tema/atraso-de-voo": "2026-09-30",
-  "/jurisprudencia/tema/cartao-consignado-rmc": "2026-09-30",
-  "/jurisprudencia/tema/execucao-e-penhora": "2026-09-30",
-  "/jurisprudencia/tema/contratos-agrarios": "2026-10-11",
-  "/modelos-de-minutas/peticao-inicial-cobranca": "2026-09-20",
-  "/modelos-de-minutas/requerimento-transparencia-algoritmica": "2026-10-01",
-  "/modelos-de-minutas/contestacao-civel": "2026-09-20",
-  "/modelos-de-minutas/reclamacao-trabalhista": "2026-09-20",
-  "/modelos-de-minutas/notificacao-extrajudicial": "2026-09-20",
-  "/modelos-de-minutas/procuracao-ad-judicia": "2026-09-20",
-  "/modelos-de-minutas/recurso-apelacao": "2026-09-20",
-  "/modelos-de-minutas/contrato-prestacao-servicos-advocaticios": "2026-09-20",
-  "/modelos-de-minutas/acordo-extrajudicial-homologacao": "2026-09-20",
-  "/chatgpt-juridico": "2026-09-29",
-  "/guias": "2026-11-18",
-  "/guias/taxa-legal-lei-14905-como-calcular-juros": "2026-11-18",
-  "/guias/correcao-monetaria-ipca-ou-inpc": "2026-11-18",
-  "/guias/termo-inicial-correcao-monetaria-e-juros": "2026-11-18",
-};
+import { SITEMAP_LASTMOD } from "./lastmod";
+export { SITEMAP_LASTMOD };
 
 /** Arquivo de cada tipo de página, pelo prefixo do endereço. */
 const GROUPS: Array<{ file: string; prefix: string }> = [

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { getRouteMeta, SITE_URL } from "@/seo/routeMeta";
+import { isPrivateRoute } from "@/seo/privateRoutes";
 
 const DEFAULT_IMAGE = "/og/home.jpg";
 
@@ -38,7 +39,7 @@ export function SEO({ title, description, path, image, imageAlt, ogType, jsonLd 
       <title>{finalTitle}</title>
       <meta name="description" content={finalDescription} />
       <link rel="canonical" href={url} />
-      {routeMeta?.noindex && <meta name="robots" content="noindex, follow" />}
+      {(routeMeta?.noindex || isPrivateRoute(path)) && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:title" content={finalTitle} />
       <meta property="og:description" content={finalDescription} />

@@ -80,8 +80,9 @@
 ## Correções da revisão de 13/12/2026 (rascunho, sem publicar)
 - [x] Fase A: cadastro abre direto com mode=signup, vírgula solta, "Seu plano" para visitante, selo do Profissional, linha de palavras-chave, sentence case, "Não incluso", atalho da correção no exemplo da home
 - [x] Fase B: fotos aprovadas com variantes menores, páginas secundárias e bibliotecas de exportação sob demanda. Arquivo inicial de 3.026.438 para 1.264.883 bytes (58% menor); gzip de 864.389 para 350.515 bytes. Navegação compilada desktop/mobile, conta, Petição sem gerar, PDF e Word reais conferidos. 224 testes e 1.081 páginas SEO validados.
-- [ ] Publicar Fase B e comparar desempenho real após acumular novas leituras; arquivo inicial ainda supera 500 kB, em parte pelo registro público de metadados. Não separar esse registro sem preservar coerência SEO.
-- [ ] Fase C: links calculadora, guia e IA; Article nos guias sem linha "Revisado por" até o Dr. Antônio revisar; noindex nas páginas privadas; dados estruturados das minutas; origem da visita até a assinatura
+- [ ] Fase B publicada em 14/12/2026 (informado pelo Wagner); comparar desempenho real após acumular novas leituras; arquivo inicial ainda supera 500 kB, em parte pelo registro público de metadados. Não separar esse registro sem preservar coerência SEO.
+- [x] Fase C: calculadoras mostram os guias que as explicam e os guias levam ao Diagnóstico e ao Chat; Article nos guias e nas minutas, sem "Revisado por"; telas de conta fora dos buscadores; primeira página e origem nos eventos de cadastro, teste e pagamento. 256 testes, 1.081 páginas e navegação desktop/celular conferidos.
+- [ ] Fase C, pendências: publicar; cadastrar no GA4 as dimensões primeira_pagina, primeira_fonte, primeiro_meio, primeira_campanha e primeiro_site para os relatórios; linha "Revisado por" só após a revisão do Dr. Antônio.
 - [ ] Fase D: hero com abas e bloco de teste logo abaixo (opções em imagem antes); medição do GA4 só após o primeiro gesto real (decidido)
 - [ ] Fase E: painel e fim do teste com o preço anual atual (decidido); loops; indicação aguarda regras
 - [ ] FGTS do contrato de experiência: aguardar validação do Dr. Antônio, sem alteração

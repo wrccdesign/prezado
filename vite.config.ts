@@ -9,6 +9,7 @@ import { ROUTE_META, SITE_URL, type RouteMeta } from "./src/seo/routeMeta";
 import { renderRouteContent } from "./src/seo/routeContent";
 import { buildSitemaps } from "./src/seo/sitemap";
 import { withDiscoveryIndex } from "./src/seo/discovery";
+import { PRIVATE_ROUTES } from "./src/seo/privateRoutes";
 
 function escapeHtml(value: string) {
   return value
@@ -152,6 +153,18 @@ function staticRouteMeta(): Plugin {
             .replace('</head>', '<meta name="robots" content="noindex, follow" /></head>')
             .replace(/<div id="root">\s*<\/div>/, `<div id="root"><main><h1>${calculator.title}</h1><p>Calculadora gratuita do Honorífico. Ative o JavaScript para calcular.</p><a href="${SITE_URL}${calculator.path}">Abrir no Honorífico</a></main></div>`);
           const dir = path.join(distDir, 'incorporar', slug);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, 'index.html'), html);
+        }
+        // Telas de conta: mesmo aplicativo, fora dos buscadores e sem os dados da home.
+        for (const route of PRIVATE_ROUTES) {
+          const html = template
+            .replace(/<title>[\s\S]*?<\/title>/i, `<title>${route.title} | Honorífico</title>`)
+            .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
+            .replace(/<meta[^>]*(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/gi, '')
+            .replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '')
+            .replace('</head>', '<meta name="robots" content="noindex, follow" /></head>');
+          const dir = path.join(distDir, route.path.replace(/^\//, ''));
           fs.mkdirSync(dir, { recursive: true });
           fs.writeFileSync(path.join(dir, 'index.html'), html);
         }

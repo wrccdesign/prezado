@@ -16,6 +16,7 @@ import { RESCISAO_SITUACOES, rescisaoPath } from "./rescisaoSituacoes";
 import { CORRECAO_INDICES, CORRECAO_BASE_PATH, correcaoPath } from "./correcaoIndices";
 import { JURISPRUDENCIA_TEMAS, jurisTemaPath } from "./jurisprudenciaTemas";
 import { GUIAS, guiaJsonLd } from "./guias";
+import { MINUTAS_PATH, minutaJsonLd } from "./minutasSeo";
 
 import { LEGISLACAO_CATALOG, artigoMeta } from './legislacao';
 
@@ -38,7 +39,7 @@ export const SITE_URL = "https://honorifico.com.br";
 
 const OG_DEFAULT = `${SITE_URL}/og/home.jpg`;
 
-export const ROUTE_META: RouteMeta[] = [
+const BASE_ROUTE_META: RouteMeta[] = [
   { path: PARTNER_PAGE.path, title: `${PARTNER_PAGE.heading} | Honorífico`, description: PARTNER_PAGE.description, ogImage: OG_DEFAULT },
   {
     path: "/",
@@ -549,6 +550,10 @@ export const ROUTE_META: RouteMeta[] = [
     ],
   })),
 ];
+
+export const ROUTE_META: RouteMeta[] = BASE_ROUTE_META.map((m) =>
+  m.path.startsWith(`${MINUTAS_PATH}/`) ? { ...m, jsonLd: minutaJsonLd(m) } : m,
+);
 
 export function getRouteMeta(path: string): RouteMeta | undefined {
   const normalized = path.length > 1 ? path.replace(/\/+$/, "") : path;

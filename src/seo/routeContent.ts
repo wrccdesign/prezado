@@ -15,7 +15,7 @@ import {
 import { RESCISAO_SITUACOES, rescisaoPath } from "./rescisaoSituacoes";
 import { CORRECAO_INDICES, correcaoPath } from "./correcaoIndices";
 import { JURISPRUDENCIA_TEMAS, jurisTemaPath } from "./jurisprudenciaTemas";
-import { renderGuiaHtml, GUIAS } from "./guias";
+import { renderGuiaHtml, GUIAS, guiasParaCalculadora } from "./guias";
 import { TAXA_LEGAL_EXAMPLE, TAXA_LEGAL_EXAMPLE_URL, TAXA_LEGAL_SOURCES } from "./taxaLegalExample";
 
 import snapshot from './legislacaoSnapshot.json';
@@ -794,6 +794,15 @@ export function renderRouteContent(path: string): string | null {
   if (content.links?.items.length) {
     parts.push(
       `<h2>${escapeHtml(content.links.title)}</h2><ul>${content.links.items
+        .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
+        .join("")}</ul>`,
+    );
+  }
+
+  const guias = path.startsWith("/calculadoras/") ? guiasParaCalculadora(path) : [];
+  if (guias.length) {
+    parts.push(
+      `<h2>Guias sobre este cálculo</h2><ul>${guias
         .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
         .join("")}</ul>`,
     );

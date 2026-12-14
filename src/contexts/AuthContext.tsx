@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { firstTouchColumns, getFirstTouch, takeSignupOrigem, trackOnce } from "@/lib/track";
+import { firstTouchColumns, firstTouchParams, getFirstTouch, takeSignupOrigem, trackOnce } from "@/lib/track";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { setPendingRedirect } from "@/lib/authRedirect";
@@ -34,6 +34,7 @@ function trackSignUpIfNew(u: User | null | undefined) {
     method: (u.app_metadata?.provider as string) || "email",
     origem,
     calculadora,
+    ...firstTouchParams(),
   });
   // Grava a primeira origem na conta, uma única vez, fora do callback de sessão.
   const first = getFirstTouch();

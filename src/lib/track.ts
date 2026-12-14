@@ -1,4 +1,5 @@
 import { embedEventContext } from "./calculatorEmbed";
+import { originParams } from "../../supabase/functions/_shared/ga4-origin";
 /**
  * Eventos GA4 (gtag G-BYDBC1Q8MD, carregado no index.html).
  * Nunca quebra quando o gtag não existe (bloqueador, ambiente local).
@@ -99,6 +100,12 @@ export function firstTouchColumns(first: FirstTouch) {
     first_landing_path: first.landing_path ?? null,
     first_touch_at: first.at,
   };
+}
+
+/** Primeira origem deste navegador, para os eventos de cadastro, teste e pagamento. */
+export function firstTouchParams(): Record<string, string> {
+  const first = getFirstTouch();
+  return first ? originParams(firstTouchColumns(first)) : {};
 }
 
 const HUMAN_KEY = "hon_humano";

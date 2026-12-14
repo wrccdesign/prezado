@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { originParams } from "../_shared/ga4-origin.ts";
 import {
   type AsaasEnv,
   getPayment,
@@ -54,7 +55,7 @@ async function sendGa4Purchase(payment: any, userId: string, plano: string | nul
       .select("payment_id");
     if (error || !claimed || claimed.length === 0) return;
     const { data: prof } = await getSupabase()
-      .from("profiles").select("ga4_client_id, ga4_session_id").eq("user_id", userId).maybeSingle();
+      .from("profiles").select("ga4_client_id, ga4_session_id, first_landing_path, first_utm_source, first_utm_medium, first_utm_campaign, first_referrer_host, first_ref").eq("user_id", userId).maybeSingle();
     const clientId = (prof?.ga4_client_id as string | null) || `srv.${userId}`;
     const res = await fetch(
       `https://www.google-analytics.com/mp/collect?measurement_id=${GA4_MEASUREMENT_ID}&api_secret=${apiSecret}`,
@@ -68,6 +69,8 @@ async function sendGa4Purchase(payment: any, userId: string, plano: string | nul
             // Com a sessão, a compra herda a origem da visita em vez de aparecer sem origem.
             params: {
               transaction_id: payment.id, value, currency: "BRL", plano: plano ?? undefined,
+              // Primeira página e origem da conta, para ligar a assinatura à entrada.
+              ...originParams(prof),
               ...(prof?.ga4_session_id ? { session_id: String(prof.ga4_session_id), engagement_time_msec: 1 } : {}),
             },
           }],

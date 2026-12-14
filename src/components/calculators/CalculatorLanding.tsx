@@ -5,6 +5,8 @@ import { FaqSection, buildFaqJsonLd } from "@/components/FaqSection";
 import { Link } from "react-router-dom";
 
 import { CALCULADORA_SITUACOES } from '@/seo/calculadoraSituacoes';
+import { guiasParaCalculadora } from '@/seo/guias';
+import { track } from '@/lib/track';
 
 export interface CalculatorFaq {
   question: string;
@@ -226,6 +228,24 @@ export function CalculatorLanding({
             </section>
 
             {CALCULADORA_SITUACOES.some(s => s.base === path) && <section className="border-t border-cream-dark pt-6"><h2 className="text-h3 text-navy">Calcular por situação</h2><ul className="mt-4">{CALCULADORA_SITUACOES.filter(s => s.base === path).map(s => <li key={s.path} className="border-t border-cream-dark py-3 text-sm"><Link to={s.path} className="text-navy underline underline-offset-4">{s.title}</Link></li>)}</ul></section>}
+            {guiasParaCalculadora(path).length > 0 && (
+              <section className="border-t border-cream-dark pt-6">
+                <h2 className="text-h3 text-navy">Guias sobre este cálculo</h2>
+                <ul className="mt-4">
+                  {guiasParaCalculadora(path).map(g => (
+                    <li key={g.to} className="border-t border-cream-dark py-3 text-sm">
+                      <Link
+                        to={g.to}
+                        onClick={() => track('calc_guia_clicked', { calculadora: path, guia: g.to })}
+                        className="text-navy underline underline-offset-4 hover:text-gold"
+                      >
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {relatedMinutas.length > 0 && (
               <section className="border-t border-cream-dark pt-6">
                 <h2 className="text-h3 text-navy">Modelos que acompanham este cálculo</h2>

@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { track } from "@/lib/track";
+import { firstTouchParams, track } from "@/lib/track";
 import { getPaymentEnvironmentSafe, type PaymentEnv } from "@/lib/payment-env";
 
 export type PlanId = "free" | "profissional" | "escritorio";
@@ -101,7 +101,7 @@ export function useSubscription() {
       .is("trial_started_tracked_at", null)
       .select("user_id")
       .then(({ data }) => {
-        if (data && data.length > 0) track("trial_started", { plano: "profissional" });
+        if (data && data.length > 0) track("trial_started", { plano: "profissional", ...firstTouchParams() });
       });
   }, [user?.id, trialEndsAt]);
   const trialDaysLeft = trialEndsAt
