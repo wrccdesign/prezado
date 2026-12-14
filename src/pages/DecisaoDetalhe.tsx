@@ -280,7 +280,7 @@ export default function DecisaoDetalhe() {
 
   const instanciaLabel = instanciaLabelFn(decision.instancia, decision.tribunal);
   const fonteConfiavel = linkFonteConfiavel(decision.source_url, decision.tribunal, decision.numero_processo);
-  const tipo = decision.tipo_decisao?.trim() || "Registro judicial";
+  const tipo = decision.tipo_decisao?.trim() || "Decisão judicial";
   const assunto = decision.temas_juridicos?.find((tema) => tema.trim())?.trim()
     || decision.ramos_direito?.find((ramo) => ramo.trim())?.trim();
   const contexto = decision.tribunal?.trim() || decision.orgao_julgador?.trim();
@@ -288,7 +288,9 @@ export default function DecisaoDetalhe() {
     ? `${tipo}: ${assunto}`
     : contexto
       ? `${tipo}: ${contexto}`
-      : `${tipo}: registro ${decision.id}`;
+      : decision.numero_processo?.trim()
+        ? `${tipo} no processo ${decision.numero_processo.trim()}`
+        : `${tipo} sem tribunal ou assunto identificado`;
 
   const handleCopyCitation = async () => {
     const citation = formatCitation(decision);

@@ -42,7 +42,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   "/guias": "2026-11-18",
   "/guias/taxa-legal-lei-14905-como-calcular-juros": "2026-11-18",
   "/guias/correcao-monetaria-ipca-ou-inpc": "2026-11-18",
-  "/guias/termo-inicial-correcao-monetaria-e-juros": "2026-11-18",
+  "/guias/termo-inicial-correcao-monetaria-e-juros": "2026-12-14",
   "/guias/demissao-antecipada-contrato-de-experiencia": "2026-12-13",
   "/guias/pedido-de-demissao-contrato-de-experiencia": "2026-12-13",
 };

@@ -160,10 +160,10 @@ export const GUIAS: GuiaData[] = [
   },
   {
     "path": "/guias/termo-inicial-correcao-monetaria-e-juros",
-    "title": "Termo inicial de correção e juros: Súmulas 43, 54 e 362",
-    "description": "A partir de quando correm correção monetária e juros de mora: Súmulas 43, 54 e 362 do STJ e arts. 397, 398 e 405 do Código Civil.",
+    "title": "Juros e correção: a partir de quando? Súmulas 43, 54 e 362",
+    "description": "Dano material: correção desde o prejuízo. Dano moral: desde o arbitramento. Juros: do evento danoso, do vencimento ou da citação. Regras do STJ, com exemplo.",
     "h1": "A partir de quando corrigir uma dívida judicial: termo inicial de correção e juros",
-    "resposta": "Depende da verba e da origem da dívida. A correção do dano material corre desde o efetivo prejuízo (Súmula 43 do STJ); a do dano moral, desde o arbitramento (Súmula 362). Os juros correm do evento danoso na responsabilidade extracontratual (Súmula 54; art. 398 do Código Civil) e, na contratual, da citação (art. 405) ou do vencimento (art. 397).",
+    "resposta": "Depende da verba e da origem da dívida. A correção do dano material corre desde o efetivo prejuízo (Súmula 43 do STJ); a do dano moral, desde o arbitramento (Súmula 362). Os juros correm do evento danoso na responsabilidade extracontratual (Súmula 54; art. 398 do Código Civil) e, na contratual, da citação (art. 405) ou do vencimento (art. 397). Essas são as regras gerais: se o contrato ou o título judicial fixou outra data, o cálculo segue o que foi fixado.",
     "sections": [
       {
         "heading": "Correção monetária e juros têm termos diferentes",
