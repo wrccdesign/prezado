@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Homepage LCP: compact head-field map generated from the canonical registry, responsive main-photo preload and earlier font discovery. Gzip entry 353.30 to 278.11 kB; controlled uncompressed desktop LCP 10.80 to 9.49 s (not field p75). Desktop/mobile verified with one hero download, 258 tests and 1.081 SEO routes passed. Publish and new real-visitor readings still required to confirm field improvement.
 - [x] Project monitoring: corrigir Firecrawl v1 retirado nos dois coletores estaduais; compartilhar busca v2/data.web, testar seis cenários e publicar as funções.
 - [x] Pausar cron-ingest-phase2 para revisar anonimização antes da retomada; e-mails e índices financeiros preservados.
 - [x] Confirmar revisão exclusivamente local, sem envio contextual ao Gemini; casos duvidosos ficam pendentes e a coleta automática segue pausada.

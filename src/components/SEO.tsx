@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { getRouteMeta, SITE_URL } from "@/seo/routeMeta";
+import { getRouteMeta, SITE_URL } from "virtual:runtime-route-meta";
 import { isPrivateRoute } from "@/seo/privateRoutes";
 
 const DEFAULT_IMAGE = "/og/home.jpg";

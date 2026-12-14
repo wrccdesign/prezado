@@ -10,6 +10,9 @@ import { renderRouteContent } from "./src/seo/routeContent";
 import { buildSitemaps } from "./src/seo/sitemap";
 import { withDiscoveryIndex } from "./src/seo/discovery";
 import { PRIVATE_ROUTES } from "./src/seo/privateRoutes";
+import { runtimeRouteMeta } from "./scripts/runtime-route-meta";
+import hero480 from "./src/assets/landing/optimized/profissional-escritorio-480.webp.asset.json";
+import hero864 from "./src/assets/landing/optimized/profissional-escritorio-864.webp.asset.json";
 
 function escapeHtml(value: string) {
   return value
@@ -195,6 +198,18 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    runtimeRouteMeta(),
+    {
+      name: "homepage-lcp-preload",
+      transformIndexHtml() {
+        return [{ tag: "link", attrs: {
+          rel: "preload", as: "image", href: hero864.url,
+          imagesrcset: `${hero480.url} 480w, ${hero864.url} 864w`,
+          imagesizes: "(min-width: 1024px) 520px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)",
+          fetchpriority: "high",
+        }, injectTo: "head" as const }];
+      },
+    },
     staticRouteMeta(),
     mcpPlugin(),
     mode === "development" && componentTagger(),
