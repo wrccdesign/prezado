@@ -1,5 +1,7 @@
 # Roadmap
-- [x] Project monitoring: corrigir Firecrawl v1 retirado nos dois coletores estaduais; compartilhar busca v2/data.web, testar seis cenários e publicar as funções. Coleta real não forçada; a próxima execução automática confirma ingestão e eventuais limites externos.
+- [x] Project monitoring: corrigir Firecrawl v1 retirado nos dois coletores estaduais; compartilhar busca v2/data.web, testar seis cenários e publicar as funções.
+- [x] Pausar cron-ingest-phase2 para revisar anonimização antes da retomada; e-mails e índices financeiros preservados.
+- [ ] Proteção de dados das decisões: implementar a revisão e só então retomar a coleta, aguardando aprovação do plano.
 - [x] Home: integrar as cinco imagens enviadas, composição editorial e conferir computador/celular.
 - [x] Home: aplicar composição aprovada com fotografias reais, busca compacta, bancada, áreas e equipe.
 - [x] Home: movimento discreto, microinterações e verificação desktop/mobile.
