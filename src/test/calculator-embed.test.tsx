@@ -46,7 +46,7 @@ describe('calculadoras incorporáveis', () => {
   it('rescisão usa o resultado concluído no link, não o formulário editado', async () => {
     render(<MemoryRouter initialEntries={['/incorporar/rescisao?parceiro=faculdade&salario=3000&admissao=2025-01-01&demissao=2026-10-01']}><RescisaoCalc embedded /></MemoryRouter>);
     const link = await screen.findByRole('link', { name: 'Abrir este resultado no Honorífico para exportar ou usar IA' });
-    fireEvent.change(screen.getByLabelText('Salário Bruto Mensal (R$)'), { target: { value: '9000' } });
+    fireEvent.change(screen.getByLabelText('Salário bruto mensal (R$)'), { target: { value: '9000' } });
     expect(new URL(link.getAttribute('href')!).searchParams.get('salario')).toBe('3000');
     expect(screen.queryByRole('button', { name: 'Gerar Relatório PDF' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Explicar este cálculo' })).toBeNull();
@@ -54,7 +54,7 @@ describe('calculadoras incorporáveis', () => {
   it('correção preserva resultado e parceiro após atualizar a URL', async () => {
     render(<MemoryRouter initialEntries={['/incorporar/correcao?parceiro=faculdade&valor=10000&data_inicial=2024-01-15&data_final=2025-10-31']}><CorrecaoCalc embedded /></MemoryRouter>);
     const link = await screen.findByRole('link', { name: 'Abrir este resultado no Honorífico para exportar ou usar IA' });
-    fireEvent.change(screen.getByLabelText('Valor Original (R$)'), { target: { value: '20000' } });
+    fireEvent.change(screen.getByLabelText('Valor original (R$)'), { target: { value: '20000' } });
     const url = new URL(link.getAttribute('href')!);
     expect(url.searchParams.get('valor')).toBe('10000');
     expect(url.searchParams.get('utm_source')).toBe('faculdade');

@@ -202,7 +202,7 @@ export default function Petition() {
     return (
       <div className="min-h-screen bg-background">
         <AppHeader />
-      <SEO title="Geração de Petições com IA | Honorífico" description="Gere petições jurídicas fundamentadas em segundos. Download em PDF e DOCX, prontas para protocolo." path="/peticao" />
+      <SEO title="Geração de petições com IA | Honorífico" description="Gere petições jurídicas fundamentadas em segundos. Download em PDF e DOCX, prontas para protocolo." path="/peticao" />
         <LegalDisclaimer />
         {fonte ? (
           <main className="container max-w-7xl py-8">
@@ -262,7 +262,7 @@ export default function Petition() {
             <p className="mt-2 text-sm text-muted-foreground">
               Seu plano permite adicionar o timbre (logo, endereço e contato) às petições exportadas.{" "}
               <Link to={isLawyer ? "/painel-advogado" : "/conta"} className="underline hover:text-foreground">
-                {isLawyer ? "Configurar em Meu Painel." : "Configurar em Minha conta."}
+                {isLawyer ? "Configurar em Meu painel." : "Configurar em Minha conta."}
               </Link>
             </p>
           )}

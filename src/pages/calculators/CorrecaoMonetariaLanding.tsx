@@ -8,7 +8,7 @@ import { GUIAS } from "@/seo/guias";
 export default function CorrecaoMonetariaLanding() {
   return (
     <CalculatorLanding
-      title="Calculadora de Correção Monetária e Juros"
+      title="Calculadora de correção monetária e juros"
       description="Atualize valores de condenação, dívidas e verbas com índices oficiais do Banco Central (IPCA, INPC, IGP-M, Selic e Taxa Legal) e juros conforme a Lei 14.905/2024."
       path="/calculadoras/correcao-monetaria-juros-lei-14905"
       seoTitle="Correção Monetária e Juros, Lei 14.905/2024 | Calculadora"

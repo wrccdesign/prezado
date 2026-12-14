@@ -279,7 +279,7 @@ export function AnalysisResult({
                 <Gavel className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Tipo de Causa</p>
+                <p className="text-xs font-medium text-muted-foreground">Tipo de causa</p>
                 <h2 className="text-xl font-bold text-foreground">{result.tipo_de_causa}</h2>
               </div>
             </div>

@@ -39,7 +39,7 @@ describe("correction export interest-date round trip", () => {
   it("editing fields after calculation does not change the exported result's dates", async () => {
     open();
     await screen.findByRole("button", { name: "Exportar PDF" });
-    fireEvent.change(screen.getByLabelText("Data Final"), { target: { value: "2026-10-31" } });
+    fireEvent.change(screen.getByLabelText("Data final"), { target: { value: "2026-10-31" } });
     fireEvent.click(screen.getByRole("button", { name: "Exportar PDF" }));
     const call = vi.mocked(exportToPDF).mock.calls.at(-1)!;
     const params = new URL(call[3]!.verificacao!.url).searchParams;
@@ -76,7 +76,7 @@ describe("correction export interest-date round trip", () => {
     fireEvent.click(screen.getByRole("button", { name: /Definir período próprio/ }));
     fireEvent.change(screen.getByLabelText("Início dos juros"), { target: { value: start } });
     fireEvent.change(screen.getByLabelText("Fim dos juros"), { target: { value: end } });
-    fireEvent.click(screen.getByRole("button", { name: "Calcular Atualização" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calcular atualização" }));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(2));
     await screen.findByRole("button", { name: "Exportar PDF" });
     const originalBody = invoke.mock.calls[1][1].body;
@@ -104,7 +104,7 @@ describe("correction export interest-date round trip", () => {
     open(base + "&juros_data_inicial=2024-07-01&juros_data_final=2025-06-30");
     await screen.findByRole("button", { name: "Exportar PDF" });
     fireEvent.click(screen.getByRole("button", { name: /Definir período próprio/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Calcular Atualização" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calcular atualização" }));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(2));
     await screen.findByRole("button", { name: "Exportar PDF" });
     expect(invoke.mock.calls[1][1].body.juros_data_inicial).toBeNull();

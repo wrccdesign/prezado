@@ -5,10 +5,10 @@ import { PrazoCalc } from "@/components/calculators/PrazoCalc";
 export default function PrazoProcessualLanding() {
   return (
     <CalculatorLanding
-      title="Calculadora de Prazo Processual"
+      title="Calculadora de prazo processual"
       description="Calcule prazos processuais em dias úteis ou corridos considerando feriados nacionais, estaduais e municipais, suspensões forenses, recesso de final de ano e a distinção entre disponibilização no DJe e publicação."
       path="/calculadoras/prazo-processual"
-      seoTitle="Calcular Prazo Processual em Dias Úteis (CPC), Grátis"
+      seoTitle="Calcular prazo processual em dias úteis (CPC), grátis"
       seoDescription="Calcule prazo processual em dias úteis com feriados, suspensões forenses e recesso. Considera disponibilização no DJe e publicação. Grátis, sem login."
       keywords={[
         "prazo processual",

@@ -35,7 +35,7 @@ interface PlanFeature {
 
 const features: PlanFeature[] = [
   { label: "Consultas processuais (andamentos) / mês", free: 20, profissional: 400, escritorio: 1500 },
-  { label: "Mensagens no Chat / mês", free: 10, profissional: 200, escritorio: 800 },
+  { label: "Mensagens no chat / mês", free: 10, profissional: 200, escritorio: 800 },
   { label: "Diagnósticos jurídicos / mês", free: 1, profissional: 60, escritorio: 200 },
   { label: "Análises de documentos / mês", free: 3, profissional: 40, escritorio: 150 },
   { label: "Reanálises incluídas em cada análise (sem consumir cota)", free: 1, profissional: 5, escritorio: 10 },
@@ -277,7 +277,7 @@ export default function Planos() {
       <AppHeader />
 
       <SEO
-        title="Planos e Preços | Honorífico"
+        title="Planos e preços | Honorífico"
         description="Gratuito, Profissional (R$ 49/mês) e Escritório. 7 dias grátis no Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão. Pagamento em reais."
         path="/planos"
         image="/og/planos.jpg"
@@ -401,7 +401,7 @@ export default function Planos() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {plans.map((plan) => {
-            const isCurrent = planId === plan.id;
+            const isCurrent = !!user && planId === plan.id;
             return (
               <div
                 key={plan.id}
@@ -413,7 +413,7 @@ export default function Planos() {
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-h3 text-navy">{plan.name}</h2>
-                  {plan.popular && <span className="text-note text-navy/60">Mais escolhido</span>}
+                  {plan.popular && <span className="text-note text-navy/60">Recomendado para advogados autônomos</span>}
                   {isCurrent && (
                     <span className="text-note text-navy/60">
                       {isTrial
@@ -519,9 +519,9 @@ export default function Planos() {
                   {features.map((feat) => (
                     <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
                       <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 ? "" : feat.free}</td>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 ? "" : feat.profissional}</td>
-                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 ? "" : feat.escritorio}</td>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 || feat.free === "" ? "Não incluso" : feat.free}</td>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 || feat.profissional === "" ? "Não incluso" : feat.profissional}</td>
+                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 || feat.escritorio === "" ? "Não incluso" : feat.escritorio}</td>
                     </tr>
                   ))}
                 </tbody>

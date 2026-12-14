@@ -683,17 +683,17 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Todas as páginas públicas do Honorífico reunidas: calculadoras, consulta processual, modelos de minutas, comparativo, planos e documentos legais.",
   },
   "/termos": {
-    heading: "Termos e Condições",
+    heading: "Termos e condições",
     intro:
       "Condições de uso do Honorífico: contratação e planos, cotas de uso, responsabilidades das partes, propriedade intelectual e encerramento da conta. A plataforma é fornecida pela entidade Honorífico e a cobrança é feita em reais.",
   },
   "/reembolso": {
-    heading: "Política de Reembolso",
+    heading: "Política de reembolso",
     intro:
       "Reembolso integral em até 30 dias da compra ou renovação, sem necessidade de justificar, além do direito de arrependimento de 7 dias do art. 49 do CDC. O pedido é feito por e-mail e o valor volta pelo mesmo meio de pagamento.",
   },
   "/privacidade": {
-    heading: "Aviso de Privacidade",
+    heading: "Aviso de privacidade",
     intro:
       "Como o Honorífico trata dados pessoais: base legal conforme a LGPD, finalidades de uso, compartilhamento com operadores, prazo de retenção e direitos do titular, incluindo acesso, correção e exclusão.",
   },

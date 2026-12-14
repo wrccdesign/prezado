@@ -40,7 +40,7 @@ export function UsageSummaryCompact({ onNavigate }: { onNavigate?: () => void })
 
   return (
     <div className="px-2 py-2">
-      <p className="mb-2 text-[0.8125rem] font-semibold uppercase tracking-wider text-white/40">
+      <p className="mb-2 text-[0.8125rem] font-semibold text-white/40">
         Uso neste mês
       </p>
 

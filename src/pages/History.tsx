@@ -125,7 +125,7 @@ export default function History() {
     return (
       <div className="min-h-screen bg-background">
         <AppHeader />
-      <SEO title="Histórico de Análises | Honorífico" description="Acesse todas as suas análises jurídicas e petições geradas no Honorífico." path="/historico" />
+      <SEO title="Histórico de análises | Honorífico" description="Acesse todas as suas análises jurídicas e petições geradas no Honorífico." path="/historico" />
         <LegalDisclaimer />
         <main className="container max-w-3xl py-8">
           <Button variant="ghost" onClick={() => setSelectedAnalysis(null)} className="mb-4">

@@ -32,7 +32,7 @@ describe('ponte do cálculo para IA', () => {
   it('rescisão leva salário e datas do cálculo concluído, não do formulário editado', async () => {
     render(<MemoryRouter initialEntries={['/?salario=3000&admissao=2025-01-01&demissao=2026-10-01']}><Routes><Route path="/" element={<RescisaoCalc />} /><Route path="/chat" element={<Received />} /></Routes></MemoryRouter>);
     await screen.findByRole('button', { name: 'Explicar este cálculo' });
-    fireEvent.change(screen.getByLabelText('Salário Bruto Mensal (R$)'), { target: { value: '9000' } });
+    fireEvent.change(screen.getByLabelText('Salário bruto mensal (R$)'), { target: { value: '9000' } });
     fireEvent.click(screen.getByRole('button', { name: 'Explicar este cálculo' }));
     expect(screen.getByTestId('received').textContent).toContain('3.000,00');
     expect(screen.getByTestId('received').textContent).not.toContain('Salário informado: R$ 9.000');

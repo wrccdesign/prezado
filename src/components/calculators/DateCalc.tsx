@@ -140,7 +140,7 @@ export function DateCalc() {
       {resultado && <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de operações com datas', fatos: `Resultado: ${resultado}. Dias não computados: ${descartados.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Somente feriados nacionais. Não equivale à contagem de prazo processual do tribunal.` }} />}
       <p className="text-xs text-navy/60">
         Dias úteis excluem sábados, domingos e feriados nacionais. Feriados estaduais, municipais e forenses não entram. Para prazos processuais completos (feriados do tribunal, suspensão de fim de ano, publicação no DJe), use a
-        Calculadora de Prazo Processual.
+        Calculadora de prazo processual.
       </p>
     </div>
   );

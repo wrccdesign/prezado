@@ -43,15 +43,15 @@ const publicNav: NavItem[] = [
 
 const toolsNav: NavItem[] = [
   { path: "/peticao", label: "Petição", icon: FileSignature, requiresAuth: true, hint: "Monte a peça em etapas, com a fundamentação conferida." },
-  { path: "/chat", label: "Chat Jurídico", icon: MessageCircle, requiresAuth: true, hint: "Tire dúvidas sobre um caso já analisado." },
-  { path: "/modelos-de-minutas", label: "Modelos de Minutas", icon: FileText, hint: "Pontos de partida prontos para editar." },
-  { path: "/painel-advogado", label: "Painel do Advogado", icon: LayoutDashboard, lawyerOnly: true, requiresAuth: true, hint: "Clientes, petições e modelos do escritório." },
+  { path: "/chat", label: "Chat jurídico", icon: MessageCircle, requiresAuth: true, hint: "Tire dúvidas sobre um caso já analisado." },
+  { path: "/modelos-de-minutas", label: "Modelos de minutas", icon: FileText, hint: "Pontos de partida prontos para editar." },
+  { path: "/painel-advogado", label: "Painel do advogado", icon: LayoutDashboard, lawyerOnly: true, requiresAuth: true, hint: "Clientes, petições e modelos do escritório." },
 ];
 
 const planosItem: NavItem = { path: "/planos", label: "Planos", icon: Crown };
 
 const accountNav: NavItem[] = [
-  { path: "/conta", label: "Minha Conta", icon: User },
+  { path: "/conta", label: "Minha conta", icon: User },
   { path: "/historico", label: "Histórico", icon: History },
   planosItem,
 ];

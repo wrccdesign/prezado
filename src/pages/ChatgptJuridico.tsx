@@ -184,7 +184,7 @@ export default function ChatgptJuridico() {
           <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-5">
             <Button asChild size="lg" className="bg-gold text-navy hover:bg-gold-light">
-              <Link to="/auth">Criar conta grátis</Link>
+              <Link to="/auth?mode=signup">Criar conta grátis</Link>
             </Button>
             <Link to="/planos" className="text-cream/72 underline underline-offset-4 hover:text-cream">
               Ver planos

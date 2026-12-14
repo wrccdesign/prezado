@@ -20,11 +20,11 @@ import { notifyUsageConsumed } from "@/hooks/useUsage";
 
 const PRAZOS_TIPO = [
   { id: "contestacao", label: "Contestação", dias: 15, materia: "civel" },
-  { id: "apelacao", label: "Recurso de Apelação", dias: 15, materia: "civel" },
-  { id: "embargos", label: "Embargos de Declaração", dias: 5, materia: "civel" },
-  { id: "agravo", label: "Agravo de Instrumento", dias: 15, materia: "civel" },
+  { id: "apelacao", label: "Recurso de apelação", dias: 15, materia: "civel" },
+  { id: "embargos", label: "Embargos de declaração", dias: 5, materia: "civel" },
+  { id: "agravo", label: "Agravo de instrumento", dias: 15, materia: "civel" },
   { id: "especial", label: "Recurso Especial/Extraordinário", dias: 15, materia: "civel" },
-  { id: "recurso_ordinario", label: "Recurso Ordinário (trabalhista)", dias: 8, materia: "trabalhista" },
+  { id: "recurso_ordinario", label: "Recurso ordinário (trabalhista)", dias: 8, materia: "trabalhista" },
   { id: "apelacao_penal", label: "Apelação criminal", dias: 5, materia: "penal" },
   { id: "personalizado", label: "Prazo personalizado", dias: 0, materia: "civel" },
 ];
@@ -266,7 +266,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="prazo-tipo-de-prazo">Tipo de Prazo</Label>
+          <Label htmlFor="prazo-tipo-de-prazo">Tipo de prazo</Label>
           <Select value={tipoPrazo} onValueChange={onTipoPrazoChange}>
             <SelectTrigger id="prazo-tipo-de-prazo"><SelectValue /></SelectTrigger>
             <SelectContent>

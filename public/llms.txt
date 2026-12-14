@@ -18,7 +18,7 @@ Versão detalhada, com fórmulas, base legal e perguntas respondidas: /llms-full
 - [Custas do TJSP](/calculadoras/custas-tjsp): Taxa judiciária pela Lei estadual 11.608/2003, 1% a 1,5% do valor da causa, UFESP vigente, piso de 5 e teto de 3.000 UFESPs.
 - [Rescisão Trabalhista](/calculadoras/rescisao-trabalhista): Saldo de salário, aviso prévio, 13º e férias proporcionais, FGTS e multa, conforme CLT e art. 484-A.
 - [Pensão Alimentícia](/calculadoras/pensao-alimenticia): Faixa estimada pelo binômio necessidade e possibilidade do art. 1.694 do Código Civil.
-- [Operações com Datas](/calculadoras/operacoes-datas): Soma e subtração de dias úteis e corridos, diferença entre datas.
+- [Operações com datas](/calculadoras/operacoes-datas): Soma e subtração de dias úteis e corridos, diferença entre datas.
 - [Validador CPF/CNPJ](/calculadoras/validador-cpf-cnpj): Dígitos verificadores pelo módulo 11, processado no navegador.
 - [Consulta Processual e Jurisprudência](/jurisprudencia): Consulta de processos e andamentos com dados oficiais do CNJ, com link para o tribunal.
 - [Jurisprudência sobre dano moral](/jurisprudencia/tema/dano-moral): Base legal, critérios de valor e decisões reais com link para o tribunal.
@@ -31,13 +31,13 @@ Versão detalhada, com fórmulas, base legal e perguntas respondidas: /llms-full
 - [Jurisprudência sobre arrendamento rural e CPR](/jurisprudencia/tema/contratos-agrarios): Notificação de retomada, renovação automática, despejo, preço em produto e execução de cédula de produto rural, com decisões reais do TJMG e do TJPR.
 - [Rescisão por situação](/calculadoras/rescisao-trabalhista/demissao-sem-justa-causa): Verbas devidas em dispensa sem justa causa, pedido de demissão, acordo do art. 484-A, justa causa e contrato de experiência.
 - [Correção por índice](/calculadoras/correcao-monetaria-juros-lei-14905/ipca): Páginas para IPCA, INPC, IGP-M, Selic e Taxa Legal, com a série oficial do Banco Central.
-- [Modelos de Minutas](/modelos-de-minutas): Nove minutas editáveis com base legal citada.
+- [Modelos de minutas](/modelos-de-minutas): Nove minutas editáveis com base legal citada.
 - [Modelo de contestação cível](/modelos-de-minutas/contestacao-civel): Estrutura dos arts. 335 a 342 do CPC e geração da contestação a partir da petição inicial enviada à Análise de documentos.
 - [Modelo de recurso de apelação](/modelos-de-minutas/recurso-apelacao): Interposição e razões pelos arts. 1.009 a 1.014 do CPC, com geração da apelação a partir da sentença analisada.
 - [Requerimento de transparência algorítmica](/modelos-de-minutas/requerimento-transparencia-algoritmica): Modelo para pedir informação sobre uso de IA em ato judicial, com base na CF, art. 93, IX, no CPC, art. 489, §1º, e na Resolução CNJ 615/2025.
 - [Comparativo](/comparativo): Diferenças entre o Honorífico, assistentes de IA generalistas, portais de jurisprudência e sistemas de gestão.
 - [Planos](/planos): Gratuito, Profissional (R$ 49/mês) e Escritório, com 7 dias de teste sem cartão.
-- [Mapa do Site](/mapa-do-site): Todas as páginas públicas.
+- [Mapa do site](/mapa-do-site): Todas as páginas públicas.
 
 - [Demissão antecipada no contrato de experiência](/guias/demissao-antecipada-contrato-de-experiencia): Art. 479, FGTS, cláusula do art. 481 e exemplo reproduzível.
 - [Pedido de demissão no contrato de experiência](/guias/pedido-de-demissao-contrato-de-experiencia): Prejuízo comprovado, limites do art. 480 e da compensação no acerto, aviso prévio.
@@ -45,10 +45,10 @@ Versão detalhada, com fórmulas, base legal e perguntas respondidas: /llms-full
 ## Optional
 
 - [Diagnóstico Jurídico](/diagnostico): Análise estruturada de um caso (requer conta).
-- [Geração de Petições](/peticao): Petições em PDF e DOCX, com verificação das citações (requer conta).
+- [Geração de petições](/peticao): Petições em PDF e DOCX, com verificação das citações (requer conta).
 - [Análise de documentos](/analise): Lê petição inicial, sentença ou decisão, identifica o tipo do documento, aponta pontos fracos e riscos e gera contestação ou apelação a partir do resultado, avisando quando a peça não cabe contra aquele documento (requer conta).
-- [Chat Jurídico](/chat): Dúvidas sobre direito brasileiro (requer conta).
-- [Painel do Advogado](/painel-advogado): Gestão de clientes, petições e modelos (requer conta).
+- [Chat jurídico](/chat): Dúvidas sobre direito brasileiro (requer conta).
+- [Painel do advogado](/painel-advogado): Gestão de clientes, petições e modelos (requer conta).
 - [Histórico](/historico): Cálculos e análises salvos (requer conta).
 - [Entrar](/auth): Cadastro e login.
 - [Termos de Uso](/termos), [Privacidade](/privacidade), [Reembolso](/reembolso): Documentos legais.

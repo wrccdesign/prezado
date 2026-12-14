@@ -164,29 +164,27 @@ export function CalculatorLanding({
         <div className="max-w-[60ch] space-y-5">
           <h1 className="text-h1 text-navy">{title}</h1>
           <p className="text-body-serif text-navy/80">{description}</p>
-          <p className="text-note text-navy/60">{keywords.join(", ")}</p>
         </div>
 
+        <div className="mt-12 grid gap-12 lg:grid-cols-3">
+          <div className="flex min-w-0 flex-col gap-12 lg:col-span-2">
         {respostaDireta ? (
           <section
             aria-labelledby="resposta-direta"
-            className="mt-10 max-w-[68ch] rounded-lg border border-cream-dark bg-white p-5 sm:p-6"
+            className="order-2 max-w-[68ch] rounded-lg lg:order-1 border border-cream-dark bg-white p-5 sm:p-6"
           >
             <h2 id="resposta-direta" className="text-h3 text-navy">Resposta direta</h2>
             <div className="mt-3 space-y-3 text-body-serif text-navy/80">{respostaDireta}</div>
           </section>
         ) : null}
-
-        <div className="mt-12 grid gap-12 lg:grid-cols-3">
-          <div className="min-w-0 space-y-12 lg:col-span-2">
-            <section>
+            <section className="order-1 lg:order-2">
               <h2 className="text-h3 text-navy">Calcule agora</h2>
               <div className="mt-5 rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
                 {children}
               </div>
             </section>
 
-            <section className="border-t border-cream-dark pt-10">
+            <section className="order-3 border-t border-cream-dark pt-10">
               <h2 className="text-h2 text-navy">Como funciona</h2>
               <div className="mt-4 max-w-[68ch] space-y-4 text-body-serif text-navy/80 [&_a]:text-navy [&_a]:underline [&_a]:underline-offset-4 [&_h2]:text-h3 [&_h2]:text-navy [&_h2]:mt-8">
                 <p>O cálculo é livre, sem conta.</p>
@@ -195,7 +193,7 @@ export function CalculatorLanding({
             </section>
 
             {faq?.length ? (
-              <section className="border-t border-cream-dark pt-10">
+              <section className="order-3 border-t border-cream-dark pt-10">
                 <FaqSection items={faq} />
               </section>
             ) : null}

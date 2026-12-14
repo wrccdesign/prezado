@@ -3,7 +3,7 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 export default function Reembolso() {
   return (
     <LegalPageLayout
-      title="Política de Reembolso"
+      title="Política de reembolso"
       description="Política de reembolso da plataforma Honorífico, com garantia de 30 dias."
       path="/reembolso"
       updatedAt="10 de julho de 2026"

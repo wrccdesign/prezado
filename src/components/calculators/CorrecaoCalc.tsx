@@ -77,7 +77,7 @@ const INDICES = [
   { id: "igpm", label: "IGP-M (FGV)" },
   { id: "selic_mensal", label: "Selic acumulada no mês" },
   { id: "tr", label: "TR (Bacen)" },
-  { id: "poupanca", label: "Rendimento da Poupança (Bacen)" },
+  { id: "poupanca", label: "Rendimento da poupança (Bacen)" },
   { id: "fixo", label: "Sem correção monetária" },
 ];
 
@@ -322,11 +322,11 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="correcao-valor-original-r">Valor Original (R$)</Label>
+          <Label htmlFor="correcao-valor-original-r">Valor original (R$)</Label>
           <Input id="correcao-valor-original-r" className="h-11" type="number" inputMode="decimal" placeholder="10000" value={valor} onChange={e => setValor(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="correcao-indice-de-correcao">Índice de Correção</Label>
+          <Label htmlFor="correcao-indice-de-correcao">Índice de correção</Label>
           <Select value={indice} onValueChange={setIndice}>
             <SelectTrigger id="correcao-indice-de-correcao"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -335,15 +335,15 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="correcao-data-inicial">Data Inicial</Label>
+          <Label htmlFor="correcao-data-inicial">Data inicial</Label>
           <Input id="correcao-data-inicial" className="h-11" type="date" value={dataInicial} onChange={e => setDataInicial(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="correcao-data-final">Data Final</Label>
+          <Label htmlFor="correcao-data-final">Data final</Label>
           <Input id="correcao-data-final" className="h-11" type="date" value={dataFinal} onChange={e => setDataFinal(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="correcao-regime-de-juros-de-mora">Regime de Juros de Mora</Label>
+          <Label htmlFor="correcao-regime-de-juros-de-mora">Regime de juros de mora</Label>
           <Select value={regimeJuros} onValueChange={setRegimeJuros}>
             <SelectTrigger id="correcao-regime-de-juros-de-mora"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -434,7 +434,7 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
       {erroForm && <p role="alert" className="text-note text-destructive">{erroForm}</p>}
       <Button onClick={calcular} disabled={loading} className="h-11 w-full sm:w-auto">
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        Calcular Atualização
+        Calcular atualização
       </Button>
 
       {result && (

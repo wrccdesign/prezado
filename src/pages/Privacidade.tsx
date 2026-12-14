@@ -3,8 +3,8 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 export default function Privacidade() {
   return (
     <LegalPageLayout
-      title="Aviso de Privacidade"
-      description="Aviso de Privacidade do Honorífico: como tratamos seus dados pessoais em conformidade com a LGPD."
+      title="Aviso de privacidade"
+      description="Aviso de privacidade do Honorífico: como tratamos seus dados pessoais em conformidade com a LGPD."
       path="/privacidade"
       updatedAt="10 de julho de 2026"
     >

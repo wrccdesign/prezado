@@ -3,13 +3,13 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 export default function Termos() {
   return (
     <LegalPageLayout
-      title="Termos e Condições"
+      title="Termos e condições"
       description="Termos e condições de uso da plataforma Honorífico, IA jurídica brasileira."
       path="/termos"
       updatedAt="18 de novembro de 2026"
     >
       <p>
-        Estes Termos e Condições ("Termos") regem o uso da plataforma <strong>Honorífico</strong> ("Serviço",
+        Estes Termos e condições ("Termos") regem o uso da plataforma <strong>Honorífico</strong> ("Serviço",
         "nós", "nosso", "Vendedor"), entidade estabelecida na <strong>Irlanda</strong>. Ao contratar um plano
         ou utilizar o Serviço, você celebra contrato diretamente com o Honorífico, titular do Serviço e
         responsável por sua prestação. Ao acessar, cadastrar-se ou utilizar o Serviço, você declara ter lido,
@@ -61,7 +61,7 @@ export default function Termos() {
       </p>
       <p>
         As condições comerciais completas de pagamento, cancelamento e reembolso estão descritas na nossa
-        <a href="/reembolso">Política de Reembolso</a>. O plano mensal no cartão renova automaticamente até o cancelamento; o plano anual é
+        <a href="/reembolso">Política de reembolso</a>. O plano mensal no cartão renova automaticamente até o cancelamento; o plano anual é
         pagamento único, sem renovação automática. O cancelamento pode ser feito a qualquer momento em
         <a href="/conta">Minha conta</a>.
       </p>

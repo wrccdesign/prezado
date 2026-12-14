@@ -107,7 +107,7 @@ function brandingNoticeText(
     }
     return {
       message: isLawyer
-        ? "Adicione o timbre do escritório em Meu Painel para ele aparecer no PDF e no DOCX."
+        ? "Adicione o timbre do escritório em Meu painel para ele aparecer no PDF e no DOCX."
         : "Adicione o timbre em Minha conta para ele aparecer no PDF e no DOCX.",
       hasLink: true,
     };
@@ -118,7 +118,7 @@ function brandingNoticeText(
       return { message: "A petição sairá assinada com seu nome e OAB.", hasLink: false };
     }
     return {
-      message: "Adicione seu nome e OAB em Meu Painel para constarem na assinatura.",
+      message: "Adicione seu nome e OAB em Meu painel para constarem na assinatura.",
       hasLink: true,
     };
   }
@@ -459,7 +459,7 @@ export function PetitionResult({ text, petitionType, onNewPetition, citationRepo
               {notice.message}{" "}
               {notice.hasLink && (
                 <Link to={noticeHref} className="underline hover:text-foreground">
-                  {isLawyer ? "Meu Painel." : "Minha conta."}
+                  {isLawyer ? "Meu painel." : "Minha conta."}
                 </Link>
 
               )}

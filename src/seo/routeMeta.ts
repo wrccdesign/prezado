@@ -65,13 +65,13 @@ export const ROUTE_META: RouteMeta[] = [
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Calculadoras", item: `${SITE_URL}/calculadoras` },
-          { "@type": "ListItem", position: 3, name: "Calculadora de Correção Monetária e Juros", item: `${SITE_URL}/calculadoras/correcao-monetaria-juros-lei-14905` },
+          { "@type": "ListItem", position: 3, name: "Calculadora de correção monetária e juros", item: `${SITE_URL}/calculadoras/correcao-monetaria-juros-lei-14905` },
         ],
       },
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: "Calculadora de Correção Monetária e Juros",
+        name: "Calculadora de correção monetária e juros",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: `${SITE_URL}/calculadoras/correcao-monetaria-juros-lei-14905`,
@@ -96,13 +96,13 @@ export const ROUTE_META: RouteMeta[] = [
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Calculadoras", item: `${SITE_URL}/calculadoras` },
-          { "@type": "ListItem", position: 3, name: "Calculadora de Prazo Processual", item: `${SITE_URL}/calculadoras/prazo-processual` },
+          { "@type": "ListItem", position: 3, name: "Calculadora de prazo processual", item: `${SITE_URL}/calculadoras/prazo-processual` },
         ],
       },
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: "Calculadora de Prazo Processual",
+        name: "Calculadora de prazo processual",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: `${SITE_URL}/calculadoras/prazo-processual`,
@@ -151,7 +151,7 @@ export const ROUTE_META: RouteMeta[] = [
           {
             "@type": "ListItem",
             position: 3,
-            name: "Calculadora de Rescisão Trabalhista",
+            name: "Calculadora de rescisão trabalhista",
             item: `${SITE_URL}/calculadoras/rescisao-trabalhista`,
           },
         ],
@@ -159,7 +159,7 @@ export const ROUTE_META: RouteMeta[] = [
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: "Calculadora de Rescisão Trabalhista",
+        name: "Calculadora de rescisão trabalhista",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: `${SITE_URL}/calculadoras/rescisao-trabalhista`,
@@ -454,7 +454,7 @@ export const ROUTE_META: RouteMeta[] = [
           {
             "@type": "ListItem",
             position: 3,
-            name: "Calculadora de Rescisão Trabalhista",
+            name: "Calculadora de rescisão trabalhista",
             item: `${SITE_URL}/calculadoras/rescisao-trabalhista`,
           },
           { "@type": "ListItem", position: 4, name: s.title, item: `${SITE_URL}${rescisaoPath(s.slug)}` },
@@ -489,7 +489,7 @@ export const ROUTE_META: RouteMeta[] = [
           {
             "@type": "ListItem",
             position: 3,
-            name: "Calculadora de Correção Monetária e Juros",
+            name: "Calculadora de correção monetária e juros",
             item: `${SITE_URL}${CORRECAO_BASE_PATH}`,
           },
           { "@type": "ListItem", position: 4, name: i.title, item: `${SITE_URL}${correcaoPath(i.slug)}` },

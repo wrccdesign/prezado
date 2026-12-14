@@ -16,7 +16,7 @@ const casos = [
     relatoria: "Relatora Vanessa Bassani. Julgado em 28/03/2026.",
     sourceUrl:
       "https://portal.tjpr.jus.br/jurisprudencia/j/2100000036785951/Ac%C3%B3rd%C3%A3o-0035130-32.2024.8.16.0182",
-    ferramenta: { label: "Calcular rescisão", href: "/calculadoras" },
+    ferramenta: { label: "Calcular correção e juros", href: "/calculadoras/correcao-monetaria-juros-lei-14905" },
   },
   {
     id: "agro",

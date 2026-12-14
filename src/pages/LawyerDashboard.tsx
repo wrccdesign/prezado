@@ -36,12 +36,12 @@ export default function LawyerDashboard() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <AppHeader />
-      <SEO title="Painel do Advogado | Honorífico" description="Gestão de clientes, petições, modelos e configurações do escritório. Painel completo do Honorífico." path="/painel-advogado" />
+      <SEO title="Painel do advogado | Honorífico" description="Gestão de clientes, petições, modelos e configurações do escritório. Painel completo do Honorífico." path="/painel-advogado" />
       <LegalDisclaimer />
 
       <main className="flex-1 container py-6 sm:py-8 px-4 sm:px-6">
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">Painel do Advogado</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">Painel do advogado</h1>
           <p className="text-sm text-muted-foreground mt-1">Gerencie clientes, petições, modelos e configurações</p>
         </div>
 

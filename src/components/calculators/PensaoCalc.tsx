@@ -190,7 +190,7 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
         <Label htmlFor="obrigacoes">Alimentante tem outras obrigações alimentares?</Label>
       </div>
 
-      <Button onClick={calcular} className="h-11 w-full sm:w-auto">Calcular Pensão</Button>
+      <Button onClick={calcular} className="h-11 w-full sm:w-auto">Calcular pensão</Button>
 
       {result && (
         <div className="space-y-4">

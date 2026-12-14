@@ -6,10 +6,10 @@ import { RESCISAO_SITUACOES, rescisaoPath } from "@/seo/rescisaoSituacoes";
 export default function RescisaoTrabalhistaLanding() {
   return (
     <CalculatorLanding
-      title="Calculadora de Rescisão Trabalhista"
+      title="Calculadora de rescisão trabalhista"
       description="Estime as verbas rescisórias a partir do salário, das datas de admissão e demissão e do tipo de rescisão: saldo de salário, aviso prévio proporcional, 13º e férias proporcionais, férias vencidas com 1/3, FGTS do mês e multa rescisória."
       path="/calculadoras/rescisao-trabalhista"
-      seoTitle="Calcular Rescisão Trabalhista Online, Grátis"
+      seoTitle="Calcular rescisão trabalhista online, grátis"
       seoDescription="Calcule saldo de salário, aviso prévio, 13º e férias proporcionais, FGTS e multa rescisória para demissão sem justa causa, pedido de demissão ou acordo (art. 484-A da CLT). Grátis, sem login."
       keywords={[
         "rescisão trabalhista",

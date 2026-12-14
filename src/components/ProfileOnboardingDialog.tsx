@@ -79,7 +79,7 @@ export function ProfileOnboardingDialog() {
         <DialogHeader>
           <DialogTitle>Complete seu perfil</DialogTitle>
           <DialogDescription>
-            Isso ajusta a linguagem das análises e libera os recursos do Painel do Advogado.
+            Isso ajusta a linguagem das análises e libera os recursos do Painel do advogado.
           </DialogDescription>
         </DialogHeader>
 

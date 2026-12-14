@@ -4,10 +4,10 @@ import { PensaoCalc } from "@/components/calculators/PensaoCalc";
 export default function PensaoAlimenticiaLanding() {
   return (
     <CalculatorLanding
-      title="Calculadora de Pensão Alimentícia"
+      title="Calculadora de pensão alimentícia"
       description="Estime uma faixa de referência de pensão alimentícia a partir da renda líquida do alimentante, do número de filhos, do padrão de vida, da moradia e de outras obrigações alimentares já existentes."
       path="/calculadoras/pensao-alimenticia"
-      seoTitle="Calcular Pensão Alimentícia, Faixa de Referência Grátis"
+      seoTitle="Calcular pensão alimentícia, faixa de referência grátis"
       seoDescription="Estime a faixa de pensão alimentícia pelo binômio necessidade x possibilidade (art. 1.694 do Código Civil), considerando renda, número de filhos, moradia e padrão de vida. Grátis, sem login."
       keywords={[
         "pensão alimentícia",

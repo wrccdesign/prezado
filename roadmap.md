@@ -66,3 +66,11 @@
 - [ ] Concessão institucional com validade: aguarda instituição, pessoas beneficiadas e prazo definidos pelo Wagner.
 - [ ] Cotas e posicionamento: manter os atuais até aprovação explícita de mudanças.
 - [ ] HTTP 404 real: decisão de hospedagem externa aguarda acompanhamento da indexação e aprovação, sem alterar DNS.
+
+## Correções da revisão de 13/12/2026 (rascunho, sem publicar)
+- [x] Fase A: cadastro abre direto com mode=signup, vírgula solta, "Seu plano" para visitante, selo do Profissional, linha de palavras-chave, sentence case, "Não incluso", atalho da correção no exemplo da home
+- [ ] Fase B: imagens responsivas e divisão do JavaScript por rota
+- [ ] Fase C: links calculadora, guia e IA; Article nos guias sem linha "Revisado por" até o Dr. Antônio revisar; noindex nas páginas privadas; dados estruturados das minutas; origem da visita até a assinatura
+- [ ] Fase D: hero com abas e bloco de teste logo abaixo (opções em imagem antes); medição do GA4 só após o primeiro gesto real (decidido)
+- [ ] Fase E: painel e fim do teste com o preço anual atual (decidido); loops; indicação aguarda regras
+- [ ] FGTS do contrato de experiência: aguardar validação do Dr. Antônio, sem alteração

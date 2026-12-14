@@ -138,7 +138,7 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2"><Label htmlFor="rescisao-salario">Salário Bruto Mensal (R$)</Label><Input id="rescisao-salario" className="h-11" type="number" inputMode="decimal" placeholder="5000" value={salario} onChange={e => setSalario(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="rescisao-salario">Salário bruto mensal (R$)</Label><Input id="rescisao-salario" className="h-11" type="number" inputMode="decimal" placeholder="5000" value={salario} onChange={e => setSalario(e.target.value)} /></div>
         <div className="space-y-2">
           <Label htmlFor="rescisao-tipo">Tipo de demissão</Label>
           <Select value={tipo} onValueChange={(v) => setTipo(v as TipoDemissao)}>
@@ -154,19 +154,19 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
           <Label htmlFor="rescisao-demissao">Data de saída</Label>
           <Input id="rescisao-demissao" className="h-11" type="date" min="1970-01-01" value={demissao ? format(demissao, "yyyy-MM-dd") : ""} onChange={e => setDemissao(e.target.value ? new Date(`${e.target.value}T12:00:00`) : undefined)} />
         </div>
-        <div className="space-y-2"><Label htmlFor="rescisao-horas-extras">Média de Horas Extras Mensais (R$)</Label><Input id="rescisao-horas-extras" className="h-11" type="number" inputMode="decimal" placeholder="0" value={horasExtras} onChange={e => setHorasExtras(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="rescisao-horas-extras">Média de horas extras mensais (R$)</Label><Input id="rescisao-horas-extras" className="h-11" type="number" inputMode="decimal" placeholder="0" value={horasExtras} onChange={e => setHorasExtras(e.target.value)} /></div>
         <div className="space-y-4">
           <div className="flex items-center gap-3"><Switch id="rescisao-comissoes" checked={possuiComissoes} onCheckedChange={setPossuiComissoes} /><Label htmlFor="rescisao-comissoes">Possui comissões?</Label></div>
-          {possuiComissoes && (<div className="space-y-2"><Label htmlFor="rescisao-comissoes-valor">Média Mensal de Comissões (R$)</Label><Input id="rescisao-comissoes-valor" className="h-11" type="number" inputMode="decimal" placeholder="0" value={comissoes} onChange={e => setComissoes(e.target.value)} /></div>)}
+          {possuiComissoes && (<div className="space-y-2"><Label htmlFor="rescisao-comissoes-valor">Média mensal de comissões (R$)</Label><Input id="rescisao-comissoes-valor" className="h-11" type="number" inputMode="decimal" placeholder="0" value={comissoes} onChange={e => setComissoes(e.target.value)} /></div>)}
         </div>
         <div className="space-y-2"><Label htmlFor="rescisao-ferias-vencidas">Períodos de férias vencidas não gozadas</Label><Input id="rescisao-ferias-vencidas" className="h-11" type="number" inputMode="numeric" min={0} max={5} value={periodosVencidos} onChange={e => setPeriodosVencidos(e.target.value)} /></div>
         <div className="space-y-4 sm:col-span-2">
           <div className="flex items-center gap-3"><Switch id="rescisao-fgts" checked={possuiFgts} onCheckedChange={setPossuiFgts} /><Label htmlFor="rescisao-fgts">Possui saldo de FGTS?</Label></div>
-          {possuiFgts && (<div className="space-y-2 max-w-xs"><Label htmlFor="rescisao-fgts-saldo">Saldo Estimado do FGTS (R$)</Label><Input id="rescisao-fgts-saldo" className="h-11" type="number" inputMode="decimal" placeholder="15000" value={saldoFgts} onChange={e => setSaldoFgts(e.target.value)} /></div>)}
+          {possuiFgts && (<div className="space-y-2 max-w-xs"><Label htmlFor="rescisao-fgts-saldo">Saldo estimado do FGTS (R$)</Label><Input id="rescisao-fgts-saldo" className="h-11" type="number" inputMode="decimal" placeholder="15000" value={saldoFgts} onChange={e => setSaldoFgts(e.target.value)} /></div>)}
         </div>
       </div>
 
-      <Button onClick={calcular} className="h-11 w-full sm:w-auto">Calcular Rescisão</Button>
+      <Button onClick={calcular} className="h-11 w-full sm:w-auto">Calcular rescisão</Button>
 
       {verbas && (
         <div className="space-y-4">

@@ -36,7 +36,7 @@ export default function Auth() {
   const { toast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(() => new URLSearchParams(location.search).get("mode") === "signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -141,7 +141,7 @@ export default function Auth() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-8 bg-navy">
-      <SEO title="Entrar ou Cadastrar | Honorífico" description="Acesse sua conta Honorífico ou crie um cadastro gratuito para usar as ferramentas de IA jurídica." path="/auth" />
+      <SEO title="Entrar ou cadastrar | Honorífico" description="Acesse sua conta Honorífico ou crie um cadastro gratuito para usar as ferramentas de IA jurídica." path="/auth" />
       <div className="w-full max-w-md animate-fade-in">
         <div className="mb-8 text-center">
           <Logo className="h-12 mx-auto mb-4" />
@@ -171,7 +171,7 @@ export default function Auth() {
 
             <div className="my-4 flex items-center gap-3">
               <span className="h-px flex-1 bg-border" />
-              <span className="text-xs uppercase tracking-wide text-muted-foreground">ou</span>
+              <span className="text-xs text-muted-foreground">ou</span>
               <span className="h-px flex-1 bg-border" />
             </div>
 
@@ -229,7 +229,7 @@ export default function Auth() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="office-name">Nome do Escritório (opcional)</Label>
+                        <Label htmlFor="office-name">Nome do escritório (opcional)</Label>
                         <Input id="office-name" type="text" placeholder="Ex: Advocacia Silva & Associados" value={officeName} onChange={(e) => setOfficeName(e.target.value)} />
                       </div>
                     </div>

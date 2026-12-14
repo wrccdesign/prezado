@@ -7,7 +7,7 @@ export default function CpfCnpjLanding() {
       title="Validador de CPF e CNPJ"
       description="Verifique rapidamente se os dígitos verificadores de CPF ou CNPJ estão corretos. Ferramenta prática para advogados, escritórios e análise de documentos."
       path="/calculadoras/validador-cpf-cnpj"
-      seoTitle="Validar CPF e CNPJ Online, Grátis e Sem Consulta na Receita"
+      seoTitle="Validar CPF e CNPJ online, grátis e sem consulta na Receita"
       seoDescription="Confira em segundos se um CPF ou CNPJ tem dígitos verificadores válidos. Formatação automática, sem cadastro e sem enviar o número para a Receita Federal."
       keywords={[
         "validar CPF",

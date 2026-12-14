@@ -35,9 +35,9 @@ export function AppFooter() {
                 { label: "Legislação oficial (CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP, CPP)", to: "/legislacao" },
                 { label: "Diagnóstico jurídico", to: "/diagnostico" },
                 { label: "Petições", to: "/peticao" },
-                { label: "Chat Jurídico", to: "/chat" },
-                { label: "Painel do Advogado", to: "/painel-advogado" },
-                { label: "Modelos de Minutas", to: "/modelos-de-minutas" },
+                { label: "Chat jurídico", to: "/chat" },
+                { label: "Painel do advogado", to: "/painel-advogado" },
+                { label: "Modelos de minutas", to: "/modelos-de-minutas" },
                 { label: "Por que o Honorífico", to: "/comparativo" },
               ].map((l) => (
                 <li key={l.label}>
@@ -53,10 +53,10 @@ export function AppFooter() {
             <h4 className="font-sans font-medium text-cream text-sm mb-4">Conta</h4>
             <ul className="space-y-2">
               {[
-                { label: "Planos e Preços", to: "/planos" },
-                { label: "Minha Conta", to: "/conta" },
+                { label: "Planos e preços", to: "/planos" },
+                { label: "Minha conta", to: "/conta" },
                 { label: "Histórico", to: "/historico" },
-                { label: "Mapa do Site", to: "/mapa-do-site" },
+                { label: "Mapa do site", to: "/mapa-do-site" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} className="text-sm text-cream/50 hover:text-gold transition-colors">
@@ -71,9 +71,9 @@ export function AppFooter() {
             <h4 className="font-sans font-medium text-cream text-sm mb-4">Legal</h4>
             <ul className="space-y-2">
               {[
-                { label: "Termos e Condições", to: "/termos" },
-                { label: "Política de Reembolso", to: "/reembolso" },
-                { label: "Aviso de Privacidade", to: "/privacidade" },
+                { label: "Termos e condições", to: "/termos" },
+                { label: "Política de reembolso", to: "/reembolso" },
+                { label: "Aviso de privacidade", to: "/privacidade" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} className="text-sm text-cream/50 hover:text-gold transition-colors">

@@ -232,7 +232,7 @@ export default function Chat() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-navy">
       <AppHeader />
-      <SEO title="Chat Jurídico com IA | Honorífico" description="Converse com a IA jurídica do Honorífico sobre qualquer tema do Direito brasileiro, com respostas fundamentadas." path="/chat" />
+      <SEO title="Chat jurídico com IA | Honorífico" description="Converse com a IA jurídica do Honorífico sobre qualquer tema do Direito brasileiro, com respostas fundamentadas." path="/chat" />
       <LegalDisclaimer />
       <main className="container flex max-w-[1120px] flex-1 flex-col px-4 py-12 sm:px-6 md:py-16">
         <header className="mb-8 max-w-[60ch]">

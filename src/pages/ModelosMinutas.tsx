@@ -59,7 +59,7 @@ export default function ModelosMinutas() {
     <div className="min-h-screen bg-cream text-navy">
       <AppHeader />
       <SEO
-        title="Modelos de Minutas e Peças Jurídicas Editáveis | Honorífico"
+        title="Modelos de minutas e Peças Jurídicas Editáveis | Honorífico"
         description="Biblioteca gratuita de modelos de minutas jurídicas: petição inicial, contestação, apelação, notificação extrajudicial, procuração, contratos e acordos. Com base legal e checklist."
         path="/modelos-de-minutas"
         jsonLd={jsonLd}

@@ -389,8 +389,8 @@ export default function LandingPage() {
           </p>
 
           <ul className="mt-6 border-t border-cream-dark pt-4 text-note text-navy/60 sm:flex sm:flex-wrap sm:items-center">
-            <li className="sm:after:content-[',\u00a0']">Séries oficiais do SGS/Banco Central</li>
-            <li className="sm:after:content-[',\u00a0']">Sincronizadas diariamente</li>
+            <li>Séries oficiais do SGS/Banco Central<span className="hidden sm:inline">,&nbsp;</span></li>
+            <li>Sincronizadas diariamente<span className="hidden sm:inline">,&nbsp;</span></li>
             <li>Lei 14.905/2024 aplicada, inclusive o mês de transição</li>
             <li className="mt-2 sm:mt-0 sm:ml-auto">
               <Link to="/calculadoras/correcao-monetaria-juros-lei-14905" className="text-navy underline underline-offset-4 hover:text-gold">
@@ -447,7 +447,7 @@ export default function LandingPage() {
                 className={`relative p-7 md:p-8 ${p.highlight ? "bg-cream text-navy" : "bg-navy-medium text-cream"}`}
               >
                 {p.highlight && (
-                  <span className="absolute top-4 right-4 bg-gold text-navy text-xs font-medium rounded-md px-2 py-0.5">Mais escolhido</span>
+                  <span className="absolute top-4 right-4 bg-gold text-navy text-xs font-medium rounded-md px-2 py-0.5">Recomendado para advogados autônomos</span>
                 )}
                 <h3 className="text-h3">{p.name}</h3>
                 <p className={`text-reading mt-1 mb-4 ${p.highlight ? "text-navy/70" : "text-cream/50"}`}>{p.desc}</p>
@@ -484,7 +484,7 @@ export default function LandingPage() {
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
             <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão.</p>
             <div className="mt-8 flex flex-wrap gap-6 items-center">
-              <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth">Criar conta grátis</Link></Button>
+              <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth?mode=signup">Criar conta grátis</Link></Button>
               <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-cream">Ver planos</Link>
             </div>
           </div>

@@ -119,7 +119,7 @@ export default function Sobre() {
           <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa.</h2>
             <div className="mt-8 flex flex-wrap gap-6 justify-center items-center">
-              <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth">Criar conta grátis</Link></Button>
+              <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth?mode=signup">Criar conta grátis</Link></Button>
               <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-gold">Ver planos</Link>
             </div>
           </div>
