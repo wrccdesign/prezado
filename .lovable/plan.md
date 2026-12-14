@@ -42,8 +42,8 @@ O que a referência tem e não entra, por conflitar com a identidade do Honoríf
 ## Mudanças
 
 1. Selo de recomendação
-   - Passa para dentro da coluna, acima do nome "Profissional", alinhado à esquerda com o restante do texto.
-   - Deixa de ser dourado: fundo navy com texto creme, cantos de 4px. O único dourado do bloco fica sendo o botão "Assinar".
+   - Duas posições possíveis, mostradas nas prévias em imagem: opção A, selo acima do nome "Profissional", alinhado à esquerda com o texto; opção B, faixa ocupando o topo inteiro da coluna. A escolhida na pergunta é a que será aplicada.
+   - Nas duas, deixa de ser dourado: fundo navy com texto creme. O único dourado do bloco fica sendo o botão "Assinar".
    - As outras duas colunas reservam a mesma altura no topo, para os três nomes de plano ficarem na mesma linha no computador. No celular, esse espaço vazio some.
 
 2. Alinhamento das colunas
@@ -59,6 +59,9 @@ O que a referência tem e não entra, por conflitar com a identidade do Honoríf
 
 4. Página Planos
    - Lá o mesmo selo fica espremido ao lado do nome do plano. Recebe a mesma posição, acima do nome, para as duas páginas ficarem coerentes. Nada mais muda nessa página.
+
+5. Texto novo
+   - A coluna Gratuito ganha a nota "Sem cartão" abaixo do preço, para preencher a faixa onde os outros planos mostram o valor anual. É o único texto novo; se preferir, a faixa fica vazia.
 
 ## O que não muda
 
