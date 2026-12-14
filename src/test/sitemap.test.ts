@@ -9,7 +9,7 @@ describe("sitemap gerado", () => {
     const locs = Object.entries(files)
       .filter(([name]) => name !== "sitemap.xml")
       .flatMap(([, xml]) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-    expect(locs.sort()).toEqual(ROUTE_META.map((r) => `${SITE_URL}${r.path}`).sort());
+    expect(locs.sort()).toEqual(ROUTE_META.filter((r) => !r.noindex).map((r) => `${SITE_URL}${r.path}`).sort());
   });
 
   it("o índice aponta para todos os arquivos por tipo", () => {

@@ -68,14 +68,15 @@ function escapeXml(value: string) {
 
 /**
  * Gera o índice (sitemap.xml) e um arquivo por tipo a partir do registro de
- * rotas públicas, a mesma fonte do HTML estático.
+ * rotas públicas, a mesma fonte do HTML estático. Rotas noindex ficam fora.
  */
 export function buildSitemaps(
-  routes: Pick<RouteMeta, "path">[],
+  routes: Pick<RouteMeta, "path" | "noindex">[],
   lastmod: Record<string, string> = SITEMAP_LASTMOD,
 ): Record<string, string> {
   const byFile = new Map<string, string[]>();
-  for (const { path } of routes) {
+  for (const { path, noindex } of routes) {
+    if (noindex) continue;
     const file = sitemapFileFor(path);
     const loc = escapeXml(`${SITE_URL}${path}`);
     const mod = lastmod[path] ? `<lastmod>${lastmod[path]}</lastmod>` : "";

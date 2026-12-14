@@ -5,7 +5,7 @@ export const LEGISLACAO_AVISO = 'Cópia da compilação oficial capturada em 11/
 export const MAX_LEGISLACAO_PAGES = 1200;
 export const NORMAS = { cf: 'Constituição Federal', cpc: 'Código de Processo Civil', cc: 'Código Civil', clt: 'Consolidação das Leis do Trabalho', cdc: 'Código de Defesa do Consumidor', oab: 'Estatuto da Advocacia e da OAB', inq: 'Lei do Inquilinato', cp: 'Código Penal', cpp: 'Código de Processo Penal' } as const;
 export type Norma = keyof typeof NORMAS;
-export type ArtigoPublico = (typeof catalog)[number] & { texto: string };
+export type ArtigoPublico = Omit<(typeof catalog)[number], 'raso'> & { texto: string };
 export const LEGISLACAO_CATALOG = catalog;
 export const ARTIGOS_CHAVE: { norma: Norma; numero: string; tema: string }[] = [
   { norma: 'cpc', numero: '300', tema: 'Tutela de urgência' },
@@ -45,6 +45,8 @@ export const artigoPath = (a: { norma: string; numero: string }) => `/legislacao
 export const artigoHeading = (a: { norma: string; numero: string }) => `${NORMAS[a.norma as Norma]}, art. ${a.numero.toUpperCase()}`;
 export const artigoTema = (a: { norma: string; numero: string }) => ARTIGOS_CHAVE.find(k => k.norma === a.norma && k.numero.toLowerCase() === a.numero.toLowerCase())?.tema;
 export const artigoLinks = (a: { norma: string; numero: string }): LinkItem[] => RELACOES[`${a.norma}/${a.numero.toLowerCase()}`] ?? [];
+/** Short or wholly revoked provisions stay reachable by links but out of search indexes; curated articles always index. */
+export const artigoIndexavel = (a: { norma: string; numero: string; raso?: boolean }) => !a.raso || !!artigoTema(a) || artigoLinks(a).length > 0;
 export function artigosVizinhos(a: { norma: string; numero: string }) {
   const same = catalog.filter(k => k.norma === a.norma);
   const i = same.findIndex(k => k.numero.toLowerCase() === a.numero.toLowerCase());
@@ -55,7 +57,7 @@ export function artigoMeta(a: (typeof catalog)[number], site: string) {
   const tema = artigoTema(a);
   const title = `Art. ${a.numero} ${a.norma === 'clt' || a.norma === 'cf' ? 'da' : 'do'} ${a.norma.toUpperCase()}${tema ? `: ${tema}` : ''} | Honorífico`;
   const description = `${artigoHeading(a)}: texto oficial, fonte do Planalto, artigos vizinhos e recursos relacionados. Captura não certifica vigência.`;
-  return { path, title, description, ogImage: `${site}/og/home.jpg`, ogType: 'article' as const, jsonLd: [
+  return { path, title, description, ogImage: `${site}/og/home.jpg`, ogType: 'article' as const, noindex: !artigoIndexavel(a), jsonLd: [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: `${site}/` },
       { '@type': 'ListItem', position: 2, name: 'Legislação', item: `${site}/legislacao` },

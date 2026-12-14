@@ -583,6 +583,40 @@ export type Database = {
         }
         Relationships: []
       }
+      institutional_access: {
+        Row: {
+          email: string
+          expires_at: string
+          granted_at: string
+          id: string
+          institution: string
+          redeemed_at: string | null
+          revoked_at: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          expires_at: string
+          granted_at?: string
+          id?: string
+          institution: string
+          redeemed_at?: string | null
+          revoked_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          email?: string
+          expires_at?: string
+          granted_at?: string
+          id?: string
+          institution?: string
+          redeemed_at?: string | null
+          revoked_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       legislacao_artigos: {
         Row: {
           caput: string
@@ -1278,8 +1312,16 @@ export type Database = {
           sem_preco: number
         }[]
       }
+      apply_institutional_access: {
+        Args: { p_grant_id: string; p_user_id: string }
+        Returns: undefined
+      }
       get_user_plan: {
         Args: { p_env?: string; p_user_id: string }
+        Returns: string
+      }
+      grant_institutional_access: {
+        Args: { p_email: string; p_institution: string; p_seats?: number }
         Returns: string
       }
       has_active_subscription: {
@@ -1300,6 +1342,10 @@ export type Database = {
           nome_completo: string
           tribunal: string
         }[]
+      }
+      revoke_institutional_access: {
+        Args: { p_email: string }
+        Returns: boolean
       }
       search_decisions: {
         Args: {

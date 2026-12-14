@@ -50,6 +50,7 @@
 - [x] Ponte dos resultados para o Chat jurídico e Petição, sem enviar automaticamente nem alterar fórmulas.
 - [x] Novas páginas de situação que reutilizam calculadoras, com conteúdo e dados estruturados compartilhados.
 - [x] Testes, conferência no computador/celular e validação do HTML sem JavaScript.
+- [x] Artigos curtos ou inteiramente revogados da CLT (286) fora dos buscadores, do sitemap e do índice llms, mantidos acessíveis por links.
 - [ ] Medir indexação por quatro semanas após publicação antes de ampliar para as demais leis.
 - [x] Limpar os links genéricos de busca do STJ de registros de outros tribunais: 6.502 links removidos, textos preservados e registros mantidos como não verificados. Fontes diretas e correspondências com artigos continuam pendentes de validação.
 
@@ -61,9 +62,12 @@
 - [x] E-mails dos dias 1, 5 e 7: prévia preparada para aprovação, sem enviar; Brevo conectado e remetente oficial conferido.
 - [x] Textos e regras dos e-mails aprovados para preparar e testar. Brevo confirmou o remetente oficial ativo; regras de prazo, exclusão, simulação e reserva por etapa testadas com provedor isolado, sem disparos reais.
 - [x] Ligar consentimento explícito na Minha conta, descadastro sem login, histórico persistente e agendamento autenticado horário. Nenhum e-mail enviado nos testes.
-- [ ] Liberar disparos de novos testes somente após publicar e conferir a página de descadastro no domínio oficial. Configuração de envio permanece desativada, com data de corte ainda não definida.
+- [x] Disparos liberados em 14/12/2026 para testes iniciados a partir dessa data, após conferir o descadastro no domínio oficial e os três e-mails de teste chegarem na caixa de entrada do Wagner. Sem envio retroativo.
+- [x] Opção de e-mails no cadastro e nas boas-vindas de quem entra com Google, desmarcada por padrão; cancelamento pelo botão do aplicativo de e-mail.
+- [ ] Publicar o site para a opção de e-mails aparecer no cadastro e os artigos curtos saírem do sitemap.
 - [x] Explicar ao Wagner o acesso institucional: benefício gratuito do Escritório, sem cobrança ou acesso de administrador.
-- [ ] Concessão institucional com validade: aguarda instituição, pessoas beneficiadas e prazo definidos pelo Wagner.
+- [x] Concessão institucional: 3 vagas por instituição (até 5 sob pedido), Escritório por 6 meses, volta automática ao Gratuito. Regras testadas no banco com simulação desfeita.
+- [ ] Primeira liberação institucional: aguarda o nome da instituição e os e-mails das pessoas.
 - [ ] Cotas e posicionamento: manter os atuais até aprovação explícita de mudanças.
 - [ ] HTTP 404 real: decisão de hospedagem externa aguarda acompanhamento da indexação e aprovação, sem alterar DNS.
 

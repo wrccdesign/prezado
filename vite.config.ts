@@ -84,6 +84,8 @@ function applyMeta(template: string, meta: RouteMeta) {
     pending.push(canonical);
   }
 
+  if (meta.noindex) pending.push('<meta name="robots" content="noindex, follow" />');
+
   for (const ld of meta.jsonLd ?? []) {
     const json = JSON.stringify(ld).replace(/</g, "\\u003c");
     pending.push(`<script type="application/ld+json" data-static-ld>${json}</script>`);

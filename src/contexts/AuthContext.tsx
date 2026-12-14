@@ -9,7 +9,7 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, profileData?: LawyerSignUpData) => Promise<{ error: Error | null }>;
+  signUp: (email: string, password: string, profileData?: LawyerSignUpData, trialEmailConsent?: boolean) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signInWithGoogle: (redirectTo?: string) => Promise<{ error: Error | null; redirected?: boolean }>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
@@ -78,14 +78,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string, profileData?: LawyerSignUpData) => {
+  const signUp = async (email: string, password: string, profileData?: LawyerSignUpData, trialEmailConsent = false) => {
     try {
       const { error } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(),
         password,
         options: {
           emailRedirectTo: window.location.origin,
-          data: profileData,
+          // Só a escolha explícita segue para o cadastro; o servidor carimba a data.
+          data: trialEmailConsent ? { ...profileData, trial_email_consent: true } : profileData,
         },
       });
       return { error: error as Error | null };

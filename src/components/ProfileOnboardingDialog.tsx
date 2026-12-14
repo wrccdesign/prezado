@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/contexts/UserProfileContext";
 
 const UF_LIST = [
@@ -42,6 +43,7 @@ export function ProfileOnboardingDialog() {
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   const [officeName, setOfficeName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [trialEmails, setTrialEmails] = useState(false);
 
   const open = Boolean(user) && !loading && Boolean(profileData) && profileData?.onboarding_completed === false;
   if (!open) return null;
@@ -52,6 +54,8 @@ export function ProfileOnboardingDialog() {
   const save = async (asLawyer: boolean) => {
     setSaving(true);
     try {
+      // Preferência opcional: uma falha aqui não impede concluir o perfil; a opção continua em Minha conta.
+      if (trialEmails) await supabase.rpc('set_trial_email_preference', { p_enabled: true });
       await updateProfile(
         asLawyer
           ? {
@@ -125,6 +129,13 @@ export function ProfileOnboardingDialog() {
               </div>
             </div>
           )}
+
+          <div className="flex items-start gap-3">
+            <Checkbox id="onb-trial-emails" className="mt-1" checked={trialEmails} onCheckedChange={(v) => setTrialEmails(v === true)} />
+            <Label htmlFor="onb-trial-emails" className="font-normal leading-snug text-muted-foreground">
+              Quero receber os e-mails de orientação do teste de IA, nos dias 1, 5 e 7. É opcional e posso parar quando quiser.
+            </Label>
+          </div>
 
           <div className="flex flex-col gap-2 sm:flex-row-reverse">
             <Button

@@ -38,6 +38,7 @@ export function SEO({ title, description, path, image, imageAlt, ogType, jsonLd 
       <title>{finalTitle}</title>
       <meta name="description" content={finalDescription} />
       <link rel="canonical" href={url} />
+      {routeMeta?.noindex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:title" content={finalTitle} />
       <meta property="og:description" content={finalDescription} />

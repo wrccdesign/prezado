@@ -30,6 +30,8 @@ export type RouteMeta = {
   ogType?: "website" | "article";
   /** JSON-LD injetado no HTML estático da rota (plugin static-route-meta). */
   jsonLd?: Record<string, unknown>[];
+  /** Página acessível por links, fora dos buscadores, do sitemap e do índice llms. */
+  noindex?: boolean;
 };
 
 export const SITE_URL = "https://honorifico.com.br";

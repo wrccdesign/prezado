@@ -54,12 +54,14 @@ export async function processTrialEmail(options: {
   store: TrialEmailStore;
   provider: TrialEmailProvider;
   unsubscribeUrl: string;
+  /** Endpoint for the mail app's own unsubscribe button. */
+  oneClickUrl?: string;
 }) {
   const { candidate, now, activatedAt, store, provider } = options;
   const day = eligibleTrialEmail(candidate, now, activatedAt);
   if (!day) return { status: 'ineligible' as const };
   // Validate the payload before claiming, so malformed links cannot consume a stage.
-  const email = renderTrialEmail(day, options.unsubscribeUrl);
+  const email = renderTrialEmail(day, options.unsubscribeUrl, options.oneClickUrl);
   if (options.mode === 'dry-run') return { status: 'dry-run' as const, day };
   if (!await store.claim(candidate.trialId, day)) return { status: 'already-claimed' as const, day };
   // A failed read leaves the claim intact: fail closed, never send blindly.

@@ -45,7 +45,7 @@ Deno.serve(async req=>{
       const candidate=await current(t.id); if(!candidate||!eligibleTrialEmail(candidate,now,activatedAt)) continue;
       const token=newUnsubscribeToken();
       if(parsed.data.mode==='send'){const {error}=await db.from('trial_email_tokens').insert({token_hash:await tokenHash(token),user_id:t.user_id}); if(error) throw error;}
-      const result=await processTrialEmail({candidate,now,activatedAt,mode:parsed.data.mode,store,provider,unsubscribeUrl:`https://honorifico.com.br/email/descadastro?token=${token}`});
+      const result=await processTrialEmail({candidate,now,activatedAt,mode:parsed.data.mode,store,provider,unsubscribeUrl:`https://honorifico.com.br/email/descadastro?token=${token}`,oneClickUrl:`${Deno.env.get('SUPABASE_URL')}/functions/v1/trial-email-unsubscribe?token=${token}`});
       if(result.status==='cancelled'){await store.finish(t.id,result.day,'cancelled');}
       counts[result.status]=(counts[result.status]??0)+1;
     }

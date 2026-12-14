@@ -48,6 +48,7 @@ export default function Auth() {
   const [oabState, setOabState] = useState("");
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   const [officeName, setOfficeName] = useState("");
+  const [trialEmails, setTrialEmails] = useState(false);
 
   if (loading) {
     return (
@@ -90,7 +91,7 @@ export default function Auth() {
           specialties: selectedSpecialties,
           office_name: officeName.trim() || null,
         } : undefined;
-        const { error } = await signUp(email, password, lawyerProfile);
+        const { error } = await signUp(email, password, lawyerProfile, trialEmails);
         if (error) {
           toast({ title: "Erro no cadastro", description: error.message, variant: "destructive" });
         } else {
@@ -234,6 +235,15 @@ export default function Auth() {
                       </div>
                     </div>
                   )}
+                </div>
+              )}
+
+              {isSignUp && (
+                <div className="flex items-start gap-3">
+                  <Checkbox id="trial-emails" className="mt-1" checked={trialEmails} onCheckedChange={(v) => setTrialEmails(v === true)} />
+                  <Label htmlFor="trial-emails" className="font-normal leading-snug text-muted-foreground">
+                    Quero receber os e-mails de orientação do teste de IA, nos dias 1, 5 e 7. É opcional e posso parar quando quiser.
+                  </Label>
                 </div>
               )}
 

@@ -81,6 +81,11 @@ function checkRoute(route) {
     errors.push(`canonical divergente: "${canonical}" ≠ "${expectedCanonical}"`);
   }
 
+  const robots = extractTag(html, /<meta\s+name="robots"\s+content="([^"]*)"/i);
+  if (meta.noindex ? robots !== "noindex, follow" : /noindex/i.test(robots ?? "")) {
+    errors.push(`robots divergente: "${robots}"`);
+  }
+
   // --- JSON-LD ---
   const expected = [...BASE_TYPES, ...(meta.jsonLd ?? []).flatMap(typesOf)];
   const found = [];
