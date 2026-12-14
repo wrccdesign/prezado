@@ -130,14 +130,14 @@ export default function LandingPage() {
             <Input name="consulta" required maxLength={2000} aria-label="Pesquisar jurisprudência" placeholder="Pesquise por tema ou número CNJ" className="h-12 min-w-0 flex-1 rounded border-cream-dark bg-card text-navy focus-visible:ring-navy/30" />
             <Button type="submit" className="home-interaction h-12 rounded bg-gold px-5 text-navy hover:bg-gold-light">Buscar</Button>
           </form>
-          <nav aria-label="Começar pelo caso" className="mt-3 flex flex-wrap gap-2">
+          <nav aria-label="Começar pelo caso" className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-[500px]">
             {[
               { label: "Consultar um processo", to: "/jurisprudencia" },
               { label: "Calcular correção e juros", to: "/calculadoras" },
               { label: "Consultar lei ou artigo", to: "/legislacao" },
               { label: "Descrever um caso", to: "/diagnostico" },
               { label: "Gerar uma petição", to: "/peticao" },
-            ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5"><Link to={item.to}>{item.label}</Link></Button>)}
+            ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5 last:col-span-2 sm:last:col-span-1"><Link to={item.to}>{item.label}</Link></Button>)}
           </nav>
           <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1.5 text-note text-navy/65">
             <li>Precedentes do CNJ/DataJud</li>
@@ -147,7 +147,7 @@ export default function LandingPage() {
           </div>
           <div className="lg:col-span-5">
           <HeroEditorial>
-          <article aria-label="Decisão real do acervo" className="rounded-lg border border-cream-dark bg-card p-5 text-left text-navy">
+          <article aria-label="Decisão real do acervo" className="rounded-lg border border-cream-dark border-t-[3px] border-t-gold bg-card p-5 text-left text-navy">
             <p className="font-sans text-sm font-medium text-navy">{heroDecision.tribunal}, {heroDecision.tipo}</p>
             <p className="font-mono text-note text-navy/65 mt-1">{heroDecision.numeroCnj}</p>
             <p className="font-serif text-base leading-relaxed text-navy mt-3 line-clamp-4">{heroDecision.ementa}</p>
@@ -207,7 +207,7 @@ export default function LandingPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {["Cível e consumidor", "Bancário", "Trabalhista", "Previdenciário"].map((area, index) => (
                 <Link key={area} to={`/jurisprudencia?q=${encodeURIComponent(area)}`} className="home-interaction group overflow-hidden rounded-lg border border-cream-dark bg-card hover:border-navy/40">
-                  <img {...landingImageProps([deskAsset.url, courthouseAsset.url, booksAsset.url, lawyerAsset.url][index], "(min-width: 1024px) 300px, 50vw")} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : index === 3 ? "object-right" : "object-center"}`} />
+                  <img {...landingImageProps([deskAsset.url, courthouseAsset.url, booksAsset.url, meetingAsset.url][index], "(min-width: 1024px) 300px, 50vw")} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : "object-center"}`} />
                   <span className="block min-h-16 px-3 py-4 font-serif text-base font-medium text-navy">{area}</span>
                 </Link>
               ))}
