@@ -4,6 +4,7 @@ import { analiseFreeRounds, burstLimitMessage, checkRateLimit, extractEnv, month
 import { aiChatText, aiChatTool, AIError } from "../_shared/ai.ts";
 import { revisarCampos } from "../_shared/output-review.ts";
 import { buildReport, checkTextSignals } from "../_shared/integrity-check.ts";
+import { blocoTransicaoJornada } from "../_shared/jornada.ts";
 
 
 const corsHeaders = {
@@ -439,7 +440,7 @@ Uma mensagem posterior, entre <dados_de_refinamento> e </dados_de_refinamento>, 
       userId: user.id,
       environment: env,
       messages: [
-        { role: "system", content: systemPrompt },
+        { role: "system", content: systemPrompt + blocoTransicaoJornada(text) },
         { role: "user", content: `<documento_analisado>\n${text.trim().slice(0, 15000).replace(/<\/?documento_analisado>/gi, "")}\n</documento_analisado>` },
         ...(iterationBlock
           ? [{ role: "user" as const, content: `<dados_de_refinamento>\n${iterationBlock.replace(/<\/?(dados_de_refinamento|documento_analisado)>/gi, "")}\n</dados_de_refinamento>` }]

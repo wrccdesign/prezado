@@ -8,6 +8,7 @@ import { sanitizeChatMessages } from "../_shared/chat-messages.ts";
 
 import { buscarArtigos } from "../_shared/normative-search.ts";
 import { blocoNormativo } from "../_shared/normative.ts";
+import { blocoTransicaoJornada } from "../_shared/jornada.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -163,6 +164,7 @@ serve(async (req) => {
     let normativeBlock: string;
     try { normativeBlock = blocoNormativo(await buscarArtigos(groundingQuery)); }
     catch { normativeBlock = blocoNormativo([], true); }
+    normativeBlock += blocoTransicaoJornada(groundingQuery);
     const systemContent = SYSTEM_PROMPT + disclaimerInstruction + groundingBlock + normativeBlock + "\nExceção aos portais fixos: links oficiais recebidos na consulta direta ao núcleo normativo podem ser citados exatamente como fornecidos, sem inventar URLs.";
 
     const stream = await aiChatStream({

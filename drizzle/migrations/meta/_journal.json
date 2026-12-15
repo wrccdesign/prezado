@@ -113,6 +113,13 @@
       "when": 1797257738963,
       "tag": "0015_allow_decision_privacy_quarantine",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797335462086,
+      "tag": "0016_jornada_ec141_decreto_13173_portaria_2041",
+      "breakpoints": true
     }
   ]
 }

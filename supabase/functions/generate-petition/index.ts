@@ -1,5 +1,6 @@
 import { buscarArtigos } from "../_shared/normative-search.ts";
 import { blocoNormativo } from "../_shared/normative.ts";
+import { blocoTransicaoJornada } from "../_shared/jornada.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isPublishableDecision } from "../_shared/decision-visibility.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -393,6 +394,7 @@ INSTRUÇÕES: Com base nos fatos acima, INFIRA e SUGIRA toda a fundamentação j
     let normativeBlock: string;
     try { normativeBlock = blocoNormativo(await buscarArtigos(`${tipo_acao} ${fundamentos || ""} ${fatos} ${pedidos}`)); }
     catch { normativeBlock = blocoNormativo([], true); }
+    normativeBlock += blocoTransicaoJornada(`${tipo_acao} ${fundamentos || ""} ${fatos} ${pedidos}`);
     const generatedText = await aiChatText({
       model: "main",
       functionName: "generate-petition",

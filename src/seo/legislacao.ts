@@ -3,7 +3,7 @@ import { linkArtigoPlanalto } from '../lib/linkPlanalto';
 
 export const LEGISLACAO_AVISO = 'Cópia da compilação oficial capturada em 11/12/2026. A captura não certifica vigência nem aplicabilidade ao caso. Confira a redação e as notas no Planalto.';
 export const MAX_LEGISLACAO_PAGES = 1200;
-export const NORMAS = { cf: 'Constituição Federal', cpc: 'Código de Processo Civil', cc: 'Código Civil', clt: 'Consolidação das Leis do Trabalho', cdc: 'Código de Defesa do Consumidor', oab: 'Estatuto da Advocacia e da OAB', inq: 'Lei do Inquilinato', cp: 'Código Penal', cpp: 'Código de Processo Penal' } as const;
+export const NORMAS = { cf: 'Constituição Federal', cpc: 'Código de Processo Civil', cc: 'Código Civil', clt: 'Consolidação das Leis do Trabalho', cdc: 'Código de Defesa do Consumidor', oab: 'Estatuto da Advocacia e da OAB', inq: 'Lei do Inquilinato', cp: 'Código Penal', cpp: 'Código de Processo Penal', ec141: 'Emenda Constitucional 141/2026', d13173: 'Decreto 13.173/2026', p2041: 'Portaria MTE 2.041/2026' } as const;
 export type Norma = keyof typeof NORMAS;
 export type ArtigoPublico = Omit<(typeof catalog)[number], 'raso'> & { texto: string };
 export const LEGISLACAO_CATALOG = catalog;

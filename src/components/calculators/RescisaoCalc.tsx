@@ -24,6 +24,7 @@ function fmt(v: number) {
 }
 
 import { calcularRescisao, type ResultadoRescisao, type TipoDemissao } from "@/lib/rescisao";
+import { calcularHorasExtras } from "@/lib/salarioHora";
 
 const TIPO_LABEL: Record<TipoDemissao, string> = {
   sem_justa_causa: "dispensa sem justa causa",
@@ -56,6 +57,11 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
   const [possuiFgts, setPossuiFgts] = useState(!!num(sp.get("fgts")));
   const [saldoFgts, setSaldoFgts] = useState(num(sp.get("fgts")));
   const [horasExtras, setHorasExtras] = useState(num(sp.get("horas_extras")));
+  const [heAberto, setHeAberto] = useState(false);
+  const [heHoras, setHeHoras] = useState("");
+  const [heAdicional, setHeAdicional] = useState("50");
+  const [heData, setHeData] = useState("");
+  const [heDivisor, setHeDivisor] = useState("");
   const [possuiComissoes, setPossuiComissoes] = useState(!!num(sp.get("comissoes")));
   const [comissoes, setComissoes] = useState(num(sp.get("comissoes")));
   const [periodosVencidos, setPeriodosVencidos] = useState(num(sp.get("ferias_vencidas")) || "0");
@@ -100,6 +106,24 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
     if (periodosVencidos && periodosVencidos !== "0") p.ferias_vencidas = periodosVencidos;
     return p;
   };
+
+  // Apoio para a média de horas extras: só preenche o campo em reais, sem mudar as fórmulas da rescisão.
+  const heDataEfetiva = heData || iso(demissao);
+  let hePrevia: ReturnType<typeof calcularHorasExtras> | null = null;
+  let heErro = "";
+  if (heAberto && heHoras) {
+    try {
+      hePrevia = calcularHorasExtras({
+        salario: parseFloat(salario) || 0,
+        data: heDataEfetiva,
+        horas: parseFloat(heHoras),
+        adicional: parseFloat(heAdicional),
+        divisorInformado: heDivisor ? parseFloat(heDivisor) : null,
+      });
+    } catch (e) {
+      heErro = e instanceof Error ? e.message : "Confira os dados informados.";
+    }
+  }
 
   const verbas = res?.verbas ?? null;
   const total = res?.totalBruto ?? 0;
@@ -155,11 +179,41 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
           <Label htmlFor="rescisao-demissao">Data de saída</Label>
           <Input id="rescisao-demissao" className="h-11" type="date" min="1970-01-01" value={demissao ? format(demissao, "yyyy-MM-dd") : ""} onChange={e => setDemissao(e.target.value ? new Date(`${e.target.value}T12:00:00`) : undefined)} />
         </div>
-        <div className="space-y-2"><Label htmlFor="rescisao-horas-extras">Média de horas extras mensais (R$)</Label><Input id="rescisao-horas-extras" className="h-11" type="number" inputMode="decimal" placeholder="0" value={horasExtras} onChange={e => setHorasExtras(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="rescisao-horas-extras">Média de horas extras mensais (R$)</Label><Input id="rescisao-horas-extras" className="h-11" type="number" inputMode="decimal" placeholder="0" value={horasExtras} onChange={e => setHorasExtras(e.target.value)} />
+          <button type="button" aria-expanded={heAberto} aria-controls="rescisao-he-apoio" className="text-note text-navy underline underline-offset-4" onClick={() => setHeAberto(v => !v)}>{heAberto ? "Fechar o cálculo por número de horas" : "Calcular a média pelo número de horas"}</button>
+        </div>
         <div className="space-y-4">
           <div className="flex items-center gap-3"><Switch id="rescisao-comissoes" checked={possuiComissoes} onCheckedChange={setPossuiComissoes} /><Label htmlFor="rescisao-comissoes">Possui comissões?</Label></div>
           {possuiComissoes && (<div className="space-y-2"><Label htmlFor="rescisao-comissoes-valor">Média mensal de comissões (R$)</Label><Input id="rescisao-comissoes-valor" className="h-11" type="number" inputMode="decimal" placeholder="0" value={comissoes} onChange={e => setComissoes(e.target.value)} /></div>)}
         </div>
+        {heAberto && (
+          <div id="rescisao-he-apoio" className="space-y-4 rounded-lg border border-cream-dark bg-white p-4 sm:col-span-2">
+            <p className="text-note text-navy/70">
+              O divisor do salário-hora segue a data em que as horas foram trabalhadas: 220 até 15/12/2026, 210 de 16/12/2026 a 15/12/2027 e 200 a partir de 16/12/2027 (Emenda Constitucional 141/2026, art. 6º, e Decreto 13.173/2026, art. 5º).
+            </p>
+            <div className="grid items-end gap-4 sm:grid-cols-2">
+              <div className="space-y-2"><Label htmlFor="rescisao-he-data">Data das horas trabalhadas</Label><Input id="rescisao-he-data" className="h-11" type="date" min="1970-01-01" value={heDataEfetiva} onChange={e => setHeData(e.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="rescisao-he-horas">Horas extras no mês</Label><Input id="rescisao-he-horas" className="h-11" type="number" inputMode="decimal" min={0} placeholder="20" value={heHoras} onChange={e => setHeHoras(e.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="rescisao-he-adicional">Adicional de hora extra (%)</Label><Input id="rescisao-he-adicional" className="h-11" type="number" inputMode="decimal" min={50} value={heAdicional} onChange={e => setHeAdicional(e.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="rescisao-he-divisor">Divisor menor previsto em norma coletiva ou contrato (opcional)</Label><Input id="rescisao-he-divisor" className="h-11" type="number" inputMode="numeric" min={1} placeholder="Ex.: 180" value={heDivisor} onChange={e => setHeDivisor(e.target.value)} /></div>
+            </div>
+            {heErro && <p className="text-note text-destructive" role="alert">{heErro}</p>}
+            {hePrevia && (
+              <div className="space-y-3" aria-live="polite">
+                <p className="text-navy tabular">
+                  Divisor {hePrevia.divisor}{hePrevia.divisorInformadoAplicado ? `, informado e mais favorável que o divisor ${hePrevia.etapa.divisor} da regra geral` : ` (limite de ${hePrevia.etapa.horasSemanais} horas semanais)`}. Salário-hora {fmt(hePrevia.salarioHora)}, hora extra {fmt(hePrevia.valorHoraExtra)}, total do mês {fmt(hePrevia.total)}.
+                </p>
+                {hePrevia.divisorInformadoIgnorado && (
+                  <p className="text-note text-navy/70">O divisor informado é maior que o da regra geral. Prevalece o divisor {hePrevia.etapa.divisor}, mais favorável ao empregado.</p>
+                )}
+                <Button type="button" variant="outline" onClick={() => { setHorasExtras(hePrevia!.total.toFixed(2)); setHeAberto(false); }}>Usar este valor como média</Button>
+              </div>
+            )}
+            <p className="text-note text-navy/60">
+              Se a média reúne meses anteriores e posteriores a 16/12/2026, calcule cada período com o seu divisor e informe a média final no campo acima. Turnos de revezamento, escala 12x36 e outras jornadas especiais seguem regra própria.
+            </p>
+          </div>
+        )}
         <div className="space-y-2"><Label htmlFor="rescisao-ferias-vencidas">Períodos de férias vencidas não gozadas</Label><Input id="rescisao-ferias-vencidas" className="h-11" type="number" inputMode="numeric" min={0} max={5} value={periodosVencidos} onChange={e => setPeriodosVencidos(e.target.value)} /></div>
         <div className="space-y-4 sm:col-span-2">
           <div className="flex items-center gap-3"><Switch id="rescisao-fgts" checked={possuiFgts} onCheckedChange={setPossuiFgts} /><Label htmlFor="rescisao-fgts">Possui saldo de FGTS?</Label></div>

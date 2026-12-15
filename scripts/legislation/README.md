@@ -13,3 +13,7 @@ A importação exclui redações explicitamente tachadas, preserva as notas do t
 Uma nova coleta requer comparação jurídica e uma migração/importação específica, nunca sobrescrita automática. O repositório ctresb/leis é referência secundária; esta carga utiliza somente o Planalto.
 
 Etapas 2 (integração na Bancada) e 3 (consulta pública) dependem de aprovação separada do proprietário. Nenhum gerador existente foi modificado.
+
+## Jornada 2026
+
+`jornada_2026.py` gera `jornada_2026.sql`, a migração revisável que inclui a EC 141/2026 e o Decreto 13.173/2026 (HTML do Planalto) e a Portaria MTE 2.041/2026 (PDF compilado pelo MTE em 11/12/2026, sem as redações tachadas). Só insere normas novas e falha se já existirem. O texto da portaria foi conferido dispositivo a dispositivo contra o PDF. O art. 7º da Constituição não é alterado por este script: recapture a compilação do Planalto quando ela passar a exibir a nova redação do inciso XV.

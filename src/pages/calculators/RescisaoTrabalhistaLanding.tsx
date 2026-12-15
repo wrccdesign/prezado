@@ -56,7 +56,10 @@ export default function RescisaoTrabalhistaLanding() {
           <h2 className="text-h3 text-navy">Base de cálculo e aviso prévio proporcional</h2>
           <p>
             A remuneração usada como base soma o salário-base às horas extras habituais e às
-            comissões informadas. O aviso prévio segue a Lei 12.506/2011: 30 dias, mais 3 dias por
+            comissões informadas. Para chegar à média das horas extras, a calculadora converte a
+            quantidade de horas em valor com o divisor da data em que foram trabalhadas: 220 até
+            15/12/2026, 210 de 16/12/2026 a 15/12/2027 e 200 a partir de 16/12/2027, conforme a
+            Emenda Constitucional 141/2026 e o art. 5º do Decreto 13.173/2026. O aviso prévio segue a Lei 12.506/2011: 30 dias, mais 3 dias por
             ano completo de serviço, até o limite de 90 dias. O resultado é uma estimativa a partir
             dos dados informados e não considera descontos de INSS, IRRF, faltas, adiantamentos ou
             verbas previstas em convenção coletiva.
@@ -127,6 +130,11 @@ export default function RescisaoTrabalhistaLanding() {
           question: "Como funciona o aviso prévio proporcional?",
           answer:
             "Pela Lei 12.506/2011 são 30 dias de aviso prévio, acrescidos de 3 dias por ano completo de serviço, com limite total de 90 dias. A calculadora aplica esse cálculo com base nas datas de admissão e demissão.",
+        },
+        {
+          question: "Qual divisor usar no salário-hora das horas extras depois de 16/12/2026?",
+          answer:
+            "Depende da data em que as horas foram trabalhadas. Até 15/12/2026 vale o divisor 220, da jornada de 44 horas semanais. De 16/12/2026 a 15/12/2027 o limite é de 42 horas e o divisor é 210. A partir de 16/12/2027 o limite é de 40 horas e o divisor é 200 (Emenda Constitucional 141/2026, art. 6º, e Decreto 13.173/2026, art. 5º). Divisor menor previsto em lei, norma coletiva ou contrato prevalece quando for mais favorável ao empregado. Saldo de salário, férias, 13º, aviso prévio e FGTS seguem as mesmas fórmulas.",
         },
         {
           question: "O cálculo já desconta INSS e Imposto de Renda?",

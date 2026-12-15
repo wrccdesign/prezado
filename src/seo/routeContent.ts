@@ -167,6 +167,11 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
           "Sim. A média das horas extras, dos adicionais de insalubridade, periculosidade e noturno e das comissões integra a remuneração para cálculo de aviso, 13º, férias e FGTS, conforme as Súmulas 45, 347 e 376 do TST.",
       },
       {
+        question: "Qual divisor usar no salário-hora das horas extras depois de 16/12/2026?",
+        answer:
+          "Depende da data em que as horas foram trabalhadas. Até 15/12/2026 vale o divisor 220, da jornada de 44 horas semanais. De 16/12/2026 a 15/12/2027 o limite é de 42 horas e o divisor é 210. A partir de 16/12/2027 o limite é de 40 horas e o divisor é 200 (Emenda Constitucional 141/2026, art. 6º, e Decreto 13.173/2026, art. 5º). Divisor menor previsto em lei, norma coletiva ou contrato prevalece quando for mais favorável ao empregado. Saldo de salário, férias, 13º, aviso prévio e FGTS seguem as mesmas fórmulas.",
+      },
+      {
         question: "O resultado serve para instruir uma reclamação trabalhista?",
         answer:
           "Serve como base. O art. 840, §1º, da CLT exige pedido com indicação de valor, e a memória de cálculo exportada em PDF ou Word pode acompanhar a petição, junto do modelo de reclamação trabalhista disponível no site.",

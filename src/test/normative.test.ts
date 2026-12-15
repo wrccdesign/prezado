@@ -35,4 +35,10 @@ describe('núcleo normativo', () => {
     expect(texto).toContain('[Trecho parcial.');
     expect(texto).toContain(artigo.fonte_url);
   });
+  it('reconhece a EC 141, o Decreto 13.173 e a Portaria MTE 2.041 sem confundir com a Constituição', () => {
+    expect(planejarBusca('art. 6º da EC 141/2026')).toMatchObject({ codigos:['ec141'], numeros:['6'] });
+    expect(planejarBusca('art. 5º do Decreto 13.173')).toMatchObject({ codigos:['d13173'], numeros:['5'] });
+    expect(planejarBusca('art. 10 da Portaria MTE nº 2.041')).toMatchObject({ codigos:['p2041'], numeros:['10'] });
+    expect(planejarBusca('art. 7º, XIII, da Constituição')).toMatchObject({ codigos:['cf'], numeros:['7'] });
+  });
 });
