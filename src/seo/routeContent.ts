@@ -594,7 +594,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       {
         question: "O contrato serve como título executivo?",
         answer:
-          "Sim, quando assinado pelo cliente e por duas testemunhas, como título executivo extrajudicial, art. 784, III, do CPC, o que permite execução direta do valor inadimplido.",
+          "Sim. O contrato escrito de honorários é título executivo por força do art. 24 da Lei 8.906/1994, combinado com o art. 784, XII, do CPC. A assinatura de duas testemunhas, exigida pelo art. 784, III, do CPC para o documento particular comum, não é requisito do contrato de honorários, conforme entendimento reiterado do STJ. A execução depende de obrigação certa, líquida e exigível, art. 783 do CPC.",
       },
       {
         question: "A Lei 15.472/2026 obriga a alterar o contrato de honorários?",
