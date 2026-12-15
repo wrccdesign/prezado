@@ -8,6 +8,8 @@ export const GUIAS_HEADING = "Guias de cálculo jurídico e direitos trabalhista
 export const GUIAS_SITE_URL = "https://honorifico.com.br";
 export const getGuia = (path: string) => GUIAS.find((g) => g.path === path);
 
+export const GUIA_CTA_TITULO = "Calcule grátis, sem cadastro";
+
 /** Continuação do guia para a IA, igual na página e no HTML estático. */
 export const GUIA_IA = {
   texto: "Depois de calcular, os botões do resultado levam os valores para o Chat jurídico ou para a Petição.",
@@ -79,10 +81,10 @@ export function renderGuiaHtml(path: string): string | null {
   parts.push("<h2>Perguntas frequentes</h2>");
   for (const f of g.faq) parts.push(`<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`);
   parts.push(
-    "<h2>Calcule grátis, sem cadastro</h2>",
+    `<h2>${esc(g.cta.titulo ?? GUIA_CTA_TITULO)}</h2>`,
     `<p>${g.cta.links.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`).join(" ")}</p>`,
     `<p>${esc(g.cta.plano)} <a href="/planos">Ver planos</a></p>`,
-    `<p>${esc(GUIA_IA.texto)} ${GUIA_IA.links.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`).join(" ")}</p>`,
+    `<p>${esc(g.cta.ia ?? GUIA_IA.texto)} ${GUIA_IA.links.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`).join(" ")}</p>`,
     `<p>Guias relacionados: ${g.cta.related.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`).join(", ")}</p>`,
     `<p><em>${esc(g.cta.aviso)}</em></p>`,
   );

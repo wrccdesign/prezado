@@ -411,5 +411,78 @@ export const GUIAS: GuiaData[] = [
       ],
       "aviso": "Conteúdo informativo, elaborado em dezembro de 2026. Exemplos hipotéticos para remuneração mensal constante. Não substitui a análise do contrato, das provas e da norma coletiva aplicável. Garantias de emprego, como as da gestante e de quem sofreu acidente de trabalho, justa causa e rescisão indireta exigem avaliação específica."
     }
+  },
+  {
+    "path": "/guias/lei-15472-2026-natureza-alimentar-honorarios",
+    "title": "Lei 15.472/2026: natureza alimentar dos honorários advocatícios | Honorífico",
+    "description": "O que a Lei 15.472/2026 mudou nos arts. 22 e 24 do Estatuto da Advocacia, o que ela não mudou e o que conferir no contrato de honorários.",
+    "h1": "Lei 15.472/2026: natureza alimentar dos honorários advocatícios",
+    "resposta": "A Lei 15.472, de 21 de julho de 2026, está em vigor desde a publicação no Diário Oficial da União, em 22 de julho de 2026. Ela alterou os arts. 22 e 24 da Lei 8.906/1994, o Estatuto da Advocacia, para explicitar a natureza alimentar dos honorários advocatícios. A lei não criou um modelo obrigatório de contrato e não tratou de inteligência artificial, golpes ou segurança da contratação.",
+    "sections": [
+      {
+        "heading": "O que diz a lei",
+        "markdown": "O art. 1º da Lei 15.472/2026 incluiu o § 9º no art. 22 do Estatuto:\n\n*\"Os honorários decorrentes da prestação de serviço profissional constituem direito dos inscritos na OAB, têm natureza alimentar e gozam dos mesmos privilégios dos créditos oriundos da legislação do trabalho, sejam eles convencionados, fixados ou arbitrados por ato judicial ou de sucumbência, sendo-lhes assegurado tratamento privilegiado em qualquer modalidade de concurso de credores.\"*\n\nO mesmo artigo deu nova redação ao art. 24:\n\n*\"O ato judicial que fixar ou arbitrar honorários e o contrato escrito que os estipular são títulos executivos e constituem crédito privilegiado na falência, na concordata, na recuperação judicial e extrajudicial, no concurso de credores, na insolvência civil e na liquidação extrajudicial.\"*\n\nO art. 2º determina que a lei entra em vigor na data de sua publicação.\n\nFontes: [Lei 15.472/2026 na Câmara dos Deputados](https://www2.camara.leg.br/legin/fed/lei/2026/lei-15472-21-julho-2026-799661-publicacaooriginal-180555-pl.html) e [Lei 8.906/1994 compilada no Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8906.htm)."
+      },
+      {
+        "heading": "O que mudou",
+        "markdown": "A natureza alimentar dos honorários já estava no art. 85, § 14, do Código de Processo Civil, no capítulo dos honorários de sucumbência: *\"Os honorários constituem direito do advogado e têm natureza alimentar, com os mesmos privilégios dos créditos oriundos da legislação do trabalho, sendo vedada a compensação em caso de sucumbência parcial.\"*\n\nA novidade é a sede e o alcance no próprio Estatuto. O § 9º do art. 22 diz, de forma expressa, que essa natureza e esses privilégios alcançam os honorários convencionados, os fixados ou arbitrados por ato judicial e os de sucumbência.\n\nNo art. 24, a lista dos procedimentos em que o crédito é privilegiado passou a incluir a recuperação judicial e a recuperação extrajudicial. O contrato escrito que estipula honorários continua sendo título executivo, como já previa esse artigo."
+      },
+      {
+        "heading": "O que a lei não fez",
+        "markdown": "- A Lei 15.472/2026 não alterou o Código de Processo Civil.\n- Ela não instituiu cláusula obrigatória sobre uso de inteligência artificial, prevenção de golpes ou proteção de dados no contrato de honorários.\n- Ela não substitui a análise do caso concreto. Questões que dependem de título, de fase processual ou de entendimento judicial, como os limites da penhora, não estão escritas nessa lei e não devem ser afirmadas a partir dela."
+      },
+      {
+        "heading": "O que conferir no contrato de honorários",
+        "markdown": "A lei reforça a proteção do crédito. Ela não torna inútil um contrato bem escrito. Vale revisar se o contrato:\n\n- delimita o objeto, com processo, instância e atos abrangidos;\n- distingue honorários contratuais e honorários de sucumbência, que pertencem ao advogado (art. 23 da Lei 8.906/1994);\n- indica valor, percentual, base de cálculo e forma de pagamento;\n- prevê reembolso de despesas, reajuste, mora e rescisão;\n- está assinado de forma que permita tratá-lo como título executivo.\n\nCláusulas sobre uso de inteligência artificial, conferência de dados bancários e prevenção de golpe podem ser úteis na relação com o cliente. Elas não decorrem da Lei 15.472/2026. Se entrarem no contrato, entram como escolha contratual, não como exigência dessa lei.\n\nO Honorífico tem um [modelo de contrato de prestação de serviços advocatícios](/modelos-de-minutas/contrato-prestacao-servicos-advocaticios) para adaptar."
+      },
+      {
+        "heading": "Base legal",
+        "markdown": "- [Lei 15.472/2026](https://www2.camara.leg.br/legin/fed/lei/2026/lei-15472-21-julho-2026-799661-publicacaooriginal-180555-pl.html), arts. 1º e 2º, DOU de 22/07/2026.\n- [Lei 8.906/1994](https://www.planalto.gov.br/ccivil_03/leis/l8906.htm), arts. 22, § 9º, 23 e 24, com a redação da Lei 15.472/2026 nos arts. 22, § 9º, e 24.\n- [Código de Processo Civil](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm), art. 85, § 14."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Os honorários contratuais têm natureza alimentar?",
+        "answer": "Sim. O § 9º do art. 22 da Lei 8.906/1994, incluído pela Lei 15.472/2026, alcança expressamente os honorários convencionados, além dos fixados ou arbitrados por ato judicial e dos de sucumbência."
+      },
+      {
+        "question": "A lei obriga a refazer o contrato de honorários?",
+        "answer": "Não. A lei não criou modelo obrigatório nem exigiu cláusulas novas. O contrato escrito continua sendo título executivo, nos termos do art. 24 do Estatuto."
+      },
+      {
+        "question": "A recuperação judicial entrou na regra do crédito privilegiado?",
+        "answer": "Sim. A nova redação do art. 24 inclui a recuperação judicial e a recuperação extrajudicial entre os procedimentos em que o ato judicial e o contrato escrito constituem crédito privilegiado."
+      },
+      {
+        "question": "Desde quando a lei vale?",
+        "answer": "Desde a publicação no Diário Oficial da União, em 22 de julho de 2026 (art. 2º da Lei 15.472/2026)."
+      }
+    ],
+    "cta": {
+      "titulo": "Modelo de contrato de honorários",
+      "links": [
+        {
+          "label": "Abrir o modelo de contrato",
+          "to": "/modelos-de-minutas/contrato-prestacao-servicos-advocaticios"
+        }
+      ],
+      "plano": "O modelo é gratuito. Análise de documentos, Diagnóstico e Petição usam IA dos planos pagos, com teste de 7 dias iniciado na primeira dessas ações.",
+      "ia": "Para examinar um caso concreto, descreva a situação no Diagnóstico ou pergunte no Chat jurídico.",
+      "related": [
+        {
+          "label": "Todos os guias",
+          "to": "/guias"
+        },
+        {
+          "label": "Consulta de jurisprudência",
+          "to": "/jurisprudencia"
+        },
+        {
+          "label": "Consulta de legislação",
+          "to": "/legislacao"
+        }
+      ],
+      "aviso": "Conteúdo informativo, atualizado em dezembro de 2026. Não substitui a análise de um advogado sobre o caso concreto."
+    }
   }
 ];

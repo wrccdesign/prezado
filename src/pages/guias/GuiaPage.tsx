@@ -3,7 +3,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { getGuia, guiaJsonLd, GUIA_IA } from "@/seo/guias";
+import { getGuia, guiaJsonLd, GUIA_CTA_TITULO, GUIA_IA } from "@/seo/guias";
 import { track } from "@/lib/track";
 import { parseBlocks, parseInline, type Block, type Inline } from "@/seo/guiasMarkdown";
 import NotFound from "@/pages/NotFound";
@@ -112,7 +112,7 @@ export default function GuiaPage() {
           </div>
 
           <section className="rounded-lg border border-cream-dark bg-white p-6 sm:p-8">
-            <h2 className="text-h2 text-navy">Calcule grátis, sem cadastro</h2>
+            <h2 className="text-h2 text-navy">{g.cta.titulo ?? GUIA_CTA_TITULO}</h2>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button asChild className="h-11 rounded bg-gold px-6 font-medium text-navy hover:bg-gold-light">
                 <Link to={primary.to} onClick={() => track("guia_calc_clicked", { guia: g.path, destino: primary.to })}>{primary.label}</Link>
@@ -123,7 +123,7 @@ export default function GuiaPage() {
               <Inl items={parseInline(g.cta.plano)} />{" "}
               <Link to="/planos" className={linkCls}>Ver planos</Link>
             </p>
-            <p className="mt-4 border-t border-cream-dark pt-4 font-sans text-navy/70">{GUIA_IA.texto}</p>
+            <p className="mt-4 border-t border-cream-dark pt-4 font-sans text-navy/70">{g.cta.ia ?? GUIA_IA.texto}</p>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-sans">
               {GUIA_IA.links.map((l) => (
                 <li key={l.to}>

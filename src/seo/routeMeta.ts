@@ -396,7 +396,7 @@ const BASE_ROUTE_META: RouteMeta[] = [
     path: "/guias",
     title: "Guias de cálculo jurídico e direitos trabalhistas | Honorífico",
     description:
-      "Guias de correção monetária, juros e contrato de experiência, com fontes oficiais, exemplos e calculadoras gratuitas.",
+      "Guias de correção monetária, juros, contrato de experiência e honorários advocatícios, com fontes oficiais, exemplos e calculadoras gratuitas.",
     ogImage: OG_DEFAULT,
   },
   ...GUIAS.map((g) => ({

@@ -31,6 +31,8 @@ export type RouteContent = {
   intro: string;
   /** Pontos principais, em frases completas. */
   bullets?: string[];
+  /** Nota de alteração legislativa, exibida logo depois da introdução. */
+  update?: { title: string; text: string; link: { label: string; to: string } };
   /** Perguntas e respostas exibidas na página. */
   faq?: FaqItem[];
   /** Links internos exibidos na página, como "Guias relacionados". */
@@ -556,6 +558,15 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     heading: "Modelo de contrato de honorários advocatícios",
     intro:
       "Minuta editável de contrato de prestação de serviços advocatícios com objeto delimitado, honorários fixos e de êxito, forma de pagamento, reembolso de despesas, hipóteses de rescisão e foro eleito. A redação segue o Código de Ética e Disciplina da OAB e o art. 22 do Estatuto da Advocacia, Lei 8.906/1994.",
+    update: {
+      title: "Atualização legislativa",
+      text:
+        "A Lei 15.472/2026, em vigor desde 22 de julho de 2026, incluiu o § 9º no art. 22 do Estatuto da Advocacia. Os honorários decorrentes da prestação de serviço profissional têm natureza alimentar e os mesmos privilégios dos créditos oriundos da legislação do trabalho, sejam convencionados, fixados ou arbitrados por ato judicial ou de sucumbência. O art. 24 passou a mencionar expressamente a recuperação judicial e a extrajudicial entre os procedimentos em que o contrato escrito e o ato judicial que fixa honorários constituem crédito privilegiado. A lei não criou um modelo obrigatório de contrato.",
+      link: {
+        label: "Veja o guia: Lei 15.472/2026, natureza alimentar dos honorários advocatícios",
+        to: "/guias/lei-15472-2026-natureza-alimentar-honorarios",
+      },
+    },
     bullets: [
       "Objeto delimitado: processo, instância e atos abrangidos, para evitar discussão sobre o que estava contratado.",
       "Honorários contratuais fixos, por ato ou por êxito, com percentual e base de cálculo explícitos.",
@@ -584,6 +595,11 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
         question: "O contrato serve como título executivo?",
         answer:
           "Sim, quando assinado pelo cliente e por duas testemunhas, como título executivo extrajudicial, art. 784, III, do CPC, o que permite execução direta do valor inadimplido.",
+      },
+      {
+        question: "A Lei 15.472/2026 obriga a alterar o contrato de honorários?",
+        answer:
+          "Não. A lei explicitou a natureza alimentar dos honorários e ampliou a menção aos procedimentos em que o crédito é privilegiado. Ela não exigiu cláusulas novas nem um modelo específico de contrato. O contrato escrito continua sendo título executivo, conforme o art. 24 da Lei 8.906/1994.",
       },
       {
         question: "Como corrigir valores atrasados?",
@@ -784,6 +800,13 @@ export function renderRouteContent(path: string): string | null {
     `<h1>${escapeHtml(content.heading)}</h1>`,
     `<p>${escapeHtml(content.intro)}</p>`,
   ];
+
+  if (content.update) {
+    const u = content.update;
+    parts.push(
+      `<h2>${escapeHtml(u.title)}</h2><p>${escapeHtml(u.text)} <a href="${escapeHtml(u.link.to)}">${escapeHtml(u.link.label)}</a></p>`,
+    );
+  }
 
   if (content.bullets?.length) {
     parts.push(

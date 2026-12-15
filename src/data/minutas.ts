@@ -380,6 +380,7 @@ Subsidiariamente, requer a anulação da sentença por [vício], com retorno dos
     keywords: ["contrato de honorários advocatícios", "modelo contrato advogado", "honorários de êxito"],
     baseLegal: [
       "Lei 8.906/1994 (EOAB), arts. 22 a 26: honorários",
+      "Lei 15.472/2026: natureza alimentar dos honorários (EOAB, art. 22, § 9º) e crédito privilegiado (art. 24)",
       "Código de Ética e Disciplina da OAB: arts. 48 a 54",
       "Código Civil, arts. 593 e ss.: prestação de serviços",
     ],

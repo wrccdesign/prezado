@@ -77,7 +77,9 @@ export default function MinutaDetalhe() {
 
   const related = MINUTAS.filter((m) => m.slug !== minuta.slug && m.category === minuta.category).slice(0, 3);
   const tools = RELATED_TOOLS[minuta.category] ?? [];
-  const faq = ROUTE_CONTENT[`/modelos-de-minutas/${minuta.slug}`]?.faq ?? [];
+  const content = ROUTE_CONTENT[`/modelos-de-minutas/${minuta.slug}`];
+  const faq = content?.faq ?? [];
+  const update = content?.update;
 
   const minutaPath = `/modelos-de-minutas/${minuta.slug}`;
   const jsonLd: Record<string, unknown>[] = minutaJsonLd(
@@ -108,6 +110,16 @@ export default function MinutaDetalhe() {
           <h1 className="text-h1 text-navy">{minuta.title}</h1>
           <p className="text-body-serif text-navy/80">{minuta.shortDescription}</p>
         </header>
+
+        {update && (
+          <section aria-labelledby="atualizacao-legislativa" className="max-w-[68ch] border-t border-cream-dark pt-8">
+            <h2 id="atualizacao-legislativa" className="text-h3 text-navy">{update.title}</h2>
+            <p className="mt-3 text-body-serif text-navy/80">{update.text}</p>
+            <Link to={update.link.to} className="mt-4 inline-block font-sans text-sm font-medium text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+              {update.link.label}
+            </Link>
+          </section>
+        )}
 
         <section aria-label="Opções do modelo" className="rounded-lg border border-cream-dark bg-white p-5 sm:p-6">
           <label className="flex max-w-[68ch] cursor-pointer items-start gap-3 font-sans text-[0.9375rem] leading-relaxed text-navy/70">

@@ -40,6 +40,21 @@ describe("caminho calculadora, guia e IA", () => {
   });
 });
 
+describe("Lei 15.472/2026", () => {
+  const GUIA = "/guias/lei-15472-2026-natureza-alimentar-honorarios";
+  const MODELO = "/modelos-de-minutas/contrato-prestacao-servicos-advocaticios";
+
+  it("o guia e o modelo de contrato apontam um para o outro", () => {
+    expect(renderGuiaHtml(GUIA)).toContain(`href="${MODELO}"`);
+    expect(renderRouteContent(MODELO)).toContain(`href="${GUIA}"`);
+  });
+
+  it("o guia de honorários não convida a calcular", () => {
+    expect(renderGuiaHtml(GUIA)).not.toContain("Calcule grátis");
+    expect(renderGuiaHtml(GUIAS[0].path)).toContain("Calcule grátis, sem cadastro");
+  });
+});
+
 describe("dados estruturados da Fase C", () => {
   it("todo guia declara Article da plataforma, sem revisor nomeado", () => {
     for (const g of GUIAS) {
