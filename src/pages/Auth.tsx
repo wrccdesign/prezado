@@ -41,6 +41,7 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
 
   const [isLawyer, setIsLawyer] = useState(false);
@@ -76,6 +77,26 @@ export default function Auth() {
     setSelectedSpecialties((prev) =>
       prev.includes(specId) ? prev.filter((s) => s !== specId) : [...prev, specId]
     );
+  };
+
+  const handleInvalid = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const field = e.target as HTMLInputElement;
+    const names: Record<string, string> = {
+      email: "seu e-mail", password: "sua senha", "oab-number": "o número da OAB",
+    };
+    const message = field.validity.valueMissing
+      ? `Informe ${names[field.id] ?? "este campo"}.`
+      : field.validity.typeMismatch
+        ? "Informe um e-mail válido, como nome@exemplo.com."
+        : field.validity.tooShort
+          ? "A senha deve ter pelo menos 6 caracteres."
+          : "Confira o valor informado.";
+    setFieldErrors((previous) => ({ ...previous, [field.id]: message }));
+    const firstInvalid = Array.from(e.currentTarget.elements).find(
+      (element) => element instanceof HTMLInputElement && !element.validity.valid,
+    ) as HTMLInputElement | undefined;
+    firstInvalid?.focus();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -126,10 +147,8 @@ export default function Auth() {
   const handleForgotPassword = async () => {
 
 
-    if (!email.trim()) {
-      toast({ title: "Informe seu e-mail", description: "Digite o e-mail da conta antes de recuperar a senha.", variant: "destructive" });
-      return;
-    }
+    const emailField = document.getElementById("email") as HTMLInputElement;
+    if (!emailField.checkValidity()) return;
     setSubmitting(true);
     const { error } = await resetPassword(email);
     setSubmitting(false);
@@ -177,14 +196,19 @@ export default function Auth() {
             </div>
 
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} onInvalid={handleInvalid} onInput={(e) => {
+              const id = (e.target as HTMLInputElement).id;
+              setFieldErrors((previous) => ({ ...previous, [id]: "" }));
+            }} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
-                <Input id="email" type="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <Input id="email" type="email" placeholder="seu@email.com" aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} value={email} onChange={(e) => setEmail(e.target.value)} required />
+                {fieldErrors["email"] && <p id="email-error" role="alert" className="text-sm text-destructive">{fieldErrors["email"]}</p>}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Senha</Label>
-                <Input id="password" type="password" placeholder="Mínimo 6 caracteres" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                <Input id="password" type="password" placeholder="Mínimo 6 caracteres" aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? "password-error" : undefined} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                {fieldErrors["password"] && <p id="password-error" role="alert" className="text-sm text-destructive">{fieldErrors["password"]}</p>}
                 {!isSignUp && (
                   <button type="button" onClick={handleForgotPassword} disabled={submitting} className="text-sm text-primary hover:underline disabled:opacity-50">
                     Esqueci minha senha
@@ -195,8 +219,8 @@ export default function Auth() {
               {isSignUp && (
                 <div className="space-y-4 pt-4 border-t">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="is-lawyer" className="text-sm font-medium">Você é advogado?</Label>
-                    <Switch id="is-lawyer" checked={isLawyer} onCheckedChange={setIsLawyer} />
+                    <Label id="is-lawyer-label" htmlFor="is-lawyer" className="text-sm font-medium">Você é advogado?</Label>
+                    <Switch aria-labelledby="is-lawyer-label" id="is-lawyer" checked={isLawyer} onCheckedChange={setIsLawyer} />
                   </div>
 
                   {isLawyer && (
@@ -204,7 +228,8 @@ export default function Auth() {
                       <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-2">
                           <Label htmlFor="oab-number">Número OAB</Label>
-                          <Input id="oab-number" type="text" placeholder="123456" value={oabNumber} onChange={(e) => setOabNumber(e.target.value)} required={isLawyer} />
+                          <Input id="oab-number" type="text" placeholder="123456" aria-invalid={!!fieldErrors["oab-number"]} aria-describedby={fieldErrors["oab-number"] ? "oab-number-error" : undefined} value={oabNumber} onChange={(e) => setOabNumber(e.target.value)} required={isLawyer} />
+                          {fieldErrors["oab-number"] && <p id="oab-number-error" role="alert" className="text-sm text-destructive">{fieldErrors["oab-number"]}</p>}
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="oab-state">Estado</Label>
@@ -222,8 +247,8 @@ export default function Auth() {
                         <div className="grid grid-cols-2 gap-2">
                           {SPECIALTIES.map((spec) => (
                             <div key={spec.id} className="flex items-center space-x-2">
-                              <Checkbox id={`spec-${spec.id}`} checked={selectedSpecialties.includes(spec.id)} onCheckedChange={() => toggleSpecialty(spec.id)} />
-                              <label htmlFor={`spec-${spec.id}`} className="text-sm font-medium leading-none cursor-pointer">{spec.label}</label>
+                              <Checkbox aria-labelledby={`spec-label-${spec.id}`} id={`spec-${spec.id}`} checked={selectedSpecialties.includes(spec.id)} onCheckedChange={() => toggleSpecialty(spec.id)} />
+                              <label id={`spec-label-${spec.id}`} htmlFor={`spec-${spec.id}`} className="text-sm font-medium leading-none cursor-pointer">{spec.label}</label>
                             </div>
                           ))}
                         </div>
@@ -240,8 +265,8 @@ export default function Auth() {
 
               {isSignUp && (
                 <div className="flex items-start gap-3">
-                  <Checkbox id="trial-emails" className="mt-1" checked={trialEmails} onCheckedChange={(v) => setTrialEmails(v === true)} />
-                  <Label htmlFor="trial-emails" className="font-normal leading-snug text-muted-foreground">
+                  <Checkbox aria-labelledby="trial-emails-label" id="trial-emails" className="mt-1" checked={trialEmails} onCheckedChange={(v) => setTrialEmails(v === true)} />
+                  <Label id="trial-emails-label" htmlFor="trial-emails" className="font-normal leading-snug text-muted-foreground">
                     Quero receber os e-mails de orientação do teste de IA, nos dias 1, 5 e 7. É opcional e posso parar quando quiser.
                   </Label>
                 </div>
@@ -252,7 +277,7 @@ export default function Auth() {
               </Button>
             </form>
             <div className="mt-4 text-center text-sm">
-              <button type="button" onClick={() => { setIsSignUp(!isSignUp); setIsLawyer(false); }} className="text-primary hover:underline">
+              <button type="button" onClick={() => { setIsSignUp(!isSignUp); setIsLawyer(false); setFieldErrors({}); }} className="text-primary hover:underline">
                 {isSignUp ? "Já tem conta? Entrar" : "Não tem conta? Cadastre-se"}
               </button>
             </div>

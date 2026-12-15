@@ -91,3 +91,6 @@
 ## Tablet e alinhamento dos planos
 - [x] Preservar transparência da versão pequena do tablet e conferir demais variantes; arquivo anterior preservado fora do projeto para não quebrar a versão publicada.
 - [x] Realinhar selo, preços e botões de planos; conferir computador, tablet e celular. 256 testes passaram.
+
+## Revisão da autenticação
+- [x] Avisos nos campos de entrada, cadastro e recuperação, rótulos explícitos nos controles e conferência desktop/mobile, sem alterar login Google ou consentimento.

@@ -46,3 +46,5 @@
 - Trial emails: explicit consent stamped by the server (RPC, or the signup trigger from the opt-in checkbox), hash-only opt-out, unique trial/stage claims, no automatic retry after ambiguous sends. Managed hourly callbacks remain send-disabled until opt-out is published; omit GA on its private URL.
 
 - Keep the public home eager and lazy-load other routes under one Suspense; export libraries load on demand. landingImages holds only sized photo variants, keyed by the largest; originals stay out of the project.
+
+- Auth forms keep native constraints and render invalid-event feedback beside each field, so browser-blocked submissions are visible without changing account requirements.
