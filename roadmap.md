@@ -94,3 +94,12 @@
 
 ## Revisão da autenticação
 - [x] Avisos nos campos de entrada, cadastro e recuperação, rótulos explícitos nos controles e conferência desktop/mobile, sem alterar login Google ou consentimento.
+
+## Plano proativo, um ponto por vez (avançar só com o ok do Wagner)
+- [x] Ponto 1: PDF da memória em Prazo e Datas com o mesmo título de próximos passos nas sete calculadoras; bloco "O que você vai precisar" nos nove modelos e nas páginas de rescisão e pensão; bloco do Escritório em Planos. Listas de documentos aguardam revisão do Antônio Paulo antes de publicar.
+- [ ] Ponto 2: páginas de prazos específicos, em dois lotes. Aguarda ok.
+- [ ] Ponto 3: registrar e mostrar o uso; depois a página "Como advogados usam o Honorífico". Aguarda ok.
+- [ ] Ponto 4: "O que ainda falta" no Diagnóstico e na Análise de documentos. Aguarda ok.
+- [ ] Ponto 5: resumo do andamento para o cliente. Aguarda ok.
+- [ ] Ponto 6: acompanhamento de processos, versão modesta. Aguarda ok.
+- [ ] Ponto 7: compra avulsa e publicações por OAB, quando houver dados. Aguarda ok.

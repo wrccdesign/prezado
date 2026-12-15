@@ -23,6 +23,7 @@ import { ROUTE_META } from './routeMeta';
 import { LEGISLACAO_CATALOG, artigoPath, artigoHeading, renderArtigoHtml } from './legislacao';
 
 import { CALCULADORA_SITUACOES } from './calculadoraSituacoes';
+import { documentosPara, DOCUMENTOS_NOTA, DOCUMENTOS_TITULO } from './documentosNecessarios';
 
 export type RouteContent = {
   /** Título principal em texto, equivalente ao H1 da página. */
@@ -687,7 +688,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     bullets: [
       "Gratuito: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico, 3 análises de documentos e 5 leituras com OCR por mês.",
       "Profissional: R$ 49 por mês, ou R$ 409 por ano à vista, equivalente a R$ 34,08 por mês, sem renovação automática no anual.",
-      "Escritório: R$ 149 por mês.",
+      "Escritório: R$ 149 por mês, com 200 petições e 150 análises de documentos por mês e o timbre do escritório nas petições em PDF e Word.",
       "Sete dias de teste no Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão. Cobrança em reais e cancelamento a qualquer momento.",
       "Garantia de reembolso de 30 dias, além do arrependimento de 7 dias do art. 49 do CDC.",
     ],
@@ -811,6 +812,15 @@ export function renderRouteContent(path: string): string | null {
   if (content.bullets?.length) {
     parts.push(
       `<ul>${content.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`,
+    );
+  }
+
+  const documentos = documentosPara(path);
+  if (documentos) {
+    parts.push(
+      `<h2>${DOCUMENTOS_TITULO}</h2><p>${escapeHtml(documentos.contexto)}</p><ul>${documentos.itens
+        .map((i) => `<li>${escapeHtml(i)}</li>`)
+        .join("")}</ul>${documentos.base ? `<p>${escapeHtml(documentos.base)}</p>` : ""}<p>${escapeHtml(DOCUMENTOS_NOTA)}</p>`,
     );
   }
 

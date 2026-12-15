@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 
 import { CALCULADORA_SITUACOES } from '@/seo/calculadoraSituacoes';
 import { guiasParaCalculadora } from '@/seo/guias';
+import { DocumentosNecessarios } from '@/components/DocumentosNecessarios';
 import { track } from '@/lib/track';
 
 export interface CalculatorFaq {
@@ -212,6 +213,8 @@ export function CalculatorLanding({
                 ))}
               </ul>
             </section>
+
+            <DocumentosNecessarios path={path} className="border-t border-cream-dark pt-6" />
 
             <section className="border-t border-cream-dark pt-6">
               <h2 className="text-h3 text-navy">Todas as calculadoras</h2>

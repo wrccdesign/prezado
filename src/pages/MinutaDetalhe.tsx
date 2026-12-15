@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Copy, Download, FileDown } from "lucide-react";
 import { getMinuta, minutaToPlainText, MINUTAS } from "@/data/minutas";
 import { ROUTE_CONTENT } from "@/seo/routeContent";
+import { DocumentosNecessarios } from "@/components/DocumentosNecessarios";
 import { getRouteMeta } from "@/seo/routeMeta";
 import { minutaJsonLd } from "@/seo/minutasSeo";
 import { exportToPDF, exportToDOCX, slugify, TRANSPARENCY_NOTE } from "@/lib/exportDocument";
@@ -176,6 +177,8 @@ export default function MinutaDetalhe() {
                 ))}
               </div>
             </section>
+
+            <DocumentosNecessarios path={`/modelos-de-minutas/${minuta.slug}`} className="border-t border-cream-dark p-5 sm:p-6" />
 
             <section className="border-t border-cream-dark p-5 sm:p-6">
               <h2 className="text-h3 text-navy">Checklist antes do protocolo</h2>

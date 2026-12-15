@@ -1,4 +1,5 @@
 import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
+import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -473,6 +474,7 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
 
 
           {embedded ? <a href={calculatorSiteUrl('correcao', resultParams, partnerCode(searchParams.get('parceiro')))} target="_blank" rel="noopener noreferrer" className="inline-block text-note underline underline-offset-4" onClick={() => track('embed_result_opened', { calculadora: 'correcao' })}>Abrir este resultado no Honorífico para exportar ou usar IA</a> : <div className="flex flex-wrap gap-2">
+            <ProximosPassosTitulo className="w-full" />
             <Button variant="outline" size="sm" onClick={() => exportar("pdf")}>
               Exportar PDF
             </Button>

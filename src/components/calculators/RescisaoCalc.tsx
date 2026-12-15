@@ -1,4 +1,5 @@
 import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
+import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
@@ -194,7 +195,7 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
             </div>
           </div>
           <p className="text-note text-navy/60">Valores brutos, sem desconto de INSS e IRRF. Aviso prévio projetado até {format(res!.dataProjetada, "dd/MM/yyyy")} (art. 487, § 1º, da CLT).</p>
-          {embedded ? <a href={calculatorSiteUrl('rescisao', resultParams, partnerCode(sp.get('parceiro')))} target="_blank" rel="noopener noreferrer" className="inline-block text-note underline underline-offset-4" onClick={() => track('embed_result_opened', { calculadora: 'rescisao' })}>Abrir este resultado no Honorífico para exportar ou usar IA</a> : <div className="flex flex-col sm:flex-row gap-3 items-start">
+          {embedded ? <a href={calculatorSiteUrl('rescisao', resultParams, partnerCode(sp.get('parceiro')))} target="_blank" rel="noopener noreferrer" className="inline-block text-note underline underline-offset-4" onClick={() => track('embed_result_opened', { calculadora: 'rescisao' })}>Abrir este resultado no Honorífico para exportar ou usar IA</a> : <div className="space-y-3"><ProximosPassosTitulo /><div className="flex flex-col sm:flex-row gap-3 items-start">
             <Button onClick={() => requireAccount(gerarPDF, "baixar o relatório em PDF")} variant="outline" className="gap-2">Gerar Relatório PDF</Button>
             <CalculoIAActions
               size="default"
@@ -215,7 +216,7 @@ export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) 
                   .join(", ")}.`,
               }}
             />
-          </div>}
+          </div></div>}
           <div className="flex items-start gap-2 rounded-md border border-yellow-500/30 bg-yellow-50  p-3 text-sm text-yellow-800 ">
             <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" /><span>Cálculo estimado. Consulte um advogado trabalhista para valores exatos.</span>
           </div>

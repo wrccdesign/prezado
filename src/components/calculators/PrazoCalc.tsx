@@ -1,4 +1,8 @@
 import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
+import { ProximosPassos } from './shared/ProximosPassos';
+import { useGuestExportGate } from './shared/GuestExportGate';
+import { exportToPDF } from '@/lib/exportDocument';
+import { memoriaPrazoSections, type PrazoEntradas } from '@/lib/memoriaPrazoDatas';
 import { Link } from "react-router-dom";
 import { track } from "@/lib/track";
 import { useEffect, useMemo, useState } from "react";
@@ -95,6 +99,9 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
   const [vara, setVara] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Resultado | null>(null);
+  // Entradas do último cálculo concluído: o PDF não acompanha o formulário editado depois.
+  const [resultInputs, setResultInputs] = useState<PrazoEntradas | null>(null);
+  const { requireAccount } = useGuestExportGate('prazo');
   const [detalhesAberto, setDetalhesAberto] = useState(false);
 
   const tipoData = processoEletronico ? "disponibilizacao" : "publicacao";
@@ -201,6 +208,15 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
       }
       if ((data as { error?: string })?.error) throw new Error((data as { error: string }).error);
       setResult(data as Resultado);
+      const tribunalEscolhido = tribunal && tribunal !== "__nenhum__" ? tribunais.find(x => x.tribunal === tribunal) : undefined;
+      setResultInputs({
+        tipoPrazo: prazoSelecionado?.label || "Prazo personalizado",
+        dias: diasPrazo,
+        processo: processoEletronico ? "eletrônico" : "físico",
+        uf,
+        municipio: codigoIbge && codigoIbge !== "__todos__" ? (municipios.find(m => String(m.id) === codigoIbge)?.nome || codigoIbge) : undefined,
+        tribunal: tribunalEscolhido ? `${tribunalEscolhido.tribunal}, ${tribunalEscolhido.nome_completo}` : (tribunal && tribunal !== "__nenhum__" ? tribunal : undefined),
+      });
       track("calc_completed", { calculadora: "prazo" });
       notifyUsageConsumed();
 
@@ -223,6 +239,16 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
     a.download = `prazo-${result.data_vencimento}.ics`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const baixarPDF = async () => {
+    if (!result || !resultInputs) return;
+    try {
+      await exportToPDF("Memória de contagem de prazo processual", memoriaPrazoSections(resultInputs, result), `prazo-${result.data_vencimento}.pdf`);
+      track("export_pdf", { calculadora: "prazo", formato: "pdf", logado: true });
+    } catch {
+      toast({ title: "Não foi possível gerar o documento", description: "Tente novamente.", variant: "destructive" });
+    }
   };
 
   const dr = result?.dias_restantes ?? 0;
@@ -411,11 +437,17 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
                 </div>
               )}
 
-              <Button variant="outline" size="sm" onClick={baixarICS} className="mt-2">
-                Adicionar ao calendário (.ics)
-              </Button>
-
+              <ProximosPassos>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => requireAccount(() => void baixarPDF(), "baixar a memória em PDF")}>
+                  Baixar PDF
+                </Button>
+                <Button variant="outline" size="sm" onClick={baixarICS}>
+                  Adicionar ao calendário (.ics)
+                </Button>
+              </div>
               <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de prazo processual', fatos: `Referência: ${result.data_referencia}. Publicação: ${result.data_publicacao}. Início: ${result.data_inicio_contagem}. Vencimento: ${result.data_vencimento}. Matéria: ${result.materia}. Contagem: ${result.contagem}. Dias excluídos: ${result.dias_excluidos.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Base legal: ${result.base_legal.join('; ')}. Confira o calendário oficial do tribunal e a regra aplicável ao ato.` }} />
+              </ProximosPassos>
               {RECURSOS_COM_PREPARO.includes(tipoPrazo) && (
                 <p className="pt-2 text-note text-navy/60">
                   Recurso sujeito a preparo: o comprovante deve acompanhar a petição.{" "}

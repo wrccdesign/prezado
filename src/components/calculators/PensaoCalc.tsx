@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -233,6 +234,7 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
             <p className="text-reading text-yellow-800 ">Este é um valor de referência. O juiz decidirá com base nas necessidades e possibilidades das partes.</p>
           </div>
 
+          <ProximosPassosTitulo />
           <div className="flex flex-col sm:flex-row gap-3">
             <Button variant="outline" onClick={() => requireAccount(gerarPDF, "baixar o relatório em PDF")} className="h-11 w-full sm:w-auto">
               Gerar Relatório PDF

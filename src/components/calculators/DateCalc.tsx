@@ -1,4 +1,8 @@
-import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
+import { CalculoIAActions } from './shared/CalculoIAActions';
+import { ProximosPassos } from './shared/ProximosPassos';
+import { useGuestExportGate } from './shared/GuestExportGate';
+import { exportToPDF } from '@/lib/exportDocument';
+import { memoriaDatasSections, type DatasMemoria } from '@/lib/memoriaPrazoDatas';
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
@@ -23,6 +27,9 @@ export function DateCalc() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [descartados, setDescartados] = useState<DiaDescartado[]>([]);
   const [erros, setErros] = useState<Record<string, string>>({});
+  // Retrato do último cálculo concluído, usado no PDF.
+  const [memoria, setMemoria] = useState<DatasMemoria | null>(null);
+  const { requireAccount } = useGuestExportGate('datas');
 
   const calcular = () => {
     const e: Record<string, string> = {};
@@ -32,29 +39,55 @@ export function DateCalc() {
     setErros(e);
     setAviso(null);
     setDescartados([]);
-    if (Object.keys(e).length) { setResultado(null); return; }
+    if (Object.keys(e).length) { setResultado(null); setMemoria(null); return; }
     const d1 = parseISO(data1);
+    const br = (d: Date) => format(d, "dd/MM/yyyy");
+    let texto = "";
+    let avisoCalc: string | null = null;
+    let descartadosCalc: DiaDescartado[] = [];
+    let operacao = "";
+    let entradas: string[] = [];
     if (modo === "somar") {
       const n = parseInt(dias, 10);
       let final: Date;
       if (tipoDias === "uteis") {
         const r = somarDiasUteis(d1, n);
         final = r.final;
-        setDescartados(r.descartados);
+        descartadosCalc = r.descartados;
       } else final = addDays(d1, n);
-      setResultado(format(final, "dd/MM/yyyy (EEEE)", { locale: ptBR }));
+      texto = format(final, "dd/MM/yyyy (EEEE)", { locale: ptBR });
+      operacao = "Somar ou subtrair dias";
+      entradas = [`Data: ${br(d1)}`, `Dias: ${n}`, `Tipo de dias: ${tipoDias === "uteis" ? "dias úteis" : "dias corridos"}`];
     } else if (modo === "diferenca") {
       const d2 = parseISO(data2);
       const r = diferencaDatas(d1, d2);
-      if (r.invertido) setAviso("A data final é anterior à inicial. O resultado aparece com sinal negativo.");
-      setResultado(`${r.corridos} dias corridos, ${r.uteis} dias úteis (sem fins de semana e feriados nacionais)`);
+      if (r.invertido) avisoCalc = "A data final é anterior à inicial. O resultado aparece com sinal negativo.";
+      texto = `${r.corridos} dias corridos, ${r.uteis} dias úteis (sem fins de semana e feriados nacionais)`;
+      operacao = "Diferença entre datas";
+      entradas = [`Data inicial: ${br(d1)}`, `Data final: ${br(d2)}`];
     } else {
       // converter: mostra info sobre a data
       const feriado = feriadosNacionais(d1.getFullYear()).get(data1);
       const info = feriado ? `feriado nacional (${feriado})` : ehDiaUtil(d1) ? "dia útil" : "fim de semana";
-      setResultado(`${format(d1, "dd/MM/yyyy (EEEE)", { locale: ptBR })}, ${info}`);
+      texto = `${format(d1, "dd/MM/yyyy (EEEE)", { locale: ptBR })}, ${info}`;
+      operacao = "Informações da data";
+      entradas = [`Data: ${br(d1)}`];
     }
+    setResultado(texto);
+    setAviso(avisoCalc);
+    setDescartados(descartadosCalc);
+    setMemoria({ operacao, entradas, resultado: texto, aviso: avisoCalc, descartados: descartadosCalc });
     track("calc_completed", { calculadora: "datas", modo });
+  };
+
+  const baixarPDF = async () => {
+    if (!memoria) return;
+    try {
+      await exportToPDF("Memória de operação com datas", memoriaDatasSections(memoria), "operacao-com-datas.pdf");
+      track("export_pdf", { calculadora: "datas", formato: "pdf", logado: true });
+    } catch {
+      toast({ title: "Não foi possível gerar o documento", description: "Tente novamente.", variant: "destructive" });
+    }
   };
 
   const copiar = () => {
@@ -68,7 +101,7 @@ export function DateCalc() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="datas-operacao">Operação</Label>
-          <Select value={modo} onValueChange={v => { setModo(v as Modo); setResultado(null); setErros({}); setAviso(null); setDescartados([]); }}>
+          <Select value={modo} onValueChange={v => { setModo(v as Modo); setResultado(null); setMemoria(null); setErros({}); setAviso(null); setDescartados([]); }}>
             <SelectTrigger id="datas-operacao"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="somar">Somar/subtrair dias</SelectItem>
@@ -137,7 +170,16 @@ export function DateCalc() {
         </div>
       )}
 
-      {resultado && <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de operações com datas', fatos: `Resultado: ${resultado}. Dias não computados: ${descartados.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Somente feriados nacionais. Não equivale à contagem de prazo processual do tribunal.` }} />}
+      {resultado && (
+        <ProximosPassos>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => requireAccount(() => void baixarPDF(), "baixar a memória em PDF")}>
+              Baixar PDF
+            </Button>
+          </div>
+          <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de operações com datas', fatos: `Resultado: ${resultado}. Dias não computados: ${descartados.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Somente feriados nacionais. Não equivale à contagem de prazo processual do tribunal.` }} />
+        </ProximosPassos>
+      )}
       <p className="text-xs text-navy/60">
         Dias úteis excluem sábados, domingos e feriados nacionais. Feriados estaduais, municipais e forenses não entram. Para prazos processuais completos (feriados do tribunal, suspensão de fim de ano, publicação no DJe), use a
         Calculadora de prazo processual.

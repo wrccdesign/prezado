@@ -54,6 +54,11 @@ const features: PlanFeature[] = [
 
 
 
+// Linhas em que o Escritório tem cota maior que o Profissional, derivadas da mesma tabela de recursos.
+const volumeEscritorio = features.filter(
+  (f) => typeof f.profissional === "number" && typeof f.escritorio === "number" && f.escritorio > f.profissional,
+);
+
 type BillingCycle = "mensal" | "anual";
 type MonthlyBillingType = "CREDIT_CARD" | "PIX";
 
@@ -532,6 +537,51 @@ export default function Planos() {
           </div>
         </section>
 
+
+        <section className="mt-14 md:mt-16" aria-labelledby="escritorio-heading">
+          <h2 id="escritorio-heading" className="text-h2 text-navy">O que o Escritório acrescenta</h2>
+          <p className="mt-3 max-w-[60ch] font-sans text-base text-navy/70">
+            Tudo o que o Profissional tem, com mais volume por mês e o timbre do escritório nos documentos.
+          </p>
+          <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark md:grid-cols-2">
+            <div className="space-y-6 bg-white p-6">
+              <div>
+                <h3 className="text-h3 text-navy">Timbre nas petições</h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-navy/70">
+                  O PDF e o Word saem com o logo e os dados do escritório. No Profissional, a petição leva a
+                  assinatura com nome e OAB, sem o timbre.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-h3 text-navy">Painel do advogado</h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-navy/70">
+                  Clientes, petições e modelos no mesmo lugar, como no Profissional.
+                </p>
+              </div>
+            </div>
+            <div className="bg-white p-6">
+              <h3 className="text-h3 text-navy">Mais volume por mês</h3>
+              <table className="mt-4 w-full border-collapse text-left font-sans">
+                <thead>
+                  <tr className="border-b border-cream-dark">
+                    <th scope="col" className="py-2 pr-3 text-note font-medium text-navy/60">Recurso</th>
+                    <th scope="col" className="px-3 py-2 text-right text-note font-medium text-navy/60">Profissional</th>
+                    <th scope="col" className="py-2 pl-3 text-right text-note font-medium text-navy/60">Escritório</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {volumeEscritorio.map((feat) => (
+                    <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
+                      <th scope="row" className="py-2 pr-3 text-sm font-normal text-navy/80">{feat.label}</th>
+                      <td className="px-3 py-2 text-right text-sm text-navy/70 tabular-nums">{feat.profissional}</td>
+                      <td className="py-2 pl-3 text-right text-sm font-medium text-navy tabular-nums">{feat.escritorio}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         <div className="mt-8 space-y-1 text-note text-navy/60">
           <p>Pagamentos processados de forma segura. Cancele a qualquer momento.</p>

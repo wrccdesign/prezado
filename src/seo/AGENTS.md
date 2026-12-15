@@ -6,3 +6,4 @@
 - Account and work screens live in `privateRoutes.ts`, outside `ROUTE_META`: the build emits a noindex shell for each and `SEO` marks them at runtime, so they never reach sitemaps or the llms index.
 - Calculator-to-guide links derive from each guide's own calculator links (`guiasParaCalculadora`), and guide/minuta `Article` data name only the platform as author; `lastmod.ts` is the dependency-free date source for sitemaps and JSON-LD.
 - Guides with no calculator set `cta.titulo` and `cta.ia`; the calculation invitation stays the default, so a legal-update guide never promises a calculation it lacks.
+- Document lists ("O que você vai precisar") live in `documentosNecessarios.ts`, keyed by route path and read by both the React block and the static HTML; cite only articles confirmed in the legislation base and always keep the non-exhaustive note, so a list never reads as a closed legal requirement.
