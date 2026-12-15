@@ -5,6 +5,7 @@
  * nunca a data da compilação.
  */
 export const SITEMAP_LASTMOD: Record<string, string> = {
+  "/": "2026-12-15",
   "/calculadoras/correcao-monetaria-juros-lei-14905": "2026-09-24",
   "/calculadoras/correcao-monetaria-juros-lei-14905/ipca": "2026-09-24",
   "/calculadoras/correcao-monetaria-juros-lei-14905/inpc": "2026-09-24",

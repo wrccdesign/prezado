@@ -46,7 +46,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   "/": {
     heading: "Pergunte, calcule e fundamente com fonte oficial.",
     intro:
-      "O Honorífico reúne calculadoras jurídicas gratuitas com índices oficiais do Banco Central, consulta processual nos dados do CNJ, modelos de minutas e recursos de IA para diagnóstico do caso, análise de documentos e geração de petições. Todo precedente citado vem do acervo consultável, com link para a fonte no tribunal; quando não há decisão localizada, a resposta diz isso.",
+      "IA jurídica com consulta ao acervo do CNJ e fontes para conferir. Quando a busca não localiza uma decisão, o resultado diz que não encontrou. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
     bullets: [
       "Calculadoras ilimitadas e sem cadastro: correção monetária e juros, prazo processual, custas do TJSP, rescisão trabalhista, pensão alimentícia, operações com datas e validador de CPF/CNPJ.",
       "Memória de cálculo mês a mês, exportável em PDF e Word, pronta para anexar à petição.",

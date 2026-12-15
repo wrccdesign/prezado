@@ -95,7 +95,7 @@ export default function LandingPage() {
     <div className="min-h-screen font-sans">
       <SEO
         title="Honorífico | IA jurídica com fonte oficial e calculadoras grátis"
-        description="Sete calculadoras jurídicas gratuitas pelas séries do Banco Central e Código Civil. IA jurídica para análise de casos, consulta ao acervo do CNJ e redação de petições."
+        description="IA jurídica com consulta ao acervo do CNJ. Quando a busca não localiza uma decisão, o resultado informa. Calculadoras grátis e petições para revisar."
         path="/"
         image="/og/home.jpg"
         imageAlt="Honorífico: cálculos e prazos jurídicos com fonte oficial"
@@ -120,7 +120,7 @@ export default function LandingPage() {
             Pergunte, calcule e fundamente com fonte oficial.
           </h1>
           <p className="font-sans text-lg leading-relaxed text-navy/75 max-w-[58ch] mt-5">
-            Respostas com precedentes reais do CNJ, cálculos pelas séries do Banco Central e petições prontas para revisar.
+            IA jurídica com consulta ao acervo do CNJ e fontes para conferir. Quando a busca não localiza uma decisão, o resultado diz que não encontrou.
           </p>
           <form className="mt-7 flex gap-2" onSubmit={(event) => {
             event.preventDefault();
@@ -154,6 +154,7 @@ export default function LandingPage() {
             <p className="text-xs text-navy/60 mt-3">{heroDecision.relatoria}</p>
             <div className="mt-3 border-t border-cream-dark pt-3 text-sm">
               <a href={heroDecision.sourceUrl} target="_blank" rel="noopener noreferrer" className="home-source-link text-navy underline underline-offset-4">Ver fonte no tribunal</a>
+              <p className="mt-2 text-note text-navy/60">Confira o inteiro teor no tribunal de origem.</p>
             </div>
           </article>
           </HeroEditorial>
@@ -221,15 +222,15 @@ export default function LandingPage() {
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-8 md:grid-cols-12 md:items-center mb-8">
             <div className="md:col-span-8">
-              <h2 className="text-h2">Por que a fonte importa</h2>
-              <p className="text-body-serif text-navy/80 max-w-[60ch] mt-3">Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos.</p>
+              <h2 className="text-h2">Cita a fonte ou diz que não encontrou.</h2>
+              <p className="text-body-serif text-navy/80 max-w-[60ch] mt-3">Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista.</p>
             </div>
             <img {...landingImageProps(justiceAsset.url, "(min-width: 768px) 400px, calc(100vw - 32px)")} alt="Estátua da Justiça diante de livros jurídicos" width={1344} height={756} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover md:col-span-4" />
           </div>
           <div className="[&>h2]:sr-only [&>p:first-of-type]:sr-only">
           <FonteTable
-            title="Por que a fonte importa"
-            intro="Uma resposta jurídica sem fonte é uma aposta. A diferença está em cinco pontos."
+            title="Cita a fonte ou diz que não encontrou."
+            intro="Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista."
             linkLabel="Consultar processos"
             linkTo="/jurisprudencia"
           />

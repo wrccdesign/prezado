@@ -45,7 +45,7 @@ const BASE_ROUTE_META: RouteMeta[] = [
     path: "/",
     title: "Honorífico | IA jurídica com fonte oficial e calculadoras grátis",
     description:
-      "Sete calculadoras jurídicas gratuitas pelas séries do Banco Central e Código Civil. IA jurídica para análise de casos, consulta ao acervo do CNJ e redação de petições.",
+      "IA jurídica com consulta ao acervo do CNJ. Quando a busca não localiza uma decisão, o resultado informa. Calculadoras grátis e petições para revisar.",
     ogImage: OG_DEFAULT,
   },
   {

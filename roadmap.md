@@ -95,6 +95,9 @@
 ## Revisão da autenticação
 - [x] Avisos nos campos de entrada, cadastro e recuperação, rótulos explícitos nos controles e conferência desktop/mobile, sem alterar login Google ou consentimento.
 
+## Destaque da Home sobre fontes
+- [x] Reforçar a mensagem sobre fontes do CNJ e resultado não localizado, preservando funcionalidades. Computador/celular, link de fonte, busca e HTML para buscadores conferidos; compilação e 1.082 rotas SEO validadas. Sem publicar e sem avançar ao Ponto 2.
+
 ## Plano proativo, um ponto por vez (avançar só com o ok do Wagner)
 - [x] Ponto 1: PDF da memória em Prazo e Datas com o mesmo título de próximos passos nas sete calculadoras; bloco "O que você vai precisar" nos nove modelos e nas páginas de rescisão e pensão; bloco do Escritório em Planos. Listas de documentos aguardam revisão do Antônio Paulo antes de publicar.
 - [ ] Ponto 2: páginas de prazos específicos, em dois lotes. Aguarda ok.
