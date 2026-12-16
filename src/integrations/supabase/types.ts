@@ -1449,6 +1449,7 @@ export type Database = {
           tribunal: string
         }[]
       }
+      sem_acento: { Args: { t: string }; Returns: string }
       set_trial_email_preference: {
         Args: { p_enabled: boolean }
         Returns: undefined
