@@ -3,7 +3,16 @@ import { CalculatorLanding } from "@/components/calculators/CalculatorLanding";
 import NotFound from "@/pages/NotFound";
 import { RescisaoExperienciaCalc } from "@/components/calculators/RescisaoExperienciaCalc";
 import { RescisaoCalc } from "@/components/calculators/RescisaoCalc";
+import type { TipoDemissao } from "@/lib/rescisao";
 import { RESCISAO_SITUACOES, rescisaoPath } from "@/seo/rescisaoSituacoes";
+
+/** Tipo de rescisão que cada página de situação já abre selecionado. */
+export const TIPO_POR_SITUACAO: Record<string, TipoDemissao> = {
+  "demissao-sem-justa-causa": "sem_justa_causa",
+  "pedido-de-demissao": "pedido_demissao",
+  "acordo-484a": "acordo_mutuo",
+  "justa-causa": "com_justa_causa",
+};
 
 export default function RescisaoSituacaoLanding() {
   const { situacao } = useParams<{ situacao: string }>();
@@ -67,7 +76,7 @@ export default function RescisaoSituacaoLanding() {
       }
       faq={dados.faq}
     >
-      {dados.slug === "contrato-de-experiencia" ? <RescisaoExperienciaCalc /> : <RescisaoCalc />}
+      {dados.slug === "contrato-de-experiencia" ? <RescisaoExperienciaCalc key={dados.slug} /> : <RescisaoCalc key={dados.slug} tipoInicial={TIPO_POR_SITUACAO[dados.slug]} />}
     </CalculatorLanding>
   );
 }

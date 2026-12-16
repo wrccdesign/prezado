@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { formatCents, onlyDigits } from "@/lib/currency";
+import { formatCents, numberToCents, parseValorBR } from "@/lib/currency";
 
 interface CurrencyInputProps {
   id?: string;
@@ -14,8 +14,15 @@ interface CurrencyInputProps {
   onNegativeChange?: (negativo: boolean) => void;
 }
 
+/** Converte o texto digitado em centavos: "50000" vale 50.000,00 e "1.500,50" vale 1.500,50. */
+export function textoParaCentavos(texto: string): string {
+  const valor = parseValorBR(texto.replace(/[^\d.,]/g, ""));
+  return Number.isFinite(valor) && valor > 0 ? numberToCents(valor) : "";
+}
+
 /**
- * Campo de moeda brasileira: exibe com separadores, guarda apenas dígitos.
+ * Campo de moeda brasileira: o valor é lido como foi digitado, em reais,
+ * e os centavos só existem quando há vírgula. Ao sair do campo, exibe com separadores.
  * Alvo de toque de 44px (h-11) e teclado numérico no mobile.
  */
 export function CurrencyInput({
@@ -28,6 +35,14 @@ export function CurrencyInput({
   ...rest
 }: CurrencyInputProps) {
   const [negativo, setNegativo] = useState(false);
+  const [texto, setTexto] = useState(formatCents(value));
+  const [editando, setEditando] = useState(false);
+
+  // Fora da edição, o campo acompanha o valor guardado (link de conferência, limpar, sair do campo).
+  useEffect(() => {
+    if (!editando) setTexto(formatCents(value));
+  }, [value, editando]);
+
   return (
     <>
     <Input
@@ -36,14 +51,19 @@ export function CurrencyInput({
       inputMode="decimal"
       className={`h-11 ${className ?? ""}`}
       placeholder={placeholder}
-      value={formatCents(value)}
+      value={texto}
+      onFocus={() => setEditando(true)}
+      onBlur={() => setEditando(false)}
       onChange={e => {
-        const digits = onlyDigits(e.target.value);
+        const bruto = e.target.value;
+        const limpo = bruto.replace(/[^\d.,]/g, "");
         let neg = negativo;
-        if (e.target.value.includes("-")) neg = true;
-        if (!digits && !e.target.value.includes("-")) neg = false;
+        if (bruto.includes("-")) neg = true;
+        if (!limpo && !bruto.includes("-")) neg = false;
         if (neg !== negativo) { setNegativo(neg); onNegativeChange?.(neg); }
-        onChange(digits);
+        setEditando(true);
+        setTexto(limpo);
+        onChange(textoParaCentavos(limpo));
       }}
       {...rest}
     />

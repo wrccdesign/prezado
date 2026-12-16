@@ -6,6 +6,7 @@ import { extractEnv } from "../_shared/rate-limit.ts";
 import { aiChatText } from "../_shared/ai.ts";
 import { normalizeTermKey, searchDatajudLive } from "../_shared/datajud-live.ts";
 import { protectDecisionRecord, PRIVACY_READABLE_STATUSES } from "../_shared/decision-privacy.ts";
+import { consultaRelacionada } from "./termos.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -289,7 +290,31 @@ serve(async (req) => {
         .map((d: any) => ({ ...d, rank: 0, fts_rank: null, vector_rank: null, combined_score: 0, live: true })),
     ];
 
-    const limited = isGuest ? withLive.slice(0, 3) : withLive;
+    // Nada casou com todos os termos: amplia para termos parecidos do acervo
+    // (qualquer termo, singular ou plural) e avisa que o resultado é relacionado.
+    let related = false;
+    let relatedResults: any[] = [];
+    if (withLive.length === 0) {
+      const ampla = consultaRelacionada(query);
+      if (ampla) {
+        const { data: relData, error: relErr } = await supabase.rpc("search_decisions", {
+          search_query: ampla,
+          filter_tribunal: filters?.tribunal || null,
+          filter_uf: filters?.uf || null,
+          filter_ramo: filters?.ramo || null,
+          filter_instancia: filters?.instancia || null,
+          filter_comarca_pequena: filters?.comarca_pequena ?? null,
+          result_limit: isGuest ? 3 : 10,
+          result_offset: 0,
+        });
+        if (relErr) console.error("Related search error:", relErr.message);
+        relatedResults = (relData || []).map((r: any) => ({ ...r, fts_rank: null, vector_rank: null, combined_score: 0 }));
+        related = relatedResults.length > 0;
+      }
+    }
+
+    const base = related ? relatedResults : withLive;
+    const limited = isGuest ? base.slice(0, 3) : base;
 
     const { data: sumulasData, error: sumulasError } = await sumulasPromise;
     if (sumulasError) console.error("Súmulas search error:", sumulasError.message);
@@ -302,6 +327,7 @@ serve(async (req) => {
       query_used: searchQuery,
       total: limited.length,
       guest_preview: isGuest,
+      related,
       search_modes: {
 
         fts: (ftsResults || []).length,

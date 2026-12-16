@@ -45,14 +45,14 @@ function isoParaData(v: string | null): Date | undefined {
   return new Date(y, m - 1, d);
 }
 
-export function RescisaoCalc({ embedded = false }: { embedded?: boolean } = {}) {
+export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa" }: { embedded?: boolean; tipoInicial?: TipoDemissao } = {}) {
   const { requireAccount } = useGuestExportGate("rescisao");
   const [sp] = useSearchParams();
   const [salario, setSalario] = useState(num(sp.get("salario")));
   const [admissao, setAdmissao] = useState<Date | undefined>(isoParaData(sp.get("admissao")));
   const [demissao, setDemissao] = useState<Date | undefined>(isoParaData(sp.get("demissao")));
   const [tipo, setTipo] = useState<TipoDemissao>(
-    TIPOS.includes(sp.get("tipo") as TipoDemissao) ? (sp.get("tipo") as TipoDemissao) : "sem_justa_causa",
+    TIPOS.includes(sp.get("tipo") as TipoDemissao) ? (sp.get("tipo") as TipoDemissao) : tipoInicial,
   );
   const [possuiFgts, setPossuiFgts] = useState(!!num(sp.get("fgts")));
   const [saldoFgts, setSaldoFgts] = useState(num(sp.get("fgts")));

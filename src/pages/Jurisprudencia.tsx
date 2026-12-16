@@ -63,6 +63,7 @@ interface SearchResponse {
   query_used: string;
   total: number;
   guest_preview?: boolean;
+  related?: boolean;
 
 }
 
@@ -118,6 +119,7 @@ export default function Jurisprudencia() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [guestPreview, setGuestPreview] = useState(false);
+  const [relacionadas, setRelacionadas] = useState(false);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { toast } = useToast();
@@ -203,6 +205,7 @@ if (!res.ok) {
       const response = await res.json() as SearchResponse;
       notifyUsageConsumed();
       setGuestPreview(!!response.guest_preview);
+      setRelacionadas(!!response.related);
       let found = response.results || [];
       if (found.length === 0) {
         // Sem retorno da busca principal: consulta as decisões curadas das páginas de tema.
@@ -410,7 +413,9 @@ if (!res.ok) {
             <>
               <h2 className="sr-only">Resultados da busca</h2>
               <p className="text-note text-navy/70 mb-6">
-                {decisoes.length === 0 && andamentos.length === 0
+                {relacionadas
+                  ? "Nenhum resultado traz todos os termos da busca. Abaixo estão resultados relacionados do acervo, com termos parecidos. Não encontrar aqui não significa que a decisão não existe."
+                  : decisoes.length === 0 && andamentos.length === 0
                   ? "Nenhuma decisão encontrada."
                   : decisoes.length === 0
                     ? "Nenhuma decisão com ementa encontrada."

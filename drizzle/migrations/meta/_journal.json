@@ -120,6 +120,13 @@
       "when": 1797335462086,
       "tag": "0016_jornada_ec141_decreto_13173_portaria_2041",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797433799724,
+      "tag": "0017_decision_search_accent_insensitive",
+      "breakpoints": true
     }
   ]
 }
