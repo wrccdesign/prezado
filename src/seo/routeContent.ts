@@ -28,6 +28,8 @@ import { documentosPara, DOCUMENTOS_NOTA, DOCUMENTOS_TITULO } from './documentos
 export type RouteContent = {
   /** Título principal em texto, equivalente ao H1 da página. */
   heading: string;
+  sections?: { title: string; text: string }[];
+  sources?: { label: string; url: string }[];
   /** Resposta direta, em um parágrafo, ao que a página resolve. */
   intro: string;
   /** Pontos principais, em frases completas. */
@@ -42,7 +44,7 @@ export type RouteContent = {
 
 export const ROUTE_CONTENT: Record<string, RouteContent> = {
   [PARTNER_PAGE.path]: { heading: PARTNER_PAGE.heading, intro: 'Use as calculadoras de correção monetária e rescisão em blogs, sites de escritórios e instituições. Os cálculos continuam gratuitos e usam as mesmas regras do Honorífico.', bullets: ['Escolha a calculadora e um identificador opcional para agrupar eventos de uso, sem dados pessoais.', 'Copie o código e cole na área de HTML do seu site. Mantenha o link de atribuição.', 'Para exportar a memória, abra o resultado no Honorífico e crie uma conta gratuita. A IA é separada e usa as cotas do plano ou do teste.'] },
-  ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
+  ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, sections: s.sections, sources: s.sources, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
   "/": {
     heading: "Pergunte, calcule e fundamente com fonte oficial.",
     intro:
@@ -818,6 +820,13 @@ export function renderRouteContent(path: string): string | null {
     parts.push(
       `<ul>${content.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`,
     );
+  }
+
+  for (const section of content.sections ?? []) {
+    parts.push(`<h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.text)}</p>`);
+  }
+  for (const source of content.sources ?? []) {
+    parts.push(`<p><a href="${escapeHtml(source.url)}">${escapeHtml(source.label)}</a></p>`);
   }
 
   const documentos = documentosPara(path);

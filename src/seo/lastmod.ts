@@ -5,6 +5,10 @@
  * nunca a data da compilação.
  */
 export const SITEMAP_LASTMOD: Record<string, string> = {
+  "/calculadoras/prazo-processual/embargos-de-declaracao": "2026-12-17",
+  "/calculadoras/prazo-processual/agravo-de-instrumento": "2026-12-17",
+  "/calculadoras/prazo-processual/apelacao-civel": "2026-12-17",
+  "/calculadoras/prazo-processual/recurso-especial-extraordinario": "2026-12-17",
   "/": "2026-12-15",
   "/calculadoras/correcao-monetaria-juros-lei-14905": "2026-09-24",
   "/calculadoras/correcao-monetaria-juros-lei-14905/ipca": "2026-09-24",
