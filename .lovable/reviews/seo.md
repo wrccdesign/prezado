@@ -1,11 +1,11 @@
 # Revisão de SEO
 
-2 de 15 itens estão com falha. A última varredura é de 14/12 e é anterior às mudanças mais recentes do projeto.
+Nenhum item com falha. Os 2 itens apontados na varredura de 14/12 foram corrigidos em 17/12 e aguardam a próxima varredura.
 
 | Finding | Level | State |
 |---|---|---|
-| A decision page lacks a clear page heading | mid | failing |
-| Improve the high-impression legal guide | low | failing |
+| A decision page lacks a clear page heading | mid | fixed |
+| Improve the high-impression legal guide | low | fixed |
 | Metadata describes the product and routes | low | passing |
 | Share previews describe the site accurately | low | passing |
 | Structured data matches the public pages | low | passing |
