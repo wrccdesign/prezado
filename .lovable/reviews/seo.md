@@ -1,12 +1,14 @@
-2 itens falhando, 13 aprovados.
+# Revisão de SEO
+
+2 de 15 itens estão com falha. A última varredura é de 14/12 e é anterior às mudanças mais recentes do projeto.
 
 | Finding | Level | State |
 |---|---|---|
-| One decision page can have a generic heading | low | failing |
-| Refresh the correction-and-interest guide | low | failing |
-| Search metadata describes Honorífico clearly | low | passing |
-| Shared-link previews describe the site | low | passing |
-| Structured data is present and relevant | low | passing |
+| A decision page lacks a clear page heading | mid | failing |
+| Improve the high-impression legal guide | low | failing |
+| Metadata describes the product and routes | low | passing |
+| Share previews describe the site accurately | low | passing |
+| Structured data matches the public pages | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
