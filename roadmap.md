@@ -108,3 +108,4 @@
 - [ ] Ponto 5: resumo do andamento para o cliente. Aguarda ok.
 - [ ] Ponto 6: acompanhamento de processos, versão modesta. Aguarda ok.
 - [ ] Ponto 7: compra avulsa e publicações por OAB, quando houver dados. Aguarda ok.
+- [x] Revisão de SEO: título principal da página de decisão no tamanho de título de página; título, descrição e subtítulos do guia de termo inicial alinhados às buscas reais pelas Súmulas 43, 54 e 362.

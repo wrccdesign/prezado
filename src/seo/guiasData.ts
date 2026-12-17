@@ -160,8 +160,8 @@ export const GUIAS: GuiaData[] = [
   },
   {
     "path": "/guias/termo-inicial-correcao-monetaria-e-juros",
-    "title": "Juros e correção: a partir de quando? Súmulas 43, 54 e 362",
-    "description": "Dano material: correção desde o prejuízo. Dano moral: desde o arbitramento. Juros: do evento danoso, do vencimento ou da citação. Regras do STJ, com exemplo.",
+    "title": "Súmulas 43, 54 e 362 do STJ: quando começam correção e juros",
+    "description": "Súmula 43: correção do dano material desde o prejuízo. Súmula 362: do dano moral desde o arbitramento. Súmula 54: juros desde o evento danoso. Com exemplo.",
     "h1": "A partir de quando corrigir uma dívida judicial: termo inicial de correção e juros",
     "resposta": "Depende da verba e da origem da dívida. A correção do dano material corre desde o efetivo prejuízo (Súmula 43 do STJ); a do dano moral, desde o arbitramento (Súmula 362). Os juros correm do evento danoso na responsabilidade extracontratual (Súmula 54; art. 398 do Código Civil) e, na contratual, da citação (art. 405) ou do vencimento (art. 397). Essas são as regras gerais: se o contrato ou o título judicial fixou outra data, o cálculo segue o que foi fixado.",
     "sections": [
@@ -170,11 +170,11 @@ export const GUIAS: GuiaData[] = [
         "markdown": "A correção monetária só recompõe o valor da moeda, e por isso começa quando o valor passou a ser devido. Os juros de mora remuneram o atraso e começam quando o devedor entra em mora. Por isso, a mesma condenação pode ter uma data para a correção e outra para os juros."
       },
       {
-        "heading": "Correção monetária: desde quando",
+        "heading": "Correção monetária: desde quando (Súmulas 43 e 362 do STJ)",
         "markdown": "- **Dano material por ato ilícito:** desde a data do efetivo prejuízo. Súmula 43 do STJ: \"Incide correção monetária sobre dívida por ato ilícito a partir da data do efetivo prejuízo.\"\n- **Dano moral:** desde a data do arbitramento, ou seja, da decisão que fixou o valor. Súmula 362 do STJ: \"A correção monetária do valor da indenização do dano moral incide desde a data do arbitramento.\"\n- **Obrigação com vencimento certo** (parcela, aluguel, boleto): em regra, desde cada vencimento. Confira sempre o que o contrato e o título judicial dizem."
       },
       {
-        "heading": "Juros de mora: desde quando",
+        "heading": "Juros de mora: desde quando (Súmula 54 do STJ)",
         "markdown": "- **Responsabilidade extracontratual** (acidente, ato ilícito sem contrato entre as partes): desde o evento danoso. Súmula 54 do STJ: \"Os juros moratórios fluem a partir do evento danoso, em caso de responsabilidade extracontratual.\" No mesmo sentido, o art. 398 do Código Civil diz que, nas obrigações provenientes de ato ilícito, o devedor está em mora desde que o praticou.\n- **Obrigação positiva e líquida, com termo:** desde o vencimento. O inadimplemento no termo constitui o devedor em mora de pleno direito (art. 397, caput). Sem termo, a mora depende de interpelação judicial ou extrajudicial (art. 397, parágrafo único).\n- **Demais casos de responsabilidade contratual:** desde a citação. Art. 405 do Código Civil: \"Contam-se os juros de mora desde a citação inicial.\""
       },
       {

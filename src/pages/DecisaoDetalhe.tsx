@@ -370,7 +370,7 @@ export default function DecisaoDetalhe() {
 
             <p className="text-sm font-medium text-navy mt-6">{linhaMeta}</p>
 
-            <h1 className="text-h2 font-serif text-navy mt-2 break-words">
+            <h1 className="text-h2 md:text-h1 font-serif text-navy mt-2 break-words">
               {tituloDecisao}
             </h1>
             {decision.numero_processo && (
