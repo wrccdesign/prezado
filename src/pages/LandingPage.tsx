@@ -18,7 +18,7 @@ import { useFloatParallax } from "@/components/landing/useFloatParallax";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
-import { CorrecaoCalc } from "@/components/calculators/CorrecaoCalc";
+import { DeferredCorrecaoCalc } from "@/components/landing/DeferredCorrecaoCalc";
 import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
@@ -373,7 +373,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-6 bg-card rounded-lg border border-navy/20 p-5 sm:p-8">
-            <CorrecaoCalc
+            <DeferredCorrecaoCalc
               usarValorLabel="Gerar petição com este valor"
               usarValorVariant="ghost"
               onUsarValor={(valor, meta) => {
