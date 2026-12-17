@@ -102,7 +102,7 @@
 ## Plano proativo, um ponto por vez (avançar só com o ok do Wagner)
 - [x] Ponto 1: PDF da memória em Prazo e Datas com o mesmo título de próximos passos nas sete calculadoras; bloco "O que você vai precisar" nos nove modelos e nas páginas de rescisão e pensão; bloco do Escritório em Planos. Listas de documentos aguardam revisão do Antônio Paulo antes de publicar.
 - [x] Ponto 2, lote 1: quatro páginas recursais cíveis com exemplos, fontes e limites; cálculos reais no computador e páginas no celular conferidos. 292 testes e 1.086 rotas SEO validados. Sem publicação; conteúdo editorial aguarda revisão jurídica do Antônio Paulo.
-- [ ] Ponto 2, lote 2: contrarrazões, réplica, recurso inominado e orientações sobre execução. Aguarda novo ok.
+- [x] Ponto 2, lote 2: cinco páginas (contrarrazões, réplica, recurso inominado, embargos à execução e impugnação ao cumprimento) com cinco novas opções na calculadora; as duas de execução contam a partir do dia do começo informado, não do DJe. Cálculos reais no computador e páginas no celular conferidos; 300 testes e 1.091 rotas SEO validados. Sem publicação; conteúdo aguarda revisão jurídica do Antônio Paulo. PDF da memória dessas opções não foi aberto na conferência.
 - [ ] Ponto 3: registrar e mostrar o uso; depois a página "Como advogados usam o Honorífico". Aguarda ok.
 - [ ] Ponto 4: "O que ainda falta" no Diagnóstico e na Análise de documentos. Aguarda ok.
 - [ ] Ponto 5: resumo do andamento para o cliente. Aguarda ok.

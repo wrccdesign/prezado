@@ -3,6 +3,7 @@ import { ProximosPassos } from './shared/ProximosPassos';
 import { useGuestExportGate } from './shared/GuestExportGate';
 import { exportToPDF } from '@/lib/exportDocument';
 import { memoriaPrazoSections, type PrazoEntradas } from '@/lib/memoriaPrazoDatas';
+import { PRAZOS_TIPO } from '@/lib/prazosTipo';
 import { Link } from "react-router-dom";
 import { track } from "@/lib/track";
 import { useEffect, useMemo, useState } from "react";
@@ -21,17 +22,6 @@ import { toast } from "@/hooks/use-toast";
 import { readFunctionError } from "@/lib/usageLimit";
 import { notifyUsageConsumed } from "@/hooks/useUsage";
 
-
-const PRAZOS_TIPO = [
-  { id: "contestacao", label: "Contestação", dias: 15, materia: "civel" },
-  { id: "apelacao", label: "Recurso de apelação", dias: 15, materia: "civel" },
-  { id: "embargos", label: "Embargos de declaração", dias: 5, materia: "civel" },
-  { id: "agravo", label: "Agravo de instrumento", dias: 15, materia: "civel" },
-  { id: "especial", label: "Recurso Especial/Extraordinário", dias: 15, materia: "civel" },
-  { id: "recurso_ordinario", label: "Recurso ordinário (trabalhista)", dias: 8, materia: "trabalhista" },
-  { id: "apelacao_penal", label: "Apelação criminal", dias: 5, materia: "penal" },
-  { id: "personalizado", label: "Prazo personalizado", dias: 0, materia: "civel" },
-];
 
 const UFS = ["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
 
@@ -85,10 +75,10 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
   const preset = PRAZOS_TIPO.find(p => p.id === tipoPrazoInicial) ?? PRAZOS_TIPO[0];
   const [dataReferencia, setDataReferencia] = useState("");
   const [erroForm, setErroForm] = useState<string | null>(null);
-  const [processoEletronico, setProcessoEletronico] = useState(true);
+  const [processoEletronico, setProcessoEletronico] = useState(preset.termo !== "evento");
   const [tipoPrazo, setTipoPrazo] = useState(preset.id);
   const [diasPersonalizado, setDiasPersonalizado] = useState("");
-  const [materia, setMateria] = useState(preset.materia);
+  const [materia, setMateria] = useState<string>(preset.materia);
   const [contagem, setContagem] = useState(preset.materia === "penal" ? "corridos" : "uteis");
   const [uf, setUf] = useState("SP");
   const [codigoIbge, setCodigoIbge] = useState<string>("");
@@ -102,6 +92,8 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
   // Entradas do último cálculo concluído: o PDF não acompanha o formulário editado depois.
   const [resultInputs, setResultInputs] = useState<PrazoEntradas | null>(null);
   const { requireAccount } = useGuestExportGate('prazo');
+  // Rótulo do resultado segue as entradas do cálculo concluído, não o formulário editado depois.
+  const rotuloComeco = resultInputs?.processo === "dia do começo do prazo informado" ? "Dia do começo" : "Publicação";
   const [detalhesAberto, setDetalhesAberto] = useState(false);
 
   const tipoData = processoEletronico ? "disponibilizacao" : "publicacao";
@@ -167,8 +159,12 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
   }, [uf]);
 
   const onTipoPrazoChange = (id: string) => {
+    const anterior = PRAZOS_TIPO.find(x => x.id === tipoPrazo);
     setTipoPrazo(id);
     const p = PRAZOS_TIPO.find(x => x.id === id);
+    // Atos contados de um evento dos autos (CPC, art. 231) não partem da disponibilização no DJe.
+    if (p?.termo === "evento") setProcessoEletronico(false);
+    else if (anterior?.termo === "evento") setProcessoEletronico(true);
     if (p && id !== "personalizado") {
       setMateria(p.materia);
       setContagem(p.materia === "penal" ? "corridos" : "uteis");
@@ -212,7 +208,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
       setResultInputs({
         tipoPrazo: prazoSelecionado?.label || "Prazo personalizado",
         dias: diasPrazo,
-        processo: processoEletronico ? "eletrônico" : "físico",
+        processo: processoEletronico ? "eletrônico" : prazoSelecionado?.termo === "evento" ? "dia do começo do prazo informado" : "físico",
         uf,
         municipio: codigoIbge && codigoIbge !== "__todos__" ? (municipios.find(m => String(m.id) === codigoIbge)?.nome || codigoIbge) : undefined,
         tribunal: tribunalEscolhido ? `${tribunalEscolhido.tribunal}, ${tribunalEscolhido.nome_completo}` : (tribunal && tribunal !== "__nenhum__" ? tribunal : undefined),
@@ -377,6 +373,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
 
       </div>
 
+      {prazoSelecionado?.nota && <p className="max-w-[60ch] text-note text-navy/70">{prazoSelecionado.nota}</p>}
       {erroForm && <p role="alert" className="text-note text-destructive">{erroForm}</p>}
       <Button onClick={calcular} className="h-11 w-full sm:w-auto" disabled={loading}>
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -399,7 +396,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
                     : `Faltam ${result.dias_restantes} dia(s) corridos para o vencimento`}
               </div>
               <div className="grid gap-1 text-note text-navy/60 sm:grid-cols-3 pt-2">
-                <span>Publicação: {format(parseISO(result.data_publicacao), "dd/MM/yyyy")}</span>
+                <span>{rotuloComeco}: {format(parseISO(result.data_publicacao), "dd/MM/yyyy")}</span>
                 <span>Início da contagem: {format(parseISO(result.data_inicio_contagem), "dd/MM/yyyy")}</span>
                 <span>Contagem: {result.contagem === "uteis" ? "dias úteis" : "dias corridos"}</span>
               </div>
@@ -446,7 +443,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
                   Adicionar ao calendário (.ics)
                 </Button>
               </div>
-              <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de prazo processual', fatos: `Referência: ${result.data_referencia}. Publicação: ${result.data_publicacao}. Início: ${result.data_inicio_contagem}. Vencimento: ${result.data_vencimento}. Matéria: ${result.materia}. Contagem: ${result.contagem}. Dias excluídos: ${result.dias_excluidos.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Base legal: ${result.base_legal.join('; ')}. Confira o calendário oficial do tribunal e a regra aplicável ao ato.` }} />
+              <CalculoIAActions label="Usar na petição" payload={{ origem: 'calculadora de prazo processual', fatos: `Referência: ${result.data_referencia}. ${rotuloComeco}: ${result.data_publicacao}. Início: ${result.data_inicio_contagem}. Vencimento: ${result.data_vencimento}. Matéria: ${result.materia}. Contagem: ${result.contagem}. Dias excluídos: ${result.dias_excluidos.map(d => `${d.data}: ${d.motivo}`).join('; ')}. Base legal: ${result.base_legal.join('; ')}. Confira o calendário oficial do tribunal e a regra aplicável ao ato.` }} />
               </ProximosPassos>
               {RECURSOS_COM_PREPARO.includes(tipoPrazo) && (
                 <p className="pt-2 text-note text-navy/60">
