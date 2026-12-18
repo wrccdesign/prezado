@@ -127,6 +127,34 @@
       "when": 1797433799724,
       "tag": "0017_decision_search_accent_insensitive",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797553553682,
+      "tag": "0018_editorial_review_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797553640185,
+      "tag": "0019_editorial_admin_permission_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797553688413,
+      "tag": "0020_editorial_explicit_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797553703624,
+      "tag": "0021_verify_editorial_review_access",
+      "breakpoints": true
     }
   ]
 }

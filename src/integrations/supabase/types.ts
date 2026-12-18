@@ -490,6 +490,188 @@ export type Database = {
         }
         Relationships: []
       }
+      editorial_references: {
+        Row: {
+          id: string
+          norm_identifier: string
+          provision: string
+          quoted_text: string
+          source_position: number
+          source_sha256: string
+          source_url: string
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          norm_identifier: string
+          provision: string
+          quoted_text: string
+          source_position: number
+          source_sha256: string
+          source_url: string
+          version_id: string
+        }
+        Update: {
+          id?: string
+          norm_identifier?: string
+          provision?: string
+          quoted_text?: string
+          source_position?: number
+          source_sha256?: string
+          source_url?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "editorial_references_version_id_fkey"
+            columns: ["version_id"]
+            isOneToOne: false
+            referencedRelation: "editorial_rule_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      editorial_review_decisions: {
+        Row: {
+          actor_user_id: string
+          created_at: string
+          decision: string
+          declared_reviewer_name: string | null
+          id: string
+          justification: string
+          reviewed_fingerprint: string
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_user_id: string
+          created_at?: string
+          decision: string
+          declared_reviewer_name?: string | null
+          id?: string
+          justification?: string
+          reviewed_fingerprint: string
+          version_id: string
+        }
+        Update: {
+          actor_user_id?: string
+          created_at?: string
+          decision?: string
+          declared_reviewer_name?: string | null
+          id?: string
+          justification?: string
+          reviewed_fingerprint?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "editorial_review_decisions_version_id_fkey"
+            columns: ["version_id"]
+            isOneToOne: false
+            referencedRelation: "editorial_rule_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      editorial_reviewers: {
+        Row: {
+          granted_at: string
+          granted_by: string
+          revoked_at: string | null
+          revoked_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          granted_at?: string
+          granted_by: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          user_id: string
+        }
+        Update: {
+          granted_at?: string
+          granted_by?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      editorial_rule_versions: {
+        Row: {
+          affected_paths: NonNullable<Json>
+          created_at: string
+          created_by: string
+          fingerprint: string
+          id: string
+          review_reason: string
+          rule_id: string
+          source_snapshot: NonNullable<Json>
+          statement: string
+          title: string
+          version_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          affected_paths: NonNullable<Json>
+          created_at?: string
+          created_by: string
+          fingerprint: string
+          id?: string
+          review_reason: string
+          rule_id: string
+          source_snapshot: NonNullable<Json>
+          statement: string
+          title: string
+          version_number: number
+        }
+        Update: {
+          affected_paths?: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          fingerprint?: string
+          id?: string
+          review_reason?: string
+          rule_id?: string
+          source_snapshot?: NonNullable<Json>
+          statement?: string
+          title?: string
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "editorial_rule_versions_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "editorial_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      editorial_rules: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          rule_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          rule_key: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          rule_key?: string
+        }
+        Relationships: []
+      }
       feriados: {
         Row: {
           codigo_ibge: string | null
@@ -1322,6 +1504,17 @@ export type Database = {
         Args: { p_grant_id: string; p_user_id: string }
         Returns: undefined
       }
+      create_editorial_rule_version: {
+        Args: {
+          p_affected_paths: Json
+          p_review_reason: string
+          p_rule_key: string
+          p_sources: Json
+          p_statement: string
+          p_title: string
+        }
+        Returns: string
+      }
       decision_privacy_requires_review: {
         Args: { doc: Json }
         Returns: boolean
@@ -1338,6 +1531,14 @@ export type Database = {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
       }
+      has_editorial_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      has_editorial_admin_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_escritorio_plan: { Args: { _uid: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -1352,6 +1553,16 @@ export type Database = {
           nome_completo: string
           tribunal: string
         }[]
+      }
+      record_editorial_review: {
+        Args: {
+          p_decision: string
+          p_declared_reviewer_name?: string
+          p_expected_fingerprint: string
+          p_justification?: string
+          p_version_id: string
+        }
+        Returns: string
       }
       revoke_institutional_access: {
         Args: { p_email: string }
