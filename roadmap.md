@@ -113,6 +113,6 @@
 ## Revisão jurídica editorial, uma etapa por vez
 - [x] Etapa 1: inventário das nove páginas dos lotes de prazos e onze blocos documentais; 187 unidades rastreáveis, 11 grupos propostos de revisão, 23 dispositivos consultados e nove exemplos conferidos por calendário independente. Relatório e CSV em Files; 17 testes existentes passaram. Nenhuma mudança de conteúdo público, dados, permissões ou publicação.
 - [x] Etapa 2: registros privados de revisores, regras, versões, referências e decisões no Lovable Cloud; RPCs protegidas, histórico imutável e aprovação vinculada à versão e fontes. Testes transacionais de admin/revisor/usuário/visitante passaram, com fixtures desfeitas. Nenhuma autorização pessoal concedida: primeiras revisões serão feitas com Wagner usando sua conta, com nome declarado separado do login real. Sem tela, mudança pública ou publicação.
-- [ ] Etapa 3: conferências automáticas sobre o inventário; aguarda novo ok.
+- [x] Etapa 3: checagens objetivas executadas nos 187 trechos, com 23 fontes íntegras, nove exemplos reproduzidos pelo motor existente e 11 grupos de revisão. Sete unidades com pendência de fonte (Lei 9.099/95 fora da captura e quatro recomendações documentais sem fonte específica), não erros jurídicos certificados; interpretações permanecem humanas. 312 testes passaram. Sem tela, mudança pública, escrita no Cloud ou publicação; visual e integração aguardam Etapa 4.
 - [ ] Etapa 4: tela de revisão exclusiva, após a Etapa 3 e novo ok.
 - [ ] Etapa 5: piloto editorial e rotina, após novo ok. Ponto 3 continua parado.

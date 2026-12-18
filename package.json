@@ -12,6 +12,7 @@
     "test": "vitest run",
     "check:seo": "bun scripts/check-jsonld.mjs",
     "test:watch": "vitest",
+    "check:editorial": "bun scripts/editorial/run-checks.ts",
     "test:legislation": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/legislation -p 'test_*.py' -v"
   },
   "dependencies": {
