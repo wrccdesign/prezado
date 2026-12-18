@@ -22,7 +22,7 @@ describe('acesso administrativo no menu', () => {
   it('oferece Revisão jurídica somente ao administrador confirmado', () => {
     state.user = { id: 'admin-test' }; state.isAdmin = true; state.loading = false;
     openMenu();
-    expect(screen.getByRole('button', { name: 'Revisão jurídica', exact: true })).toBeVisible();
+    expect(screen.getByRole('button', { name: /^Revisão jurídica$/ })).toBeVisible();
     expect(screen.getByText('Admin', { exact: true })).toBeVisible();
   });
   it.each([
@@ -32,7 +32,7 @@ describe('acesso administrativo no menu', () => {
   ] as const)('não oferece o acesso para %s', (_, user, isAdmin, loading) => {
     state.user = user; state.isAdmin = isAdmin; state.loading = loading;
     openMenu();
-    expect(screen.queryByRole('button', { name: 'Revisão jurídica', exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Revisão jurídica$/ })).not.toBeInTheDocument();
     expect(screen.queryByText('Admin', { exact: true })).not.toBeInTheDocument();
   });
 });
