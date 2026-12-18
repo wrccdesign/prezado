@@ -5,6 +5,10 @@ export const digest = (text: string) => createHash('sha256').update(text, 'utf8'
 export const normalizeQuote = (text: string) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 export interface Source {
   norma: string; numero: string; texto: string; texto_sha256: string; fonte_url: string; capturado_em: string;
+  /** Absent means read directly from the official origin. 'intermediario': the page hash is of the reader's output. */
+  proveniencia?: 'intermediario';
+  /** Dated record of each provenance switch, written only by capture_source.py. */
+  proveniencia_historico?: { em: string; de: string; para: string; captura_anterior: string }[];
 }
 export interface Unit {
   id: string; pagina: string; campo: string; trecho_exato: string; classificacao: string;
@@ -86,7 +90,9 @@ export function checkUnit(unit: Unit, currentText: string | undefined, sources: 
   const contextualSources = !refs.length && primary ? sources.filter(s => s.norma === primary) : [];
   const sourceVersions = refs.map(r => ({ norma: r.reference.norma, numero: r.reference.numero,
     url: r.source?.fonte_url, capturedAt: r.source?.capturado_em, hash: r.source?.texto_sha256,
-    actualHash: r.source ? digest(r.source.texto) : undefined }));
+    actualHash: r.source ? digest(r.source.texto) : undefined,
+    // Omitted for direct captures, so a provenance switch always invalidates an approval.
+    provenance: r.source?.proveniencia }));
   const fingerprint = digest(JSON.stringify({ checkVersion: CHECK_VERSION, id: unit.id, page: unit.pagina,
     field: unit.campo, text, category: unit.classificacao, group: unit.grupo_revisao, primarySource: unit.fonte,
     sourceVersions, contextualSources: contextualSources.map(s => ({ norma: s.norma, numero: s.numero,

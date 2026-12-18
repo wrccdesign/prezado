@@ -42,6 +42,7 @@ describe('conferências editoriais não substituem julgamento jurídico', () => 
     const changes = [checkUnit(unit, 'Texto novo', [source], 'motor-v1'),
       checkUnit(unit, unit.trecho_exato, [{ ...source, texto: text + ' novo', texto_sha256: digest(text + ' novo') }], 'motor-v1'),
       checkUnit(unit, unit.trecho_exato, [{ ...source, capturado_em: '2026-12-18T00:00:00Z' }], 'motor-v1'),
+      checkUnit(unit, unit.trecho_exato, [{ ...source, proveniencia: 'intermediario' }], 'motor-v1'),
       checkUnit({ ...unit, pagina: '/outro-contexto' }, unit.trecho_exato, [source], 'motor-v1'),
       checkUnit(unit, unit.trecho_exato, [source], 'motor-v2')];
     for (const r of changes) expect(canReuseApproval(approval, { fingerprint: r.fingerprint, context: unit.pagina })).toBe(false);

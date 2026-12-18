@@ -8,6 +8,11 @@ export type ReviewData = typeof data;
 export type ReviewGroup = ReviewData["groups"][number];
 export type ReviewUnit = ReviewGroup["units"][number];
 export type Decision = "approved" | "changes_requested" | "rejected";
+export interface ProvenanceSwitch { at: string; from: string; to: string; previousCapture: string }
+export interface ReviewSource {
+  norma: string; numero: string; url: string; capturedAt: string; text: string; sha256: string;
+  provenance: string; provenanceHistory: ProvenanceSwitch[];
+}
 export const REVIEW_DATA: ReviewData = data;
 
 export const NORM_LABEL: Record<string, string> = { cpc: "CPC", cc: "Código Civil", clt: "CLT", l9099: "Lei 9.099/95" };
@@ -55,9 +60,32 @@ export const lacksSource = (g: ReviewGroup) => g.units.some((u) => u.signals.som
 
 export function groupSources(g: ReviewGroup, d: ReviewData = REVIEW_DATA) {
   const keys = [...new Set(g.units.flatMap((u) => u.references.filter((r) => r.located).map((r) => r.key)))].sort();
-  const all = d.sources as Record<string, ReviewData["sources"][keyof ReviewData["sources"]]>;
+  const all = d.sources as unknown as Record<string, ReviewSource>;
   return keys.map((key) => ({ key, ...all[key] }));
 }
+
+const dayBR = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+export const isIntermediary = (s: Pick<ReviewSource, "provenance">) => s.provenance === "intermediario";
+/** Condição da fonte lida por intermediário. Fica sempre à vista; quem decide precisa tê-la lido. */
+export const intermediaryLabel = (capturedAt: string) =>
+  `Fonte lida por serviço intermediário em ${dayBR(capturedAt)}, porque o Planalto recusou a conexão direta. O código de integridade é do conteúdo entregue pelo intermediário, não dos bytes originais do Planalto. Proveniência um nível abaixo das fontes capturadas direto.`;
+/** Troca registrada pela captura: o rótulo sai e a data da troca fica. */
+export const switchNote = (h: ProvenanceSwitch) =>
+  `Proveniência trocada em ${dayBR(h.at)}: a cópia de ${dayBR(h.previousCapture)}, lida por serviço intermediário, foi substituída por captura direta do Planalto.`;
+
+const PROVENANCE = "Proveniência das fontes: ";
+/** Uma linha por condição, com as fontes a que ela se aplica. Entra na versão registrada. */
+export function provenanceNotes(g: ReviewGroup, d: ReviewData = REVIEW_DATA) {
+  const byLabel = new Map<string, string[]>();
+  for (const s of groupSources(g, d).filter(isIntermediary)) {
+    const label = intermediaryLabel(s.capturedAt);
+    byLabel.set(label, [...(byLabel.get(label) ?? []), `${normLabel(s.norma)}, ${articleLabel(s.numero)}`]);
+  }
+  return [...byLabel].map(([label, names]) => `${names.join("; ")}. ${label}`);
+}
+/** Condição de proveniência gravada com a versão em que a decisão foi tomada. */
+export const recordedProvenance = (reviewReason: string | null | undefined) =>
+  (reviewReason ?? "").split("\n").filter((l) => l.startsWith(PROVENANCE)).map((l) => l.slice(PROVENANCE.length));
 
 const MARK = "Impressão da checagem: ";
 /** Conteúdo exato registrado para revisão. Qualquer mudança de texto ou fonte gera outra versão. */
@@ -67,7 +95,7 @@ export function versionPayload(g: ReviewGroup, d: ReviewData = REVIEW_DATA) {
     p_rule_key: g.id,
     p_title: g.title,
     p_statement: g.units.map((u) => `[${u.id}] ${u.page} (${u.field})\n${u.text}`).join("\n\n"),
-    p_review_reason: `${g.reason}\nChecagem ${d.checkVersion}. ${MARK}${g.fingerprint}`,
+    p_review_reason: [g.reason, ...provenanceNotes(g, d).map((n) => PROVENANCE + n), `Checagem ${d.checkVersion}. ${MARK}${g.fingerprint}`].join("\n"),
     p_affected_paths: g.pages,
     p_sources: groupSources(g, d).map((s) => ({ norm_identifier: normLabel(s.norma), provision: articleLabel(s.numero),
       source_url: s.url, quoted_text: s.text })),

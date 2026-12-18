@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import committed from '@/data/editorialReview.json';
 import { buildAdminData } from '../../scripts/editorial/admin-data';
-import { REVIEW_DATA, decisionError, matchesCurrentCheck, missingCapture, pendingByType, versionPayload } from '@/lib/editorialReview';
+import { REVIEW_DATA, decisionError, groupSources, intermediaryLabel, isIntermediary, matchesCurrentCheck, missingCapture,
+  pendingByType, provenanceNotes, recordedProvenance, switchNote, versionPayload } from '@/lib/editorialReview';
+
+const LABEL = 'Fonte lida por serviço intermediário em 18/12/2026, porque o Planalto recusou a conexão direta. O código de integridade é do conteúdo entregue pelo intermediário, não dos bytes originais do Planalto. Proveniência um nível abaixo das fontes capturadas direto.';
 
 const group = (id: string) => REVIEW_DATA.groups.find(g => g.id === id)!;
 
@@ -49,5 +52,27 @@ describe('tela interna de revisão jurídica', () => {
       expect(matchesCurrentCheck(p.p_review_reason, g)).toBe(true);
       expect(matchesCurrentCheck(p.p_review_reason, { ...g, fingerprint: 'f'.repeat(64) })).toBe(false);
     }
+  });
+  it('só as fontes da Lei 9.099/95 levam o rótulo de proveniência intermediária, com o texto exato', () => {
+    const marked = REVIEW_DATA.groups.flatMap(g => groupSources(g)).filter(isIntermediary);
+    expect([...new Set(marked.map(s => s.key))].sort()).toEqual(['l9099:12-A', 'l9099:42']);
+    for (const s of marked) expect(intermediaryLabel(s.capturedAt)).toBe(LABEL);
+    expect(REVIEW_DATA.groups.filter(g => provenanceNotes(g).length).map(g => g.id)).toEqual(['R04']);
+  });
+  it('o rótulo fica gravado na versão em que a decisão é tomada, e só nela', () => {
+    const recorded = recordedProvenance(versionPayload(group('R04')).p_review_reason);
+    expect(recorded).toEqual([`Lei 9.099/95, art. 12-A; Lei 9.099/95, art. 42. ${LABEL}`]);
+    expect(recordedProvenance(versionPayload(group('R03')).p_review_reason)).toEqual([]);
+  });
+  it('com captura direta, o rótulo sai, a versão nova não o carrega e a troca aparece com data', () => {
+    const swap = { at: '2027-02-01T13:00:00+00:00', from: 'intermediario', to: 'direta', previousCapture: '2026-12-18T13:00:21+00:00' };
+    const sources = Object.fromEntries(Object.entries(REVIEW_DATA.sources).map(([k, s]) =>
+      [k, k.startsWith('l9099:') ? { ...s, provenance: 'direta', capturedAt: swap.at, provenanceHistory: [swap] } : s]));
+    const direct = { ...REVIEW_DATA, sources } as unknown as typeof REVIEW_DATA;
+    const r04 = group('R04');
+    expect(groupSources(r04, direct).some(isIntermediary)).toBe(false);
+    expect(provenanceNotes(r04, direct)).toEqual([]);
+    expect(recordedProvenance(versionPayload(r04, direct).p_review_reason)).toEqual([]);
+    expect(switchNote(swap)).toBe('Proveniência trocada em 01/02/2027: a cópia de 18/12/2026, lida por serviço intermediário, foi substituída por captura direta do Planalto.');
   });
 });

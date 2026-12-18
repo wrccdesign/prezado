@@ -16,8 +16,9 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import {
-  REVIEW_DATA, DECISION_LABEL, articleLabel, decisionError, fieldLabel, groupSources, lacksSource,
-  matchesCurrentCheck, missingCapture, normLabel, pendingByType, versionPayload,
+  REVIEW_DATA, DECISION_LABEL, articleLabel, decisionError, fieldLabel, groupSources, intermediaryLabel, isIntermediary,
+  lacksSource, matchesCurrentCheck, missingCapture, normLabel, pendingByType, provenanceNotes, recordedProvenance,
+  switchNote, versionPayload,
   type Decision, type ReviewGroup,
 } from "@/lib/editorialReview";
 
@@ -117,10 +118,12 @@ export default function AdminRevisaoJuridica() {
   const pending = pendingByType();
   const blocked = missingCapture(group);
   const sources = groupSources(group);
+  const intermediary = new Set(sources.filter(isIntermediary).map((s) => s.key));
+  const provenance = provenanceNotes(group);
   const version = latestVersion(rules.data?.find((r) => r.rule_key === group.id));
   const current = !!version && matchesCurrentCheck(version.review_reason, group);
   const history = (rules.data?.find((r) => r.rule_key === group.id)?.editorial_rule_versions ?? [])
-    .flatMap((v) => v.editorial_review_decisions.map((d) => ({ ...d, version: v.version_number })))
+    .flatMap((v) => v.editorial_review_decisions.map((d) => ({ ...d, version: v.version_number, provenance: recordedProvenance(v.review_reason) })))
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
   const state = stateOf(group);
   const canDecide = !blocked && (current || isAdmin);
@@ -222,7 +225,7 @@ export default function AdminRevisaoJuridica() {
                         <p className="mt-1 font-serif leading-[1.6]">{u.text}</p>
                         {u.references.length > 0 && (
                           <p className="mt-2 text-sm text-navy/70">
-                            Cita: {u.references.map((r) => `${normLabel(r.norma)}, ${articleLabel(r.numero)}${r.located ? "" : " (fora da captura)"}`).join("; ")}
+                            Cita: {u.references.map((r) => `${normLabel(r.norma)}, ${articleLabel(r.numero)}${r.located ? "" : " (fora da captura)"}${intermediary.has(r.key) ? " (lida por serviço intermediário)" : ""}`).join("; ")}
                           </p>
                         )}
                         {u.example && (
@@ -257,6 +260,12 @@ export default function AdminRevisaoJuridica() {
                               <a className="underline underline-offset-2" href={s.url} target="_blank" rel="noreferrer">Ver no Planalto</a>
                             </p>
                           </details>
+                          {isIntermediary(s) && (
+                            <p className="mb-3 rounded border border-warning/40 bg-cream p-3 text-sm">{intermediaryLabel(s.capturedAt)}</p>
+                          )}
+                          {s.provenanceHistory.map((h) => (
+                            <p key={h.at} className="pb-3 text-sm text-navy/70">{switchNote(h)}</p>
+                          ))}
                         </li>
                       ))}
                     </ul>
@@ -282,6 +291,12 @@ export default function AdminRevisaoJuridica() {
                       <Textarea id="comentario" value={comment} maxLength={4000} rows={4} onChange={(e) => { setComment(e.target.value); setFormError(null); }}
                         placeholder={lacksSource(group) ? "Fundamento considerado, obrigatório nesta regra" : "Opcional ao aprovar, obrigatório ao pedir ajuste ou rejeitar"} className="rounded bg-white" />
                     </div>
+                    {provenance.length > 0 && (
+                      <div className="rounded border border-warning/40 bg-cream p-4 text-sm">
+                        <p className="font-medium">Condição da fonte desta regra</p>
+                        {provenance.map((n) => <p key={n} className="mt-1">{n}</p>)}
+                      </div>
+                    )}
                     {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
                     {!canDecide && <p className="text-sm text-navy/70">Esta versão ainda não foi registrada pelo administrador. A decisão fica disponível depois do registro.</p>}
                     <div className="flex flex-wrap gap-3">
@@ -308,6 +323,7 @@ export default function AdminRevisaoJuridica() {
                             {d.actor_user_id === userId ? "Registrada pela sua conta" : "Registrada por outra conta autorizada"}
                             {d.declared_reviewer_name ? `. Revisor declarado: ${d.declared_reviewer_name}` : ". Sem revisor declarado"}.
                           </p>
+                          {d.provenance.map((n) => <p key={n} className="mt-1 text-navy/70">Fonte na decisão: {n}</p>)}
                           {d.justification && <p className="mt-1 whitespace-pre-line font-serif">{d.justification}</p>}
                         </li>
                       ))}
@@ -329,6 +345,7 @@ export default function AdminRevisaoJuridica() {
             <AlertDialogTitle>{confirm ? `${ACTION[confirm]}: ${group.title}` : ""}</AlertDialogTitle>
             <AlertDialogDescription>
               A decisão fica no histórico e não pode ser apagada nem editada. Ela vale só para esta versão do texto e das fontes. Nada é publicado.
+              {provenance.map((n) => <span key={n} className="mt-3 block text-navy">{n}</span>)}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

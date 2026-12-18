@@ -190,7 +190,8 @@
     "numero": "42",
     "texto": "Art. 42. O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
     "texto_sha256": "aa8d5cb84af84ad188554d2e7b750ce46a3fe791c925bcdb75a13aac020a7f2f",
-    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7",
+    "proveniencia": "intermediario"
   },
   {
     "capturado_em": "2026-12-18T13:00:21+00:00",
@@ -199,6 +200,7 @@
     "numero": "12-A",
     "texto": "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)",
     "texto_sha256": "cd4de0a44ff1cfad810deaa0ea53e8bf24d4b050634e7004cb30dd72694edc2f",
-    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7",
+    "proveniencia": "intermediario"
   }
 ]
