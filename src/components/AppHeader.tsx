@@ -19,6 +19,7 @@ import { TrialBanner } from "@/components/TrialBanner";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { Button } from "@/components/ui/button";
 import { useFontScale, type FontScale } from "@/hooks/useFontScale";
+import { useEditorialAccess } from "@/hooks/useEditorialAccess";
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
@@ -56,6 +57,10 @@ const accountNav: NavItem[] = [
   planosItem,
 ];
 
+const adminNav: NavItem[] = [
+  { path: "/admin/revisao-juridica", label: "Revisão jurídica", icon: FileText },
+];
+
 
 // O cabeçalho tem largura fixa em pixels e o texto cresce com o ajuste de
 // acessibilidade. Com texto ampliado, os itens ficam mais juntos para caber em
@@ -88,6 +93,8 @@ function NavButton({ item, active, onClick, locked, compact }: { item: NavItem; 
 export function AppHeader() {
   const { signOut, user } = useAuth();
   const { isLawyer, loading } = useUserProfile();
+  const { isAdmin, loading: adminLoading } = useEditorialAccess();
+  const showAdmin = !!user && !adminLoading && isAdmin;
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -261,6 +268,17 @@ export function AppHeader() {
             {item.label}
           </DropdownMenuItem>
         ))}
+        {showAdmin && (
+          <>
+            <DropdownMenuSeparator className="bg-cream/10" />
+            <p className="px-2 py-1.5 text-note text-cream/50">Admin</p>
+            {adminNav.map((item) => (
+              <DropdownMenuItem key={item.path} className={dropdownItem} onClick={() => navigate(item.path)}>
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+          </>
+        )}
         <DropdownMenuSeparator className="bg-cream/10" />
         <DropdownMenuItem className="gap-2 text-red-400/90 focus:bg-cream/10 focus:text-red-400 cursor-pointer" onClick={handleSignOut}>
           Sair
@@ -365,6 +383,12 @@ export function AppHeader() {
                 {user ? (
                   <>
                     {sheetSection(accountNav, "Conta")}
+                    {showAdmin && (
+                      <>
+                        <div className="mt-4" />
+                        {sheetSection(adminNav, "Admin")}
+                      </>
+                    )}
                     <div className="h-px bg-cream/10 my-3" />
                     <button onClick={handleSignOut} className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm font-medium text-red-400/80 hover:text-red-400 hover:bg-cream/5 transition-colors">
                       Sair
