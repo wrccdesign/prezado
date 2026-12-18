@@ -38,6 +38,7 @@ const AdminIngestao = lazy(() => import("./pages/AdminIngestao"));
 const AdminColeta = lazy(() => import("./pages/AdminColeta"));
 const AdminRevisaoJuridica = lazy(() => import("./pages/AdminRevisaoJuridica"));
 const Comparativo = lazy(() => import("./pages/Comparativo"));
+const ComoAdvogadosUsam = lazy(() => import("./pages/ComoAdvogadosUsam"));
 const Legislacao = lazy(() => import("./pages/Legislacao"));
 import Sobre from "./pages/Sobre";
 const GuiaPage = lazy(() => import("./pages/guias/GuiaPage"));
@@ -138,6 +139,7 @@ const App = () => (
               <Route path="/modelos-de-minutas" element={<ModelosMinutas />} />
               <Route path="/modelos-de-minutas/:slug" element={<MinutaDetalhe />} />
               <Route path="/comparativo" element={<Comparativo />} />
+              <Route path="/como-advogados-usam" element={<ComoAdvogadosUsam />} />
               <Route path="/legislacao" element={<Legislacao />} />
               <Route path="/legislacao/:norma" element={<Legislacao />} />
               <Route path="/legislacao/:norma/:artigo" element={<Legislacao />} />

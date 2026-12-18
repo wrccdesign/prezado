@@ -39,6 +39,7 @@ export function AppFooter() {
                 { label: "Painel do advogado", to: "/painel-advogado" },
                 { label: "Modelos de minutas", to: "/modelos-de-minutas" },
                 { label: "Por que o Honorífico", to: "/comparativo" },
+                { label: "Como advogados usam", to: "/como-advogados-usam" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} className="text-sm text-cream/50 hover:text-gold transition-colors">

@@ -5,6 +5,7 @@
  * nunca a data da compilação.
  */
 export const SITEMAP_LASTMOD: Record<string, string> = {
+  "/como-advogados-usam": "2026-12-18",
   "/calculadoras/prazo-processual/embargos-de-declaracao": "2026-12-17",
   "/calculadoras/prazo-processual/agravo-de-instrumento": "2026-12-17",
   "/calculadoras/prazo-processual/apelacao-civel": "2026-12-17",
