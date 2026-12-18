@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useEffect, useRef, useState } from "react";
@@ -279,6 +280,7 @@ export function CustasCalc() {
     };
     if (tipo === "pdf") void exportToPDF(title, sections, `${filename}.pdf`, { verificacao });
     else void exportToDOCX(title, sections, `${filename}.docx`, { verificacao });
+    registrarExportacaoCalculo();
     track("export_pdf", { calculadora: "custas", formato: tipo, logado: true });
   };
 

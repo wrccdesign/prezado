@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { USO_ACOES, inicioDoMesSaoPaulo, montarUsoResumo, usoVazio } from "@/lib/usoResumo";
+import { USO_ACOES, USO_EVENTOS, inicioDoMesSaoPaulo, montarUsoResumo, usoVazio } from "@/lib/usoResumo";
 
 describe("resumo de uso da conta", () => {
   it("o mês vira à meia-noite de Brasília, não à meia-noite UTC", () => {
@@ -19,5 +19,18 @@ describe("resumo de uso da conta", () => {
     expect(linhas.find(l => l.action === "chat")).toMatchObject({ mes: 0, total: 0 });
     expect(usoVazio(linhas)).toBe(false);
     expect(usoVazio(montarUsoResumo({}, {}))).toBe(true);
+  });
+  it("soma exportações e citações só dos tipos conhecidos, sem estimar o que não foi registrado", () => {
+    expect(USO_EVENTOS.map(a => a.action)).toEqual(["calculo_exportado", "citacao_conferida", "citacao_nao_localizada"]);
+    const linhas = montarUsoResumo({}, {}, [
+      { tipo: "calculo_exportado", mes: "2", total: "5" },
+      { tipo: "citacao_nao_localizada", mes: 0, total: 3 },
+      { tipo: "interno_qualquer", mes: 9, total: 9 },
+    ]);
+    expect(linhas).toHaveLength(9);
+    expect(linhas.find(l => l.action === "calculo_exportado")).toMatchObject({ mes: 2, total: 5 });
+    expect(linhas.find(l => l.action === "citacao_conferida")).toMatchObject({ mes: 0, total: 0 });
+    expect(linhas.find(l => l.action === "citacao_nao_localizada")).toMatchObject({ mes: 0, total: 3 });
+    expect(linhas.some(l => l.action === "interno_qualquer")).toBe(false);
   });
 });

@@ -273,3 +273,37 @@ export async function buildCitationReport(
     return null;
   }
 }
+
+export type CitationUsageRow = {
+  user_id: string;
+  tipo: "citacao_conferida" | "citacao_nao_localizada";
+  quantidade: number;
+};
+
+/** Linhas do resumo de uso: só o que a conferência localizou ou não localizou no acervo. */
+export function citationUsageRows(userId: string, report: CitationReport | null): CitationUsageRow[] {
+  if (!userId || !report) return [];
+  const rows: CitationUsageRow[] = [];
+  const add = (tipo: CitationUsageRow["tipo"], n: number) => {
+    if (Number.isInteger(n) && n > 0) rows.push({ user_id: userId, tipo, quantidade: Math.min(n, 500) });
+  };
+  add("citacao_conferida", report.verificados);
+  add("citacao_nao_localizada", report.nao_encontrados);
+  return rows;
+}
+
+/** Registro informativo, fora das cotas. Nunca lança nem atrasa a resposta por erro. */
+export async function recordCitationUsage(
+  supabase: MinimalClient,
+  userId: string,
+  report: CitationReport | null,
+): Promise<void> {
+  try {
+    const rows = citationUsageRows(userId, report);
+    if (rows.length === 0) return;
+    const { error } = await supabase.from("uso_eventos").insert(rows);
+    if (error) console.error("recordCitationUsage failed:", error.message ?? error);
+  } catch (e) {
+    console.error("recordCitationUsage failed:", e);
+  }
+}

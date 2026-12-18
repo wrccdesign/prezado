@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { ProximosPassos } from './shared/ProximosPassos';
 import { useGuestExportGate } from './shared/GuestExportGate';
@@ -241,6 +242,7 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
     if (!result || !resultInputs) return;
     try {
       await exportToPDF("Memória de contagem de prazo processual", memoriaPrazoSections(resultInputs, result), `prazo-${result.data_vencimento}.pdf`);
+      registrarExportacaoCalculo();
       track("export_pdf", { calculadora: "prazo", formato: "pdf", logado: true });
     } catch {
       toast({ title: "Não foi possível gerar o documento", description: "Tente novamente.", variant: "destructive" });

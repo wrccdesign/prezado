@@ -161,3 +161,16 @@ Deno.test("16. artigo com milhar separado por ponto", () => {
   const items = extractCitations("Nos termos do art. 1.723 do Código Civil.");
   assertEquals(items.map((i) => i.texto), ["art. 1.723 do CC"]);
 });
+
+Deno.test("resumo de uso: grava só citações conferidas e não localizadas, nunca zero", async () => {
+  const { citationUsageRows, recordCitationUsage } = await import("./citation-check.ts");
+  const report = { items: [], verificados: 2, nao_encontrados: 1, nao_verificaveis: 7 };
+  assertEquals(citationUsageRows("u1", report), [
+    { user_id: "u1", tipo: "citacao_conferida", quantidade: 2 },
+    { user_id: "u1", tipo: "citacao_nao_localizada", quantidade: 1 },
+  ]);
+  assertEquals(citationUsageRows("u1", { items: [], verificados: 0, nao_encontrados: 0, nao_verificaveis: 4 }), []);
+  assertEquals(citationUsageRows("u1", null), []);
+  // Falha de gravação não pode quebrar a geração.
+  await recordCitationUsage({ from: () => { throw new Error("fora do ar"); } }, "u1", report);
+});

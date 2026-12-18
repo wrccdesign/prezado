@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -316,6 +317,7 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
     };
     if (tipo === "pdf") void exportToPDF(title, sections, `${filename}.pdf`, { verificacao });
     else void exportToDOCX(title, sections, `${filename}.docx`, { verificacao });
+    registrarExportacaoCalculo();
     track("export_pdf", { calculadora: "correcao", formato: tipo, logado: true });
   };
 

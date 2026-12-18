@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useEffect, useRef, useState } from "react";
@@ -151,6 +152,7 @@ export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa"
         fonte: FONTE_RESCISAO,
       },
     });
+    registrarExportacaoCalculo();
     track("export_pdf", { calculadora: "rescisao", formato: "pdf", logado: true });
     toast.success("PDF gerado com sucesso!");
   };

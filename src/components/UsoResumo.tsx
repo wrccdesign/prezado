@@ -2,7 +2,7 @@ import { Loader2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useUsoResumo } from "@/hooks/useUsoResumo";
-import { usoVazio } from "@/lib/usoResumo";
+import { USO_EVENTOS_DESDE, usoVazio } from "@/lib/usoResumo";
 
 /** O que a conta já fez, contado dos registros reais de uso. */
 export function UsoResumo() {
@@ -13,7 +13,8 @@ export function UsoResumo() {
       <CardHeader>
         <CardTitle className="font-heading text-lg">O que você já fez no Honorífico</CardTitle>
         <CardDescription>
-          Contagem dos registros da sua conta. O mês segue o horário de Brasília.
+          Contagem dos registros da sua conta. O mês segue o horário de Brasília. Exportações de cálculo e
+          citações passaram a ser contadas em {USO_EVENTOS_DESDE}; o que veio antes não aparece.
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { useEffect, useRef, useState } from "react";
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useSearchParams } from "react-router-dom";
@@ -145,6 +146,7 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
         fonte: FONTE_PENSAO,
       },
     });
+    registrarExportacaoCalculo();
     track("export_pdf", { calculadora: "pensao", formato: "pdf", logado: true });
     toast.success("PDF gerado com sucesso!");
   };

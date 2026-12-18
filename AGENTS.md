@@ -46,4 +46,4 @@
 - Trial emails: explicit consent stamped by the server (RPC, or the signup trigger from the opt-in checkbox), hash-only opt-out, unique trial/stage claims, no automatic retry after ambiguous sends. Managed hourly callbacks remain send-disabled until opt-out is published; omit GA on its private URL.
 
 - Keep the public home eager and lazy-load other routes under one Suspense; export libraries load on demand. landingImages holds only sized photo variants, keyed by the largest; originals stay out of the project.
-
+- Informational account activity (calculation exports, citation check counts) is stored in `uso_eventos`, never in `usage_tracking`, so vanity counters cannot consume quotas or the hourly burst limit; only listed event types are shown and past activity is never estimated.

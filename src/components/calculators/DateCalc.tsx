@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { CalculoIAActions } from './shared/CalculoIAActions';
 import { ProximosPassos } from './shared/ProximosPassos';
 import { useGuestExportGate } from './shared/GuestExportGate';
@@ -84,6 +85,7 @@ export function DateCalc() {
     if (!memoria) return;
     try {
       await exportToPDF("Memória de operação com datas", memoriaDatasSections(memoria), "operacao-com-datas.pdf");
+      registrarExportacaoCalculo();
       track("export_pdf", { calculadora: "datas", formato: "pdf", logado: true });
     } catch {
       toast({ title: "Não foi possível gerar o documento", description: "Tente novamente.", variant: "destructive" });

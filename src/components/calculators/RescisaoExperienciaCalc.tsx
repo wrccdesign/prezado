@@ -1,3 +1,4 @@
+import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { useEffect, useRef, useState } from 'react';
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { useSearchParams } from 'react-router-dom';
@@ -51,6 +52,7 @@ export function RescisaoExperienciaCalc() {
       const options = { verificacao: { url: urlConferencia(window.location.pathname, calculado!.params), geradoEm: new Date().toISOString(), fonte: FONTE } };
       if (tipo === 'pdf') await exportToPDF('Memória de cálculo, contrato de experiência', sections(), 'contrato-experiencia.pdf', options);
       else await exportToDOCX('Memória de cálculo, contrato de experiência', sections(), 'contrato-experiencia.docx', options);
+      registrarExportacaoCalculo();
     } catch { toast.error('Não foi possível gerar o documento. Tente novamente.'); }
   }
   function campo(chave: keyof typeof campos, label: string, type = 'date', optional = false) {

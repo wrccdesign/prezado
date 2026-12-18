@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { burstLimitMessage, checkRateLimit, extractEnv, monthlyLimitMessage } from "../_shared/rate-limit.ts";
 import { fetchGroundingContext, buildGroundingBlock, fetchGroundingSumulas, buildSumulasBlock } from "../_shared/grounding.ts";
 import { aiChatTool, AIError } from "../_shared/ai.ts";
-import { buildCitationReport } from "../_shared/citation-check.ts";
+import { buildCitationReport, recordCitationUsage } from "../_shared/citation-check.ts";
 import { revisarCampos } from "../_shared/output-review.ts";
 
 const corsHeaders = {
@@ -173,6 +173,7 @@ Use a ferramenta diagnostico_juridico para estruturar a resposta.${groundingBloc
         .join("\n"),
       supabase,
     );
+    await recordCitationUsage(supabase, user.id, citationReport);
 
     return new Response(JSON.stringify({ diagnostico: diagnosticoRevisado, citations: grounding, citation_report: citationReport, review }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

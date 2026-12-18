@@ -1461,6 +1461,31 @@ export type Database = {
         }
         Relationships: []
       }
+      uso_eventos: {
+        Row: {
+          created_at: string
+          id: string
+          quantidade: number
+          tipo: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          quantidade?: number
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          quantidade?: number
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1672,6 +1697,14 @@ export type Database = {
       unschedule_backfill_embeddings: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      uso_eventos_resumo: {
+        Args: { p_desde: string }
+        Returns: {
+          mes: number
+          tipo: string
+          total: number
+        }[]
       }
     }
     Enums: {

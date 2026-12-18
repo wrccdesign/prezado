@@ -21,11 +21,17 @@ export function useUsoResumo() {
         if (error) throw error;
         return [action, count ?? 0] as const;
       };
-      const [mes, total] = await Promise.all([
+      const eventos = async () => {
+        const { data, error } = await supabase.rpc("uso_eventos_resumo", { p_desde: inicio });
+        if (error) throw error;
+        return data ?? [];
+      };
+      const [mes, total, ev] = await Promise.all([
         Promise.all(USO_ACOES.map(a => contar(a.action, inicio))),
         Promise.all(USO_ACOES.map(a => contar(a.action))),
+        eventos(),
       ]);
-      return montarUsoResumo(Object.fromEntries(mes), Object.fromEntries(total));
+      return montarUsoResumo(Object.fromEntries(mes), Object.fromEntries(total), ev);
     },
   });
 }

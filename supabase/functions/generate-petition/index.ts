@@ -8,7 +8,7 @@ import { burstLimitMessage, checkRateLimit, extractEnv, monthlyLimitMessage } fr
 import { fetchGroundingContext, describeDecision, fetchGroundingSumulas, buildSumulasBlock, classifyNatureza, isUsableSource, type GroundingDecision } from "../_shared/grounding.ts";
 import { searchLegislation, type NormaResumo } from "../_shared/legislation-search.ts";
 import { aiChatText, AIError } from "../_shared/ai.ts";
-import { buildCitationReport } from "../_shared/citation-check.ts";
+import { buildCitationReport, recordCitationUsage } from "../_shared/citation-check.ts";
 import { revisarSaida } from "../_shared/output-review.ts";
 import { checkTextSignals } from "../_shared/integrity-check.ts";
 
@@ -425,6 +425,7 @@ INSTRUÇÕES: Com base nos fatos acima, INFIRA e SUGIRA toda a fundamentação j
     if (insertError) console.error("Insert error:", insertError);
 
     const citationReport = await buildCitationReport(textoRevisado, supabase);
+    await recordCitationUsage(supabase, user.id, citationReport);
 
     // A petição nunca sai com comando oculto para IA: se o texto (vindo dos fatos do usuário ou do modelo)
     // tiver um, o trecho é sinalizado para remoção antes do protocolo.
