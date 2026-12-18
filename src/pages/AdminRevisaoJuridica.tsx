@@ -193,7 +193,7 @@ export default function AdminRevisaoJuridica() {
               <div className="mt-4 rounded bg-cream p-4">
                 <p className="font-medium">Pendência de fonte não é erro jurídico.</p>
                 <p className="mt-1 text-sm text-navy/70">
-                  Ela indica que a conferência automática não teve onde comparar o trecho. As páginas de Juizado, incluindo o recurso inominado e o preparo em 48 horas, ficam sem decisão até a Lei 9.099/95 entrar na captura de fontes.
+                  Ela indica que a conferência automática não teve onde comparar o trecho. Uma regra que cite artigo fora da captura de fontes fica sem decisão até esse artigo ser capturado. Localizar o artigo não aprova a interpretação.
                 </p>
               </div>
             </section>
@@ -243,7 +243,7 @@ export default function AdminRevisaoJuridica() {
                   <h3 className="font-medium">Fonte vinculada</h3>
                   {sources.length === 0 ? (
                     <p className="mt-3 text-sm text-navy/70">
-                      {blocked ? "A Lei 9.099/95 ainda não está na captura de fontes do projeto." : "Nenhuma fonte específica vinculada a esta regra."}
+                      {blocked ? "O artigo citado ainda não está na captura de fontes do projeto." : "Nenhuma fonte específica vinculada a esta regra."}
                     </p>
                   ) : (
                     <ul className="mt-3 divide-y divide-cream-dark border-y border-cream-dark">
@@ -268,7 +268,7 @@ export default function AdminRevisaoJuridica() {
               <div className="mt-6 border-t border-cream-dark pt-6">
                 <h3 className="font-medium">Estado</h3>
                 <p className={`mt-1 ${state.tone}`}>
-                  {blocked ? "Fonte pendente. Decisão indisponível até a Lei 9.099/95 entrar na captura." : `${state.label}.`}
+                  {blocked ? "Fonte pendente. Decisão indisponível até o artigo citado entrar na captura." : `${state.label}.`}
                 </p>
 
                 {!blocked && (

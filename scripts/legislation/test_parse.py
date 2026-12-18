@@ -31,6 +31,13 @@ class ParserTests(unittest.TestCase):
         rows = parse_html('<p>Art. 58 - As regras.</p><p>Art. 58-A. Regime parcial.</p>', 'cc')
         self.assertEqual([r['numero'] for r in rows], ['58', '58-A'])
 
+    def test_juizados_keeps_paragraphs_and_inclusion_note(self):
+        rows = parse_html('<p>Art. 12-A. Na contagem, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)</p><p>Art. 42. O recurso será interposto no prazo de dez dias.</p><p>§ 1º O preparo será feito nas quarenta e oito horas seguintes à interposição.</p><p>§ 2º Resposta em dez dias.</p><p>Art. 43. Efeito devolutivo.</p>', 'l9099')
+        self.assertEqual([r['numero'] for r in rows], ['12-A', '42', '43'])
+        self.assertIn('Incluído pela Lei nº 13.728', rows[0]['texto'])
+        self.assertEqual(len(rows[1]['dispositivos']), 2)
+        self.assertTrue(rows[1]['fonte_url'].startswith('https://www.planalto.gov.br/ccivil_03/leis/l9099.htm'))
+
     def test_duplicate_fails_closed(self):
         with self.assertRaises(ValueError):
             parse_html('<p>Art. 1º A.</p><p>Art. 1º B.</p>', 'cpc')

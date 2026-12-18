@@ -30,7 +30,7 @@ export function fieldLabel(field: string) {
 
 /** Tipos de pendência de fonte. Nenhum deles é erro jurídico certificado. */
 export const PENDING_TYPES = [
-  { code: "artigo_nao_localizado", label: "Referências à Lei 9.099/95 fora da captura",
+  { code: "artigo_nao_localizado", label: "Artigos citados fora da captura de fontes",
     detail: "O artigo citado não está na cópia de fontes do projeto. Não significa que a lei ou o artigo não existam." },
   { code: "sem_fonte_identificada", label: "Recomendações documentais sem fonte específica",
     detail: "A recomendação não aponta um dispositivo. Pode ser orientação prática válida; quem decide é a revisão humana." },
@@ -78,7 +78,7 @@ export const matchesCurrentCheck = (reviewReason: string | null | undefined, g: 
   !!reviewReason && reviewReason.endsWith(`${MARK}${g.fingerprint}`);
 
 export function decisionError(g: ReviewGroup, decision: Decision, justification: string): string | null {
-  if (missingCapture(g)) return "A Lei 9.099/95 precisa entrar na captura de fontes antes de qualquer decisão sobre esta regra.";
+  if (missingCapture(g)) return "O artigo citado precisa entrar na captura de fontes antes de qualquer decisão sobre esta regra.";
   const text = justification.trim();
   if (decision !== "approved" && !text) return "Escreva o motivo do ajuste ou da rejeição.";
   if (decision === "approved" && lacksSource(g) && !text)

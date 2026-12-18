@@ -13,6 +13,7 @@ SOURCES = {
     'cp': ('Código Penal', '2.848/1940', 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm'),
     'cpp': ('Código de Processo Penal', '3.689/1941', 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm'),
     'inq': ('Lei do Inquilinato', '8.245/1991', 'https://www.planalto.gov.br/ccivil_03/leis/l8245.htm'),
+    'l9099': ('Lei dos Juizados Especiais', '9.099/1995', 'https://www.planalto.gov.br/ccivil_03/leis/l9099.htm'),
 }
 ARTICLE = re.compile(r'^Art(?:\.\s*)*\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?((?:-[A-Za-z])+(?=[\s.]|$))?(?=[\s.\-–:]|$)', re.I)
 DEVICE = re.compile(r'^(?:§|Par[áa]grafo\s+[úu]nico|[IVXLCDM]+\s*[-–—.]|[a-z]\))', re.I)

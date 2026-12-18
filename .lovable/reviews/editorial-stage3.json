@@ -1,12 +1,12 @@
 {
   "checkVersion": "editorial-objective-v1",
-  "checkedAt": "2026-12-18T12:23:29.068Z",
+  "checkedAt": "2026-12-18T13:00:44.173Z",
   "engineHash": "80c53392963acd825ea818b820264b9251357d79b81c65c444f4db0c0740e0db",
   "scope": "9 páginas de prazos e 11 blocos documentais do inventário aprovado",
   "limits": [
     "Localização não comprova interpretação ou vigência.",
     "Não monitora automaticamente alterações no Planalto: requer atualização explícita da captura.",
-    "A Lei 9.099/95 não integra esta captura: suas referências ficam pendentes.",
+    "Da Lei 9.099/95, só os arts. 42 e 12-A integram esta captura; outros artigos citados ficam pendentes.",
     "Triagem utiliza categorias do inventário; mudanças exigem reclassificação.",
     "Nenhuma aprovação humana, alteração pública ou publicação decorre desta execução."
   ],
@@ -16,7 +16,7 @@
     "examples": 9,
     "examplesMatched": 9,
     "changedUnits": 0,
-    "objectivePending": 7,
+    "objectivePending": 4,
     "humanReview": 147
   },
   "groups": [
@@ -123,12 +123,8 @@
       "pages": [
         "/calculadoras/prazo-processual/recurso-inominado"
       ],
-      "objectivePending": [
-        "T063",
-        "T066",
-        "T068"
-      ],
-      "fingerprint": "3a18d32b3776d8c26a0ec3113fa9eea0ebacbdd267f76d65ff1236af552bba23",
+      "objectivePending": [],
+      "fingerprint": "b1346456dd7489d334b8394ef0cda6382cd0bb30e32417368dd4ff99a868f7d5",
       "decision": "aguarda_revisao_humana"
     },
     {
@@ -1720,7 +1716,7 @@
       "field": "titulo",
       "text": "Calcular prazo de recurso inominado no Juizado Especial Cível",
       "group": "",
-      "fingerprint": "64cd63a4a60e0edd26037971e6eeb24c8730dd61ea22019f585c7be1b06e8b47",
+      "fingerprint": "75ee0c39ac840b346d75b89865ddd4cf55eab1bfefeaf9dd1cf432cccb6bc87c",
       "signals": [],
       "references": [],
       "needsHumanReview": false,
@@ -1732,7 +1728,7 @@
       "field": "descricao",
       "text": "Conte o prazo de recurso inominado: 10 dias úteis da ciência da sentença, pela Lei 9.099/95. O preparo vence em 48 horas após a interposição.",
       "group": "R04",
-      "fingerprint": "edda77326e32366c14a0e3966f272d2d3ec7cb5f09608b3467e634a86b734462",
+      "fingerprint": "ac73010947bf4285f957abceca84c198cdbf2f67bfc0c9e92da29f2150a66f0b",
       "signals": [],
       "references": [],
       "needsHumanReview": true,
@@ -1744,47 +1740,46 @@
       "field": "beneficio[1]",
       "text": "10 dias úteis, Lei 9.099/95, arts. 42 e 12-A",
       "group": "R04",
-      "fingerprint": "41deec2cbd6665ef7aab3f5328b7d19972882e059e7283ec328f7aaeb0802cb9",
-      "signals": [
-        {
-          "code": "artigo_nao_localizado",
-          "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-        },
-        {
-          "code": "artigo_nao_localizado",
-          "detail": "l9099, art. 12-A: não localizado na cópia disponível; não significa inexistência na lei."
-        }
-      ],
+      "fingerprint": "1cde6dafb393758b54f74fc4ed3e1e4f4a2b432f0e79a53219ad1906681bf8e9",
+      "signals": [],
       "references": [
         {
           "reference": {
             "norma": "l9099",
             "numero": "42"
           },
-          "signals": [
-            {
-              "code": "artigo_nao_localizado",
-              "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-            }
-          ],
-          "evidence": "nao_conferido"
+          "source": {
+            "capturado_em": "2026-12-18T13:00:21+00:00",
+            "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+            "norma": "l9099",
+            "numero": "42",
+            "texto": "Art. 42. O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
+            "texto_sha256": "aa8d5cb84af84ad188554d2e7b750ce46a3fe791c925bcdb75a13aac020a7f2f",
+            "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+          },
+          "signals": [],
+          "evidence": "referencia_localizada"
         },
         {
           "reference": {
             "norma": "l9099",
             "numero": "12-A"
           },
-          "signals": [
-            {
-              "code": "artigo_nao_localizado",
-              "detail": "l9099, art. 12-A: não localizado na cópia disponível; não significa inexistência na lei."
-            }
-          ],
-          "evidence": "nao_conferido"
+          "source": {
+            "capturado_em": "2026-12-18T13:00:21+00:00",
+            "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+            "norma": "l9099",
+            "numero": "12-A",
+            "texto": "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)",
+            "texto_sha256": "cd4de0a44ff1cfad810deaa0ea53e8bf24d4b050634e7004cb30dd72694edc2f",
+            "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+          },
+          "signals": [],
+          "evidence": "referencia_localizada"
         }
       ],
       "needsHumanReview": true,
-      "triage": "pendencia_objetiva"
+      "triage": "revisao_juridica"
     },
     {
       "id": "T064",
@@ -1792,7 +1787,7 @@
       "field": "beneficio[2]",
       "text": "Preparo em 48 horas após a interposição, sem nova intimação",
       "group": "R04",
-      "fingerprint": "0bf6093d4d1e11495db409ac495213b144ede0ffe16ff2d952754f7216e651c9",
+      "fingerprint": "6c03298b2e7f149622fcdd79cbb3da58cca25a6cdc062a8a34671949b3b62a05",
       "signals": [],
       "references": [],
       "needsHumanReview": true,
@@ -1804,7 +1799,7 @@
       "field": "beneficio[3]",
       "text": "Tipo de prazo selecionado, data e tribunal a informar",
       "group": "R04",
-      "fingerprint": "cb581a55495af4023d13d1cbe8fd00e5b4a00b097e8bb0c9e2bbec9276b39d66",
+      "fingerprint": "2ffcf93dad2e1083d1ec5cbbe094009b5029cfc269406c33412059b95fa9d7a8",
       "signals": [],
       "references": [],
       "needsHumanReview": true,
@@ -1816,47 +1811,46 @@
       "field": "secao[1].texto",
       "text": "Lei 9.099/95, art. 42: o recurso é interposto em dez dias, contados da ciência da sentença. O art. 12-A, incluído pela Lei 13.728/2018, manda contar somente os dias úteis, inclusive para recursos. Se a sentença foi proferida em audiência com as partes presentes, a ciência pode ter ocorrido ali, não em publicação posterior.",
       "group": "R04",
-      "fingerprint": "8aa6d4a3c5d117f28654444d989880e9872356e0b109ca1adc5ab5a26ff7375b",
-      "signals": [
-        {
-          "code": "artigo_nao_localizado",
-          "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-        },
-        {
-          "code": "artigo_nao_localizado",
-          "detail": "l9099, art. 12-A: não localizado na cópia disponível; não significa inexistência na lei."
-        }
-      ],
+      "fingerprint": "1bc916b10bbbf0a9f7f56da0d45249d59744860a97babce043c6c944ead72304",
+      "signals": [],
       "references": [
         {
           "reference": {
             "norma": "l9099",
             "numero": "42"
           },
-          "signals": [
-            {
-              "code": "artigo_nao_localizado",
-              "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-            }
-          ],
-          "evidence": "nao_conferido"
+          "source": {
+            "capturado_em": "2026-12-18T13:00:21+00:00",
+            "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+            "norma": "l9099",
+            "numero": "42",
+            "texto": "Art. 42. O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
+            "texto_sha256": "aa8d5cb84af84ad188554d2e7b750ce46a3fe791c925bcdb75a13aac020a7f2f",
+            "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+          },
+          "signals": [],
+          "evidence": "referencia_localizada"
         },
         {
           "reference": {
             "norma": "l9099",
             "numero": "12-A"
           },
-          "signals": [
-            {
-              "code": "artigo_nao_localizado",
-              "detail": "l9099, art. 12-A: não localizado na cópia disponível; não significa inexistência na lei."
-            }
-          ],
-          "evidence": "nao_conferido"
+          "source": {
+            "capturado_em": "2026-12-18T13:00:21+00:00",
+            "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+            "norma": "l9099",
+            "numero": "12-A",
+            "texto": "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)",
+            "texto_sha256": "cd4de0a44ff1cfad810deaa0ea53e8bf24d4b050634e7004cb30dd72694edc2f",
+            "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+          },
+          "signals": [],
+          "evidence": "referencia_localizada"
         }
       ],
       "needsHumanReview": true,
-      "triage": "pendencia_objetiva"
+      "triage": "revisao_juridica"
     },
     {
       "id": "T067",
@@ -1864,7 +1858,7 @@
       "field": "secao[2].texto",
       "text": "Exemplo didático: disponibilização no DJe em 02/03/2026, publicação em 03/03 e início em 04/03. São 10 dias úteis. Sem feriados ou suspensões no intervalo, o vencimento seria 17/03/2026. Para reproduzir, selecione processo eletrônico, informe 02/03/2026 e confira UF, município e tribunal. O calendário informado pode mudar o resultado.",
       "group": "R04",
-      "fingerprint": "b77fad94d49872fa79e26d3938cd794cd30a97d9acf2ffeb5dee303cdb261878",
+      "fingerprint": "159e2d5f7673e9ccbb7ef393a3242bb4dfa845b7ca2bda573b8716c90dc92b72",
       "signals": [],
       "references": [],
       "needsHumanReview": true,
@@ -1897,26 +1891,25 @@
       "field": "secao[3].texto",
       "text": "O preparo deve ser feito nas 48 horas seguintes à interposição, independentemente de intimação, sob pena de deserção (art. 42, § 1º). A calculadora não conta prazo em horas. Ela aplica às matérias cíveis a suspensão de 20/12 a 20/01 do art. 220 do CPC: confira se o seu Juizado adota essa suspensão. A resposta do recorrido também é de dez dias (art. 42, § 2º).",
       "group": "R04",
-      "fingerprint": "06e5e91565e52af11ae5ff8d2ee3bc0a672aae10234190d59db78eb5e91524cb",
-      "signals": [
-        {
-          "code": "artigo_nao_localizado",
-          "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-        }
-      ],
+      "fingerprint": "11e18d6dc954041ba20e10193a02a8e3673ddea644dc7aff081910acfe18e055",
+      "signals": [],
       "references": [
         {
           "reference": {
             "norma": "l9099",
             "numero": "42"
           },
-          "signals": [
-            {
-              "code": "artigo_nao_localizado",
-              "detail": "l9099, art. 42: não localizado na cópia disponível; não significa inexistência na lei."
-            }
-          ],
-          "evidence": "nao_conferido"
+          "source": {
+            "capturado_em": "2026-12-18T13:00:21+00:00",
+            "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+            "norma": "l9099",
+            "numero": "42",
+            "texto": "Art. 42. O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
+            "texto_sha256": "aa8d5cb84af84ad188554d2e7b750ce46a3fe791c925bcdb75a13aac020a7f2f",
+            "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+          },
+          "signals": [],
+          "evidence": "referencia_localizada"
         },
         {
           "reference": {
@@ -1936,7 +1929,7 @@
         }
       ],
       "needsHumanReview": true,
-      "triage": "pendencia_objetiva"
+      "triage": "revisao_juridica"
     },
     {
       "id": "T069",
@@ -1944,7 +1937,7 @@
       "field": "faq[1].resposta",
       "text": "Identifique a intimação válida nos autos. Disponibilização no DJe, publicação e ciência eletrônica não são a mesma data. Confira feriados locais, suspensões, prazo em dobro e regras específicas. O resultado não é intimação nem certidão de tempestividade.",
       "group": "R04",
-      "fingerprint": "1b575fbb3f4f9f1014877bd116688190b21af87d3af6a3ae290ebc4a659c24f3",
+      "fingerprint": "f9211135b5ca79b53d42c337803114096d9b282e85e5c122c4bde4ffca0893fe",
       "signals": [],
       "references": [],
       "needsHumanReview": true,
@@ -1956,7 +1949,7 @@
       "field": "faq[2].resposta",
       "text": "Não. O tipo de prazo vem selecionado, mas a data de referência e o calendário devem ser informados conforme os autos. O exemplo é didático, não uma data preenchida para o seu caso.",
       "group": "",
-      "fingerprint": "e11834e685689ca68159a806630955abcfb8d0f4373fc23e3bb428c95bb783d4",
+      "fingerprint": "8d863cb57c27ee38119fe3483e7c0874e41349707f5fd0ed8b89528c2c22cbef",
       "signals": [],
       "references": [],
       "needsHumanReview": false,

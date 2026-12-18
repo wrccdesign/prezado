@@ -42,7 +42,7 @@ export async function runChecks() {
     scope: '9 páginas de prazos e 11 blocos documentais do inventário aprovado',
     limits: ['Localização não comprova interpretação ou vigência.',
       'Não monitora automaticamente alterações no Planalto: requer atualização explícita da captura.',
-      'A Lei 9.099/95 não integra esta captura: suas referências ficam pendentes.',
+      'Da Lei 9.099/95, só os arts. 42 e 12-A integram esta captura; outros artigos citados ficam pendentes.',
       'Triagem utiliza categorias do inventário; mudanças exigem reclassificação.',
       'Nenhuma aprovação humana, alteração pública ou publicação decorre desta execução.'],
     summary: { units: results.length, groups: groups.length, examples: results.filter(r => r.example).length,

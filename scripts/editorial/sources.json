@@ -182,5 +182,23 @@
     "numero": "915",
     "texto": "Art. 915. Os embargos serão oferecidos no prazo de 15 (quinze) dias, contado, conforme o caso, na forma do art. 231 .\n\n§ 1º Quando houver mais de um executado, o prazo para cada um deles embargar conta-se a partir da juntada do respectivo comprovante da citação, salvo no caso de cônjuges ou de companheiros, quando será contado a partir da juntada do último.\n\n§ 2º Nas execuções por carta, o prazo para embargos será contado:\n\nI - da juntada, na carta, da certificação da citação, quando versarem unicamente sobre vícios ou defeitos da penhora, da avaliação ou da alienação dos bens;\n\nII - da juntada, nos autos de origem, do comunicado de que trata o § 4º deste artigo ou, não havendo este, da juntada da carta devidamente cumprida, quando versarem sobre questões diversas da prevista no inciso I deste parágrafo.\n\n§ 3º Em relação ao prazo para oferecimento dos embargos à execução, não se aplica o disposto no art. 229 .\n\n§ 4º Nos atos de comunicação por carta precatória, rogatória ou de ordem, a realização da citação será imediatamente informada, por meio eletrônico, pelo juiz deprecado ao juiz deprecante.",
     "texto_sha256": "0e2f5c7c168f8e5a96d6849507b592ec64c42335c4844a0fc4446db2ee8cd0b3"
+  },
+  {
+    "capturado_em": "2026-12-18T13:00:21+00:00",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+    "norma": "l9099",
+    "numero": "42",
+    "texto": "Art. 42. O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
+    "texto_sha256": "aa8d5cb84af84ad188554d2e7b750ce46a3fe791c925bcdb75a13aac020a7f2f",
+    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
+  },
+  {
+    "capturado_em": "2026-12-18T13:00:21+00:00",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+    "norma": "l9099",
+    "numero": "12-A",
+    "texto": "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)",
+    "texto_sha256": "cd4de0a44ff1cfad810deaa0ea53e8bf24d4b050634e7004cb30dd72694edc2f",
+    "pagina_sha256": "cf340235057446a5cdff71447be9b88c4b6540302283f659ed5755559f5060c7"
   }
 ]

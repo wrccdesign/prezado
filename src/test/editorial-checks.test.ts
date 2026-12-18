@@ -79,7 +79,10 @@ describe('inventário real e motor existente, sem chamadas ao Lovable Cloud', ()
     expect(report.summary.examplesMatched).toBe(9);
     expect(report.results.flatMap(r => r.signals).filter(s => ['integridade_divergente', 'vinculo_fonte_divergente', 'exemplo_nao_conferido'].includes(s.code))).toEqual([]);
     for (const id of ['R03', 'R04', 'R06']) expect(report.groups.find(g => g.id === id)?.decision).toBe('aguarda_revisao_humana');
-    expect(report.results.some(r => r.references.some(x => x.reference.norma === 'l9099' && x.evidence === 'nao_conferido'))).toBe(true);
+    const juizado = report.results.flatMap(r => r.references).filter(x => x.reference.norma === 'l9099');
+    expect(juizado.length).toBeGreaterThan(0);
+    expect(juizado.every(x => x.evidence === 'referencia_localizada' && x.source?.fonte_url === 'https://www.planalto.gov.br/ccivil_03/leis/l9099.htm')).toBe(true);
+    expect(report.summary.objectivePending).toBe(4);
   });
   it('um novo feriado não é inventado pela conferência de exemplos', async () => {
     const motor = calculatorHarness();
