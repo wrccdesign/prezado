@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
 import { UsageSummary } from "@/components/UsageSummary";
+import { UsoResumo } from "@/components/UsoResumo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -342,6 +343,8 @@ export default function Conta() {
             </Card>
 
             <UsageSummary />
+
+            <UsoResumo />
 
             {!isLawyer && (
               isEscritorio ? (

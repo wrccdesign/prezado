@@ -6,6 +6,7 @@ import { Users, FileText, Search, TrendingUp } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { format, subDays, startOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { UsoResumo } from "@/components/UsoResumo";
 
 interface ActivityData {
   date: string;
@@ -112,6 +113,8 @@ export function DashboardTab() {
           </CardContent>
         </Card>
       </div>
+
+      <UsoResumo />
 
       {/* Activity Chart */}
       <Card>

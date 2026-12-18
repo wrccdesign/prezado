@@ -103,7 +103,9 @@
 - [x] Ponto 1: PDF da memória em Prazo e Datas com o mesmo título de próximos passos nas sete calculadoras; bloco "O que você vai precisar" nos nove modelos e nas páginas de rescisão e pensão; bloco do Escritório em Planos. Listas de documentos aguardam revisão do Antônio Paulo antes de publicar.
 - [x] Ponto 2, lote 1: quatro páginas recursais cíveis com exemplos, fontes e limites; cálculos reais no computador e páginas no celular conferidos. 292 testes e 1.086 rotas SEO validados. Sem publicação; conteúdo editorial aguarda revisão jurídica do Antônio Paulo.
 - [x] Ponto 2, lote 2: cinco páginas (contrarrazões, réplica, recurso inominado, embargos à execução e impugnação ao cumprimento) com cinco novas opções na calculadora; as duas de execução contam a partir do dia do começo informado, não do DJe. Cálculos reais no computador e páginas no celular conferidos; 300 testes e 1.091 rotas SEO validados. Sem publicação; conteúdo aguarda revisão jurídica do Antônio Paulo. PDF da memória dessas opções não foi aberto na conferência.
-- [ ] Ponto 3: registrar e mostrar o uso; depois a página "Como advogados usam o Honorífico". Aguarda ok.
+- [x] Ponto 3, parte 1: resumo "O que você já fez no Honorífico" na Minha conta e no Painel do advogado, por mês (horário de Brasília) e no total, contado dos registros reais de uso. Conferido com a conta do Wagner no computador e no celular; números iguais aos do banco. Painel do advogado não aberto na conferência (a conta do Wagner não é de advogado). Sem publicação.
+- [ ] Ponto 3, parte 2: passar a registrar exportações de cálculo e citações conferidas ou não localizadas, que hoje não ficam gravadas. Aguarda ok.
+- [ ] Ponto 3, parte 3: página "Como advogados usam o Honorífico". Aguarda ok.
 - [ ] Ponto 4: "O que ainda falta" no Diagnóstico e na Análise de documentos. Aguarda ok.
 - [ ] Ponto 5: resumo do andamento para o cliente. Aguarda ok.
 - [ ] Ponto 6: acompanhamento de processos, versão modesta. Aguarda ok.
