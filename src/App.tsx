@@ -36,6 +36,7 @@ const JurisprudenciaTemaLanding = lazy(() => import("./pages/JurisprudenciaTemaL
 import LandingPage from "./pages/LandingPage";
 const AdminIngestao = lazy(() => import("./pages/AdminIngestao"));
 const AdminColeta = lazy(() => import("./pages/AdminColeta"));
+const AdminRevisaoJuridica = lazy(() => import("./pages/AdminRevisaoJuridica"));
 const Comparativo = lazy(() => import("./pages/Comparativo"));
 const Legislacao = lazy(() => import("./pages/Legislacao"));
 import Sobre from "./pages/Sobre";
@@ -150,6 +151,7 @@ const App = () => (
               <Route path="/conta" element={<ProtectedRoute><Conta /></ProtectedRoute>} />
               <Route path="/admin/ingestao" element={<ProtectedRoute><AdminIngestao /></ProtectedRoute>} />
               <Route path="/admin/coleta" element={<ProtectedRoute><AdminColeta /></ProtectedRoute>} />
+              <Route path="/admin/revisao-juridica" element={<ProtectedRoute><AdminRevisaoJuridica /></ProtectedRoute>} />
               <Route path="/mapa-do-site" element={<MapaDoSite />} />
               <Route path="/termos" element={<Termos />} />
               <Route path="/reembolso" element={<Reembolso />} />
