@@ -16,6 +16,7 @@ const UNIDADES: UnidadeFiscal[] = [
   { codigo: "UFESP", ano: 2024, valor: 35.36, fonte_normativa: "Decreto SP", vigencia_inicio: "2024-01-01" },
   { codigo: "UFESP", ano: 2025, valor: 37.02, fonte_normativa: "Decreto SP", vigencia_inicio: "2025-01-01" },
   { codigo: "UFESP", ano: 2026, valor: 38.42, fonte_normativa: "Decreto SP", vigencia_inicio: "2026-01-01" },
+  { codigo: "UFESP", ano: 2027, valor: 40.07, fonte_normativa: "Comunicado DICAR nº 89/2026", vigencia_inicio: "2027-01-01" },
 ];
 
 const base = {
@@ -136,5 +137,29 @@ describe("custas TJSP", () => {
     expect(() =>
       calc({ tribunal: "TJSP", tipo_ato: "execucao_titulo_extrajudicial", valor_base: 1000, data_ato: "2020-05-01" }),
     ).toThrow(CustasError);
+  });
+
+  it("preserva a UFESP de 2026 até dezembro e aplica R$ 40,07 a partir de janeiro de 2027", () => {
+    const input = { tribunal: "TJSP", tipo_ato: "distribuicao_acao", valor_base: 1000, data_ato: "2026-12-20" };
+    const dezembro = calc({ ...input, data_recolhimento: "2026-12-31" });
+    expect(dezembro.unidade_fiscal.ano).toBe(2026);
+    expect(dezembro.unidade_fiscal.valor).toBe(38.42);
+    expect(dezembro.valor_devido).toBe(192.1);
+
+    for (const data of ["2027-01-01", "2027-01-31", "2027-12-31"]) {
+      const resultado = calc({ ...input, data_recolhimento: data });
+      expect(resultado.unidade_fiscal.ano).toBe(2027);
+      expect(resultado.unidade_fiscal.valor).toBe(40.07);
+      expect(resultado.unidade_fiscal.fonte_normativa).toBe("Comunicado DICAR nº 89/2026");
+      expect(resultado.valor_devido).toBe(200.35);
+    }
+  });
+
+  it("usa a UFESP 2027 no teto e no valor fixo do agravo", () => {
+    const teto = calc({ tribunal: "TJSP", tipo_ato: "distribuicao_acao", valor_base: 100_000_000, data_ato: "2027-01-01" });
+    expect(teto.teto_aplicado).toBe(true);
+    expect(teto.valor_devido).toBe(120_210);
+    const agravo = calc({ tribunal: "TJSP", tipo_ato: "agravo_instrumento", valor_base: 0, data_ato: "2027-01-01" });
+    expect(agravo.valor_devido).toBe(601.05);
   });
 });
