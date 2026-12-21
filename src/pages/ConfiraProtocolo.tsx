@@ -13,6 +13,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { readFunctionError } from '@/lib/usageLimit';
 import { linkArtigoPlanalto } from '@/lib/linkPlanalto';
+import { CORRECAO_BASE_PATH } from '@/seo/correcaoIndices';
 import { dataBRdeISO, LIMITE_PRAZO, type PrazoResultadoMemoria } from '@/lib/memoriaPrazoDatas';
 import { conferirLei, conferirValor, extrairItens, fontePlanalto, LEI_MENSAGENS, MAX_MINUTA, type ItemNumerico, type Sinal } from '@/lib/conferenciaProtocolo';
 import type { ArtigoNormativo, NormaCodigo } from '../../supabase/functions/_shared/normative';
@@ -116,7 +117,7 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
         </>}
       </div>
       <p className="text-sm text-navy/70">{tipo === 'prazo' ? `Duração informada na peça: ${item.valor} dias. Não verifica o prazo do recurso, prazo em horas, prazo em dobro ou calendário completo do tribunal.` : 'Esta comparação usa pró-rata, sem multa ou honorários. Para critérios contratuais, juros separados ou outras parcelas, use a calculadora completa.'}</p>
-      {tipo === 'valor' && <Link className="block text-sm underline" to="/calculadoras/correcao-monetaria">Abrir calculadora completa</Link>}
+      {tipo === 'valor' && <Link className="block text-sm underline" to={CORRECAO_BASE_PATH}>Abrir calculadora completa</Link>}
       {formErro && <p role="alert" className="text-sm text-destructive">{formErro}</p>}
       <Button type="submit" disabled={calculo.isPending}>{calculo.isPending ? 'Calculando...' : 'Calcular com estas entradas'}</Button>
       {calculo.isError && <p role="alert" className="text-sm text-destructive">{calculo.error.message}</p>}
