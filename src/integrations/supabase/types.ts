@@ -1061,6 +1061,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
           created_at: string | null
           first_landing_path: string | null
           first_ref: string | null
@@ -1092,6 +1093,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          avatar_url?: string | null
           created_at?: string | null
           first_landing_path?: string | null
           first_ref?: string | null
@@ -1122,6 +1124,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          avatar_url?: string | null
           created_at?: string | null
           first_landing_path?: string | null
           first_ref?: string | null

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserProfile } from "@/contexts/UserProfileContext";
+import { UserAvatar } from "@/components/UserAvatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -92,7 +93,9 @@ function NavButton({ item, active, onClick, locked, compact }: { item: NavItem; 
 
 export function AppHeader() {
   const { signOut, user } = useAuth();
-  const { isLawyer, loading } = useUserProfile();
+  const { isLawyer, loading, profileData } = useUserProfile();
+  const accountName = (profileData?.user_id === user?.id ? profileData?.full_name : null)
+    || user?.user_metadata?.full_name || user?.user_metadata?.name;
   const { isAdmin, loading: adminLoading } = useEditorialAccess();
   const showAdmin = !!user && !adminLoading && isAdmin;
 
@@ -250,16 +253,22 @@ export function AppHeader() {
           }`}
           aria-label="Menu da conta"
         >
-          <span className={`h-7 w-7 inline-flex items-center justify-center rounded-full ${
-            isLawyer ? "bg-gold/20 text-gold-light" : "bg-cream/10 text-cream/72"
-          }`}>
-            {isLawyer ? <Briefcase className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />}
-          </span>
+          <UserAvatar onDark />
           <ChevronDown className="h-3.5 w-3.5 text-cream/50" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={dropdownContent}>
-        <div className="px-2 py-2">{profileBadge("full")}</div>
+        <div className="px-2 py-2">
+          <div className="flex items-center gap-3 mb-2">
+            <UserAvatar className="h-10 w-10" onDark />
+            <div className="min-w-0">
+              {accountName && <p className="truncate text-sm text-cream">{accountName}</p>}
+              <p className="break-all text-xs text-cream/72">{user?.email}</p>
+            </div>
+          </div>
+          {profileBadge("full")}
+        </div>
+        <DropdownMenuItem className={dropdownItem} onClick={() => navigate("/conta")}>Editar foto de perfil</DropdownMenuItem>
         <DropdownMenuSeparator className="bg-cream/10" />
         <UsageSummaryCompact />
         <DropdownMenuSeparator className="bg-cream/10" />
@@ -351,7 +360,7 @@ export function AppHeader() {
 
         {/* Compact navigation below desktop width */}
         <div className="flex lg:hidden items-center gap-2">
-          {profileBadge("small")}
+          {user ? accountMenu : profileBadge("small")}
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <button className="h-9 w-9 inline-flex items-center justify-center rounded-md text-cream/72 hover:text-cream hover:bg-cream/5 transition-colors">

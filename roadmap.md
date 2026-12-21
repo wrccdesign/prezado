@@ -121,3 +121,7 @@
 - [x] Captura da Lei 9.099/95 (arts. 42 e 12-A) do Planalto na captura interna, 25 dispositivos; T063, T066 e T068 com artigo localizado e íntegro; R04 saiu de fonte pendente e segue aguardando revisão jurídica. Restam as quatro recomendações documentais sem fonte específica. Sem mudança pública, sem decisão gravada, sem publicação.
 - [x] Rótulo de proveniência intermediária da Lei 9.099/95 na tela interna: visível sem clique nas duas fontes, antes dos botões, na confirmação e no histórico da decisão; gravado na versão registrada; troca por captura direta remove o rótulo e fica datada. Conferido com decisão simulada, nenhuma decisão real gravada. Sem mudança pública nem publicação.
 - [ ] Etapa 5: piloto editorial e rotina, após novo ok; independente do plano de melhoria do produto.
+
+## Foto de perfil
+- [x] Foto opcional em Minha conta e menu superior no computador/celular, iniciais e armazenamento privado. Envio, troca, remoção e recarga conferidos com arquivos reais de teste e gravação de perfil simulada para preservar a conta do Wagner; 8 testes de regras e falhas passaram. Arquivos de teste removidos. Sem publicar.
+- [ ] Logo empresarial no canto esquerdo: definição visual separada após conferência da foto pessoal.

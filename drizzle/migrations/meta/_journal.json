@@ -190,6 +190,13 @@
       "when": 1797819019252,
       "tag": "0026_deny_anonymous_checklist_access",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797859852613,
+      "tag": "0027_private_profile_avatars",
+      "breakpoints": true
     }
   ]
 }

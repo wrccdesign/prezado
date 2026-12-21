@@ -17,6 +17,8 @@ export interface ProfileData {
   office_phone: string | null;
   office_email: string | null;
   office_logo_url: string | null;
+  avatar_url: string | null;
+  full_name: string | null;
   formatting_preferences: Json;
   onboarding_completed: boolean;
 

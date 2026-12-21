@@ -27,6 +27,7 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { useSubscription } from "@/hooks/useSubscription";
 import { TrialEmailPreferences } from "@/components/TrialEmailPreferences";
 import { LetterheadCard } from "@/components/LetterheadCard";
+import { ProfilePhotoCard } from "@/components/ProfilePhotoCard";
 import { toast } from "sonner";
 
 
@@ -155,6 +156,8 @@ export default function Conta() {
       <main className="container max-w-3xl flex-1 px-4 py-10">
         <h1 className="font-heading text-3xl font-bold text-foreground">Minha conta</h1>
         <p className="mt-2 text-reading text-muted-foreground">{user?.email}</p>
+
+        <ProfilePhotoCard />
 
         <TrialEmailPreferences />
 
