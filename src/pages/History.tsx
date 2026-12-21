@@ -235,21 +235,21 @@ export default function History() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <LegalDisclaimer />
-      <main className="container max-w-3xl py-8">
-        <h2 className="mb-6 text-2xl font-bold text-foreground">Histórico</h2>
+      <main className="container max-w-3xl px-4 py-6 sm:px-8 sm:py-8">
+        <h1 className="mb-6 font-serif text-3xl font-medium text-foreground">Histórico</h1>
 
         <Tabs defaultValue="analyses" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-6">
-            <TabsTrigger value="analyses" className="flex items-center gap-2">
-              <Scale className="h-4 w-4" />
+          <TabsList className="mb-6 grid h-auto w-full grid-cols-3 gap-1 p-1">
+            <TabsTrigger value="analyses" className="min-w-0 gap-1 px-1 py-2.5 text-sm sm:gap-2 sm:px-3">
+              <Scale className="hidden h-4 w-4 shrink-0 sm:block" />
               Análises ({analyses.length})
             </TabsTrigger>
-            <TabsTrigger value="petitions" className="flex items-center gap-2">
-              <FileSignature className="h-4 w-4" />
+            <TabsTrigger value="petitions" className="min-w-0 gap-1 px-1 py-2.5 text-sm sm:gap-2 sm:px-3">
+              <FileSignature className="hidden h-4 w-4 shrink-0 sm:block" />
               Petições ({petitions.length})
             </TabsTrigger>
-            <TabsTrigger value="calculos" className="flex items-center gap-2">
-              <Calculator className="h-4 w-4" />
+            <TabsTrigger value="calculos" className="min-w-0 gap-1 px-1 py-2.5 text-sm sm:gap-2 sm:px-3">
+              <Calculator className="hidden h-4 w-4 shrink-0 sm:block" />
               Cálculos ({calculos.length})
             </TabsTrigger>
           </TabsList>
@@ -272,41 +272,45 @@ export default function History() {
             ) : (
               <div className="space-y-3">
                 {analyses.map((a) => (
-                  <Card
-                    key={a.id}
-                    className="cursor-pointer transition-shadow hover:shadow-md"
-                    onClick={() => setSelectedAnalysis(a)}
-                  >
-                    <CardContent className="flex items-center justify-between p-4">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Badge className="bg-primary text-primary-foreground text-xs">
-                            {a.result.tipo_de_causa}
-                          </Badge>
+                  <Card key={a.id} className="relative border-border shadow-none transition-colors duration-150 hover:border-primary/30">
+                    <CardContent className="p-0">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedAnalysis(a)}
+                        className="block w-full rounded-lg p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-5"
+                        aria-label={`Abrir análise: ${a.result.tipo_de_causa}`}
+                      >
+                        <span className="block min-h-11 pr-12">
                           {a.result.urgencia && (
-                            <Badge className="bg-destructive text-destructive-foreground text-xs">Urgente</Badge>
+                            <span className="mb-2 inline-flex rounded-sm border border-destructive/20 bg-destructive/5 px-2 py-0.5 text-xs font-medium text-destructive">Urgente</span>
                           )}
-                        </div>
-                        <p className="truncate text-reading text-foreground">{a.result.resumo}</p>
-                        <div className="mt-1 flex items-center gap-2 text-note text-muted-foreground">
-                          <Clock className="h-3 w-3" />
-                          {format(new Date(a.created_at), "dd/MM/yyyy HH:mm")}
+                          <span className="block break-words text-body-serif text-lg font-medium leading-snug text-foreground">
+                            {a.result.tipo_de_causa}
+                          </span>
+                        </span>
+                        <span className="mt-2 line-clamp-2 break-words text-base leading-relaxed text-muted-foreground">{a.result.resumo}</span>
+                        <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 text-sm text-muted-foreground">
+                          <span className="inline-flex shrink-0 items-center gap-1.5 tabular-nums">
+                            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            {format(new Date(a.created_at), "dd/MM/yyyy HH:mm")}
+                          </span>
                           {a.file_name && (
-                            <span className="flex items-center gap-1">
-                              <FileText className="h-3 w-3" />
-                              {a.file_name}
+                            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5" title={a.file_name}>
+                              <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span className="truncate">{a.file_name}</span>
                             </span>
                           )}
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`Excluir análise: ${a.result.tipo_de_causa}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           deleteAnalysis(a.id);
                         }}
-                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        className="absolute right-2 top-2 h-11 w-11 text-muted-foreground hover:bg-destructive/5 hover:text-destructive sm:right-3 sm:top-3"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -335,34 +339,34 @@ export default function History() {
             ) : (
               <div className="space-y-3">
                 {petitions.map((p) => (
-                  <Card
-                    key={p.id}
-                    className="cursor-pointer transition-shadow hover:shadow-md"
-                    onClick={() => setSelectedPetition(p)}
-                  >
-                    <CardContent className="flex items-center justify-between p-4">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Badge className="bg-primary text-primary-foreground text-xs">
-                            {petitionTypeLabels[p.petition_type] || p.petition_type}
-                          </Badge>
-                        </div>
-                        <p className="truncate text-reading text-foreground">
+                  <Card key={p.id} className="relative border-border shadow-none transition-colors duration-150 hover:border-primary/30">
+                    <CardContent className="p-0">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPetition(p)}
+                        aria-label={`Abrir petição: ${petitionTypeLabels[p.petition_type] || p.petition_type}`}
+                        className="block w-full rounded-lg p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-5"
+                      >
+                        <span className="block min-h-11 break-words pr-12 text-body-serif text-lg font-medium leading-snug text-foreground">
+                          {petitionTypeLabels[p.petition_type] || p.petition_type}
+                        </span>
+                        <span className="mt-2 line-clamp-2 break-words text-base leading-relaxed text-muted-foreground">
                           {p.form_data.autor} vs {p.form_data.reu}
-                        </p>
-                        <div className="mt-1 flex items-center gap-2 text-note text-muted-foreground">
-                          <Clock className="h-3 w-3" />
+                        </span>
+                        <span className="mt-4 flex items-center gap-1.5 border-t border-border pt-3 text-sm tabular-nums text-muted-foreground">
+                          <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           {format(new Date(p.created_at), "dd/MM/yyyy HH:mm")}
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`Excluir petição: ${petitionTypeLabels[p.petition_type] || p.petition_type}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           deletePetition(p.id);
                         }}
-                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        className="absolute right-2 top-2 h-11 w-11 text-muted-foreground hover:bg-destructive/5 hover:text-destructive sm:right-3 sm:top-3"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -397,19 +401,19 @@ export default function History() {
                     ? (c.resultado.valor_devido as number)
                     : null;
                   return (
-                    <Card key={c.id}>
-                      <CardContent className="flex items-center justify-between p-4">
+                    <Card key={c.id} className="relative border-border shadow-none">
+                      <CardContent className="p-4 sm:p-5">
                         <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex items-center gap-2">
-                            <Badge className="bg-primary text-primary-foreground text-xs">{c.tipo}</Badge>
+                          <div className="mb-2 flex min-h-11 flex-wrap items-start gap-2 pr-12">
+                            <Badge variant="outline" className="max-w-full break-words rounded-sm border-border bg-muted/40 text-xs font-medium">{c.tipo}</Badge>
                             {valor !== null && (
-                              <span className="text-reading font-semibold text-foreground">
+                              <span className="text-base font-medium tabular-nums text-foreground">
                                 {valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
                               </span>
                             )}
                           </div>
-                          <p className="truncate text-reading text-foreground">{c.titulo}</p>
-                          <div className="mt-1 flex items-center gap-2 text-note text-muted-foreground">
+                          <p className="line-clamp-2 break-words text-body-serif text-lg font-medium leading-snug text-foreground">{c.titulo}</p>
+                          <div className="mt-4 flex items-center gap-1.5 border-t border-border pt-3 text-sm tabular-nums text-muted-foreground">
                             <Clock className="h-3 w-3" />
                             {format(new Date(c.created_at), "dd/MM/yyyy HH:mm")}
                           </div>
@@ -417,8 +421,9 @@ export default function History() {
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={`Excluir cálculo: ${c.titulo}`}
                           onClick={() => deleteCalculo(c.id)}
-                          className="shrink-0 text-muted-foreground hover:text-destructive"
+                          className="absolute right-2 top-2 h-11 w-11 text-muted-foreground hover:bg-destructive/5 hover:text-destructive sm:right-3 sm:top-3"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
