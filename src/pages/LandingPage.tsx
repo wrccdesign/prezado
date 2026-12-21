@@ -22,6 +22,7 @@ import { DeferredCorrecaoCalc } from "@/components/landing/DeferredCorrecaoCalc"
 import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
+import { HomeShowcase } from "@/components/landing/HomeShowcase";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
 import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
 import wagnerPhoto from "@/assets/equipe/wagner-rosati.webp";
@@ -161,6 +162,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <HomeShowcase decision={heroDecision} />
 
       {/* DO FATO AO FUNDAMENTO */}
       <section id="recursos" className="bg-cream text-navy py-14 md:py-20">
