@@ -11,6 +11,7 @@ export const PRIVATE_ROUTES = [
   { path: "/historico", title: "Histórico" },
   { path: "/conta", title: "Minha conta" },
   { path: "/painel-advogado", title: "Painel do advogado" },
+  { path: "/resumo-cliente", title: "Resumo para o cliente" },
   { path: "/admin/ingestao", title: "Administração" },
   { path: "/admin/coleta", title: "Administração" },
   { path: "/admin/revisao-juridica", title: "Revisão jurídica" },

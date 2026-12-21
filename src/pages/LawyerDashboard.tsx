@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useUserProfile } from "@/contexts/UserProfileContext";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
@@ -43,6 +43,7 @@ export default function LawyerDashboard() {
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">Painel do advogado</h1>
           <p className="text-sm text-muted-foreground mt-1">Gerencie clientes, petições, modelos e configurações</p>
+          <p className="text-sm mt-2"><Link to="/resumo-cliente" className="font-medium text-foreground underline underline-offset-4">Escrever resumo do andamento para o cliente</Link></p>
         </div>
 
         <Tabs defaultValue="dashboard" className="space-y-6">

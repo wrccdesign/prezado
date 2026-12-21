@@ -71,3 +71,6 @@ verify_jwt = false
 
 [functions.legislacao-publica]
 verify_jwt = false
+
+[functions.resumo-andamento]
+verify_jwt = false

@@ -10,6 +10,7 @@ import { LegalDisclaimer } from "@/components/LegalDisclaimer";
 import { UsageSummary } from "@/components/UsageSummary";
 import { formatDateBR } from "@/lib/date";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { firstDisplayName, analysisDisplayTitle } from "@/lib/recentAnalysis";
 import {
   BriefcaseBusiness,
@@ -18,6 +19,7 @@ import {
   FileSignature,
   Files,
   MessageCircle,
+  MessagesSquare,
   Scale,
   Search,
 } from "lucide-react";
@@ -94,6 +96,7 @@ const PRIMEIROS_PASSOS = [
 export default function Inicio() {
   const { user } = useAuth();
   const { isLawyer } = useUserProfile();
+  const { isAdmin } = useIsAdmin();
   const { isTrial, trialDaysLeft } = useSubscription();
   const [recentes, setRecentes] = useState<Recente[]>([]);
   const [carregou, setCarregou] = useState(false);
@@ -150,17 +153,25 @@ export default function Inicio() {
     };
   }, [user?.id]);
 
-  const atalhos = isLawyer
-    ? [
-        ...ATALHOS,
-        {
+  const atalhos = [
+    ...ATALHOS,
+    ...(isLawyer || isAdmin
+      ? [{
+          to: "/resumo-cliente",
+          titulo: "Resumo para o cliente",
+          texto: "Explique o andamento do processo em linguagem simples, pronto para enviar.",
+          icon: MessagesSquare,
+        }]
+      : []),
+    ...(isLawyer
+      ? [{
           to: "/painel-advogado",
           titulo: "Painel do advogado",
           texto: "Clientes, petições e modelos do escritório.",
           icon: BriefcaseBusiness,
-        },
-      ]
-    : ATALHOS;
+        }]
+      : []),
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
