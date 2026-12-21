@@ -139,7 +139,7 @@ const App = () => (
               <Route path="/decisao/:id" element={<DecisaoDetalhe />} />
               <Route path="/painel-advogado" element={<ProtectedRoute><LawyerDashboard /></ProtectedRoute>} />
               <Route path="/resumo-cliente" element={<ProtectedRoute><ResumoCliente /></ProtectedRoute>} />
-              <Route path="/conferir-protocolo" element={<ProtectedRoute><ConfiraProtocolo /></ProtectedRoute>} />
+              <Route path="/conferir-protocolo" element={<ConfiraProtocolo />} />
               <Route path="/modelos-de-minutas" element={<ModelosMinutas />} />
               <Route path="/modelos-de-minutas/:slug" element={<MinutaDetalhe />} />
               <Route path="/comparativo" element={<Comparativo />} />

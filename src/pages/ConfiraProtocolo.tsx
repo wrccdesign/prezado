@@ -32,12 +32,15 @@ function Escolha({ id, label, value, onChange, opcoes }: { id:string; label:stri
       {opcoes.map(([v,t]) => <SelectItem key={v} value={v}>{t}</SelectItem>)}
     </SelectContent></Select></div>;
 }
-async function chamar(nome:string, body:unknown, token:string) {
-  const { data, error } = await supabase.functions.invoke(nome, { body, headers:{ Authorization:`Bearer ${token}` } });
+// Visitante sem conta: os cálculos usam o limite de visitante das calculadoras e as leis vêm da consulta pública.
+async function chamar(nome:string, body:unknown, token?:string) {
+  const { data, error } = await supabase.functions.invoke(nome, token ? { body, headers:{ Authorization:`Bearer ${token}` } } : { body });
   if (error) throw new Error((await readFunctionError(error, 'Não foi possível concluir a consulta. Nenhum item foi declarado conferido.')).message);
   if (data?.error) throw new Error(data.error);
   return data;
 }
+const consultarLei = (body:unknown, token?:string) => chamar(token ? 'normative-search' : 'legislacao-publica', body, token);
+const chaveArtigo = (a:ArtigoNormativo) => `${a.norma_codigo}-${a.secao}-${a.numero}`;
 interface MemoriaValor {
   total:number; fonte:string; ultima_sincronizacao:string|null; base_legal:string[]; avisos?:string[];
   meses_faltantes:{mes_ref:string;indice:string}[];
@@ -56,15 +59,14 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
   const entradas = {inicio, fim, principal, indice, juros, materia, tipoData, uf, tribunal, ibge, vencimento};
   const calculo = useMutation({
     mutationFn: async (e:typeof entradas) => {
-      if (!session) throw new Error('Entre na sua conta para conferir.');
       if (tipo === 'prazo') {
         const resultado = await chamar('calcular-prazo', {data_referencia:e.inicio, tipo_data:e.tipoData, dias:item.valor,
-          materia:e.materia, contagem:e.materia === 'penal' ? 'corridos' : 'uteis', uf:e.uf, tribunal:e.tribunal || null, codigo_ibge:e.ibge || null }, session.access_token) as PrazoResultadoMemoria;
+          materia:e.materia, contagem:e.materia === 'penal' ? 'corridos' : 'uteis', uf:e.uf, tribunal:e.tribunal || null, codigo_ibge:e.ibge || null }, session?.access_token) as PrazoResultadoMemoria;
         if (!resultado.data_vencimento || !Array.isArray(resultado.base_legal) || !Array.isArray(resultado.dias_excluidos)) throw new Error('A memória do prazo não pôde ser obtida.');
         return {prazo:resultado, valor:null as MemoriaValor|null, entradas:e};
       }
       const resultado = await chamar('calcular-atualizacao', {valor:Number(e.principal), data_inicial:e.inicio, data_final:e.fim,
-        indice:e.indice, pro_rata:true, regime_juros:e.juros, tipo_juros:'simples', multa_percentual:0, honorarios_percentual:0 }, session.access_token) as MemoriaValor;
+        indice:e.indice, pro_rata:true, regime_juros:e.juros, tipo_juros:'simples', multa_percentual:0, honorarios_percentual:0 }, session?.access_token) as MemoriaValor;
       if (!Number.isFinite(resultado.total) || !Array.isArray(resultado.memoria) || !Array.isArray(resultado.meses_faltantes)) throw new Error('A memória e os índices não puderam ser obtidos.');
       return {prazo:null as PrazoResultadoMemoria|null, valor:resultado, entradas:e};
     },
@@ -72,9 +74,9 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
   const atual = calculo.data && JSON.stringify(calculo.data.entradas) === JSON.stringify(entradas);
   const r = atual ? calculo.data : undefined;
   const regraNorma: NormaCodigo | undefined = r?.prazo ? r.entradas.materia === 'civel' ? 'cpc' : r.entradas.materia === 'trabalhista' ? 'clt' : 'cpp' : undefined;
-  const fontes = useQuery({ queryKey:['fonte-prazo-protocolo', user?.id, regraNorma], enabled:!!regraNorma && !!session, retry:false,
+  const fontes = useQuery({ queryKey:['fonte-prazo-protocolo', user?.id, regraNorma], enabled:!!regraNorma, retry:false,
     queryFn:async () => {
-      const data = await chamar('normative-search', {consulta:regraNorma === 'cpc' ? 'arts. 219, 220 e 224' : regraNorma === 'clt' ? 'art. 775' : 'art. 798', norma:regraNorma}, session!.access_token);
+      const data = await consultarLei({consulta:regraNorma === 'cpc' ? 'art. 219 art. 220 art. 224' : regraNorma === 'clt' ? 'art. 775' : 'art. 798', norma:regraNorma}, session?.access_token);
       if (!Array.isArray(data?.artigos)) throw new Error('Consulta à regra indisponível.');
       const numeros = regraNorma === 'cpc' ? ['219','220','224'] : regraNorma === 'clt' ? ['775'] : ['798'];
       return (data.artigos as ArtigoNormativo[]).filter(a => a.norma_codigo === regraNorma && a.secao === 'principal' && numeros.includes(a.numero) && fontePlanalto(a.fonte_url));
@@ -134,7 +136,7 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
         <h4 className="font-medium">Regra e fonte</h4>{r.prazo.base_legal.map(b=><p key={b} className="text-sm">{b}</p>)}
         {fontes.isFetching && <p className="text-sm">Consultando as fontes da regra de contagem...</p>}
         {fontes.isError && <p role="alert" className="text-sm">Fonte indisponível nesta consulta. A regra não foi declarada localizada.</p>}
-        {fontes.isSuccess && <>{(regraNorma === 'cpc' ? ['219','220','224'] : regraNorma === 'clt' ? ['775'] : ['798']).filter(n=>!fontes.data.some(a=>a.numero===n)).map(n=><p key={n} className="text-sm">Regra não localizada na base consultada: {regraNorma?.toUpperCase()}, art. {n}.</p>)}{fontes.data.map(a=><a key={a.id} className="block text-sm underline" href={linkArtigoPlanalto(a.fonte_url,a.texto)} target="_blank" rel="noopener noreferrer">Planalto, {a.norma_codigo.toUpperCase()}, art. {a.numero}</a>)}</>}
+        {fontes.isSuccess && <>{(regraNorma === 'cpc' ? ['219','220','224'] : regraNorma === 'clt' ? ['775'] : ['798']).filter(n=>!fontes.data.some(a=>a.numero===n)).map(n=><p key={n} className="text-sm">Regra não localizada na base consultada: {regraNorma?.toUpperCase()}, art. {n}.</p>)}{fontes.data.map(a=><a key={chaveArtigo(a)} className="block text-sm underline" href={linkArtigoPlanalto(a.fonte_url,a.texto)} target="_blank" rel="noopener noreferrer">Planalto, {a.norma_codigo.toUpperCase()}, art. {a.numero}</a>)}</>}
       </div>}
       {r?.valor && <div className="space-y-3 border-t border-cream-dark pt-4">
         <p className="font-medium">Total calculado: {dinheiro(r.valor.total)}. Valor na peça: {dinheiro(item.valor)}.</p>
@@ -156,10 +158,10 @@ export default function ConfiraProtocolo() {
   const { session, user } = useAuth();
   const [minuta, setMinuta] = useState(''); const [snapshot, setSnapshot] = useState<string|null>(null);
   const itens = extrairItens(snapshot ?? ''); const alterada = snapshot !== null && snapshot !== minuta;
-  const consulta = useQuery({ queryKey:['conferencia-protocolo',user?.id,snapshot], enabled:snapshot !== null && !!session, retry:false,
+  const consulta = useQuery({ queryKey:['conferencia-protocolo',user?.id,snapshot], enabled:snapshot !== null, retry:false,
     queryFn:async () => Promise.all(itens.referencias.map(async ref => {
       if (!ref.norma) return {ref, resultado:conferirLei(ref,[])};
-      const data = await chamar('normative-search', {consulta:`${ref.secao === 'adct' ? 'ADCT ' : ''}art. ${ref.numero}`, norma:ref.norma}, session!.access_token);
+      const data = await consultarLei({consulta:`${ref.secao === 'adct' ? 'ADCT ' : ''}art. ${ref.numero}`, norma:ref.norma}, session?.access_token);
       if (!Array.isArray(data?.artigos)) throw new Error('A consulta às fontes está indisponível. Nenhuma referência foi declarada conferida.');
       return {ref, resultado:conferirLei(ref,data.artigos as ArtigoNormativo[])};
     })),
@@ -167,8 +169,8 @@ export default function ConfiraProtocolo() {
   return <div className="flex min-h-screen flex-col bg-cream text-navy"><AppHeader />
     <SEO title="Confira antes de protocolar | Honorífico" description="Conferência objetiva de referências, prazos e valores na minuta, com fontes e limites explícitos." path="/conferir-protocolo" />
     <main className="mx-auto w-full max-w-[1120px] flex-1 px-6 py-12 sm:py-16">
-      <Link to="/inicio" className="text-sm underline underline-offset-4">Voltar ao Início</Link>
-      <h1 className="mt-6 font-serif text-3xl font-medium sm:text-4xl">Confira antes de protocolar</h1>
+      {session && <Link to="/inicio" className="mb-6 block w-fit text-sm underline underline-offset-4">Voltar ao Início</Link>}
+      <h1 className="font-serif text-3xl font-medium sm:text-4xl">Confira antes de protocolar</h1>
       <p className="mt-4 max-w-[68ch] font-serif text-lg leading-relaxed">Cole a peça ou minuta. Confira referências explícitas de lei e recalcule prazos e valores com as bases do caso. O que não for encontrado fica como não localizado.</p>
       <p className="mt-3 max-w-[68ch] text-sm text-navy/70">A lista não é exaustiva e não autoriza o protocolo. Não certifica vigência, tese jurídica ou tempestividade. A minuta não é salva nem enviada à IA; só os identificadores de artigos e as entradas dos cálculos são consultados.</p>
       <section className={`${painel} mt-8`} aria-label="Minuta para conferência">
@@ -203,6 +205,10 @@ export default function ConfiraProtocolo() {
           {!itens.valores.length && <p className="mt-3 text-sm">Valores não localizados no formato reconhecido (R$ seguido do valor). Não auditamos automaticamente parcelas nem valor da causa.</p>}
           {itens.valores.map(item=><ConferenciaNumerica key={`${snapshot}-${item.chave}`} item={item} tipo="valor" />)}
         </section>
+        {!session && <section className={painel} aria-label="Criar conta"><h2 className="font-serif text-2xl font-medium">Continue com uma conta</h2>
+          <p className="mt-3 max-w-[60ch] text-sm text-navy/70">Sem conta, os cálculos desta tela seguem o limite de visitante das calculadoras. Criar a conta é gratuito e abre também o Diagnóstico, a Análise de documentos e a Petição, dentro dos limites de cada plano.</p>
+          <Button asChild variant="outline" className="mt-4"><Link to="/auth">Criar conta</Link></Button>
+        </section>}
       </div>}
     </main><AppFooter /></div>;
 }

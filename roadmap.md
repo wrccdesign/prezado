@@ -126,7 +126,7 @@
 - [x] Foto opcional em Minha conta e menu superior no computador/celular, iniciais e armazenamento privado. Envio, troca, remoção e recarga conferidos com arquivos reais de teste e gravação de perfil simulada para preservar a conta do Wagner; 8 testes de regras e falhas passaram. Arquivos de teste removidos. Sem publicar.
 - [ ] Logo empresarial no canto esquerdo: definição visual separada após conferência da foto pessoal.
 
-## Confira antes de protocolar, só na prévia
+## Confira antes de protocolar
 - [x] Tela privada /conferir-protocolo, atalho no Início, extração explícita, semáforo de leis e fontes do Planalto, prazos e valores recalculados pelos motores existentes, sem IA ou armazenamento de minuta. Preservado o checklist anterior.
 - [x] Regras de fonte, falhas e versão editada testadas; computador/celular conferidos com a conta do Wagner, artigos e links reais; cálculos simulados para não consumir cotas. 360 testes passaram. Corrigida a preparação do teste anterior do menu para incluir o contexto exigido pelo avatar, sem alterar o menu.
-- [ ] Revisão humana e autorização de publicação: fontes locais de calendário, vigência histórica, atos específicos e critérios de valor continuam sem certificação. Sem publicar, sem mudar planos nem textos públicos.
+- [x] Publicação autorizada pelo Wagner em 21/12/2026 e tela aberta a visitantes sem conta: leis pela consulta pública, cálculos com o limite de visitante das calculadoras (30 por hora por conexão, somados às demais ferramentas), convite para criar conta no fim do resultado. Conferido como visitante no computador e no celular com lei, prazo e valor reais; corrigida a consulta das três regras de contagem do CPC, que trazia só o art. 219. 361 testes. Calendário local, vigência histórica, atos específicos e critérios de valor continuam sem certificação; a tela fica fora dos buscadores.

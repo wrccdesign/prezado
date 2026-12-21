@@ -3,14 +3,15 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ConfiraProtocolo from '@/pages/ConfiraProtocolo';
-const { invoke } = vi.hoisted(() => ({ invoke:vi.fn() }));
+const { invoke, auth } = vi.hoisted(() => ({ invoke:vi.fn(), auth:{ atual:null as unknown } }));
+const CONTA = {user:{id:'test'},session:{access_token:'test-only'}};
 vi.mock('@/integrations/supabase/client', () => ({supabase:{functions:{invoke}}}));
-vi.mock('@/contexts/AuthContext', () => ({useAuth:()=>({user:{id:'test'},session:{access_token:'test-only'}})}));
+vi.mock('@/contexts/AuthContext', () => ({useAuth:()=>auth.atual}));
 vi.mock('@/components/AppHeader', () => ({AppHeader:()=>null}));
 vi.mock('@/components/AppFooter', () => ({AppFooter:()=>null}));
 vi.mock('@/components/SEO', () => ({SEO:()=>null}));
 vi.mock('@/lib/usageLimit', () => ({readFunctionError:async()=>({message:'Consulta indisponível'})}));
-afterEach(cleanup); beforeEach(()=>invoke.mockReset());
+afterEach(cleanup); beforeEach(()=>{invoke.mockReset(); auth.atual = CONTA;});
 function abrir(texto:string) {
  render(<MemoryRouter><QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><ConfiraProtocolo /></QueryClientProvider></MemoryRouter>);
  fireEvent.change(screen.getByLabelText('Peça ou minuta'),{target:{value:texto}});
@@ -36,5 +37,16 @@ describe('conferência da versão da minuta',()=>{
   fireEvent.change(screen.getByLabelText('Peça ou minuta'),{target:{value:'Nova peça'}});
   expect(screen.getByRole('status')).toHaveTextContent('A minuta mudou');
   expect(screen.queryByRole('link',{name:'Conferir artigo no Planalto'})).toBeNull();
+  expect(screen.queryByRole('link',{name:'Criar conta'})).toBeNull();
+ });
+ it('visitante sem conta confere pela consulta pública, sem credencial, e recebe o convite',async()=>{
+  auth.atual = {user:null,session:null};
+  invoke.mockResolvedValue({data:{artigos:[{norma_codigo:'cpc',secao:'principal',numero:'300',texto:'Art. 300. Texto da compilação.',fonte_url:'https://www.planalto.gov.br/test',status_vigencia:'nao_verificada'}]},error:null});
+  abrir('Dado privado do cliente. art. 300 do CPC');
+  await screen.findByRole('link',{name:'Conferir artigo no Planalto'});
+  expect(invoke).toHaveBeenCalledWith('legislacao-publica',{body:{consulta:'art. 300',norma:'cpc'}});
+  expect(invoke).not.toHaveBeenCalledWith('normative-search',expect.anything());
+  expect(screen.getByRole('link',{name:'Criar conta'})).toHaveAttribute('href','/auth');
+  expect(screen.queryByRole('link',{name:'Voltar ao Início'})).toBeNull();
  });
 });
