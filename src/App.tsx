@@ -26,6 +26,7 @@ const RescisaoSituacaoLanding = lazy(() => import("./pages/calculators/RescisaoS
 const PensaoAlimenticiaLanding = lazy(() => import("./pages/calculators/PensaoAlimenticiaLanding"));
 const LawyerDashboard = lazy(() => import("./pages/LawyerDashboard"));
 const ResumoCliente = lazy(() => import("./pages/ResumoCliente"));
+const ConfiraProtocolo = lazy(() => import("./pages/ConfiraProtocolo"));
 const Diagnostico = lazy(() => import("./pages/Diagnostico"));
 const MeuCaso = lazy(() => import("./pages/MeuCaso"));
 const Inicio = lazy(() => import("./pages/Inicio"));
@@ -138,6 +139,7 @@ const App = () => (
               <Route path="/decisao/:id" element={<DecisaoDetalhe />} />
               <Route path="/painel-advogado" element={<ProtectedRoute><LawyerDashboard /></ProtectedRoute>} />
               <Route path="/resumo-cliente" element={<ProtectedRoute><ResumoCliente /></ProtectedRoute>} />
+              <Route path="/conferir-protocolo" element={<ProtectedRoute><ConfiraProtocolo /></ProtectedRoute>} />
               <Route path="/modelos-de-minutas" element={<ModelosMinutas />} />
               <Route path="/modelos-de-minutas/:slug" element={<MinutaDetalhe />} />
               <Route path="/comparativo" element={<Comparativo />} />

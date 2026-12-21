@@ -125,3 +125,8 @@
 ## Foto de perfil
 - [x] Foto opcional em Minha conta e menu superior no computador/celular, iniciais e armazenamento privado. Envio, troca, remoção e recarga conferidos com arquivos reais de teste e gravação de perfil simulada para preservar a conta do Wagner; 8 testes de regras e falhas passaram. Arquivos de teste removidos. Sem publicar.
 - [ ] Logo empresarial no canto esquerdo: definição visual separada após conferência da foto pessoal.
+
+## Confira antes de protocolar, só na prévia
+- [x] Tela privada /conferir-protocolo, atalho no Início, extração explícita, semáforo de leis e fontes do Planalto, prazos e valores recalculados pelos motores existentes, sem IA ou armazenamento de minuta. Preservado o checklist anterior.
+- [x] Regras de fonte, falhas e versão editada testadas; computador/celular conferidos com a conta do Wagner, artigos e links reais; cálculos simulados para não consumir cotas. 360 testes passaram. Corrigida a preparação do teste anterior do menu para incluir o contexto exigido pelo avatar, sem alterar o menu.
+- [ ] Revisão humana e autorização de publicação: fontes locais de calendário, vigência histórica, atos específicos e critérios de valor continuam sem certificação. Sem publicar, sem mudar planos nem textos públicos.

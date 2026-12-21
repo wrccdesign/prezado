@@ -155,6 +155,12 @@ export default function Inicio() {
 
   const atalhos = [
     ...ATALHOS,
+    {
+      to: "/conferir-protocolo",
+      titulo: "Confira antes de protocolar",
+      texto: "Confira referências de lei, prazos e valores da minuta, com fontes e limites explícitos.",
+      icon: BriefcaseBusiness,
+    },
     ...(isLawyer || isAdmin
       ? [{
           to: "/resumo-cliente",

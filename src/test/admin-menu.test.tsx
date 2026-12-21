@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppHeader } from '@/components/AppHeader';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const state = vi.hoisted(() => ({ user: { id: 'admin-test' } as { id: string } | null, isAdmin: false, loading: false }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: state.user, signOut: vi.fn() }) }));
@@ -15,7 +16,7 @@ vi.mock('@/components/Logo', () => ({ default: () => <span>Honorífico</span> })
 
 afterEach(cleanup);
 function openMenu() {
-  render(<MemoryRouter><AppHeader /></MemoryRouter>);
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><AppHeader /></MemoryRouter></QueryClientProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
 }
 describe('acesso administrativo no menu', () => {
