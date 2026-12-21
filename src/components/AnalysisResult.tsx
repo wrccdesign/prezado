@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { CaseChecklist } from "@/components/CaseChecklist";
+import { useCaseChecklist } from "@/hooks/useCaseChecklist";
+import { checklistWarning } from "@/lib/caseChecklist";
 import { avisoPecaIncompativel } from "@/lib/contestacao";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import type { LegalAnalysis } from "@/types/analysis";
@@ -116,10 +119,11 @@ export function AnalysisResult({
 
 }) {
   const { toast } = useToast();
+  const checklist = useCaseChecklist("Análise de documentos", result.tipo_de_causa, { result, source: textoAnalisado }, result.direcionamentos);
   const [withNote, setWithNote] = useState(false);
   const [pecaPendente, setPecaPendente] = useState<{ peca: "Contestação" | "Apelação"; aviso: string; go: () => void } | null>(null);
   const pedirPeca = (peca: "Contestação" | "Apelação", go: () => void) => {
-    const aviso = avisoPecaIncompativel(result, textoAnalisado, peca);
+    const aviso = [avisoPecaIncompativel(result, textoAnalisado, peca), checklistWarning(checklist.items, checklist.checked), checklist.loading || checklist.saving || checklist.error ? "As marcações não puderam ser confirmadas agora. Confira o caso antes de continuar." : null].filter(Boolean).join(" ");
     if (aviso) setPecaPendente({ peca, aviso, go });
     else go();
   };
@@ -406,6 +410,8 @@ export function AnalysisResult({
             </SectionCard>
           </div>
         )}
+
+        <div className="md:col-span-2"><CaseChecklist checklist={checklist} /></div>
 
         {/* Fundamentação Sugerida - NEW */}
         {result.fundamentacao_sugerida && result.fundamentacao_sugerida.length > 0 && (

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
 import { LegalDisclaimer } from "@/components/LegalDisclaimer";
+import { SavedCaseChecklists } from "@/components/SavedCaseChecklists";
 import { AnalysisResult } from "@/components/AnalysisResult";
 import { PetitionResult } from "@/components/PetitionResult";
 import { Card, CardContent } from "@/components/ui/card";
@@ -429,6 +430,7 @@ export default function History() {
             )}
           </TabsContent>
         </Tabs>
+      <SavedCaseChecklists />
       </main>
       <AppFooter />
     </div>

@@ -1,4 +1,8 @@
 import { useState, useEffect } from "react";
+import { CaseChecklist } from "@/components/CaseChecklist";
+import { useCaseChecklist } from "@/hooks/useCaseChecklist";
+import { checklistWarning } from "@/lib/caseChecklist";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
@@ -148,6 +152,9 @@ export default function Diagnostico({ embedded = false }: { embedded?: boolean }
   // Free tem tudo desbloqueado se: é pro OU tem teaser disponível OU acabou de usar o teaser nesta sessão
   const fullAccess = isPro || isAdmin || teaserAvailable || teaserUsedThisSession;
   const locked = !fullAccess;
+  const checklist = useCaseChecklist("Diagnóstico", result?.area_do_direito ?? "Diagnóstico", { result, source: situacao.trim() }, result?.o_que_voce_pode_fazer, !!result && !locked);
+  const [pendingPetition, setPendingPetition] = useState(false);
+  const openWarning = checklistWarning(checklist.items, checklist.checked);
 
   const handleAnalyze = async () => {
     if (situacao.trim().length < 20) {
@@ -241,12 +248,13 @@ export default function Diagnostico({ embedded = false }: { embedded?: boolean }
     }
   };
 
-  const handleGeneratePetition = () => {
+  const handleGeneratePetition = (confirmed = false) => {
     if (!result) return;
     if (locked) {
       navigate("/planos");
       return;
     }
+    if (!confirmed && (openWarning || checklist.loading || checklist.saving || checklist.error)) { setPendingPetition(true); return; }
     savePeticaoPrefill({
       ...tipoAcaoFromDiagnostico(result.tipo_peticao_sugerida, result.area_do_direito, valorInformadoNosFatos(situacao)),
       fatos: situacao.trim(),
@@ -523,6 +531,11 @@ export default function Diagnostico({ embedded = false }: { embedded?: boolean }
               </Card>
             </PaywallBlur>
 
+            {!locked && <CaseChecklist checklist={checklist} />}
+            <AlertDialog open={pendingPetition} onOpenChange={setPendingPetition}>
+              <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Confira os pontos antes de gerar a Petição</AlertDialogTitle><AlertDialogDescription>{openWarning || "Não foi possível confirmar as marcações agora. Confira o caso antes de continuar."}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Voltar</AlertDialogCancel><AlertDialogAction onClick={() => handleGeneratePetition(true)}>Continuar mesmo assim</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+            </AlertDialog>
+
             {/* Banner de conversão para free bloqueado */}
             {locked && (
               <Card className="border-primary/40 bg-gradient-to-br from-primary/5 to-primary/10">
@@ -548,7 +561,7 @@ export default function Diagnostico({ embedded = false }: { embedded?: boolean }
             {/* Action Buttons */}
             <div className="grid gap-3 sm:grid-cols-2">
               <Button
-                onClick={handleGeneratePetition}
+                onClick={() => handleGeneratePetition()}
                 className="h-12 text-sm"
                 variant={locked ? "outline" : "default"}
               >

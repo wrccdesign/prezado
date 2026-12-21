@@ -206,6 +206,40 @@ export type Database = {
         }
         Relationships: []
       }
+      case_checklists: {
+        Row: {
+          checked: string[]
+          created_at: string
+          items: string[]
+          origin: string
+          source_key: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked?: string[]
+          created_at?: string
+          items: string[]
+          origin: string
+          source_key: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checked?: string[]
+          created_at?: string
+          items?: string[]
+          origin?: string
+          source_key?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           area_do_direito: string | null

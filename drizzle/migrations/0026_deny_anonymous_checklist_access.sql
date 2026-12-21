@@ -1,0 +1,1 @@
+REVOKE ALL ON public.case_checklists FROM anon;

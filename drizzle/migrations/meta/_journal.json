@@ -169,6 +169,27 @@
       "when": 1797601319987,
       "tag": "0023_uso_eventos_policy_initplan",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797818771204,
+      "tag": "0024_private_case_checklists",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797818790202,
+      "tag": "0025_optimize_checklist_owner_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797819019252,
+      "tag": "0026_deny_anonymous_checklist_access",
+      "breakpoints": true
     }
   ]
 }
