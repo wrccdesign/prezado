@@ -218,6 +218,13 @@
       "when": 1797902327208,
       "tag": "0030_testimonials_admin_check_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797902762158,
+      "tag": "0031_testimonial_photos_explicit_visibility",
+      "breakpoints": true
     }
   ]
 }
