@@ -31,7 +31,7 @@ const benefits = [
 function DocumentPreview({ kind }: { kind: string }) {
   return (
     <div className="mx-5 mt-5 flex h-64 flex-col items-center justify-end overflow-hidden rounded bg-navy px-5 pt-6 sm:mx-6 sm:mt-6">
-      <div aria-hidden="true" className="h-48 w-full max-w-[280px] shrink-0 overflow-hidden rounded-t border border-cream-dark bg-card px-5 pt-5 text-navy">
+      <div aria-hidden="true" className="h-48 w-full max-w-[280px] shrink-0 overflow-hidden rounded-t border border-cream-dark bg-card px-5 pt-5 text-navy motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-focus-within:-translate-y-1.5">
         {kind === "timbre" ? (
           <>
             <div className="flex items-center gap-3 border-b border-cream-dark pb-4">
@@ -66,7 +66,7 @@ export function HomeBenefits() {
         <h2 id="home-benefits-title" className="text-h2 max-w-[34ch]">Da conferência ao documento que você entrega</h2>
         <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark lg:grid-cols-3">
           {benefits.map(benefit => (
-            <article key={benefit.id} aria-labelledby={`benefit-${benefit.id}`} className="flex min-w-0 flex-col bg-card">
+            <article key={benefit.id} aria-labelledby={`benefit-${benefit.id}`} className="group flex min-w-0 flex-col bg-card">
               <DocumentPreview kind={benefit.id} />
               <div className="flex flex-1 flex-col px-6 pb-6 pt-7 sm:px-7 sm:pb-7">
                 <h3 id={`benefit-${benefit.id}`} className="text-h3">{benefit.title}</h3>
