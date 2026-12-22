@@ -23,7 +23,7 @@ import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
-import { HomeTestimonials } from "@/components/landing/HomeTestimonials";
+import { DeferredHomeTestimonials } from "@/components/landing/DeferredHomeTestimonials";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
 import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
 import wagnerPhoto from "@/assets/equipe/wagner-rosati.webp";
@@ -429,7 +429,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <HomeTestimonials />
+      <DeferredHomeTestimonials />
 
       {/* PLANOS */}
       <section id="planos" className="bg-navy py-16 md:py-24">
