@@ -225,6 +225,13 @@
       "when": 1797902762158,
       "tag": "0031_testimonial_photos_explicit_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797902854528,
+      "tag": "0032_testimonial_photos_admin_only_read",
+      "breakpoints": true
     }
   ]
 }

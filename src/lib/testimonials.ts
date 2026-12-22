@@ -56,12 +56,14 @@ async function sectionEnabled(): Promise<boolean> {
   return !!data?.enabled;
 }
 
+/** Visitantes recebem os depoimentos e os links das fotos pela função pública; o armazenamento das fotos não é aberto a eles. */
 export async function loadHomeTestimonials(): Promise<Testimonial[]> {
   if (!(await sectionEnabled())) return [];
-  const { data, error } = await supabase.from("testimonials").select(COLUMNS).eq("published", true)
-    .order("position").order("created_at").limit(HOME_TESTIMONIALS_MAX);
+  const { data, error } = await supabase.functions.invoke("depoimentos-publicos", { body: {} });
   if (error) throw error;
-  return withPhotos(homeTestimonials(true, (data ?? []) as Testimonial[]));
+  const items = ((data as { items?: Omit<Testimonial, "photo_path" | "published" | "consent_confirmed">[] } | null)?.items ?? [])
+    .map(t => ({ ...t, photo_path: null, published: true, consent_confirmed: true }));
+  return homeTestimonials(true, items);
 }
 
 export async function loadAdminTestimonials(): Promise<{ enabled: boolean; items: Testimonial[] }> {
