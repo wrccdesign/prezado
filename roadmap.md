@@ -136,3 +136,6 @@
 - [ ] Etapa 2: seção de prova (fonte oficial ao lado, memória de cálculo do Banco Central, "não localizado"). Aguarda ok.
 - [ ] Etapa 3: preço R$ 0, R$ 49 e R$ 149 como posicionamento acessível. Aguarda ok.
 - [ ] Etapa 4: espaço de instituição parceira e revisão dos textos que falam em acervo. Aguarda ok.
+
+## Carrossel de depoimentos aprovado
+- [x] Modelo coverflow adaptado ao branding, navegação manual por controles, teclado e arraste; altura pelo relato ativo, texto longo e movimento reduzido conferidos no computador/celular. Admin e fotos protegidas preservados. Capturas com dados simulados, sem cadastrar relatos ou publicar.
