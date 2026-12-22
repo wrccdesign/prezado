@@ -65,6 +65,8 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     bullets: [
       "Calculadoras ilimitadas e sem cadastro: correção monetária e juros, prazo processual, custas do TJSP, rescisão trabalhista, pensão alimentícia, operações com datas e validador de CPF/CNPJ.",
       "Memória de cálculo mês a mês, exportável em PDF e Word, pronta para anexar à petição.",
+      "No plano Escritório, adicione logo, nome, endereço e contatos ao timbre das petições exportadas em PDF ou Word. Não é um editor livre de diagramação.",
+      "Calcule correção e juros sem cadastro; crie uma conta para exportar a memória de cálculo. O Resumo para o cliente requer conta, permite revisar o texto antes de copiar ou baixar o PDF e usa uma mensagem do Chat jurídico por resumo.",
       "Índices das séries oficiais do Banco Central: IPCA, INPC, IGP-M, Selic e Taxa Legal, sincronizados diariamente, com a Lei 14.905/2024 aplicada.",
       "Consulta processual com dados públicos do CNJ e link para a fonte oficial.",
       "Cada diagnóstico e cada petição passam por verificação das citações contra o acervo, e o resultado é exibido.",

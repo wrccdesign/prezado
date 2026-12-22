@@ -23,6 +23,7 @@ import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
+import { HomeBenefits } from "@/components/landing/HomeBenefits";
 import { DeferredHomeTestimonials } from "@/components/landing/DeferredHomeTestimonials";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
 import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
@@ -216,6 +217,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <HomeBenefits />
 
       {/* POR QUE A FONTE IMPORTA */}
       <section id="fonte" className="bg-cream text-navy py-14 md:py-20">
