@@ -305,6 +305,17 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       },
     ],
   },
+  "/conferir-protocolo": {
+    heading: "Confira antes de protocolar",
+    intro: "Cole a peça ou minuta. Confira referências explícitas de lei e recalcule prazos e valores com as bases do caso. O que não for encontrado fica como não localizado.",
+    bullets: [
+      "Leis citadas aparecem como localizado, atenção ou não localizado, com link para o artigo no Planalto quando a referência é encontrada.",
+      "Prazos e valores podem ser recalculados com as entradas confirmadas, a memória de cálculo e as fontes utilizadas.",
+      "A lista não é exaustiva e não autoriza o protocolo. Não certifica vigência histórica, prazo específico do ato, tempestividade, calendário completo do tribunal nem adequação do índice.",
+      "A minuta não é salva nem enviada à IA; só os identificadores de artigos e as entradas dos cálculos são consultados.",
+      "Não há pesquisa de jurisprudência nesta tela. Visitantes podem conferir sem cadastro, dentro dos limites de uso das ferramentas gratuitas.",
+    ],
+  },
   "/diagnostico": {
     heading: "Diagnóstico jurídico do caso",
     intro:

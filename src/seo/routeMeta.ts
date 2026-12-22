@@ -183,6 +183,12 @@ const BASE_ROUTE_META: RouteMeta[] = [
     ogImage: OG_DEFAULT, // TODO: OG própria
   },
   {
+    path: "/conferir-protocolo",
+    title: "Confira antes de protocolar | Honorífico",
+    description: "Conferência objetiva de referências, prazos e valores na minuta, com fontes e limites explícitos.",
+    ogImage: OG_DEFAULT,
+  },
+  {
     path: "/diagnostico",
     title: "Diagnóstico jurídico do caso | Honorífico",
     description:

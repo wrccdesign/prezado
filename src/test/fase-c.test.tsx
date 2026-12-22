@@ -7,6 +7,7 @@ import { ROUTE_META } from "@/seo/routeMeta";
 import { renderRouteContent } from "@/seo/routeContent";
 import { PRIVATE_ROUTES, isPrivateRoute } from "@/seo/privateRoutes";
 import { buildSitemaps } from "@/seo/sitemap";
+import { withDiscoveryIndex } from "@/seo/discovery";
 import { originParams } from "../../supabase/functions/_shared/ga4-origin";
 
 const CORRECAO = "/calculadoras/correcao-monetaria-juros-lei-14905";
@@ -90,10 +91,20 @@ describe("telas privadas fora dos buscadores", () => {
   });
 
   it("páginas públicas de entrada continuam indexáveis", () => {
-    for (const path of ["/", "/planos", "/diagnostico", "/calculadoras", "/guias"]) expect(isPrivateRoute(path)).toBe(false);
+    for (const path of ["/", "/planos", "/diagnostico", "/calculadoras", "/guias", "/conferir-protocolo"]) expect(isPrivateRoute(path)).toBe(false);
   });
 
-  it.each([["/conta", true], ["/auth", true], ["/planos", false]])("%s marca noindex: %s", async (path, expected) => {
+  it("a conferência pública tem metadados, conteúdo estático e entrada no sitemap", () => {
+    const meta = ROUTE_META.find((route) => route.path === "/conferir-protocolo");
+    expect(meta).toMatchObject({ ogImage: "https://honorifico.com.br/og/home.jpg" });
+    expect(meta?.noindex).not.toBe(true);
+    expect(renderRouteContent("/conferir-protocolo")).toContain("<h1>Confira antes de protocolar</h1>");
+    expect(buildSitemaps(ROUTE_META)["sitemap-paginas.xml"]).toContain("https://honorifico.com.br/conferir-protocolo</loc>");
+    expect(withDiscoveryIndex("", ROUTE_META)).toContain("https://honorifico.com.br/conferir-protocolo)");
+    expect(renderRouteContent("/mapa-do-site")).toContain('href="/conferir-protocolo"');
+  });
+
+  it.each([["/conta", true], ["/auth", true], ["/planos", false], ["/conferir-protocolo", false]])("%s marca noindex: %s", async (path, expected) => {
     render(<HelmetProvider><SEO title="t" description="d" path={path} /></HelmetProvider>);
     await waitFor(() => expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://honorifico.com.br${path}`));
     expect(document.querySelector('meta[name="robots"]')?.getAttribute("content") === "noindex, follow").toBe(expected);
