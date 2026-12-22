@@ -23,6 +23,7 @@ import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
+import { HomeTestimonials } from "@/components/landing/HomeTestimonials";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
 import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
 import wagnerPhoto from "@/assets/equipe/wagner-rosati.webp";
@@ -117,31 +118,27 @@ export default function LandingPage() {
       <section className="bg-cream text-navy pt-10 pb-12 md:pt-16 md:pb-16 border-b border-cream-dark">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-          <h1 className="text-display-hero text-navy max-w-[22ch]">
-            Pergunte, calcule e fundamente com fonte oficial.
+          <p className="font-sans text-base font-medium text-navy/70">A conferência jurídica aberta do Brasil</p>
+          <h1 className="text-display-hero text-navy mt-3">
+            Não confie. Confira.
           </h1>
           <p className="font-sans text-lg leading-relaxed text-navy/75 max-w-[58ch] mt-5">
-            IA jurídica com consulta ao acervo do CNJ e fontes para conferir. Quando a busca não localiza uma decisão, o resultado diz que não encontrou.
+            IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta.
           </p>
-          <form className="mt-7 flex gap-2" onSubmit={(event) => {
-            event.preventDefault();
-            const input = new FormData(event.currentTarget).get("consulta");
-            if (typeof input === "string" && input.trim()) navigate(`/jurisprudencia?q=${encodeURIComponent(input.trim())}`);
-          }}>
-            <Input name="consulta" required maxLength={2000} aria-label="Pesquisar jurisprudência" placeholder="Pesquise por tema ou número CNJ" className="h-12 min-w-0 flex-1 rounded border-cream-dark bg-card text-navy focus-visible:ring-navy/30" />
-            <Button type="submit" className="home-interaction h-12 rounded bg-gold px-5 text-navy hover:bg-gold-light">Buscar</Button>
-          </form>
-          <nav aria-label="Começar pelo caso" className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-[500px]">
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button asChild className="home-interaction h-12 rounded bg-gold px-6 text-base text-navy hover:bg-gold-light"><Link to="/conferir-protocolo">Conferir minuta ou peça</Link></Button>
+            <p className="text-note text-navy/65 max-w-[34ch]">Sem cadastro. Cole o texto e veja o que foi localizado na fonte.</p>
+          </div>
+          <nav aria-label="Testar sem cadastro" className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-[540px]">
             {[
-              { label: "Consultar um processo", to: "/jurisprudencia" },
-              { label: "Calcular correção e juros", to: "/calculadoras" },
+              { label: "Correção monetária e juros", to: "/calculadoras/correcao-monetaria-juros-lei-14905" },
+              { label: "Prazos processuais", to: "/calculadoras/prazo-processual" },
+              { label: "Pesquisa com link do tribunal", to: "/jurisprudencia" },
               { label: "Consultar lei ou artigo", to: "/legislacao" },
-              { label: "Descrever um caso", to: "/diagnostico" },
-              { label: "Gerar uma petição", to: "/peticao" },
-            ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5 last:col-span-2 sm:last:col-span-1"><Link to={item.to}>{item.label}</Link></Button>)}
+            ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 whitespace-normal text-center rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5"><Link to={item.to}>{item.label}</Link></Button>)}
           </nav>
           <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1.5 text-note text-navy/65">
-            <li>Precedentes do CNJ/DataJud</li>
+            <li>Leis no texto do Planalto</li>
             <li>Índices do Banco Central</li>
             <li>Memória de cálculo mês a mês</li>
           </ul>
@@ -155,7 +152,7 @@ export default function LandingPage() {
             <p className="text-xs text-navy/60 mt-3">{heroDecision.relatoria}</p>
             <div className="mt-3 border-t border-cream-dark pt-3 text-sm">
               <a href={heroDecision.sourceUrl} target="_blank" rel="noopener noreferrer" className="home-source-link text-navy underline underline-offset-4">Ver fonte no tribunal</a>
-              <p className="mt-2 text-note text-navy/60">Confira o inteiro teor no tribunal de origem.</p>
+              <p className="mt-2 text-note text-navy/60">Confira o inteiro teor no tribunal de origem. Quando a busca não localiza uma decisão, o resultado diz que não encontrou.</p>
             </div>
           </article>
           </HeroEditorial>
@@ -431,6 +428,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <HomeTestimonials />
 
       {/* PLANOS */}
       <section id="planos" className="bg-navy py-16 md:py-24">

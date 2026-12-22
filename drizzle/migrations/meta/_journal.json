@@ -197,6 +197,27 @@
       "when": 1797859852613,
       "tag": "0027_private_profile_avatars",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797901894830,
+      "tag": "0028_home_testimonials",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797901919204,
+      "tag": "0029_testimonial_photo_policy_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797902327208,
+      "tag": "0030_testimonials_admin_check_fix",
+      "breakpoints": true
     }
   ]
 }

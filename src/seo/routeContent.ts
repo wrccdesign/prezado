@@ -59,9 +59,9 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   [PARTNER_PAGE.path]: { heading: PARTNER_PAGE.heading, intro: 'Use as calculadoras de correção monetária e rescisão em blogs, sites de escritórios e instituições. Os cálculos continuam gratuitos e usam as mesmas regras do Honorífico.', bullets: ['Escolha a calculadora e um identificador opcional para agrupar eventos de uso, sem dados pessoais.', 'Copie o código e cole na área de HTML do seu site. Mantenha o link de atribuição.', 'Para exportar a memória, abra o resultado no Honorífico e crie uma conta gratuita. A IA é separada e usa as cotas do plano ou do teste.'] },
   ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, sections: s.sections, sources: s.sources, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
   "/": {
-    heading: "Pergunte, calcule e fundamente com fonte oficial.",
+    heading: "Não confie. Confira.",
     intro:
-      "IA jurídica com consulta ao acervo do CNJ e fontes para conferir. Quando a busca não localiza uma decisão, o resultado diz que não encontrou. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
+      "A conferência jurídica aberta do Brasil. IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta. Confira uma minuta ou peça sem cadastro. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
     bullets: [
       "Calculadoras ilimitadas e sem cadastro: correção monetária e juros, prazo processual, custas do TJSP, rescisão trabalhista, pensão alimentícia, operações com datas e validador de CPF/CNPJ.",
       "Memória de cálculo mês a mês, exportável em PDF e Word, pronta para anexar à petição.",

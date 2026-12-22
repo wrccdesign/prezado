@@ -1184,6 +1184,25 @@ export type Database = {
         }
         Relationships: []
       }
+      site_sections: {
+        Row: {
+          enabled: boolean
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           access_expires_at: string | null
@@ -1302,6 +1321,49 @@ export type Database = {
           source_url?: string | null
           tipo?: string
           tribunal?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          company: string
+          consent_confirmed: boolean
+          created_at: string
+          id: string
+          name: string
+          photo_path: string | null
+          position: number
+          published: boolean
+          quote: string
+          role: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          consent_confirmed?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          photo_path?: string | null
+          position?: number
+          published?: boolean
+          quote: string
+          role?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string
+          consent_confirmed?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          photo_path?: string | null
+          position?: number
+          published?: boolean
+          quote?: string
+          role?: string
           updated_at?: string
         }
         Relationships: []

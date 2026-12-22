@@ -39,6 +39,7 @@ import LandingPage from "./pages/LandingPage";
 const AdminIngestao = lazy(() => import("./pages/AdminIngestao"));
 const AdminColeta = lazy(() => import("./pages/AdminColeta"));
 const AdminRevisaoJuridica = lazy(() => import("./pages/AdminRevisaoJuridica"));
+const AdminDepoimentos = lazy(() => import("./pages/AdminDepoimentos"));
 const Comparativo = lazy(() => import("./pages/Comparativo"));
 const ComoAdvogadosUsam = lazy(() => import("./pages/ComoAdvogadosUsam"));
 const Legislacao = lazy(() => import("./pages/Legislacao"));
@@ -158,6 +159,7 @@ const App = () => (
               <Route path="/admin/ingestao" element={<ProtectedRoute><AdminIngestao /></ProtectedRoute>} />
               <Route path="/admin/coleta" element={<ProtectedRoute><AdminColeta /></ProtectedRoute>} />
               <Route path="/admin/revisao-juridica" element={<ProtectedRoute><AdminRevisaoJuridica /></ProtectedRoute>} />
+              <Route path="/admin/depoimentos" element={<ProtectedRoute><AdminDepoimentos /></ProtectedRoute>} />
               <Route path="/mapa-do-site" element={<MapaDoSite />} />
               <Route path="/termos" element={<Termos />} />
               <Route path="/reembolso" element={<Reembolso />} />

@@ -16,6 +16,7 @@ export const PRIVATE_ROUTES = [
   { path: "/admin/ingestao", title: "Administração" },
   { path: "/admin/coleta", title: "Administração" },
   { path: "/admin/revisao-juridica", title: "Revisão jurídica" },
+  { path: "/admin/depoimentos", title: "Depoimentos" },
 ] as const;
 
 export const isPrivateRoute = (path: string) => PRIVATE_ROUTES.some((r) => r.path === path.replace(/\/+$/, ""));

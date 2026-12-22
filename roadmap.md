@@ -130,3 +130,9 @@
 - [x] Tela privada /conferir-protocolo, atalho no Início, extração explícita, semáforo de leis e fontes do Planalto, prazos e valores recalculados pelos motores existentes, sem IA ou armazenamento de minuta. Preservado o checklist anterior.
 - [x] Regras de fonte, falhas e versão editada testadas; computador/celular conferidos com a conta do Wagner, artigos e links reais; cálculos simulados para não consumir cotas. 360 testes passaram. Corrigida a preparação do teste anterior do menu para incluir o contexto exigido pelo avatar, sem alterar o menu.
 - [x] Publicação autorizada pelo Wagner em 21/12/2026 e tela aberta a visitantes sem conta: leis pela consulta pública, cálculos com o limite de visitante das calculadoras (30 por hora por conexão, somados às demais ferramentas), convite para criar conta no fim do resultado. Conferido como visitante no computador e no celular com lei, prazo e valor reais; corrigida a consulta das três regras de contagem do CPC, que trazia só o art. 219. 361 testes. Calendário local, vigência histórica, atos específicos e critérios de valor continuam sem certificação; a tela fica fora dos buscadores.
+
+## Posicionamento da Home (uma etapa por vez, publicar só com o ok do Wagner)
+- [x] Etapa 1: hero da Opção 1 (categoria, mote "Não confie. Confira.", botão para a conferência sem cadastro e atalhos das calculadoras) e seção de depoimentos gerenciável em /admin/depoimentos, desligada e vazia até haver relato real autorizado. Sem publicar.
+- [ ] Etapa 2: seção de prova (fonte oficial ao lado, memória de cálculo do Banco Central, "não localizado"). Aguarda ok.
+- [ ] Etapa 3: preço R$ 0, R$ 49 e R$ 149 como posicionamento acessível. Aguarda ok.
+- [ ] Etapa 4: espaço de instituição parceira e revisão dos textos que falam em acervo. Aguarda ok.

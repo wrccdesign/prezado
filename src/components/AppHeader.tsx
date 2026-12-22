@@ -60,6 +60,7 @@ const accountNav: NavItem[] = [
 
 const adminNav: NavItem[] = [
   { path: "/admin/revisao-juridica", label: "Revisão jurídica", icon: FileText },
+  { path: "/admin/depoimentos", label: "Depoimentos", icon: FileText },
 ];
 
 
