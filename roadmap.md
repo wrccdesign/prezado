@@ -139,3 +139,4 @@
 
 ## Carrossel de depoimentos aprovado
 - [x] Modelo coverflow adaptado ao branding, navegação manual por controles, teclado e arraste; altura pelo relato ativo, texto longo e movimento reduzido conferidos no computador/celular. Admin e fotos protegidas preservados. Capturas com dados simulados, sem cadastrar relatos ou publicar.
+- [x] Refeito em 22/12 com a mecânica original inteira (palco 3D, arraste com impulso, parallax, setas, pontos que esticam, teclado); conferido no computador, celular e movimento reduzido. Só na prévia, aguardando ok do Wagner para publicar.
