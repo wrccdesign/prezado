@@ -43,8 +43,10 @@ const publicNav: NavItem[] = [
   { path: "/legislacao", label: "Legislação", icon: FileText, hint: "Constituição, códigos, CDC, OAB, Inquilinato, CP e CPP com texto oficial." },
 ];
 
+// Petição fica à vista na barra principal, fora do menu Ferramentas.
+const peticaoItem: NavItem = { path: "/peticao", label: "Petição", icon: FileSignature, requiresAuth: true, hint: "Monte a peça em etapas, com a fundamentação conferida." };
+
 const toolsNav: NavItem[] = [
-  { path: "/peticao", label: "Petição", icon: FileSignature, requiresAuth: true, hint: "Monte a peça em etapas, com a fundamentação conferida." },
   { path: "/chat", label: "Chat jurídico", icon: MessageCircle, requiresAuth: true, hint: "Tire dúvidas sobre um caso já analisado." },
   { path: "/modelos-de-minutas", label: "Modelos de minutas", icon: FileText, hint: "Pontos de partida prontos para editar." },
   { path: "/painel-advogado", label: "Painel do advogado", icon: LayoutDashboard, lawyerOnly: true, requiresAuth: true, hint: "Clientes, petições e modelos do escritório." },
@@ -70,7 +72,7 @@ const adminNav: NavItem[] = [
 const navItemSize = (compact?: boolean) =>
   compact
     ? "px-1.5 xl:px-2.5 text-sm after:inset-x-1.5 xl:after:inset-x-2.5"
-    : "px-2 xl:px-3 text-sm xl:text-[0.9375rem] after:inset-x-2 xl:after:inset-x-3";
+    : "px-2 xl:px-2.5 text-sm xl:text-[0.9375rem] after:inset-x-2 xl:after:inset-x-2.5";
 
 function NavButton({ item, active, onClick, locked, compact }: { item: NavItem; active: boolean; onClick: () => void; compact?: boolean; locked?: boolean }) {
   return (
@@ -179,7 +181,7 @@ export function AppHeader() {
   const visible = (items: NavItem[]) =>
     items.filter((i) => !i.lawyerOnly || (isLawyer && !!user));
   const tools = visible([analiseItem, ...toolsNav]);
-  const primaryNav = [...publicNav];
+  const primaryNav = [...publicNav, peticaoItem];
   const isActive = (path: string) => location.pathname === path;
   const groupActive = (items: NavItem[]) => items.some((i) => isActive(i.path));
 

@@ -33,3 +33,14 @@ describe('conferência antes do protocolo', () => {
     expect(p.prazos).toHaveLength(8); expect(p.valores).toHaveLength(8); expect(p.numericosExcedentes).toBe(4);
   });
 });
+describe('minuta de exemplo', () => {
+  it('é reconhecida sem peça real: três artigos da base, um inexistente, um prazo e um valor', async () => {
+    const { MINUTA_EXEMPLO, MAX_MINUTA } = await import('@/lib/conferenciaProtocolo');
+    const itens = extrairItens(MINUTA_EXEMPLO);
+    expect(MINUTA_EXEMPLO.length).toBeLessThan(MAX_MINUTA);
+    expect(MINUTA_EXEMPLO).toContain('EXEMPLO FICTÍCIO');
+    expect(itens.referencias.map(r => r.chave)).toEqual(['cpc:principal:300:', 'cdc:principal:14:', 'cc:principal:389:', 'cpc:principal:9999:']);
+    expect(itens.prazos.map(p => p.valor)).toEqual([15]);
+    expect(itens.valores.map(v => v.valor)).toEqual([10000]);
+  });
+});

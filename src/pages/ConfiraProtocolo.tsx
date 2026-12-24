@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AppHeader } from '@/components/AppHeader';
 import { AppFooter } from '@/components/AppFooter';
@@ -15,7 +15,7 @@ import { readFunctionError } from '@/lib/usageLimit';
 import { linkArtigoPlanalto } from '@/lib/linkPlanalto';
 import { CORRECAO_BASE_PATH } from '@/seo/correcaoIndices';
 import { dataBRdeISO, LIMITE_PRAZO, type PrazoResultadoMemoria } from '@/lib/memoriaPrazoDatas';
-import { conferirLei, conferirValor, extrairItens, fontePlanalto, LEI_MENSAGENS, MAX_MINUTA, type ItemNumerico, type Sinal } from '@/lib/conferenciaProtocolo';
+import { conferirLei, conferirValor, extrairItens, fontePlanalto, LEI_MENSAGENS, MAX_MINUTA, MINUTA_EXEMPLO, type ItemNumerico, type Sinal } from '@/lib/conferenciaProtocolo';
 import type { ArtigoNormativo, NormaCodigo } from '../../supabase/functions/_shared/normative';
 
 const dinheiro = (n: number) => n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
@@ -156,7 +156,10 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
 
 export default function ConfiraProtocolo() {
   const { session, user } = useAuth();
-  const [minuta, setMinuta] = useState(''); const [snapshot, setSnapshot] = useState<string|null>(null);
+  // ?exemplo=1 abre a tela já com a minuta fictícia conferida, para quem chega da Home.
+  const [params] = useSearchParams(); const abrirExemplo = params.get('exemplo') === '1';
+  const [minuta, setMinuta] = useState(abrirExemplo ? MINUTA_EXEMPLO : ''); const [snapshot, setSnapshot] = useState<string|null>(abrirExemplo ? MINUTA_EXEMPLO : null);
+  const comExemplo = minuta === MINUTA_EXEMPLO;
   const itens = extrairItens(snapshot ?? ''); const alterada = snapshot !== null && snapshot !== minuta;
   const consulta = useQuery({ queryKey:['conferencia-protocolo',user?.id,snapshot], enabled:snapshot !== null, retry:false,
     queryFn:async () => Promise.all(itens.referencias.map(async ref => {
@@ -176,7 +179,11 @@ export default function ConfiraProtocolo() {
       <section className={`${painel} mt-8`} aria-label="Minuta para conferência">
         <Label htmlFor="minuta-conferencia">Peça ou minuta</Label><Textarea id="minuta-conferencia" className="mt-2 min-h-64 text-base" value={minuta} maxLength={MAX_MINUTA} onChange={e=>setMinuta(e.target.value)} placeholder="Cole aqui o texto. Exemplo de referência reconhecida: art. 300 do CPC." />
         <p className="mt-2 text-sm text-navy/60">{minuta.length.toLocaleString('pt-BR')} de {MAX_MINUTA.toLocaleString('pt-BR')} caracteres. Artigos de outras normas, prazos por extenso ou em horas e valores sem R$ podem não ser reconhecidos.</p>
-        <Button className="mt-4" disabled={!minuta.trim() || consulta.isFetching} onClick={()=>{if(snapshot===minuta) void consulta.refetch(); else setSnapshot(minuta);}}>Conferir minuta</Button>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button disabled={!minuta.trim() || consulta.isFetching} onClick={()=>{if(snapshot===minuta) void consulta.refetch(); else setSnapshot(minuta);}}>Conferir minuta</Button>
+          {(!minuta.trim() || comExemplo) && <Button variant="outline" disabled={consulta.isFetching} onClick={()=>{setMinuta(MINUTA_EXEMPLO); if(snapshot===MINUTA_EXEMPLO) void consulta.refetch(); else setSnapshot(MINUTA_EXEMPLO);}}>Testar com exemplo</Button>}
+        </div>
+        {comExemplo && <p role="status" className="mt-3 max-w-[68ch] text-sm text-navy/70">Exemplo fictício carregado, sem caso, parte ou processo real. Ele cita de propósito um artigo que não existe, para mostrar o estado não localizado.</p>}
       </section>
       <div aria-live="polite" className="mt-6">
         {consulta.isFetching && <p>Consultando referências na base oficial capturada...</p>}

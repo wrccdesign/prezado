@@ -61,8 +61,11 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   "/": {
     heading: "Não confie. Confira.",
     intro:
-      "A conferência jurídica aberta do Brasil. IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta. Confira uma minuta ou peça sem cadastro. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
+      "A conferência jurídica aberta do Brasil. IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta. Confira uma minuta ou peça sem cadastro. Planos: Gratuito R$ 0, Profissional R$ 49 por mês e Escritório R$ 149 por mês. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
     bullets: [
+      "Conferir: leis, prazos e valores da minuta conferidos na fonte, com um exemplo fictício para testar sem colar peça real. A minuta não é salva nem enviada à IA, e a conferência não certifica vigência, tese jurídica ou tempestividade.",
+      "Redigir: fatos e pedidos viram uma Petição para revisar, com conta. Modelos de minutas ficam abertos sem conta.",
+      "Para advogado solo, escritório pequeno, estudante e instituição, com acesso imediato e preço à vista.",
       "Calculadoras ilimitadas e sem cadastro: correção monetária e juros, prazo processual, custas do TJSP, rescisão trabalhista, pensão alimentícia, operações com datas e validador de CPF/CNPJ.",
       "Memória de cálculo mês a mês, exportável em PDF e Word, pronta para anexar à petição.",
       "No plano Escritório, adicione logo, nome, endereço e contatos ao timbre das petições exportadas em PDF ou Word. Não é um editor livre de diagramação.",
@@ -315,6 +318,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Prazos e valores podem ser recalculados com as entradas confirmadas, a memória de cálculo e as fontes utilizadas.",
       "A lista não é exaustiva e não autoriza o protocolo. Não certifica vigência histórica, prazo específico do ato, tempestividade, calendário completo do tribunal nem adequação do índice.",
       "A minuta não é salva nem enviada à IA; só os identificadores de artigos e as entradas dos cálculos são consultados.",
+      "O botão Testar com exemplo carrega uma minuta fictícia, sem caso ou parte real, para ver a conferência sem colar uma peça.",
       "Não há pesquisa de jurisprudência nesta tela. Visitantes podem conferir sem cadastro, dentro dos limites de uso das ferramentas gratuitas.",
     ],
   },

@@ -138,7 +138,8 @@
 ## Posicionamento da Home (uma etapa por vez, publicar só com o ok do Wagner)
 - [x] Etapa 1: hero da Opção 1 (categoria, mote "Não confie. Confira.", botão para a conferência sem cadastro e atalhos das calculadoras) e seção de depoimentos gerenciável em /admin/depoimentos, desligada e vazia até haver relato real autorizado. Sem publicar.
 - [ ] Etapa 2: seção de prova (fonte oficial ao lado, memória de cálculo do Banco Central, "não localizado"). Aguarda ok.
-- [ ] Etapa 3: preço R$ 0, R$ 49 e R$ 149 como posicionamento acessível. Aguarda ok.
+- [x] Pedido de 24/12: preço junto do botão do topo; blocos Conferir, Calcular, Consultar e Redigir no topo (a foto e a ficha de decisão saíram do topo, a ficha segue na vitrine); Petição à vista no menu; grade por público e usos por área; bloco de confiança sem selo; "Testar com exemplo" na conferência; etapas, foto da análise e áreas com imagem cortadas por repetição; /por-que e /sobre/quem-faz-o-honorifico passam a levar a /comparativo e /sobre. Nenhum número de 1,4 milhão foi encontrado no site. Só na prévia, aguardando ok do Wagner para publicar. Texto da linha Instituição é proposta, a confirmar.
+- [ ] Etapa 3: preço (já visível no topo; falta a revisão da seção de planos) R$ 0, R$ 49 e R$ 149 como posicionamento acessível. Aguarda ok.
 - [ ] Etapa 4: espaço de instituição parceira e revisão dos textos que falam em acervo. Aguarda ok.
 
 ## Carrossel de depoimentos aprovado

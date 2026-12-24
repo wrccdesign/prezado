@@ -149,6 +149,9 @@ const App = () => (
               <Route path="/legislacao/:norma" element={<Legislacao />} />
               <Route path="/legislacao/:norma/:artigo" element={<Legislacao />} />
               <Route path="/sobre" element={<Sobre />} />
+              {/* Endereços antigos ou digitados: levam à página válida em vez do 404. */}
+              <Route path="/sobre/quem-faz-o-honorifico" element={<Navigate to="/sobre" replace />} />
+              <Route path="/por-que" element={<Navigate to="/comparativo" replace />} />
               <Route path="/guias" element={<GuiasIndex />} />
               <Route path="/guias/:slug" element={<GuiaPage />} />
               <Route path="/chatgpt-juridico" element={<ChatgptJuridico />} />

@@ -4,17 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Check, FileDown } from "lucide-react";
-import meetingAsset from "@/assets/landing/reuniao-documentos.webp.asset.json";
-import booksAsset from "@/assets/landing/livros-juridicos.webp.asset.json";
-import justiceAsset from "@/assets/landing/justica-fontes.webp.asset.json";
-import writingAsset from "@/assets/landing/redacao-peticao.webp.asset.json";
 import professionalAsset from "@/assets/landing/profissional-escritorio.webp.asset.json";
-import courthouseAsset from "@/assets/landing/optimized/fachada-tribunal-1344.webp.asset.json";
-import deskAsset from "@/assets/landing/optimized/mesa-calculos-1344.webp.asset.json";
-import lawyerAsset from "@/assets/landing/optimized/advogada-revisao-1344.webp.asset.json";
 import panelAsset from "@/assets/landing/painel-honorifico-tablet.webp.asset.json";
-import { HeroEditorial } from "@/components/landing/HeroEditorial";
-import { useFloatParallax } from "@/components/landing/useFloatParallax";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
@@ -24,6 +15,9 @@ import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
 import { HomeBenefits } from "@/components/landing/HomeBenefits";
+import { HomeActions } from "@/components/landing/HomeActions";
+import { HomeAudience } from "@/components/landing/HomeAudience";
+import { HomeTrust } from "@/components/landing/HomeTrust";
 import { DeferredHomeTestimonials } from "@/components/landing/DeferredHomeTestimonials";
 import { WAGNER_FULL_NAME } from "@/pages/Sobre";
 import { antonioPhoto, antonioPhotoSrcSet } from "@/lib/teamPhotos";
@@ -49,39 +43,6 @@ const memoriaSample = [
   { mes: "09/2024", indice: "IPCA + Taxa Legal", variacao: "0,44%", fator: "1,075112", saldo: "R$ 10.751,12", juros: "R$ 72,70" },
 ];
 
-const etapas = [
-  {
-    title: "Diagnóstico",
-    body: "Descreva o caso em linguagem comum e receba o enquadramento jurídico, em texto sem jargão.",
-    cta: "Fazer um diagnóstico",
-    href: "/diagnostico",
-    image: meetingAsset.url,
-  },
-  {
-    title: "Análise de documentos",
-    body: "Cole a petição ou a decisão e veja pontos fracos, riscos processuais e a fundamentação que faltou.",
-    cta: "Analisar um documento",
-    href: "/analise",
-    image: writingAsset.url,
-  },
-  {
-    title: "Consulta processual",
-    body: "Consulte andamentos e decisões por tribunal, com o número CNJ.",
-    cta: "Consultar processos",
-    href: "/jurisprudencia",
-    image: booksAsset.url,
-  },
-  {
-    title: "Petição",
-    body: "Informe fatos e pedidos; a peça sai montada, com a fundamentação inferida a partir do que você descreveu.",
-    cta: "Gerar uma petição",
-    href: "/peticao",
-    image: deskAsset.url,
-  },
-];
-
-
-
 const plans: { name: string; price: string; period: string; desc: string; features: string[]; cta: string; highlight: boolean; annualNote?: string; annualEquivalent?: string; limitationNote?: string }[] = [
   { name: "Gratuito", price: "R$ 0", period: "/mês", desc: "Para conhecer a plataforma", annualNote: "Sem cartão", features: ["Calculadoras ilimitadas", "20 consultas processuais/mês", "10 mensagens de chat/mês", "1 diagnóstico jurídico/mês"], limitationNote: "Petições não estão incluídas neste plano.", cta: "Começar grátis", highlight: false },
   { name: "Profissional", price: "R$ 49", period: "/mês", desc: "Para advogados autônomos", annualNote: "ou R$ 409 por ano à vista no cartão", annualEquivalent: "R$ 34,08 por mês, 30% a menos", features: ["Calculadoras ilimitadas", "400 consultas e 200 mensagens/mês", "60 petições e 60 diagnósticos/mês", "40 análises de documentos/mês", "Painel do advogado"], cta: "Assinar", highlight: true },
@@ -89,7 +50,6 @@ const plans: { name: string; price: string; period: string; desc: string; featur
 ];
 
 export default function LandingPage() {
-  useFloatParallax();
   const navigate = useNavigate();
   const [heroMode, setHeroMode] = useState<"fonte" | "chat">("fonte");
   const [heroQuery, setHeroQuery] = useState("");
@@ -116,9 +76,9 @@ export default function LandingPage() {
       <AppHeader />
 
       {/* HERO */}
-      <section className="bg-cream text-navy pt-10 pb-12 md:pt-16 md:pb-16 border-b border-cream-dark">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
+      <section className="bg-cream text-navy pt-10 pb-12 md:pt-12 md:pb-16 border-b border-cream-dark">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:gap-x-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
           <p className="font-sans text-base font-medium text-navy/70">A conferência jurídica aberta do Brasil</p>
           <h1 className="text-display-hero text-navy mt-3">
             Não confie. Confira.
@@ -128,109 +88,38 @@ export default function LandingPage() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Button asChild className="home-interaction h-12 rounded bg-gold px-6 text-base text-navy hover:bg-gold-light"><Link to="/conferir-protocolo">Conferir minuta ou peça</Link></Button>
-            <p className="text-note text-navy/65 max-w-[34ch]">Sem cadastro. Cole o texto e veja o que foi localizado na fonte.</p>
+            <p className="text-note text-navy/70 max-w-[34ch]">Sem cadastro. Cole o texto e veja o que foi localizado na fonte.</p>
           </div>
-          <nav aria-label="Testar sem cadastro" className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-[540px]">
-            {[
-              { label: "Correção monetária e juros", to: "/calculadoras/correcao-monetaria-juros-lei-14905" },
-              { label: "Prazos processuais", to: "/calculadoras/prazo-processual" },
-              { label: "Pesquisa com link do tribunal", to: "/jurisprudencia" },
-              { label: "Consultar lei ou artigo", to: "/legislacao" },
-            ].map((item) => <Button asChild variant="outline" key={item.to} className="home-interaction h-auto min-h-9 whitespace-normal text-center rounded border-navy/25 bg-transparent px-3 py-2 text-xs text-navy hover:bg-navy/5"><Link to={item.to}>{item.label}</Link></Button>)}
-          </nav>
-          <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1.5 text-note text-navy/65">
-            <li>Leis no texto do Planalto</li>
-            <li>Índices do Banco Central</li>
-            <li>Memória de cálculo mês a mês</li>
-          </ul>
+          <div className="mt-6 max-w-[540px]">
+            <dl aria-label="Preços dos planos" className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
+              {[["Gratuito", "R$ 0"], ["Profissional", "R$ 49"], ["Escritório", "R$ 149"]].map(([nome, preco], i) => (
+                <div key={nome} className="bg-card px-3 py-3 sm:px-4">
+                  <dt className="text-note text-navy/70">{nome}</dt>
+                  <dd className="mt-0.5 font-serif text-xl font-medium text-navy tabular">{preco}</dd>
+                  <dd className="text-xs text-navy/70">{i > 0 ? "por mês" : "sem cartão"}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-note text-navy/70">Conferir e calcular não exige conta nem cartão. <Link to="/planos" className="text-navy underline underline-offset-4">Ver o que cada plano inclui</Link></p>
           </div>
-          <div className="lg:col-span-5">
-          <HeroEditorial>
-          <article aria-label="Decisão real do acervo" className="rounded-lg border border-cream-dark border-t-[3px] border-t-gold bg-card p-5 text-left text-navy">
-            <p className="font-sans text-sm font-medium text-navy">{heroDecision.tribunal}, {heroDecision.tipo}</p>
-            <p className="font-mono text-note text-navy/65 mt-1">{heroDecision.numeroCnj}</p>
-            <p className="font-serif text-base leading-relaxed text-navy mt-3 line-clamp-4">{heroDecision.ementa}</p>
-            <p className="text-xs text-navy/60 mt-3">{heroDecision.relatoria}</p>
-            <div className="mt-3 border-t border-cream-dark pt-3 text-sm">
-              <a href={heroDecision.sourceUrl} target="_blank" rel="noopener noreferrer" className="home-source-link text-navy underline underline-offset-4">Ver fonte no tribunal</a>
-              <p className="mt-2 text-note text-navy/60">Confira o inteiro teor no tribunal de origem. Quando a busca não localiza uma decisão, o resultado diz que não encontrou.</p>
-            </div>
-          </article>
-          </HeroEditorial>
+          </div>
+          <div className="lg:col-span-6">
+            <HomeActions />
           </div>
         </div>
       </section>
 
       <HomeShowcase decision={heroDecision} />
 
-      {/* DO FATO AO FUNDAMENTO */}
-      <section id="recursos" className="bg-cream text-navy py-14 md:py-20">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="grid gap-4 md:grid-cols-12 md:items-end">
-            <h2 className="text-h2 text-navy md:col-span-5">Do fato ao fundamento</h2>
-            <p className="text-body-serif text-navy/75 max-w-[52ch] md:col-span-7">
-              Quatro etapas, na ordem em que o trabalho acontece. Cada etapa entrega algo que você usa na seguinte.
-            </p>
-          </div>
-
-          <ol className="mt-8 grid overflow-hidden rounded-lg border border-cream-dark bg-cream-dark gap-px md:grid-cols-2 lg:grid-cols-4">
-            {etapas.map((e, i) => (
-              <li key={e.title} className="home-step group relative flex flex-col bg-card">
-                <div className="aspect-[16/9] overflow-hidden"><img {...landingImageProps(e.image, "(min-width: 1024px) 290px, (min-width: 768px) 50vw, calc(100vw - 32px)")} alt="" width={1344} height={756} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" /></div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-h3 text-navy">{e.title}</h3>
-                    <span className="font-serif text-xl leading-none text-navy/30 tabular transition-colors duration-300 group-hover:text-gold">0{i + 1}</span>
-                  </div>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/75 max-w-[46ch]">{e.body}</p>
-                  <Link to={e.href} className="home-step-link self-start text-navy text-sm font-medium mt-4">{e.cta}</Link>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <p className="border-t border-navy/15 pt-5 text-navy/70 text-reading mt-12">
-            O chat jurídico acompanha todas as etapas para dúvidas de legislação e jurisprudência.{" "}
-            <Link to="/chat" className="text-navy underline underline-offset-4 hover:text-gold">Abrir o chat</Link>
-          </p>
-
-          <figure data-float-figure className="mt-16 grid gap-6 lg:gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 overflow-hidden rounded-lg bg-cream-dark aspect-[3/2]">
-              <img data-float-photo {...landingImageProps(lawyerAsset.url, "(min-width: 1024px) 680px, calc(100vw - 32px)")} alt="Advogada revisando documentos com o notebook aberto" loading="lazy" width={1200} height={800} className="w-full h-full object-cover" />
-            </div>
-            <figcaption data-float-caption className="lg:col-span-6 relative z-10 rounded-lg lg:bg-card lg:border lg:border-cream-dark lg:p-8 lg:-ml-24 will-change-transform">
-              <h3 className="text-h2 text-navy">O documento de origem ao lado da minuta.</h3>
-              <p className="text-body text-navy/70 mt-4 max-w-[46ch]">Cole a petição ou a decisão e veja pontos fracos, riscos processuais e a fundamentação que faltou.</p>
-              <Button asChild className="home-interaction mt-6 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/analise">Analisar um documento</Link></Button>
-            </figcaption>
-          </figure>
-          <div className="mt-16">
-            <h3 className="text-h2">Áreas de prática</h3>
-            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
-              {["Cível e consumidor", "Bancário", "Trabalhista", "Previdenciário"].map((area, index) => (
-                <Link key={area} to={`/jurisprudencia?q=${encodeURIComponent(area)}`} className="home-interaction group overflow-hidden rounded-lg border border-cream-dark bg-card hover:border-navy/40">
-                  <img {...landingImageProps([deskAsset.url, courthouseAsset.url, booksAsset.url, meetingAsset.url][index], "(min-width: 1024px) 300px, 50vw")} alt="" loading="lazy" width={600} height={400} className={`aspect-[3/2] w-full object-cover ${index === 2 ? "object-left" : "object-center"}`} />
-                  <span className="block min-h-16 px-3 py-4 font-serif text-base font-medium text-navy">{area}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeAudience />
 
       <HomeBenefits />
 
       {/* POR QUE A FONTE IMPORTA */}
       <section id="fonte" className="bg-cream text-navy py-14 md:py-20">
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="grid gap-8 md:grid-cols-12 md:items-center mb-8">
-            <div className="md:col-span-8">
-              <h2 className="text-h2">Cita a fonte ou diz que não encontrou.</h2>
-              <p className="text-body-serif text-navy/80 max-w-[60ch] mt-3">Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista.</p>
-            </div>
-            <img {...landingImageProps(justiceAsset.url, "(min-width: 768px) 400px, calc(100vw - 32px)")} alt="Estátua da Justiça diante de livros jurídicos" width={1344} height={756} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover md:col-span-4" />
-          </div>
-          <div className="[&>h2]:sr-only [&>p:first-of-type]:sr-only">
+          <HomeTrust />
+          <div className="mt-10 [&>h2]:sr-only [&>p:first-of-type]:sr-only">
           <FonteTable
             title="Cita a fonte ou diz que não encontrou."
             intro="Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista."
@@ -287,9 +176,6 @@ export default function LandingPage() {
                   ? "1 pergunta por dia sem conta. A resposta abre no chat jurídico."
                   : "Sem conta, cada busca mostra até 3 decisões, com link para o tribunal."}
               </p>
-              <p className="text-note text-navy/60 mt-6 max-w-[60ch] border-t border-cream-dark pt-4">
-                O teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
-              </p>
             </div>
             <div className="lg:col-span-6">
               <HeroConsole />
@@ -311,7 +197,6 @@ export default function LandingPage() {
               {[
                 ["Histórico e continuidade", "Casos, análises e petições salvos para reabrir quando precisar."],
                 ["Bancada de redação", "A minuta ao lado do documento de origem, com busca e citação de trechos."],
-                ["Calculadoras com memória", "Correção, juros e prazos com a memória de cálculo pronta para anexar."],
               ].map(([t, d]) => (
                 <div key={t} className="bg-card p-5">
                   <h3 className="text-h3">{t}</h3>
@@ -494,7 +379,7 @@ export default function LandingPage() {
           <img {...landingImageProps(professionalAsset.url, "(min-width: 768px) 440px, calc(100vw - 32px)")} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover object-[center_25%] md:col-span-5" />
           <div className="md:col-span-7">
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
-            <p className="mt-3 text-reading text-cream/72">7 dias no plano Profissional a partir da primeira Análise, Diagnóstico ou Petição, sem cartão.</p>
+            <p className="mt-3 text-reading text-cream/72">Crie a conta quando quiser salvar o trabalho e continuar depois.</p>
             <div className="mt-8 flex flex-wrap gap-6 items-center">
               <Button size="lg" className="bg-gold text-navy hover:bg-gold-light font-medium rounded" asChild><Link to="/auth?mode=signup">Criar conta grátis</Link></Button>
               <Link to="/planos" className="text-cream underline underline-offset-4 hover:text-cream">Ver planos</Link>
