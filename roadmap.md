@@ -145,3 +145,11 @@
 ## Carrossel de depoimentos aprovado
 - [x] Modelo coverflow adaptado ao branding, navegação manual por controles, teclado e arraste; altura pelo relato ativo, texto longo e movimento reduzido conferidos no computador/celular. Admin e fotos protegidas preservados. Capturas com dados simulados, sem cadastrar relatos ou publicar.
 - [x] Refeito em 22/12 com a mecânica original inteira (palco 3D, arraste com impulso, parallax, setas, pontos que esticam, teclado); conferido no computador, celular e movimento reduzido. Só na prévia, aguardando ok do Wagner para publicar.
+
+## Direção de arte da Home (uma etapa por vez, publicar só com o ok do Wagner)
+- [ ] Etapa 1: faixa "Da conferência ao documento que você entrega". Três opções em imagem entregues em 25/12 (A documentos reais, B editorial limpo, C prévia ampla com abas), computador e celular. Aguarda a escolha do Wagner; nada alterado no site.
+- [ ] Etapa 2: aplicar a opção escolhida e deixar explícito na Home que a IA lê e organiza, o cálculo segue o Banco Central, a conferência segue o Planalto e nada sai sem revisão. Aguarda ok.
+- [ ] Etapa 3: revisão visual da Home inteira (ritmo, respiro, contraste, excesso de caixas), computador e celular. Aguarda ok.
+
+## Honorífico MCP (frente futura, sem implementação agora)
+- [ ] Acesso ao Honorífico por ChatGPT, Claude e Gemini: conferência de lei no Planalto, memória de cálculo do Banco Central e consulta ao CNJ como ferramentas da IA do usuário. Antes de começar, decidir com o Wagner o que fica aberto e o que exige conta, e manter o site como entrada sem configuração.
