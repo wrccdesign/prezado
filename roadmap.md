@@ -147,8 +147,9 @@
 - [x] Refeito em 22/12 com a mecânica original inteira (palco 3D, arraste com impulso, parallax, setas, pontos que esticam, teclado); conferido no computador, celular e movimento reduzido. Só na prévia, aguardando ok do Wagner para publicar.
 
 ## Direção de arte da Home (uma etapa por vez, publicar só com o ok do Wagner)
-- [ ] Etapa 1: faixa "Da conferência ao documento que você entrega". Três opções em imagem entregues em 25/12 (A documentos reais, B editorial limpo, C prévia ampla com abas), computador e celular. Aguarda a escolha do Wagner; nada alterado no site.
-- [ ] Etapa 2: aplicar a opção escolhida e deixar explícito na Home que a IA lê e organiza, o cálculo segue o Banco Central, a conferência segue o Planalto e nada sai sem revisão. Aguarda ok.
+- [x] Etapa 1: três opções em imagem entregues em 25/12; Wagner escolheu C, prévia ampla com três abas equivalentes.
+- [x] Etapa 2, faixa: C aplicada com documento amplo, três abas equivalentes e exemplos identificados; miniaturas de esqueleto removidas. Condições e links preservados. Computador/celular, três painéis, teclado (setas, Home/End), movimento reduzido e ausência de rolagem horizontal conferidos; build OK. Somente prévia.
+- [ ] Etapa 2, mensagem geral: reforço das vantagens e fontes na Home, após novo ok, separado da faixa aprovada.
 - [ ] Etapa 3: revisão visual da Home inteira (ritmo, respiro, contraste, excesso de caixas), computador e celular. Aguarda ok.
 
 ## Honorífico MCP (frente futura, sem implementação agora)
