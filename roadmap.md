@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Reorganização da Home, Etapa 1: tokens atuais e fontes mantidos; foto genérica retirada do convite final, arquivo preservado, painel/tablet e equipe real mantidos. Computador e celular conferidos, links preservados e sem rolagem lateral; build OK. Só na prévia, sem publicar ou avançar etapas.
 - [x] Refinar acabamento da faixa de benefícios: documentos enquadrados em navy, ritmo de leitura e rodapés alinhados; igualdade dos cartões, links, teclado e ausência de rolagem horizontal conferidos no desktop/celular. Sem publicar ou alterar textos.
 - [x] Faixa de benefícios da Home: três cartões equivalentes para timbre, memória de cálculo e resumo, com demonstrações estruturais sem dados inventados; desktop/celular, links e teclado conferidos, 377 testes passaram. Somente prévia, sem publicar; acabamento e textos aguardam aprovação do Wagner.
 - [x] SEO de /conferir-protocolo: página pública removida da lista privada, com metadados sociais, conteúdo estático, sitemap, llms e mapa do site; navegador deslogado e 377 testes verificados. A correção chega ao domínio na próxima publicação.

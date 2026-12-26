@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Check, FileDown } from "lucide-react";
-import professionalAsset from "@/assets/landing/profissional-escritorio.webp.asset.json";
 import panelAsset from "@/assets/landing/painel-honorifico-tablet.webp.asset.json";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
@@ -375,9 +374,8 @@ export default function LandingPage() {
 
       {/* CTA FINAL */}
       <section className="bg-navy border-t border-cream/15 py-16 md:py-20">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
-          <img {...landingImageProps(professionalAsset.url, "(min-width: 768px) 440px, calc(100vw - 32px)")} alt="Profissional em um escritório" width={768} height={1024} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover object-[center_25%] md:col-span-5" />
-          <div className="md:col-span-7">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
+          <div className="max-w-[68ch]">
             <h2 className="text-h2 text-cream">Comece pelo caso que está na sua mesa agora.</h2>
             <p className="mt-3 text-reading text-cream/72">Crie a conta quando quiser salvar o trabalho e continuar depois.</p>
             <div className="mt-8 flex flex-wrap gap-6 items-center">
