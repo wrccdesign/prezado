@@ -1,67 +1,62 @@
 import { Link } from "react-router-dom";
 
-// Exemplos verificáveis: o artigo e o cálculo podem ser refeitos pelo próprio link;
-// a decisão é o registro real exibido na ficha do topo.
 const acoes = [
-  {
-    eyebrow: "Sem cadastro",
-    title: "Conferir",
-    benefit: "Leis, prazos e valores da minuta conferidos na fonte, item por item.",
-    example: "art. 300 do CPC: localizado, com link para o Planalto.",
-    link: { label: "Testar com exemplo", to: "/conferir-protocolo?exemplo=1" },
-  },
-  {
-    eyebrow: "Grátis, sem cadastro",
-    title: "Calcular",
-    benefit: "Correção e juros com séries do Banco Central e memória mês a mês.",
-    example: "R$ 10.000,00 desde 15/01/2024: saldo corrigido de R$ 10.751,12 em 09/2024.",
-    link: { label: "Calcular correção e juros", to: "/calculadoras/correcao-monetaria-juros-lei-14905" },
-  },
-  {
-    eyebrow: "Com link da fonte",
-    title: "Consultar",
-    benefit: "Decisões com link do tribunal e leis no texto oficial. Sem resultado, a busca avisa.",
-    example: "TJPR, processo 0035130-32.2024.8.16.0182, com ementa e link de origem.",
-    link: { label: "Consultar decisões", to: "/jurisprudencia" },
-  },
-  {
-    eyebrow: "Com conta",
-    title: "Redigir",
-    benefit: "Fatos e pedidos viram uma Petição para revisar, com a verificação das citações exibida.",
-    example: "Contestação ou Apelação a partir de um documento analisado.",
-    link: { label: "Gerar uma petição", to: "/peticao" },
-    extra: { label: "Ver modelos de minutas, sem conta", to: "/modelos-de-minutas" },
-  },
+  { id: "conferir", tag: "Sem cadastro", title: "Conferir", benefit: "Confira artigos, prazos e valores da minuta, com link para a fonte.", label: "Conferir com exemplo", to: "/conferir-protocolo?exemplo=1" },
+  { id: "calcular", tag: "Grátis, sem cadastro", title: "Calcular", benefit: "Calcule correção e juros, com memória mês a mês pelas séries oficiais.", label: "Abrir calculadoras", to: "/calculadoras" },
+  { id: "consultar", tag: "Com link da fonte", title: "Consultar", benefit: "Consulte decisões e abra a origem. Se não localizar, a busca informa.", label: "Consultar decisões", to: "/jurisprudencia" },
+  { id: "redigir", tag: "Com conta", title: "Redigir", benefit: "Organize fatos e pedidos em uma Petição para revisar antes de usar.", label: "Gerar uma petição", to: "/peticao" },
 ];
 
-const linkClass = "text-sm font-medium text-navy underline decoration-navy/35 underline-offset-4 transition-colors duration-150 hover:decoration-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2";
+function ActionPreview({ id }: { id: string }) {
+  const frame = "h-24 overflow-hidden rounded border border-cream-dark bg-cream p-3 text-navy";
+  if (id === "conferir") return (
+    <div className={frame}>
+      <p className="text-xs font-medium">Artigos da minuta</p>
+      <div className="mt-1 flex items-center justify-between gap-2 border-t border-cream-dark pt-1 text-xs"><span>Art. 300, CPC</span><span>Planalto</span></div>
+      <div className="mt-1 flex items-center justify-between gap-2 border-t border-cream-dark pt-1 text-xs"><span>Art. 406, CC</span><span>Lei 14.905</span></div>
+    </div>
+  );
+  if (id === "calcular") return (
+    <div className={frame}>
+      <p className="text-xs font-medium">IPCA + Taxa Legal</p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="Gráfico ilustrativo de formato, sem representar taxas" className="mt-1 h-10 w-full text-navy/60">
+        <path d="M0 54H220" stroke="currentColor" strokeWidth="1" />
+        {[26, 34, 30, 40, 38, 46, 49].map((height, i) => <rect key={i} x={12 + i * 29} y={54 - height} width="16" height={height} rx="1" fill="currentColor" />)}
+      </svg>
+    </div>
+  );
+  if (id === "consultar") return (
+    <div className={frame}>
+      <div className="flex items-center justify-between gap-2 text-xs"><span className="font-medium">Processo CNJ</span><span className="rounded border border-navy/20 px-1.5 py-0.5">Tribunal</span></div>
+      <p className="mt-2 break-all font-mono text-[10px]">0035130-32.2024.8.16.0182</p>
+      <p className="mt-1 border-t border-cream-dark pt-1 font-serif text-xs">TJPR. Rescisão contratual, dever de informação.</p>
+    </div>
+  );
+  return (
+    <div className="h-24 overflow-hidden rounded border border-navy bg-navy p-3 text-cream">
+      <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-medium">Petição para revisar</p><span className="rounded border border-gold/50 px-1.5 py-0.5 text-[10px] text-gold">Timbre PDF</span></div>
+      <div className="mt-2 grid grid-cols-2 gap-2 border-t border-cream/20 pt-2 font-serif text-xs"><p>Dos fatos</p><p>Dos pedidos</p></div>
+      <p className="mt-1 text-[10px] text-cream/80">Timbre no plano Escritório.</p>
+    </div>
+  );
+}
 
 export function HomeActions() {
   return (
     <section aria-labelledby="home-acoes-titulo">
       <h2 id="home-acoes-titulo" className="sr-only">O que fazer agora: conferir, calcular, consultar e redigir</h2>
-      <ul className="grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark sm:grid-cols-2">
-        {acoes.map((a) => (
-          <li key={a.title} className="flex flex-col bg-card p-5 lg:p-4 xl:p-5">
-            <p className="text-note text-navy/65">{a.eyebrow}</p>
-            <h3 className="mt-1 font-serif text-2xl font-medium leading-tight text-navy">{a.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-navy/80">{a.benefit}</p>
-            <p className="mt-3 flex-1 border-l-2 border-cream-dark pl-3 text-note text-navy/70">
-              <span className="font-medium text-navy">Exemplo: </span>{a.example}
-            </p>
-            <div className="mt-4 flex flex-col items-start gap-2">
-              <Link to={a.link.to} className={linkClass}>{a.link.label}</Link>
-              {a.extra && <Link to={a.extra.to} className="text-note text-navy/70 underline decoration-navy/30 underline-offset-4 hover:text-navy">{a.extra.label}</Link>}
-            </div>
+      <ul className="grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark sm:grid-cols-2 lg:grid-cols-4">
+        {acoes.map(a => (
+          <li key={a.id} className="flex min-w-0 flex-col bg-card p-4">
+            <ActionPreview id={a.id} />
+            <p className="mt-1 text-xs text-navy/75">{a.tag}</p>
+            <h3 className="mt-1 font-serif text-xl font-semibold leading-tight text-navy">{a.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/80">{a.benefit}</p>
+            <Link to={a.to} className="mt-3 self-start text-sm font-medium text-navy underline decoration-navy/40 underline-offset-4 transition-colors duration-150 hover:decoration-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy focus-visible:outline-offset-4">{a.label}</Link>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-note text-navy/70">
-        Também no Honorífico:{" "}
-        <Link to="/diagnostico" className="text-navy underline underline-offset-4">Diagnóstico</Link>,{" "}
-        <Link to="/analise" className="text-navy underline underline-offset-4">Análise de documentos</Link> e{" "}
-        <Link to="/chat" className="text-navy underline underline-offset-4">Chat jurídico</Link>.
-      </p>
+      <p className="mt-1 text-xs text-navy/75">Miniaturas ilustrativas da apresentação, não resultados de uma consulta atual.</p>
     </section>
   );
 }

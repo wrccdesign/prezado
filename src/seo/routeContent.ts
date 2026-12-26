@@ -59,9 +59,9 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   [PARTNER_PAGE.path]: { heading: PARTNER_PAGE.heading, intro: 'Use as calculadoras de correção monetária e rescisão em blogs, sites de escritórios e instituições. Os cálculos continuam gratuitos e usam as mesmas regras do Honorífico.', bullets: ['Escolha a calculadora e um identificador opcional para agrupar eventos de uso, sem dados pessoais.', 'Copie o código e cole na área de HTML do seu site. Mantenha o link de atribuição.', 'Para exportar a memória, abra o resultado no Honorífico e crie uma conta gratuita. A IA é separada e usa as cotas do plano ou do teste.'] },
   ...Object.fromEntries(CALCULADORA_SITUACOES.map(s => [s.path, { heading: s.title, intro: s.description, bullets: s.features, sections: s.sections, sources: s.sources, faq: s.faq, links: { title: 'Outras opções', items: [{ to: s.base, label: 'Ver todas as opções desta calculadora' }] } }])) ,
   "/": {
-    heading: "Não confie. Confira.",
+    heading: "Não confie. Confira na fonte.",
     intro:
-      "A conferência jurídica aberta do Brasil. IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta. Confira uma minuta ou peça sem cadastro. Planos: Gratuito R$ 0, Profissional R$ 49 por mês e Escritório R$ 149 por mês. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
+      "Conferência jurídica aberta do Brasil. IA jurídica que confere leis no texto do Planalto, calcula correção pelas séries oficiais do Banco Central e cita precedentes reais do CNJ/DataJud. Sem caixa preta. Confira uma minuta ou peça sem cadastro ou abra as calculadoras grátis. Planos: Gratuito R$ 0, Profissional R$ 49 por mês e Escritório R$ 149 por mês. O palco de fontes mostra o precedente TJPR 0035130-32.2024.8.16.0182 e um recorte histórico de memória de cálculo, como exemplos de apresentação, não uma consulta ao vivo. Consulte decisões do acervo do CNJ/DataJud e confira a fonte no tribunal, quando o link estiver disponível. Não encontrar uma decisão na busca não significa que ela não exista. O Honorífico também reúne calculadoras jurídicas gratuitas, Diagnóstico, Análise de documentos e Petição para revisar.",
     bullets: [
       "Conferir: leis, prazos e valores da minuta conferidos na fonte, com um exemplo fictício para testar sem colar peça real. A minuta não é salva nem enviada à IA, e a conferência não certifica vigência, tese jurídica ou tempestividade.",
       "Redigir: fatos e pedidos viram uma Petição para revisar, com conta. Modelos de minutas ficam abertos sem conta.",
@@ -74,6 +74,12 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Consulta processual com dados públicos do CNJ e link para a fonte oficial.",
       "Cada diagnóstico e cada petição passam por verificação das citações contra o acervo, e o resultado é exibido.",
     ],
+    links: { title: "Conferir, calcular, consultar e redigir", items: [
+      { label: "Conferir com exemplo", to: "/conferir-protocolo?exemplo=1" },
+      { label: "Abrir calculadoras", to: "/calculadoras" },
+      { label: "Consultar decisões", to: "/jurisprudencia" },
+      { label: "Gerar uma petição, com conta", to: "/peticao" },
+    ] },
   },
   "/calculadoras": {
     heading: "Calculadoras de correção, juros, prazos e verbas jurídicas",

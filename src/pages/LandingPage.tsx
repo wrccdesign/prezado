@@ -15,6 +15,7 @@ import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
 import { HomeBenefits } from "@/components/landing/HomeBenefits";
 import { HomeActions } from "@/components/landing/HomeActions";
+import { HomeProofStage } from "@/components/landing/HomeProofStage";
 import { HomeAudience } from "@/components/landing/HomeAudience";
 import { HomeTrust } from "@/components/landing/HomeTrust";
 import { DeferredHomeTestimonials } from "@/components/landing/DeferredHomeTestimonials";
@@ -75,36 +76,39 @@ export default function LandingPage() {
       <AppHeader />
 
       {/* HERO */}
-      <section className="bg-cream text-navy pt-10 pb-12 md:pt-12 md:pb-16 border-b border-cream-dark">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:gap-x-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-          <p className="font-sans text-base font-medium text-navy/70">A conferência jurídica aberta do Brasil</p>
-          <h1 className="text-display-hero text-navy mt-3">
-            Não confie. Confira.
+      <section className="bg-cream text-navy py-6 md:py-6 border-b border-cream-dark">
+        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
+        <div className="grid gap-7 lg:gap-x-7 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+          <p className="font-sans text-sm font-medium text-navy/75">Conferência jurídica aberta do Brasil</p>
+          <h1 className="mt-3 font-serif text-[2.5rem] font-medium leading-[1.08] text-navy lg:text-5xl">
+            Não confie. Confira na fonte.
           </h1>
-          <p className="font-sans text-lg leading-relaxed text-navy/75 max-w-[58ch] mt-5">
-            IA jurídica que confere leis no texto do Planalto, calcula juros com séries do Banco Central e avisa com clareza quando não localiza a fonte. Sem caixa preta.
+          <p className="font-sans text-base leading-relaxed text-navy/80 max-w-[58ch] mt-4">
+            IA jurídica que confere leis no texto do Planalto, calcula correção pelas séries oficiais do Banco Central e cita precedentes reais do CNJ/DataJud. Sem caixa preta.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button asChild className="home-interaction h-12 rounded bg-gold px-6 text-base text-navy hover:bg-gold-light"><Link to="/conferir-protocolo">Conferir minuta ou peça</Link></Button>
-            <p className="text-note text-navy/70 max-w-[34ch]">Sem cadastro. Cole o texto e veja o que foi localizado na fonte.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Button asChild className="home-interaction h-11 rounded bg-gold px-4 text-sm text-navy hover:bg-gold-light"><Link to="/conferir-protocolo">Conferir minuta ou peça</Link></Button>
+            <Button asChild variant="outline" className="h-11 rounded border-navy/30 bg-transparent px-4 text-sm text-navy hover:bg-card"><Link to="/calculadoras">Calculadoras grátis</Link></Button>
           </div>
-          <div className="mt-6 max-w-[540px]">
+          <div className="mt-4 max-w-[540px]">
             <dl aria-label="Preços dos planos" className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
-              {[["Gratuito", "R$ 0"], ["Profissional", "R$ 49"], ["Escritório", "R$ 149"]].map(([nome, preco], i) => (
-                <div key={nome} className="bg-card px-3 py-3 sm:px-4">
-                  <dt className="text-note text-navy/70">{nome}</dt>
-                  <dd className="mt-0.5 font-serif text-xl font-medium text-navy tabular">{preco}</dd>
+              {plans.map((plan, i) => (
+                <div key={plan.name} className="bg-card px-3 py-2">
+                  <dt className="text-xs text-navy/75">{plan.name}</dt>
+                  <dd className="mt-0.5 font-sans text-lg font-medium text-navy tabular-nums">{plan.price}</dd>
                   <dd className="text-xs text-navy/70">{i > 0 ? "por mês" : "sem cartão"}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-note text-navy/70">Conferir e calcular não exige conta nem cartão. <Link to="/planos" className="text-navy underline underline-offset-4">Ver o que cada plano inclui</Link></p>
+            <p className="mt-2 text-xs leading-relaxed text-navy/75">Conferir e calcular não exige conta nem cartão. <Link to="/planos" className="text-navy underline underline-offset-4">Ver o que cada plano inclui</Link></p>
           </div>
           </div>
-          <div className="lg:col-span-6">
-            <HomeActions />
+          <div className="lg:col-span-7">
+            <HomeProofStage decision={heroDecision} rows={memoriaSample} />
           </div>
+        </div>
+        <div className="mt-4"><HomeActions /></div>
         </div>
       </section>
 
