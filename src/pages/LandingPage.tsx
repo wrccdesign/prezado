@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { landingImageProps } from "@/lib/landingImages";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Check, FileDown } from "lucide-react";
-import panelAsset from "@/assets/landing/painel-honorifico-tablet.webp.asset.json";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
@@ -187,30 +185,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-
-      <section className="bg-cream text-navy border-y border-cream-dark py-14 md:py-20">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <figure className="lg:col-span-7">
-            <img {...landingImageProps(panelAsset.url, "(min-width: 1024px) 467px, (min-width: 640px) 640px, calc(100vw - 32px)")} width={1000} height={1287} alt="Painel do Honorífico em um tablet, com a saudação ao usuário, as ferramentas de consulta e o histórico de análises" loading="lazy" className="mx-auto h-auto w-full lg:h-[600px] lg:w-auto" />
-          </figure>
-          <div className="lg:col-span-5">
-            <h2 className="text-h2">O painel do Honorífico</h2>
-            <p className="mt-4 text-body-serif text-navy/75 max-w-[48ch]">Análises, petições, consultas e cálculos reunidos num só lugar, para retomar cada caso de onde parou.</p>
-            <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
-              {[
-                ["Histórico e continuidade", "Casos, análises e petições salvos para reabrir quando precisar."],
-                ["Bancada de redação", "A minuta ao lado do documento de origem, com busca e citação de trechos."],
-              ].map(([t, d]) => (
-                <div key={t} className="bg-card p-5">
-                  <h3 className="text-h3">{t}</h3>
-                  <p className="mt-1 text-note text-navy/70">{d}</p>
-                </div>
-              ))}
-            </div>
-            <Button asChild className="home-interaction mt-8 rounded bg-gold text-navy hover:bg-gold-light"><Link to="/inicio">Acessar meu painel</Link></Button>
-          </div>
-        </div>
-      </section>
 
       {/* MEMÓRIA DE CÁLCULO E CALCULADORA */}
       <section id="calcular" className="bg-cream text-navy py-14 md:py-20">

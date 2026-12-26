@@ -74,6 +74,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Consulta processual com dados públicos do CNJ e link para a fonte oficial.",
       "Cada diagnóstico e cada petição passam por verificação das citações contra o acervo, e o resultado é exibido.",
     ],
+    sections: [{ title: "Rigor visível em cada entrega", text: "Da conferência ao documento final. Sem prometer resultado de causa e sem esconder de onde veio cada citação. Você revisa o texto, confere a origem e exporta pronto para o protocolo. A prévia ilustrativa do formato apresenta timbre configurável do plano Escritório, indicação de exportação PDF/Word e painel com Lei 14.905/2024 no Planalto, série 433 IPCA do Banco Central e precedente real do CNJ/DataJud. Não é uma conferência ao vivo nem certificação de vigência ou adequação da tese. Fontes oficiais: cita a fonte ou avisa que não encontrou. Memória auditável: cálculo mês a mês pronto para anexar. Controle do advogado: Petição para revisar, nunca piloto automático." }],
     links: { title: "Conferir, calcular, consultar e redigir", items: [
       { label: "Conferir com exemplo", to: "/conferir-protocolo?exemplo=1" },
       { label: "Abrir calculadoras", to: "/calculadoras" },
