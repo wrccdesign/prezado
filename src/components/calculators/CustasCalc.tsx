@@ -1,3 +1,4 @@
+import { custasPorTribunal } from "@/seo/custasTribunais";
 import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { CalculoIAActions, ExplicarCalculoButton } from './shared/CalculoIAActions';
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
@@ -35,45 +36,7 @@ import {
   formatDateBR as dataBR,
 } from "@/lib/currency";
 
-const ATOS = [
-  {
-    id: "distribuicao_acao",
-    titulo: "Distribuir ação",
-    desc: "Taxa judiciária inicial sobre o valor da causa.",
-    baseLabel: "Valor da causa (R$)",
-    litisconsorcio: true,
-  },
-  {
-    id: "execucao_titulo_extrajudicial",
-    titulo: "Distribuir execução de título extrajudicial",
-    desc: "Execução fundada em título executivo extrajudicial.",
-    baseLabel: "Valor da causa (R$)",
-    litisconsorcio: true,
-  },
-  {
-    id: "cumprimento_sentenca",
-    titulo: "Instaurar cumprimento de sentença",
-    desc: "Incide sobre o valor do crédito a satisfazer.",
-    baseLabel: "Valor do crédito a satisfazer (R$)",
-    litisconsorcio: false,
-  },
-  {
-    id: "preparo_apelacao",
-    titulo: "Preparo de apelação",
-    desc: "Sobre a condenação líquida ou, na ausência de pedido condenatório, sobre o valor da causa atualizado.",
-    baseLabel: "Valor da condenação ou da causa atualizado (R$)",
-    litisconsorcio: false,
-  },
-  {
-    id: "agravo_instrumento",
-    titulo: "Agravo de instrumento",
-    desc: "Valor fixo em UFESPs, independente do valor da causa.",
-    baseLabel: null,
-    litisconsorcio: false,
-  },
-] as const;
-
-type AtoId = (typeof ATOS)[number]["id"];
+type AtoId = string;
 
 interface LinhaMemoria {
   rotulo: string;
@@ -82,6 +45,7 @@ interface LinhaMemoria {
 }
 
 interface Resultado {
+  componentes?: { componente: string; rotulo: string; valor: number; base_legal: string[]; tipo_guia: string; codigo_receita: string | null; url_emissao?: string | null; isento: boolean }[];
   tribunal: string;
   tipo_ato: string;
   valor_base: number;
@@ -132,7 +96,9 @@ const PASSOS = [
 ] as const;
 
 
-export function CustasCalc() {
+export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
+  const tribunalInfo = custasPorTribunal(tribunal);
+  const ATOS = tribunalInfo?.atos ?? [];
   const { isAuthenticated, requireAccount } = useGuestExportGate("custas");
   const [sp] = useSearchParams();
   const atoUrl = ATOS.find(a => a.id === sp.get("ato"))?.id ?? null;
@@ -174,7 +140,7 @@ export function CustasCalc() {
     try {
       const { data, error } = await supabase.functions.invoke("calcular-custas", {
         body: {
-          tribunal: "TJSP",
+          tribunal,
           tipo_ato: ato,
           valor_base: valorBaseNum,
           data_ato: dataAto,
@@ -251,8 +217,16 @@ export function CustasCalc() {
         .join("\n"),
     },
     {
-      heading: "Base legal",
-      body: [r.fonte_normativa ?? "", ...r.base_legal].filter(Boolean).join("\n"),
+      heading: "Componentes das custas",
+      body: (r.componentes ?? [{ rotulo: "Taxa judiciária", valor: r.valor_devido, tipo_guia: r.tipo_guia, base_legal: r.base_legal }]).map(c => `${c.rotulo}: ${fmt(c.valor)}, guia ${c.tipo_guia}. Base legal: ${c.base_legal.join("; ")}`).join("\n") + `\nTotal: ${fmt(r.valor_devido)}`,
+    },
+    {
+      heading: "Base legal oficial",
+      body: [r.fonte_normativa ?? "", ...r.base_legal,
+        r.unidade_fiscal.codigo === "BRL" ? "Valores expressos em reais." : `${r.unidade_fiscal.codigo} ${r.unidade_fiscal.ano}: ${fmt(r.unidade_fiscal.valor)}`,
+        tribunalInfo?.ultimaConferencia ? `Última conferência: ${dataBR(tribunalInfo.ultimaConferencia)}` : "Última conferência jurídica: data não informada.",
+        tribunalInfo?.tabelaOficialUrl ? `Tabela oficial: ${tribunalInfo.tabelaOficialUrl}` : "Link direto da tabela oficial: pendente de revisão jurídica.",
+      ].filter(Boolean).join("\n"),
     },
     {
       heading: "Outras guias",
@@ -331,13 +305,15 @@ export function CustasCalc() {
     toast({ title: titulo });
   };
 
+  if (!tribunalInfo) return <p>Tribunal não disponível para cálculo.</p>;
+
   // ---------------------------------------------------------------- etapa 1
   if (etapa === 1) {
     return (
       <div className="space-y-5">
         <StepIndicator steps={PASSOS} current={1} ariaLabel="Etapas do cálculo" />
         <p className="text-reading text-navy/70">
-          Selecione o ato processual. Nesta primeira versão as regras são do <strong>TJSP</strong>.
+          Selecione o ato processual no <strong>{tribunal}</strong>.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {ATOS.map(a => (
@@ -435,8 +411,7 @@ export function CustasCalc() {
               onChange={e => setDataRecolhimento(e.target.value)}
             />
             <p className="text-note text-navy/60">
-              A alíquota vem da data do ato; a UFESP aplicada é a vigente no primeiro dia do mês do
-              recolhimento. Por padrão, igual à data do ato.
+              {tribunalInfo?.criterioFiscalDescricao}
             </p>
           </div>
 
@@ -453,8 +428,7 @@ export function CustasCalc() {
                 onChange={e => setQtdAutores(e.target.value)}
               />
               <p className="text-note text-navy/60">
-                No litisconsórcio ativo voluntário acrescentam-se 10 UFESPs a cada grupo de 10 autores
-                (ou fração) que exceder.
+                {tribunalInfo?.litisconsorcioDescricao}
               </p>
             </div>
           )}
@@ -529,13 +503,12 @@ export function CustasCalc() {
 
         {/* valor + ações */}
         <ResultCard
-          label={`Taxa judiciária devida, ${result.tribunal}`}
+          label={`${(result.componentes?.length ?? 1) > 1 ? "Custas totais devidas" : "Taxa judiciária devida"}, ${result.tribunal}`}
           value={fmt(result.valor_devido)}
           meta={
             <>
               {atoInfo?.titulo ?? result.tipo_ato}, ato em {dataBR(dataAto)}, recolhimento previsto
-              em {dataBR(recolhimentoEfetivo)}, {result.unidade_fiscal.codigo}{" "}
-              {result.unidade_fiscal.ano} = {fmt(result.unidade_fiscal.valor)}
+              em {dataBR(recolhimentoEfetivo)}{result.unidade_fiscal.codigo !== "BRL" && <>, {result.unidade_fiscal.codigo} {result.unidade_fiscal.ano} = {fmt(result.unidade_fiscal.valor)}</>}
             </>
           }
           notes={
@@ -543,7 +516,7 @@ export function CustasCalc() {
               {result.isento && result.motivo_isencao && (
                 <p className="pt-2 text-base leading-relaxed text-foreground">{result.motivo_isencao}</p>
               )}
-              {result.piso_aplicado && (
+              {(result.componentes?.length ?? 1) === 1 && result.piso_aplicado && (
                 <p className="pt-2 text-base leading-relaxed text-foreground">
                   Piso legal aplicado: o percentual resultaria em {fmt(result.valor_bruto)}.
                 </p>
@@ -554,7 +527,7 @@ export function CustasCalc() {
                   salvar no histórico, crie sua conta grátis.
                 </p>
               )}
-              {result.teto_aplicado && (
+              {(result.componentes?.length ?? 1) === 1 && result.teto_aplicado && (
                 <p className="pt-2 text-base leading-relaxed text-foreground">
                   Teto legal aplicado: o percentual resultaria em {fmt(result.valor_bruto)}.
                 </p>
@@ -592,6 +565,16 @@ export function CustasCalc() {
           }
         />
 
+        <section aria-label="Componentes das custas" className="overflow-hidden rounded-lg border border-cream-dark bg-white">
+          <h3 className="text-h3 px-4 py-3">Detalhamento das custas</h3>
+          <table className="w-full table-fixed text-note">
+            <caption className="sr-only">Componentes das custas</caption>
+            <thead><tr className="border-y border-cream-dark"><th className="w-1/2 px-4 py-3 text-left font-medium">Componente e guia</th><th className="px-4 py-3 text-right font-medium">Valor</th></tr></thead>
+            <tbody>{(result.componentes ?? [{ rotulo: "Taxa judiciária", valor: result.valor_devido, tipo_guia: result.tipo_guia }]).map(c => <tr key={c.rotulo} className="border-b border-cream-dark"><td className="break-words px-4 py-3">{c.rotulo}<span className="block text-navy/60">{c.tipo_guia}</span></td><td className="px-4 py-3 text-right tabular-nums">{fmt(c.valor)}</td></tr>)}</tbody>
+            <tfoot><tr><th className="px-4 py-3 text-left font-medium">Total</th><td className="px-4 py-3 text-right tabular-nums">{fmt(result.valor_devido)}</td></tr></tfoot>
+          </table>
+        </section>
+
         {/* memória colapsada */}
         <Collapsible open={memoriaAberta} onOpenChange={setMemoriaAberta}>
           <CollapsibleTrigger asChild>
@@ -624,7 +607,12 @@ export function CustasCalc() {
         {/* emissão */}
         <div className="rounded-lg border border-cream-dark bg-white">
           <div className="space-y-4 p-5">
-            <div className="grid gap-3 sm:grid-cols-2">
+            {(result.componentes?.length ?? 1) > 1 ? <div className="space-y-3">
+              {result.componentes!.map(c => <div key={c.componente} className="rounded-md border p-3 space-y-2">
+                <p>{c.rotulo}: {fmt(c.valor)}</p><p className="text-note text-navy/60">Guia {c.tipo_guia}{c.codigo_receita ? `, código ${c.codigo_receita}` : ""}</p>
+                {c.url_emissao && <a href={c.url_emissao} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Emitir guia de {c.rotulo}</a>}
+              </div>)}
+            </div> : <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-md border p-3">
                 <p className="text-note text-navy/60">Valor a recolher</p>
                 <div className="flex items-center justify-between gap-2">
@@ -660,12 +648,12 @@ export function CustasCalc() {
                   )}
                 </div>
               </div>
-            </div>
+            </div>}
 
-            {result.url_emissao && (
+            {(result.componentes?.length ?? 1) === 1 && result.url_emissao && (
               <Button asChild className="h-11 w-full sm:w-auto">
                 <a href={result.url_emissao} target="_blank" rel="noopener noreferrer">
-                  Emitir a guia no Portal de Custas do TJSP
+                  Emitir a guia no portal do {result.tribunal}
                 </a>
               </Button>
             )}
@@ -677,7 +665,7 @@ export function CustasCalc() {
         {/* base legal */}
         <div className="space-y-2 text-note text-navy/60">
           <div>
-            <strong className="text-foreground">Base legal:</strong>
+            <h3 className="text-h3 text-foreground">Base legal oficial</h3>
             <ul className="mt-1 list-disc space-y-1 pl-4">
               {[result.fonte_normativa, ...result.base_legal]
                 .filter((b, i, arr): b is string => Boolean(b) && arr.indexOf(b) === i)
@@ -687,13 +675,15 @@ export function CustasCalc() {
             </ul>
           </div>
           {result.regra_aplicada.observacoes && <p>{result.regra_aplicada.observacoes}</p>}
-          <p>
+          {result.unidade_fiscal.codigo !== "BRL" && <p>
             <strong className="text-foreground">Unidade fiscal:</strong>{" "}
             {result.unidade_fiscal.codigo} de {result.unidade_fiscal.ano} ={" "}
             {fmt(result.unidade_fiscal.valor)}, vigente desde{" "}
-            {dataBR(result.unidade_fiscal.vigencia_inicio)}, aplicada por ser a vigente no primeiro dia
-            do mês do recolhimento ({dataBR(result.unidade_fiscal.referencia)}).
-          </p>
+            {dataBR(result.unidade_fiscal.vigencia_inicio)}. Referência: {dataBR(result.unidade_fiscal.referencia)}.
+          </p>}
+          {result.unidade_fiscal.codigo === "BRL" && <p>Valores expressos em reais, sem unidade fiscal aplicável.</p>}
+          <p>Última conferência jurídica: {tribunalInfo?.ultimaConferencia ? dataBR(tribunalInfo.ultimaConferencia) : "data não informada"}.</p>
+          {tribunalInfo?.tabelaOficialUrl ? <a href={tribunalInfo.tabelaOficialUrl} target="_blank" rel="noopener noreferrer" className="block underline underline-offset-4">Tabela oficial do {result.tribunal}</a> : <p>Link direto da tabela oficial: pendente de revisão jurídica.</p>}
           <p className="text-foreground">{result.rodape_legal || RODAPE_PADRAO}</p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { CUSTAS_PUBLICADOS } from "./custasTribunais";
 import { PARTNER_PAGE } from "../lib/calculatorEmbed";
 import { COMO_USAM } from "./comoAdvogadosUsam";
 // Conteúdo textual de cada rota pública, injetado no HTML gerado no build
@@ -123,45 +124,10 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     ],
     faq: FAQ_PRAZO_PROCESSUAL,
   },
-  "/calculadoras/custas-tjsp": {
-    heading: "Calculadora de custas processuais do TJSP",
-    intro:
-      "Calcule a taxa judiciária do Tribunal de Justiça de São Paulo pela Lei estadual 11.608/2003: 1% na distribuição e 1% na fase recursal, com piso de 5 UFESPs e teto de 3.000 UFESPs, aplicando a UFESP vigente. O resultado vem com memória de cálculo, indicando base, alíquota, piso e teto aplicados.",
-    bullets: [
-      "Base de cálculo: valor da causa atualizado, art. 4º da Lei 11.608/2003.",
-      "1% na distribuição da inicial e 1% na interposição do recurso, cada parcela com piso e teto próprios.",
-      "Piso de 5 UFESPs e teto de 3.000 UFESPs por parcela, convertidos pela UFESP do exercício.",
-      "Hipóteses de isenção e de justiça gratuita tratadas separadamente do cálculo.",
-      "Memória de cálculo exportável em PDF e Word, pronta para instruir a guia.",
-    ],
-    faq: [
-      {
-        question: "Como a taxa judiciária do TJSP é calculada?",
-        answer:
-          "Sobre o valor da causa atualizado, na alíquota de 1% no momento da distribuição e 1% na fase recursal, conforme os arts. 4º e 5º da Lei estadual 11.608/2003, observados o mínimo de 5 UFESPs e o máximo de 3.000 UFESPs em cada parcela.",
-      },
-      {
-        question: "O que é a UFESP e onde encontro o valor vigente?",
-        answer:
-          "É a Unidade Fiscal do Estado de São Paulo, reajustada anualmente pela Secretaria da Fazenda estadual e publicada em portaria no fim de cada ano. A calculadora aplica a UFESP do exercício e mostra o valor usado no resultado.",
-      },
-      {
-        question: "Quem é isento das custas?",
-        answer:
-          "Entre outros, o beneficiário da justiça gratuita, art. 98 do CPC, a Fazenda Pública nas hipóteses legais, o Ministério Público e os processos nos Juizados Especiais em primeiro grau, art. 54 da Lei 9.099/1995. A isenção não alcança despesas de terceiros, como perito e diligência de oficial.",
-      },
-      {
-        question: "O que acontece se o recurso for protocolado sem preparo?",
-        answer:
-          "A consequência é a deserção, art. 1.007 do CPC, com possibilidade de recolhimento em dobro quando houver insuficiência e intimação para complementação, nas hipóteses previstas nos parágrafos do mesmo artigo.",
-      },
-      {
-        question: "A calculadora cobre despesas além da taxa judiciária?",
-        answer:
-          "Não. Ela calcula a taxa da Lei 11.608/2003. Porte de remessa, diligência de oficial de justiça, honorários periciais e emolumentos de cartório são cobrados à parte, conforme as tabelas próprias.",
-      },
-    ],
-  },
+  ...Object.fromEntries(CUSTAS_PUBLICADOS.map(t => [t.path, {
+    heading: t.title, intro: t.description, bullets: t.features, sections: t.sections, faq: t.faq,
+    sources: t.tabelaOficialUrl ? [{ label: `Tabela oficial do ${t.tribunal}`, url: t.tabelaOficialUrl }] : [],
+  }])),
   "/calculadoras/rescisao-trabalhista": {
     heading: "Calculadora de rescisão trabalhista",
     intro:

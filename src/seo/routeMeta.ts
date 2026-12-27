@@ -1,3 +1,4 @@
+import { CUSTAS_PUBLICADOS, custasJsonLd } from "./custasTribunais";
 import { PARTNER_PAGE } from "../lib/calculatorEmbed";
 import { COMO_USAM } from "./comoAdvogadosUsam";
 // Fonte única de verdade das meta tags por rota pública.
@@ -133,13 +134,7 @@ const BASE_ROUTE_META: RouteMeta[] = [
       "Some ou subtraia dias úteis e corridos, calcule a diferença entre duas datas e veja se a data cai em dia útil. Para prazos contratuais e controle interno.",
     ogImage: OG_DEFAULT, // TODO: OG própria
   },
-  {
-    path: "/calculadoras/custas-tjsp",
-    title: "Custas processuais do TJSP | Honorífico",
-    description:
-      "Taxa judiciária do TJSP pela Lei 11.608/2003: 1,5% do valor da causa, UFESP vigente, piso de 5 e teto de 3.000 UFESPs, com memória de cálculo detalhada.",
-    ogImage: OG_DEFAULT, // TODO: OG própria
-  },
+  ...CUSTAS_PUBLICADOS.map(t => ({ path: t.path, title: `${t.seoTitle} | Honorífico`, description: t.seoDescription, ogImage: OG_DEFAULT, jsonLd: custasJsonLd(t) })),
   {
     path: "/calculadoras/rescisao-trabalhista",
     title: "Cálculo de rescisão trabalhista | Honorífico",

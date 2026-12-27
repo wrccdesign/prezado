@@ -1,3 +1,4 @@
+import { CUSTAS_PUBLICADOS } from "@/seo/custasTribunais";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 
@@ -12,7 +13,7 @@ export function AppFooter({ showOfficialSources = false }: { showOfficialSources
               {[
                 { label: "Correção monetária e juros", to: "/calculadoras/correcao-monetaria-juros-lei-14905" },
                 { label: "Prazo processual", to: "/calculadoras/prazo-processual" },
-                { label: "Custas do TJSP", to: "/calculadoras/custas-tjsp" },
+                ...CUSTAS_PUBLICADOS.map(t => ({ label: `Custas do ${t.tribunal}`, to: t.path })),
                 { label: "Operações com datas", to: "/calculadoras/operacoes-datas" },
                 { label: "Validador CPF/CNPJ", to: "/calculadoras/validador-cpf-cnpj" },
                 { label: "Rescisão trabalhista", to: "/calculadoras/rescisao-trabalhista" },

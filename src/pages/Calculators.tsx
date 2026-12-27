@@ -1,3 +1,4 @@
+import { CUSTAS_PUBLICADOS } from "@/seo/custasTribunais";
 import { Link } from "react-router-dom";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
@@ -8,7 +9,7 @@ const mainCalculators = [
   { to: "/calculadoras/pensao-alimenticia", title: "Pensão alimentícia", desc: "Estimativa do valor mensal com base na renda informada." },
   { to: "/calculadoras/correcao-monetaria-juros-lei-14905", title: "Correção monetária e juros", desc: "Atualização por índices oficiais do Banco Central e juros da Lei 14.905/2024." },
   { to: "/calculadoras/prazo-processual", title: "Prazo processual", desc: "Contagem em dias úteis ou corridos, com feriados oficiais e recesso forense." },
-  { to: "/calculadoras/custas-tjsp", title: "Custas processuais no TJSP", desc: "Taxa judiciária com UFESP, piso, teto e isenções, com base legal." },
+  ...CUSTAS_PUBLICADOS.map(t => ({ to: t.path, title: `Custas processuais no ${t.tribunal}`, desc: t.description })),
   { to: "/calculadoras/validador-cpf-cnpj", title: "Validador de CPF e CNPJ", desc: "Conferência dos dígitos verificadores, sem consulta à Receita Federal." },
   { to: "/calculadoras/operacoes-datas", title: "Operações com datas", desc: "Soma de dias, diferença entre datas e informações sobre a data escolhida." },
 ];

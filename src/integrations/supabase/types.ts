@@ -336,15 +336,62 @@ export type Database = {
         }
         Relationships: []
       }
+      custas_faixas: {
+        Row: {
+          aliquota_excedente: number | null
+          id: string
+          limite_inferior: number
+          limite_superior: number | null
+          ordem: number
+          regra_id: string
+          unidade_limite: string
+          valor_qtd: number
+        }
+        ComputedFields: never
+        Insert: {
+          aliquota_excedente?: number | null
+          id?: string
+          limite_inferior?: number
+          limite_superior?: number | null
+          ordem: number
+          regra_id: string
+          unidade_limite?: string
+          valor_qtd: number
+        }
+        Update: {
+          aliquota_excedente?: number | null
+          id?: string
+          limite_inferior?: number
+          limite_superior?: number | null
+          ordem?: number
+          regra_id?: string
+          unidade_limite?: string
+          valor_qtd?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "custas_faixas_regra_id_fkey"
+            columns: ["regra_id"]
+            isOneToOne: false
+            referencedRelation: "custas_regras"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       custas_regras: {
         Row: {
           aliquota: number | null
           base_calculo: string
+          base_componentes: string[]
           codigo_receita: string | null
+          componente: string
+          componente_rotulo: string
           created_at: string
           fonte_normativa: string | null
           id: string
+          modelo: string
           observacoes: string | null
+          ordem: number
           piso_qtd: number | null
           teto_qtd: number | null
           tipo_ato: string
@@ -361,11 +408,16 @@ export type Database = {
         Insert: {
           aliquota?: number | null
           base_calculo: string
+          base_componentes?: string[]
           codigo_receita?: string | null
+          componente?: string
+          componente_rotulo?: string
           created_at?: string
           fonte_normativa?: string | null
           id?: string
+          modelo?: string
           observacoes?: string | null
+          ordem?: number
           piso_qtd?: number | null
           teto_qtd?: number | null
           tipo_ato: string
@@ -381,11 +433,16 @@ export type Database = {
         Update: {
           aliquota?: number | null
           base_calculo?: string
+          base_componentes?: string[]
           codigo_receita?: string | null
+          componente?: string
+          componente_rotulo?: string
           created_at?: string
           fonte_normativa?: string | null
           id?: string
+          modelo?: string
           observacoes?: string | null
+          ordem?: number
           piso_qtd?: number | null
           teto_qtd?: number | null
           tipo_ato?: string
@@ -397,6 +454,40 @@ export type Database = {
           valor_fixo_qtd?: number | null
           vigencia_fim?: string | null
           vigencia_inicio?: string
+        }
+        Relationships: []
+      }
+      custas_tribunais: {
+        Row: {
+          avisos: NonNullable<Json>
+          criterio_unidade_fiscal: string
+          isencoes: NonNullable<Json>
+          litisconsorcio: Json | null
+          status: string
+          tribunal: string
+          uf: string
+          unidade_fiscal_codigo: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          avisos?: NonNullable<Json>
+          criterio_unidade_fiscal?: string
+          isencoes?: NonNullable<Json>
+          litisconsorcio?: Json | null
+          status?: string
+          tribunal: string
+          uf: string
+          unidade_fiscal_codigo?: string | null
+        }
+        Update: {
+          avisos?: NonNullable<Json>
+          criterio_unidade_fiscal?: string
+          isencoes?: NonNullable<Json>
+          litisconsorcio?: Json | null
+          status?: string
+          tribunal?: string
+          uf?: string
+          unidade_fiscal_codigo?: string | null
         }
         Relationships: []
       }

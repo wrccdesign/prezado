@@ -1,3 +1,4 @@
+import { TJSP_CONFIG, type ConfigCustas } from "./custas-config.ts";
 /**
  * Motor puro de cálculo de custas processuais.
  *
@@ -10,11 +11,27 @@
  * tetos, guias e URLs vêm de `custas_regras`.
  */
 
+export interface FaixaCustas {
+  regra_id: string;
+  ordem: number;
+  limite_inferior: number;
+  limite_superior: number | null;
+  unidade_limite: string;
+  valor_qtd: number;
+  aliquota_excedente: number | null;
+}
+
 export interface RegraCustas {
+  id?: string;
+  componente?: string;
+  componente_rotulo?: string;
+  modelo?: "percentual" | "fixo" | "faixas";
+  base_componentes?: string[];
+  ordem?: number;
   tribunal: string;
   uf: string;
   tipo_ato: string;
-  base_calculo: "valor_causa" | "valor_condenacao" | "valor_credito" | "fixo";
+  base_calculo: "valor_causa" | "valor_condenacao" | "valor_credito" | "fixo" | "componentes";
   aliquota: number | null;
   valor_fixo_qtd: number | null;
   unidade_fiscal: string;
@@ -58,7 +75,20 @@ export interface LinhaMemoria {
   valor: number | null;
 }
 
+export interface ComponenteCustas {
+  componente: string;
+  rotulo: string;
+  valor: number;
+  base_legal: string[];
+  tipo_guia: string;
+  codigo_receita: string | null;
+  memoria: LinhaMemoria[];
+  url_emissao: string | null;
+  isento: boolean;
+}
+
 export interface CustasResultado {
+  componentes?: ComponenteCustas[];
   tribunal: string;
   tipo_ato: string;
   valor_base: number;
@@ -109,7 +139,7 @@ export function parseData(s: string, campo = "data"): Date {
   if (!DATE_RE.test(s || "")) throw new CustasError(`Informe uma ${campo} válida (AAAA-MM-DD).`);
   const [y, m, d] = s.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
-  if (isNaN(dt.getTime())) throw new CustasError(`Informe uma ${campo} válida (AAAA-MM-DD).`);
+  if (isNaN(dt.getTime()) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) throw new CustasError(`Informe uma ${campo} válida (AAAA-MM-DD).`);
   return dt;
 }
 
@@ -170,40 +200,15 @@ export function selecionarUnidadeFiscal(
   return { unidade: candidatas[0], referencia };
 }
 
-const ISENCOES: Array<{ flag: keyof CustasInput; texto: string }> = [
-  {
-    flag: "justica_gratuita",
-    texto:
-      "Beneficiário da justiça gratuita: isento do recolhimento (art. 5º, LXXIV, da CF e art. 98 do CPC).",
-  },
-  {
-    flag: "parte_isenta",
-    texto:
-      "Parte isenta por qualidade: União, Estado, Município, respectivas autarquias e fundações e o Ministério Público (art. 6º da Lei Estadual 11.608/2003).",
-  },
-  {
-    flag: "natureza_isenta",
-    texto:
-      "Feito isento pela natureza: jurisdição de menores, acidentes do trabalho, alimentos cuja prestação mensal não seja superior a 2 salários mínimos e ações de competência dos Juizados Especiais, somente em 1ª instância (art. 6º da Lei Estadual 11.608/2003).",
-  },
-];
-
-const AVISOS_OUTRAS_GUIAS = [
-  "A DARE cobre apenas a taxa judiciária. Ela não abrange as demais despesas do processo.",
-  "As despesas processuais (porte de remessa e retorno, diligências cartorárias e afins) são recolhidas em guia FEDTJ.",
-  "As diligências do oficial de justiça são recolhidas em guia GRD, uma por ato de citação/intimação.",
-];
-
-const AVISO_EMISSAO =
-  "A DARE emitida vence em 5 dias corridos contados da emissão, prorrogando-se para o primeiro dia útil seguinte quando o vencimento cair em dia não útil.";
-
 export const RODAPE_LEGAL =
   "O Honorífico calcula e fundamenta o valor. A emissão e o pagamento da guia são feitos exclusivamente no portal oficial do tribunal, e o valor deve ser conferido no ato da emissão.";
 
-export function calcularCustas(
+function calcularComponente(
   input: CustasInput,
   regras: RegraCustas[],
   unidades: UnidadeFiscal[],
+  config: ConfigCustas,
+  faixas: FaixaCustas[],
 ): CustasResultado {
   const tribunal = (input.tribunal || "").trim().toUpperCase();
   const tipoAto = (input.tipo_ato || "").trim();
@@ -216,17 +221,17 @@ export function calcularCustas(
   parseData(dataRecolhimento, "data de recolhimento");
 
   const regra = selecionarRegra(regras, tribunal, tipoAto, dataAto);
-  const { unidade, referencia } = selecionarUnidadeFiscal(
-    unidades,
-    regra.unidade_fiscal,
-    dataRecolhimento,
-  );
+  const referenciaFiscal = config.criterio_unidade_fiscal === "exercicio_ato"
+    ? `${dataAto.slice(0, 4)}-01-01` : config.criterio_unidade_fiscal === "data_ato" ? dataAto : dataRecolhimento;
+  const { unidade, referencia } = regra.unidade_fiscal === "BRL"
+    ? { unidade: { codigo: "BRL", ano: Number(dataAto.slice(0, 4)), valor: 1, vigencia_inicio: regra.vigencia_inicio, fonte_normativa: null }, referencia: referenciaFiscal }
+    : selecionarUnidadePorCriterio(unidades, regra.unidade_fiscal, referenciaFiscal, config.criterio_unidade_fiscal);
 
   const uf = unidade.valor;
   const qtdAutores = Math.max(1, Math.floor(input.qtd_autores || 1));
 
   const valorBase = Number(input.valor_base || 0);
-  if (regra.base_calculo !== "fixo" && (!isFinite(valorBase) || valorBase <= 0)) {
+  if (regra.base_calculo !== "fixo" && (!isFinite(valorBase) || (regra.base_calculo === "componentes" ? valorBase < 0 : valorBase <= 0))) {
     throw new CustasError("Informe um valor base maior que zero.");
   }
 
@@ -243,21 +248,21 @@ export function calcularCustas(
     valor: null,
   });
 
-  memoria.push({
+  if (unidade.codigo !== "BRL") memoria.push({
     rotulo: `${unidade.codigo} aplicada`,
     detalhe:
-      `${unidade.codigo} ${unidade.ano} = ${moeda(uf)}, valor vigente no primeiro dia do mês do recolhimento (${formatarData(referencia)}).`,
+      config.criterio_unidade_fiscal === "primeiro_dia_mes_recolhimento" ? `${unidade.codigo} ${unidade.ano} = ${moeda(uf)}, valor vigente no primeiro dia do mês do recolhimento (${formatarData(referencia)}).` : `${unidade.codigo} ${unidade.ano} = ${moeda(uf)}, referência ${formatarData(referencia)} (${config.criterio_unidade_fiscal}).`,
     valor: uf,
   });
 
   // Isenções
-  const isencao = ISENCOES.find((i) => input[i.flag] === true);
+  const isencao = config.isencoes.find((i) => input[i.flag] === true && (!i.componentes || i.componentes.includes(regra.componente ?? "taxa_judiciaria")));
   if (isencao) {
     const motivo = input.motivo_isencao ? `${isencao.texto} Motivo informado: ${input.motivo_isencao}` : isencao.texto;
     memoria.push({ rotulo: "Isenção", detalhe: motivo, valor: null });
     memoria.push({ rotulo: "Valor devido", detalhe: "Isento de recolhimento.", valor: 0 });
-    baseLegal.push("Art. 6º da Lei Estadual 11.608/2003; art. 98 do CPC; art. 5º, LXXIV, da CF.");
-    return montar(input, tribunal, tipoAto, regra, unidade, referencia, {
+    if (config.avisos.base_legal_isencao) baseLegal.push(config.avisos.base_legal_isencao);
+    return montar(input, tribunal, tipoAto, regra, unidade, referencia, config, {
       valorBase: regra.base_calculo === "fixo" ? 0 : valorBase,
       valorBruto: 0,
       pisoReais: null,
@@ -276,12 +281,16 @@ export function calcularCustas(
 
   // Cálculo bruto
   let valorBruto: number;
-  if (regra.base_calculo === "fixo") {
+  if (regra.modelo === "faixas") {
+    const faixa = selecionarFaixa(faixas.filter(f => f.regra_id === regra.id), valorBase, unidades, referenciaFiscal, config);
+    valorBruto = r2(Number(faixa.valor_qtd) * uf + ((valorBase - faixa.inferiorReais) * Number(faixa.aliquota_excedente ?? 0)) / 100);
+    memoria.push({ rotulo: "Faixa aplicada", detalhe: `Base ${moeda(valorBase)}, de ${moeda(faixa.inferiorReais)} até ${faixa.superiorReais === null ? "sem limite superior" : moeda(faixa.superiorReais)}. Valor fixo da faixa e percentual somente sobre o excedente.`, valor: valorBruto });
+  } else if (regra.base_calculo === "fixo" || regra.modelo === "fixo") {
     const qtd = Number(regra.valor_fixo_qtd || 0);
     valorBruto = r2(qtd * uf);
     memoria.push({
       rotulo: "Valor fixo",
-      detalhe: `${formatarQtd(qtd)} ${unidade.codigo} × ${moeda(uf)}`,
+      detalhe: unidade.codigo === "BRL" ? moeda(qtd) : `${formatarQtd(qtd)} ${unidade.codigo} × ${moeda(uf)}`,
       valor: valorBruto,
     });
   } else {
@@ -309,7 +318,7 @@ export function calcularCustas(
   if (pisoReais != null) {
     memoria.push({
       rotulo: "Piso legal",
-      detalhe: `${formatarQtd(Number(regra.piso_qtd))} ${unidade.codigo} = ${moeda(pisoReais)}`,
+      detalhe: unidade.codigo === "BRL" ? moeda(pisoReais) : `${formatarQtd(Number(regra.piso_qtd))} ${unidade.codigo} = ${moeda(pisoReais)}`,
       valor: pisoReais,
     });
     if (valorDevido < pisoReais) {
@@ -326,7 +335,7 @@ export function calcularCustas(
   if (tetoReais != null) {
     memoria.push({
       rotulo: "Teto legal",
-      detalhe: `${formatarQtd(Number(regra.teto_qtd))} ${unidade.codigo} = ${moeda(tetoReais)}`,
+      detalhe: unidade.codigo === "BRL" ? moeda(tetoReais) : `${formatarQtd(Number(regra.teto_qtd))} ${unidade.codigo} = ${moeda(tetoReais)}`,
       valor: tetoReais,
     });
     if (valorDevido > tetoReais) {
@@ -352,13 +361,14 @@ export function calcularCustas(
   // Só alterar após conferência no portal, registrando a fonte em
   // `custas_regras.observacoes`.
   let acrescimo = 0;
-  if (qtdAutores > 10) {
-    const gruposExcedentes = Math.ceil(qtdAutores / 10) - 1;
-    acrescimo = r2(gruposExcedentes * 10 * uf);
+  const litis = config.litisconsorcio;
+  if (litis && qtdAutores > litis.grupo_autores && (!litis.componentes || litis.componentes.includes(regra.componente ?? "taxa_judiciaria"))) {
+    const gruposExcedentes = Math.ceil(qtdAutores / litis.grupo_autores) - (litis.primeiro_grupo_coberto ? 1 : 0);
+    acrescimo = r2(gruposExcedentes * litis.acrescimo_qtd * uf);
     memoria.push({
 
       rotulo: "Litisconsórcio ativo voluntário",
-      detalhe: `${qtdAutores} autores: ${gruposExcedentes} grupo(s) de 10 (ou fração) excedente(s) × 10 ${unidade.codigo} = ${moeda(acrescimo)}`,
+      detalhe: `${qtdAutores} autores: ${gruposExcedentes} grupo(s) de ${litis.grupo_autores} (ou fração) excedente(s) × ${litis.acrescimo_qtd} ${unidade.codigo} = ${moeda(acrescimo)}`,
       valor: acrescimo,
     });
     valorDevido = r2(valorDevido + acrescimo);
@@ -370,7 +380,7 @@ export function calcularCustas(
     valor: valorDevido,
   });
 
-  return montar(input, tribunal, tipoAto, regra, unidade, referencia, {
+  return montar(input, tribunal, tipoAto, regra, unidade, referencia, config, {
     valorBase: regra.base_calculo === "fixo" ? 0 : valorBase,
     valorBruto,
     pisoReais,
@@ -410,6 +420,7 @@ function montar(
   regra: RegraCustas,
   unidade: UnidadeFiscal,
   referencia: string,
+  config: ConfigCustas,
   p: Parciais,
 ): CustasResultado {
   return {
@@ -449,8 +460,8 @@ function montar(
     url_emissao: regra.url_emissao,
     fonte_normativa: regra.fonte_normativa,
     base_legal: p.baseLegal,
-    aviso_outras_guias: AVISOS_OUTRAS_GUIAS,
-    aviso_emissao: AVISO_EMISSAO,
+    aviso_outras_guias: config.avisos.outras_guias ?? [],
+    aviso_emissao: config.avisos.emissao ?? "",
   };
 }
 
@@ -467,6 +478,8 @@ export function rotuloBase(base: string): string {
       return "Valor da causa";
     case "valor_condenacao":
       return "Valor da condenação (ou da causa atualizado)";
+    case "componentes":
+      return "Componentes indicados na regra";
     case "valor_credito":
       return "Valor do crédito a satisfazer";
     default:
@@ -486,4 +499,66 @@ function formatarData(iso: string): string {
 function moeda(n: number): string {
   const [inteiro, frac] = n.toFixed(2).split(".");
   return `R$ ${inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${frac}`;
+}
+
+function selecionarUnidadePorCriterio(unidades: UnidadeFiscal[], codigo: string, data: string, criterio: ConfigCustas['criterio_unidade_fiscal']) {
+  if (criterio === 'primeiro_dia_mes_recolhimento') return selecionarUnidadeFiscal(unidades, codigo, data);
+  parseData(data);
+  const candidatas = unidades.filter(u => u.codigo === codigo && u.vigencia_inicio <= data).sort((a,b) => b.vigencia_inicio.localeCompare(a.vigencia_inicio));
+  if (!candidatas.length || candidatas[0].ano !== Number(data.slice(0,4))) throw new CustasError(`Unidade ${codigo} não cadastrada para ${data}.`);
+  return { unidade: candidatas[0], referencia: data };
+}
+
+function selecionarFaixa(faixas: FaixaCustas[], valor: number, unidades: UnidadeFiscal[], data: string, config: ConfigCustas) {
+  const candidatas = faixas.map(f => {
+    const fator = f.unidade_limite === 'BRL' ? 1 : selecionarUnidadePorCriterio(unidades, f.unidade_limite, data, config.criterio_unidade_fiscal).unidade.valor;
+    return { ...f, inferiorReais: Number(f.limite_inferior) * fator, superiorReais: f.limite_superior === null ? null : Number(f.limite_superior) * fator };
+  }).filter(f => valor >= f.inferiorReais && (f.superiorReais === null || valor < f.superiorReais));
+  if (candidatas.length !== 1) throw new CustasError('Não há uma única faixa válida para o valor informado. Confira a tabela oficial.');
+  return candidatas[0];
+}
+
+/** Evaluates a bounded dependency graph. No eval or dynamic formulas. */
+export function calcularCustas(input: CustasInput, regras: RegraCustas[], unidades: UnidadeFiscal[], config?: ConfigCustas, faixas: FaixaCustas[] = []): CustasResultado {
+  const tribunal = (input.tribunal || '').trim().toUpperCase();
+  const cfg = config ?? (tribunal === 'TJSP' ? TJSP_CONFIG : undefined);
+  if (!cfg || cfg.tribunal !== tribunal || cfg.status !== 'publicado') throw new CustasError('Tribunal não disponível para cálculo.');
+  parseData(input.data_ato, 'data do ato');
+  const ativas = regras.filter(r => r.tribunal === tribunal && r.tipo_ato === input.tipo_ato && r.vigencia_inicio <= input.data_ato && (!r.vigencia_fim || r.vigencia_fim >= input.data_ato));
+  if (!ativas.length) throw new CustasError(`Não há regra de custas cadastrada para ${input.tipo_ato} no ${tribunal} na data ${input.data_ato}.`);
+  const ids = [...new Set(ativas.map(r => r.componente ?? 'taxa_judiciaria'))];
+  const pendentes = ids.map(id => {
+    const grupo = ativas.filter(r => (r.componente ?? 'taxa_judiciaria') === id);
+    if (grupo.length !== 1) throw new CustasError(`Vigências sobrepostas no componente ${id}.`);
+    return grupo[0];
+  }).sort((a,b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+  const calculados = new Map<string, CustasResultado>();
+  const componentes: ComponenteCustas[] = [];
+  while (pendentes.length) {
+    const indice = pendentes.findIndex(r => r.base_calculo !== 'componentes' || (r.base_componentes?.length && r.base_componentes.every(id => calculados.has(id))));
+    if (indice < 0) throw new CustasError('Dependência de componentes ausente ou circular.');
+    const regra = pendentes.splice(indice,1)[0];
+    validarRegra(regra);
+    const valorBase = regra.base_calculo === 'componentes' ? r2(regra.base_componentes!.reduce((total,id) => total + calculados.get(id)!.valor_devido,0)) : input.valor_base;
+    // A zero component base is legitimate after exemption of its dependencies.
+    const resultado = calcularComponente({ ...input, valor_base: valorBase }, [regra], unidades, cfg, faixas);
+    const id = regra.componente ?? 'taxa_judiciaria';
+    calculados.set(id,resultado);
+    componentes.push({ componente: id, rotulo: regra.componente_rotulo ?? 'Taxa judiciária', valor: resultado.valor_devido, base_legal: resultado.base_legal, tipo_guia: resultado.tipo_guia, codigo_receita: resultado.codigo_receita, url_emissao: resultado.url_emissao, memoria: resultado.memoria, isento: resultado.isento });
+  }
+  const principal = calculados.get('taxa_judiciaria') ?? calculados.values().next().value!;
+  if (componentes.length === 1) return { ...principal, componentes };
+  const total = r2(componentes.reduce((sum,c) => sum + c.valor,0));
+  return { ...principal, valor_base: input.valor_base, valor_devido: total, componentes, isento: componentes.every(c => c.isento), motivo_isencao: componentes.every(c => c.isento) ? principal.motivo_isencao : null,
+    base_legal: [...new Set(componentes.flatMap(c => c.base_legal))],
+    memoria: [...componentes.flatMap(c => c.memoria.map(l => ({ ...l, rotulo: `${c.rotulo}: ${l.rotulo}` }))), { rotulo: 'Total', detalhe: 'Soma dos componentes devidos.', valor: total }],
+  };
+}
+
+function validarRegra(r: RegraCustas) {
+  const nums = [r.aliquota, r.valor_fixo_qtd, r.piso_qtd, r.teto_qtd].filter(n => n !== null && n !== undefined);
+  if (nums.some(n => !Number.isFinite(Number(n)) || Number(n) < 0)) throw new CustasError('Regra com valor inválido.');
+  if ((r.modelo === 'percentual' || (!r.modelo && r.base_calculo !== 'fixo')) && r.aliquota === null) throw new CustasError('Alíquota não cadastrada.');
+  if ((r.modelo === 'fixo' || r.base_calculo === 'fixo') && r.valor_fixo_qtd === null) throw new CustasError('Valor fixo não cadastrado.');
+  if (r.piso_qtd !== null && r.teto_qtd !== null && Number(r.piso_qtd) > Number(r.teto_qtd)) throw new CustasError('Piso superior ao teto.');
 }

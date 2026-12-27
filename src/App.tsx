@@ -1,3 +1,4 @@
+import { CUSTAS_PUBLICADOS } from "./seo/custasTribunais";
 import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -20,7 +21,7 @@ import { CALCULADORA_SITUACOES } from "./seo/calculadoraSituacoes";
 const PrazoProcessualLanding = lazy(() => import("./pages/calculators/PrazoProcessualLanding"));
 const CpfCnpjLanding = lazy(() => import("./pages/calculators/CpfCnpjLanding"));
 const OperacoesDatasLanding = lazy(() => import("./pages/calculators/OperacoesDatasLanding"));
-const CustasTjspLanding = lazy(() => import("./pages/calculators/CustasTjspLanding"));
+const CustasTribunalLanding = lazy(() => import("./pages/calculators/CustasTribunalLanding"));
 const RescisaoTrabalhistaLanding = lazy(() => import("./pages/calculators/RescisaoTrabalhistaLanding"));
 const RescisaoSituacaoLanding = lazy(() => import("./pages/calculators/RescisaoSituacaoLanding"));
 const PensaoAlimenticiaLanding = lazy(() => import("./pages/calculators/PensaoAlimenticiaLanding"));
@@ -130,7 +131,7 @@ const App = () => (
               <Route path="/calculadoras/prazo-processual" element={<PrazoProcessualLanding />} />
               <Route path="/calculadoras/validador-cpf-cnpj" element={<CpfCnpjLanding />} />
               <Route path="/calculadoras/operacoes-datas" element={<OperacoesDatasLanding />} />
-              <Route path="/calculadoras/custas-tjsp" element={<CustasTjspLanding />} />
+              {CUSTAS_PUBLICADOS.map(t => <Route key={t.path} path={t.path} element={<CustasTribunalLanding />} />)}
               <Route path="/calculadoras/rescisao-trabalhista" element={<RescisaoTrabalhistaLanding />} />
               <Route path="/calculadoras/rescisao-trabalhista/:situacao" element={<RescisaoSituacaoLanding />} />
               <Route path="/calculadoras/pensao-alimenticia" element={<PensaoAlimenticiaLanding />} />
