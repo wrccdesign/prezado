@@ -63,6 +63,61 @@ const volumeEscritorio = features.filter(
   (f) => typeof f.profissional === "number" && typeof f.escritorio === "number" && f.escritorio > f.profissional,
 );
 
+const planColumns = [
+  { key: "free", label: "Gratuito" },
+  { key: "profissional", label: "Profissional" },
+  { key: "escritorio", label: "Escritório" },
+] as const;
+
+function planValue(value: string | number) {
+  return value === 0 || value === "" ? "Não incluso" : value;
+}
+
+/** No celular, cada recurso vira uma linha de leitura sem rolagem lateral; a tabela permanece no desktop. */
+function PlanFeatureTable({ rows }: { rows: PlanFeature[] }) {
+  return (
+    <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
+      <div className="divide-y divide-cream-dark md:hidden">
+        {rows.map((feat) => (
+          <article key={feat.label} className="p-4">
+            <h3 className="font-sans text-base font-medium leading-snug text-navy">{feat.label}</h3>
+            <dl className="mt-3 space-y-2">
+              {planColumns.map(({ key, label }) => (
+                <div key={key} className="flex items-baseline justify-between gap-4 text-sm">
+                  <dt className="text-navy/70">{label}</dt>
+                  <dd className="shrink-0 text-right font-medium text-navy tabular-nums">{planValue(feat[key])}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[700px] border-collapse text-left font-sans">
+          <thead>
+            <tr className="border-b border-cream-dark bg-cream/60">
+              <th scope="col" className="px-5 py-4 text-note font-medium text-navy/70">Recurso</th>
+              <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/70">Gratuito</th>
+              <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/70">Profissional</th>
+              <th scope="col" className="px-5 py-4 text-right text-note font-medium text-navy/70">Escritório</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((feat) => (
+              <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
+                <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
+                <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{planValue(feat.free)}</td>
+                <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{planValue(feat.profissional)}</td>
+                <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{planValue(feat.escritorio)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 type BillingCycle = "mensal" | "anual";
 type MonthlyBillingType = "CREDIT_CARD" | "PIX";
 
@@ -517,60 +572,16 @@ export default function Planos() {
 
         <section className="mt-14 md:mt-16" aria-labelledby="entregas-planos-heading">
           <h2 id="entregas-planos-heading" className="text-h2 text-navy">O que cada plano entrega</h2>
-          <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px] border-collapse text-left font-sans">
-                <thead>
-                  <tr className="border-b border-cream-dark bg-cream/60">
-                    <th scope="col" className="px-5 py-4 text-note font-medium text-navy/60">Recurso</th>
-                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Gratuito</th>
-                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Profissional</th>
-                    <th scope="col" className="px-5 py-4 text-right text-note font-medium text-navy/60">Escritório</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {entregas.map((feat) => (
-                    <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
-                      <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 || feat.free === "" ? "Não incluso" : feat.free}</td>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 || feat.profissional === "" ? "Não incluso" : feat.profissional}</td>
-                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 || feat.escritorio === "" ? "Não incluso" : feat.escritorio}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <PlanFeatureTable rows={entregas} />
+
         </section>
 
 
         <section className="mt-14 md:mt-16" aria-labelledby="recursos-planos-heading">
           <h2 id="recursos-planos-heading" className="text-h2 text-navy">Limites mensais de uso</h2>
           <p className="mt-3 max-w-[60ch] font-sans text-base text-navy/70">Os limites renovam no primeiro dia de cada mês, no horário de Brasília, e não acumulam.</p>
-          <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px] border-collapse text-left font-sans">
-                <thead>
-                  <tr className="border-b border-cream-dark bg-cream/60">
-                    <th scope="col" className="px-5 py-4 text-note font-medium text-navy/60">Recurso</th>
-                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Gratuito</th>
-                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Profissional</th>
-                    <th scope="col" className="px-5 py-4 text-right text-note font-medium text-navy/60">Escritório</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {features.map((feat) => (
-                    <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
-                      <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 || feat.free === "" ? "Não incluso" : feat.free}</td>
-                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 || feat.profissional === "" ? "Não incluso" : feat.profissional}</td>
-                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 || feat.escritorio === "" ? "Não incluso" : feat.escritorio}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <PlanFeatureTable rows={features} />
+
         </section>
 
 
@@ -600,9 +611,9 @@ export default function Planos() {
               <table className="mt-4 w-full border-collapse text-left font-sans">
                 <thead>
                   <tr className="border-b border-cream-dark">
-                    <th scope="col" className="py-2 pr-3 text-note font-medium text-navy/60">Recurso</th>
-                    <th scope="col" className="px-3 py-2 text-right text-note font-medium text-navy/60">Profissional</th>
-                    <th scope="col" className="py-2 pl-3 text-right text-note font-medium text-navy/60">Escritório</th>
+                    <th scope="col" className="py-2 pr-3 text-note font-medium text-navy/70">Recurso</th>
+                    <th scope="col" className="px-3 py-2 text-right text-note font-medium text-navy/70">Profissional</th>
+                    <th scope="col" className="py-2 pl-3 text-right text-note font-medium text-navy/70">Escritório</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -259,9 +259,9 @@ export default function ConfiraProtocolo() {
         </section>
         {consulta.isSuccess && <section className={painel} aria-labelledby="relatorio-titulo">
           <h2 id="relatorio-titulo" className="font-serif text-2xl font-medium">Relatório da conferência</h2>
-          <p className="mt-3 max-w-[60ch] text-sm text-navy/70">Cada item com o estado, a fonte oficial e a data desta conferência, em um arquivo para guardar com o caso. O texto da minuta não entra no relatório.</p>
+          <p className="mt-3 max-w-[60ch] text-sm text-navy/80">Cada item com o estado, a fonte oficial e a data desta conferência, em um arquivo para guardar com o caso. O texto da minuta não entra no relatório.</p>
           <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
-            {(['localizado','atencao','nao_localizado'] as const).map(s => <div key={s} className="bg-white p-4">
+            {(['localizado','atencao','nao_localizado'] as const).map(s => <div key={s} className="bg-white p-3 sm:p-4">
               <dt><SinalItem sinal={s} texto={SINAL_ROTULO[s]} /></dt>
               <dd className="mt-2 font-sans text-2xl font-medium tabular-nums">{totais[s]}</dd>
             </div>)}
@@ -269,7 +269,7 @@ export default function ConfiraProtocolo() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button disabled={!!session && planoCarregando} onClick={()=>exportarRelatorio('pdf')}>Exportar relatório em PDF</Button>
             <Button variant="outline" disabled={!!session && planoCarregando} onClick={()=>exportarRelatorio('docx')}>Exportar relatório em Word</Button>
-            {!podeUsarRecursoPago(planId) && !(session && planoCarregando) && <span className="text-sm text-navy/70">Plano Profissional</span>}
+            {!podeUsarRecursoPago(planId) && !(session && planoCarregando) && <span className="text-sm text-navy/80">Plano Profissional</span>}
           </div>
           {avisoPlano && <div className="mt-4"><RecursoProfissionalAviso recurso="relatorio_confira" logado={!!session} /></div>}
         </section>}

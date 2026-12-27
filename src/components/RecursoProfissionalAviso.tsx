@@ -8,7 +8,7 @@ export function RecursoProfissionalAviso({ recurso, logado }: { recurso: Recurso
   return (
     <div role="status" className="rounded-lg border border-cream-dark bg-cream/60 p-4 text-sm text-navy">
       <p className="font-medium">{RECURSO_ROTULO[recurso]} faz parte do plano Profissional, R$ 49 por mês.</p>
-      <p className="mt-1 max-w-[60ch] text-navy/75">
+      <p className="mt-1 max-w-[60ch] text-navy/80">
         O resultado na tela continua livre. O teste de 7 dias do Profissional começa na primeira Análise, Diagnóstico ou
         Petição, sem cartão.
       </p>

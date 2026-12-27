@@ -61,9 +61,9 @@ export function ParagrafoInicial({ dados, memoria, exportOptions, calculadora }:
     <section className="space-y-3 rounded-lg border border-cream-dark bg-white p-4 sm:p-5" aria-labelledby={`paragrafo-${calculadora}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id={`paragrafo-${calculadora}`} className="text-h3 text-navy">Parágrafo para a inicial</h3>
-        {!liberado && !carregando && <span className="text-note text-navy/70">Plano Profissional</span>}
+        {!liberado && !carregando && <span className="text-note text-navy/80">Plano Profissional</span>}
       </div>
-      <p className="max-w-[60ch] text-sm text-navy/75">
+      <p className="max-w-[60ch] text-sm text-navy/80">
         O cálculo acima em texto corrido, com o índice aplicado em cada período e a fonte do Banco Central. A memória mês a mês e a base legal seguem em anexo.
       </p>
       {texto === null ? (
@@ -72,7 +72,7 @@ export function ParagrafoInicial({ dados, memoria, exportOptions, calculadora }:
         <div className="space-y-3">
           <Label htmlFor={`paragrafo-texto-${calculadora}`}>Texto, editável antes de copiar ou exportar</Label>
           <Textarea id={`paragrafo-texto-${calculadora}`} className="min-h-56 font-serif text-base leading-relaxed" value={texto} onChange={(e) => setTexto(e.target.value)} />
-          <p className="text-note text-navy/70">{AVISO_PARAGRAFO}</p>
+          <p className="text-note text-navy/80">{AVISO_PARAGRAFO}</p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={copiar} disabled={!texto.trim()}>Copiar parágrafo</Button>
             <Button variant="outline" size="sm" onClick={() => exportar("docx")} disabled={!texto.trim()}>Exportar Word com a memória</Button>

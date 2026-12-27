@@ -173,7 +173,7 @@
 
 ## Fechamento antes da newsletter (um ponto por vez, somente prévia)
 - [x] 1. Alinhar Home, /planos e textos para buscadores: memória em PDF/Word grátis com conta; relatório e parágrafo no Profissional; parágrafo atualmente só na correção monetária.
-- [ ] 2. Revisar leitura das tabelas de planos no celular e medir contraste dos blocos novos.
+- [x] 2. Tabelas de planos empilhadas em 390 px, sem rolagem lateral; tabelas completas preservadas no desktop. Contrastes medidos entre 6,57:1 e 9,73:1 nos blocos novos. 412 testes OK. Só na prévia.
 - [ ] 3. Ampliar o parágrafo para as demais calculadoras, conforme a pertinência de cada resultado, após ok.
 - [ ] 4. Definir suporte humano: e-mail oficial e prazo de resposta que o Wagner possa cumprir.
 - [ ] 5. Publicar somente com autorização e preparar a newsletter com recursos efetivamente disponíveis.
