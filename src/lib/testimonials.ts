@@ -45,7 +45,7 @@ const COLUMNS = "id,name,role,company,quote,photo_path,position,published,consen
 async function withPhotos(rows: Testimonial[]): Promise<Testimonial[]> {
   const paths = rows.map(r => r.photo_path).filter((p): p is string => !!p);
   if (!paths.length) return rows;
-  const { data } = await supabase.storage.from(TESTIMONIAL_BUCKET).createSignedUrls(paths, 3600);
+  const { data } = await supabase.storage.from(TESTIMONIAL_BUCKET).createSignedUrls(paths, 300);
   const urls = new Map((data ?? []).filter(d => !d.error && d.signedUrl).map(d => [d.path, d.signedUrl]));
   return rows.map(r => ({ ...r, photoUrl: r.photo_path ? urls.get(r.photo_path) ?? null : null }));
 }

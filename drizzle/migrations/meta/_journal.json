@@ -239,6 +239,13 @@
       "when": 1798360854731,
       "tag": "0033_custas_base_unificada",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798408337730,
+      "tag": "0034_security_hardening_selected_findings",
+      "breakpoints": true
     }
   ]
 }

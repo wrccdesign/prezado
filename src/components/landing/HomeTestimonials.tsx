@@ -15,7 +15,7 @@ export const PLACEHOLDER_TESTIMONIALS: CoverflowItem[] = [0, 1, 2, 3].map(i => (
 
 /** Depoimentos reais do admin. No site publicado, a lista vazia não ocupa espaço na Home. */
 export function HomeTestimonials({ items }: { items?: Testimonial[] }) {
-  const query = useQuery({ queryKey: ["home-testimonials"], queryFn: loadHomeTestimonials, enabled: !items, staleTime: 30 * 60_000, retry: false });
+  const query = useQuery({ queryKey: ["home-testimonials"], queryFn: loadHomeTestimonials, enabled: !items, staleTime: 10 * 60_000, retry: false });
   const real: CoverflowItem[] = items ?? query.data ?? [];
   const preview = !items && query.isSuccess && getPaymentEnvironmentSafe() === "sandbox";
   const list = real.length ? real : preview ? PLACEHOLDER_TESTIMONIALS : [];

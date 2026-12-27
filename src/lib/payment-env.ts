@@ -13,7 +13,8 @@ export function classifyHost(rawHost: string): PaymentEnv {
     return "sandbox";
   }
   if (host.endsWith(".localhost")) return "sandbox";
-  if (host.includes("preview--")) return "sandbox";
+  // Só o endereço de prévia do Lovable conta: "preview--" em outro domínio é produção.
+  if (host.endsWith(".lovable.app") && host.split(".")[0].includes("preview--")) return "sandbox";
   if (host === "lovableproject.com" || host.endsWith(".lovableproject.com")) return "sandbox";
   if (host.endsWith(".sandbox.lovable.app")) return "sandbox";
   if (host.endsWith(".lovable.dev")) return "sandbox";

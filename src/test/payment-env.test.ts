@@ -12,6 +12,10 @@ const CASES: Array<[string, "sandbox" | "live"]> = [
   ["honorifico.com.br", "live"],
   ["www.honorifico.com.br", "live"],
   ["honorifico.lovable.app", "live"],
+  ["id-preview--88b91b09-c4e8-4b20-9cc6-f639156cdf77.lovable.app", "sandbox"],
+  ["preview--attacker.example", "live"],
+  ["preview--honorifico.lovable.app.attacker.example", "live"],
+  ["attacker.example.preview--x.lovable.app", "live"],
   ["", "live"],
 ];
 

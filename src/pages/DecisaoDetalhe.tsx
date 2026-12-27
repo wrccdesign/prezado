@@ -236,7 +236,7 @@ export default function DecisaoDetalhe() {
   useEffect(() => {
     if (!id) return;
     (async () => {
-      const { data, error } = await supabase.from("decisions").select("*").eq("id", id).single();
+      const { data, error } = await supabase.from("decisions").select("id,tribunal,instancia,uf,comarca,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,temas_juridicos,ramos_direito,legislacao_citada,ementa,resumo_ia,full_text,orgao_julgador,source_url,comarca_pequena").eq("id", id).single();
       if (error) {
         toast({ title: "Erro", description: "Decisão não encontrada", variant: "destructive" });
       } else {

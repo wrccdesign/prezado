@@ -5,7 +5,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const BUCKET = 'testimonial-photos';
 const MAX = 6;
-const LINK_SECONDS = 3600;
+// Curto de propósito: depois de despublicar, o link antigo deixa de abrir a foto em poucos minutos.
+const LINK_SECONDS = 1200;
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -29,7 +30,7 @@ Deno.serve(async req => {
       for (const s of signed.data ?? []) if (!s.error && s.signedUrl && s.path) urls.set(s.path, s.signedUrl);
     }
     const items = (rows.data ?? []).map(({ photo_path, ...r }) => ({ ...r, photoUrl: photo_path ? urls.get(photo_path) ?? null : null }));
-    // Links last an hour; a short cache keeps them valid for whoever receives a cached answer.
+    // Links last 20 minutes; a short cache keeps them valid for whoever receives a cached answer.
     return json({ items }, 200, 'public, max-age=300');
   } catch {
     return json({ error: 'Depoimentos indisponíveis no momento.' }, 503);
