@@ -18,11 +18,11 @@ export function HomeProofStage({ decision, rows }: { decision: ShowcaseDecision;
           <span className="self-start rounded border border-cream-dark bg-cream px-2 py-1 text-xs font-medium">Fonte localizada</span>
           <h3 className="mt-3 font-sans text-sm font-medium">{decision.tribunal}</h3>
           <p className="mt-1 break-all font-mono text-xs leading-relaxed">{decision.numeroCnj}</p>
-          <p className="mt-2 flex-1 font-serif text-sm leading-relaxed">Direito civil e do consumidor. Rescisão contratual. Dever de informação. Cláusula penal afastada. Provimento.</p>
-          <div className="mt-3 border-t border-cream-dark pt-3">
+          <p className="mt-2 font-serif text-sm leading-relaxed">{decision.ementa}</p>
+          <div className="mt-auto pt-3"><div className="border-t border-cream-dark pt-3">
             <p className="text-xs leading-relaxed text-navy/75">{decision.relatoria}</p>
             <a href={decision.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy">Ver fonte no tribunal</a>
-          </div>
+          </div></div>
         </article>
         <article className="flex min-w-0 flex-col rounded border border-cream-dark bg-card p-3 text-navy">
           <div className="flex flex-wrap gap-1.5">

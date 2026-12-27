@@ -33,17 +33,17 @@ export function FonteTable({
         <table className="w-full text-base text-left">
           <thead>
             <tr className="border-b border-cream-dark bg-cream-dark/45 font-medium text-note">
-              <th scope="col" className="px-5 py-4"></th>
-              <th scope="col" className="px-5 py-4 text-navy/60">Sem fonte verificável</th>
-              <th scope="col" className="border-l border-gold/20 px-5 py-4 text-navy">No Honorífico</th>
+              <th scope="col" className="px-3 py-4 sm:px-5"></th>
+              <th scope="col" className="px-3 py-4 text-navy/60 sm:px-5">Sem fonte verificável</th>
+              <th scope="col" className="border-l border-gold/20 px-3 py-4 text-navy sm:px-5">No Honorífico</th>
             </tr>
           </thead>
           <tbody>
             {fonteRows.map((r) => (
               <tr key={r.label} className="border-b border-cream-dark last:border-b-0">
-                <th scope="row" className="px-5 py-4 font-medium align-top">{r.label}</th>
-                <td className="px-5 py-4 text-navy/60 align-top">{r.sem}</td>
-                <td className="border-l border-gold/20 px-5 py-4 align-top">{r.com}</td>
+                <th scope="row" className="px-3 py-4 font-medium align-top sm:px-5">{r.label}</th>
+                <td className="px-3 py-4 text-navy/60 align-top sm:px-5">{r.sem}</td>
+                <td className="border-l border-gold/20 px-3 py-4 align-top sm:px-5">{r.com}</td>
               </tr>
             ))}
           </tbody>

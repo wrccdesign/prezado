@@ -4,7 +4,7 @@ const acoes = [
   { id: "conferir", tag: "Sem cadastro", title: "Conferir", benefit: "Confira artigos, prazos e valores da minuta, com link para a fonte.", label: "Conferir com exemplo", to: "/conferir-protocolo?exemplo=1" },
   { id: "calcular", tag: "Grátis, sem cadastro", title: "Calcular", benefit: "Calcule correção e juros, com memória mês a mês pelas séries oficiais.", label: "Abrir calculadoras", to: "/calculadoras" },
   { id: "consultar", tag: "Com link da fonte", title: "Consultar", benefit: "Consulte decisões e abra a origem. Se não localizar, a busca informa.", label: "Consultar decisões", to: "/jurisprudencia" },
-  { id: "redigir", tag: "Com conta", title: "Redigir", benefit: "Organize fatos e pedidos em uma Petição para revisar antes de usar.", label: "Gerar uma petição", to: "/peticao" },
+  { id: "redigir", tag: "Com conta", title: "Redigir", benefit: "Organize fatos e pedidos em uma petição para revisar antes de usar.", label: "Gerar uma petição", to: "/peticao" },
 ];
 
 function ActionPreview({ id }: { id: string }) {

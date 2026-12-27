@@ -532,27 +532,37 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Mês</TableHead>
-                      <TableHead>Índice</TableHead>
-                      <TableHead className="text-right">Variação</TableHead>
-                      <TableHead className="text-right">Fator acum.</TableHead>
-                      <TableHead className="text-right">Saldo corrigido</TableHead>
-                      <TableHead className="text-right">Juros do mês</TableHead>
-                      <TableHead className="text-right">Juros acum.</TableHead>
-                      <TableHead>Regime</TableHead>
+                      <TableHead className="px-2 md:px-4">Mês</TableHead>
+                      <TableHead className="hidden md:table-cell">Índice</TableHead>
+                      <TableHead className="hidden text-right md:table-cell">Variação</TableHead>
+                      <TableHead className="hidden text-right md:table-cell">Fator acum.</TableHead>
+                      <TableHead className="px-2 text-right md:px-4">Saldo corrigido</TableHead>
+                      <TableHead className="px-2 text-right md:px-4">Juros do mês</TableHead>
+                      <TableHead className="hidden text-right md:table-cell">Juros acum.</TableHead>
+                      <TableHead className="hidden md:table-cell">Regime</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {result.memoria.map(l => (
                       <TableRow key={l.mes_ref}>
-                        <TableCell className="font-medium">{mesLabel(l.mes_ref)}</TableCell>
-                        <TableCell className="text-note">{rotuloIndice(l.indice_utilizado)}</TableCell>
-                        <TableCell className="text-right">{pctBR(l.variacao_percentual)}</TableCell>
-                        <TableCell className="text-right">{fatorBR(l.fator_acumulado)}</TableCell>
-                        <TableCell className="text-right">{fmt(l.saldo_corrigido)}</TableCell>
-                        <TableCell className="text-right">{fmt(l.juros_do_mes)}</TableCell>
-                        <TableCell className="text-right">{fmt(l.juros_acumulados)}</TableCell>
-                        <TableCell className="text-note">
+                        <TableCell className="w-full px-2 align-top font-medium md:w-auto md:px-4 md:align-middle">
+                          {mesLabel(l.mes_ref)}
+                          <span className="mt-1 block text-xs font-normal leading-snug text-navy/70 md:hidden">
+                            <span className="block">{rotuloIndice(l.indice_utilizado)}, {pctBR(l.variacao_percentual)}</span>
+                            <span className="block">Fator {fatorBR(l.fator_acumulado)}</span>
+                            <span className="block">{REGIME_LABEL[l.regime]}</span>
+                          </span>
+                        </TableCell>
+                        <TableCell className="hidden text-note md:table-cell">{rotuloIndice(l.indice_utilizado)}</TableCell>
+                        <TableCell className="hidden text-right md:table-cell">{pctBR(l.variacao_percentual)}</TableCell>
+                        <TableCell className="hidden text-right md:table-cell">{fatorBR(l.fator_acumulado)}</TableCell>
+                        <TableCell className="whitespace-nowrap px-2 text-right align-top md:px-4 md:align-middle">{fmt(l.saldo_corrigido)}</TableCell>
+                        <TableCell className="whitespace-nowrap px-2 text-right align-top md:px-4 md:align-middle">
+                          {fmt(l.juros_do_mes)}
+                          <span className="mt-1 block text-xs leading-snug text-navy/70 md:hidden">acum. {fmt(l.juros_acumulados)}</span>
+                        </TableCell>
+                        <TableCell className="hidden text-right md:table-cell">{fmt(l.juros_acumulados)}</TableCell>
+                        <TableCell className="hidden text-note md:table-cell">
                           {REGIME_LABEL[l.regime]}
                         </TableCell>
 

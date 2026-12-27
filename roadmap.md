@@ -158,3 +158,5 @@
 
 ## Honorífico MCP (frente futura, sem implementação agora)
 - [ ] Acesso ao Honorífico por ChatGPT, Claude e Gemini: conferência de lei no Planalto, memória de cálculo do Banco Central e consulta ao CNJ como ferramentas da IA do usuário. Antes de começar, decidir com o Wagner o que fica aberto e o que exige conta, e manter o site como entrada sem configuração.
+
+- [x] Etapa 5 da Home (27/12/2026): botão do Profissional preenchido em navy, "petição" minúsculo no bloco Redigir, cartão do TJPR equilibrado, tabelas adaptadas a 390 px (memória, comparativo e memória da calculadora). Conferidos travessões, setas, links e preços. 378 testes OK. Não publicado, aguarda publicação pelo Wagner.

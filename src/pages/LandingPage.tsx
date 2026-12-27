@@ -199,20 +199,26 @@ export default function LandingPage() {
               <table className="w-full text-left text-base">
                 <thead>
                   <tr className="font-medium text-navy/70 bg-cream-dark/45 text-note">
-                    {["Mês", "Índice", "Variação", "Fator acum.", "Saldo corrigido", "Juros do mês (Taxa Legal)"].map((h) => (
-                      <th key={h} scope="col" className="whitespace-nowrap px-4 py-3 font-medium">{h}</th>
+                    <th scope="col" className="px-3 py-3 font-medium lg:whitespace-nowrap lg:px-4">Mês<span className="lg:hidden"> e índice</span></th>
+                    {["Índice", "Variação", "Fator acum."].map((h) => (
+                      <th key={h} scope="col" className="hidden whitespace-nowrap px-4 py-3 font-medium lg:table-cell">{h}</th>
                     ))}
+                    <th scope="col" className="px-3 py-3 font-medium lg:whitespace-nowrap lg:px-4">Saldo corrigido</th>
+                    <th scope="col" className="px-3 py-3 font-medium lg:whitespace-nowrap lg:px-4">Juros do mês (Taxa Legal)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {memoriaSample.map((l) => (
-                    <tr key={l.mes} className="border-t border-cream-dark">
-                      <td className="whitespace-nowrap px-4 py-3 tabular">{l.mes}</td>
-                      <td className="whitespace-nowrap px-4 py-3">{l.indice}</td>
-                      <td className="whitespace-nowrap px-4 py-3 tabular">{l.variacao}</td>
-                      <td className="whitespace-nowrap px-4 py-3 tabular">{l.fator}</td>
-                      <td className="whitespace-nowrap px-4 py-3 tabular">{l.saldo}</td>
-                      <td className="whitespace-nowrap px-4 py-3 tabular">{l.juros}</td>
+                    <tr key={l.mes} className="border-t border-cream-dark align-top">
+                      <td className="px-3 py-3 tabular lg:whitespace-nowrap lg:px-4">
+                        {l.mes}
+                        <span className="mt-1 block text-note leading-snug text-navy/70 lg:hidden">{l.indice}. Variação {l.variacao}, fator {l.fator}.</span>
+                      </td>
+                      <td className="hidden whitespace-nowrap px-4 py-3 lg:table-cell">{l.indice}</td>
+                      <td className="hidden whitespace-nowrap px-4 py-3 tabular lg:table-cell">{l.variacao}</td>
+                      <td className="hidden whitespace-nowrap px-4 py-3 tabular lg:table-cell">{l.fator}</td>
+                      <td className="whitespace-nowrap px-3 py-3 tabular lg:px-4">{l.saldo}</td>
+                      <td className="whitespace-nowrap px-3 py-3 tabular lg:px-4">{l.juros}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -315,7 +321,9 @@ export default function LandingPage() {
                   {p.features.map((f) => <li key={f} className="py-2.5 text-sm leading-relaxed text-navy/80">{f}</li>)}
                 </ul>
                 {p.limitationNote && <p className="mb-5 text-note text-navy/65">{p.limitationNote}</p>}
-                <Button variant="outline" className="mt-auto w-full rounded border-navy/25 bg-transparent font-medium text-navy hover:bg-cream" asChild><Link to={p.to}>{p.cta}</Link></Button>
+                {p.highlight
+                  ? <Button className="mt-auto w-full rounded bg-navy font-medium text-cream hover:bg-navy-medium" asChild><Link to={p.to}>{p.cta}</Link></Button>
+                  : <Button variant="outline" className="mt-auto w-full rounded border-navy/25 bg-transparent font-medium text-navy hover:bg-cream" asChild><Link to={p.to}>{p.cta}</Link></Button>}
               </article>
             ))}
           </div>
