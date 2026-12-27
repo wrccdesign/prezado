@@ -9,7 +9,7 @@ import { SEO } from "@/components/SEO";
 import { DeferredCorrecaoCalc } from "@/components/landing/DeferredCorrecaoCalc";
 import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
-import { HeroConsole } from "@/components/landing/HeroConsole";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
 import { HomeActions } from "@/components/landing/HomeActions";
 import { HomeProofStage } from "@/components/landing/HomeProofStage";
@@ -73,40 +73,61 @@ export default function LandingPage() {
       <AppHeader />
 
       {/* HERO */}
-      <section className="bg-cream text-navy py-6 md:py-6 border-b border-cream-dark">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
-        <div className="grid gap-7 lg:gap-x-7 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-          <p className="font-sans text-sm font-medium text-navy/75">Conferência jurídica aberta do Brasil</p>
-          <h1 className="mt-3 font-serif text-[2.5rem] font-medium leading-[1.08] text-navy lg:text-5xl">
-            Não confie. Confira na fonte.
-          </h1>
-          <p className="font-sans text-base leading-relaxed text-navy/80 max-w-[58ch] mt-4">
-            IA jurídica que confere leis no texto do Planalto, calcula correção pelas séries oficiais do Banco Central e cita precedentes reais do CNJ/DataJud. Sem caixa preta.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Button asChild className="home-interaction h-11 rounded bg-gold px-4 text-sm text-navy hover:bg-gold-light"><Link to="/conferir-protocolo">Conferir minuta ou peça</Link></Button>
-            <Button asChild variant="outline" className="h-11 rounded border-navy/30 bg-transparent px-4 text-sm text-navy hover:bg-card"><Link to="/calculadoras">Calculadoras grátis</Link></Button>
-          </div>
-          <div className="mt-4 max-w-[540px]">
-            <dl aria-label="Preços dos planos" className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
-              {plans.map((plan, i) => (
-                <div key={plan.name} className="bg-card px-3 py-2">
-                  <dt className="text-xs text-navy/75">{plan.name}</dt>
-                  <dd className="mt-0.5 font-sans text-lg font-medium text-navy tabular-nums">{plan.price}</dd>
-                  <dd className="text-xs text-navy/70">{i > 0 ? "por mês" : "sem cartão"}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-2 text-xs leading-relaxed text-navy/75">Conferir e calcular não exige conta nem cartão. <Link to="/planos" className="text-navy underline underline-offset-4">Ver o que cada plano inclui</Link></p>
-          </div>
-          </div>
-          <div className="lg:col-span-7">
+      <section aria-labelledby="home-titulo" className="border-b border-cream-dark bg-cream py-12 text-navy md:py-16 lg:py-20">
+        <div className="container mx-auto max-w-[1120px] px-4 sm:px-6">
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-navy/75">Conferência jurídica aberta do Brasil</p>
+              <h1 id="home-titulo" className="mt-4 font-serif text-[2.5rem] font-medium leading-[1.08] text-navy lg:text-[3.5rem]">
+                Não confie. Confira na fonte.
+              </h1>
+              <p className="mt-5 max-w-[48ch] font-serif text-lg leading-relaxed text-navy/80">
+                Consulte decisões com origem verificável. Se a busca não encontrar, você fica sabendo.
+              </p>
+              <Tabs value={heroMode} onValueChange={(value) => setHeroMode(value as "fonte" | "chat")} className="mt-8 min-w-0 rounded-lg border border-cream-dark bg-card p-4 sm:p-5">
+                <TabsList aria-label="Tipo de consulta" className="h-auto w-full justify-start gap-4 rounded-none border-b border-cream-dark bg-transparent p-0">
+                  <TabsTrigger value="fonte" className="min-h-11 rounded-none border-b-2 border-transparent px-0 pb-3 text-sm text-navy/70 transition-colors duration-150 data-[state=active]:border-navy data-[state=active]:bg-transparent data-[state=active]:text-navy data-[state=active]:shadow-none">Consulta com fonte</TabsTrigger>
+                  <TabsTrigger value="chat" className="min-h-11 rounded-none border-b-2 border-transparent px-0 pb-3 text-sm text-navy/70 transition-colors duration-150 data-[state=active]:border-navy data-[state=active]:bg-transparent data-[state=active]:text-navy data-[state=active]:shadow-none">Dúvida sem conta</TabsTrigger>
+                </TabsList>
+                {(["fonte", "chat"] as const).map((mode) => (
+                  <TabsContent key={mode} value={mode} className="mt-4">
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      const q = heroQuery.trim();
+                      if (!q) return;
+                      navigate(mode === "chat" ? `/chat?q=${encodeURIComponent(q)}` : `/jurisprudencia?q=${encodeURIComponent(q)}`);
+                    }}>
+                      <label htmlFor={`home-consulta-${mode}`} className="block text-sm font-medium text-navy">
+                        {mode === "chat" ? "Qual é a sua dúvida jurídica?" : "O que você quer consultar?"}
+                      </label>
+                      <div className="mt-2 flex min-w-0 flex-col gap-3 sm:flex-row">
+                        <Input id={`home-consulta-${mode}`} value={heroQuery} onChange={(e) => setHeroQuery(e.target.value)} maxLength={2000}
+                          placeholder={mode === "chat" ? "Ex.: fui demitido e não recebi a rescisão" : "Descreva o tema ou informe um termo"}
+                          className="h-12 min-w-0 flex-1 rounded border-navy/25 bg-transparent text-base text-navy placeholder:text-navy/50 focus-visible:ring-navy" />
+                        <Button type="submit" className="h-12 shrink-0 rounded bg-gold px-5 font-medium text-navy hover:bg-gold-light">{mode === "chat" ? "Perguntar" : "Buscar"}</Button>
+                      </div>
+                      <p className="mt-3 text-xs leading-relaxed text-navy/70">
+                        {mode === "chat" ? "1 pergunta por dia sem conta. A resposta abre no chat jurídico." : "Sem conta, cada busca mostra até 3 decisões, com link para o tribunal."}
+                      </p>
+                    </form>
+                  </TabsContent>
+                ))}
+              </Tabs>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+                <Link to="/conferir-protocolo" className="underline decoration-navy/40 underline-offset-4 hover:decoration-navy">Conferir minuta ou peça</Link>
+                <Link to="/calculadoras" className="underline decoration-navy/40 underline-offset-4 hover:decoration-navy">Calculadoras grátis</Link>
+              </div>
+              <p aria-label="Preços dos planos" className="mt-4 text-xs leading-relaxed text-navy/70">
+                Gratuito {plans[0].price}, Profissional {plans[1].price}/mês e Escritório {plans[2].price}/mês. <Link to="/planos" className="underline underline-offset-4">Ver planos</Link>
+              </p>
+            </div>
             <HomeProofStage decision={heroDecision} rows={memoriaSample} />
           </div>
         </div>
-        <div className="mt-4"><HomeActions /></div>
-        </div>
+      </section>
+
+      <section className="bg-cream py-12 text-navy md:py-16">
+        <div className="container mx-auto max-w-[1120px] px-4 sm:px-6"><HomeActions /></div>
       </section>
 
       <HomeShowcase decision={heroDecision} />
@@ -126,60 +147,7 @@ export default function LandingPage() {
             linkTo="/jurisprudencia"
           />
           </div>
-          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-10">
-            <div className="lg:col-span-6">
-              <h3 className="text-h3 text-navy">Teste com um caso seu</h3>
-              <p className="text-body text-navy/70 mt-2 max-w-[52ch]">Busque decisões com fonte ou faça uma pergunta ao chat jurídico, sem criar conta.</p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const q = heroQuery.trim();
-                  if (!q) return;
-                  navigate(heroMode === "chat" ? `/chat?q=${encodeURIComponent(q)}` : `/jurisprudencia?q=${encodeURIComponent(q)}`);
-                }}
-                className="mt-6 flex max-w-[600px] flex-col items-stretch rounded border border-navy/30 bg-card focus-within:border-navy transition-colors duration-150"
-              >
-                <label htmlFor="hero-modo" className="sr-only">Tipo de consulta</label>
-                <div className="relative shrink-0 border-b border-cream-dark">
-                <select
-                  id="hero-modo"
-                  value={heroMode}
-                  onChange={(e) => setHeroMode(e.target.value as "fonte" | "chat")}
-                  className="h-12 w-full appearance-none bg-transparent pl-4 pr-10 text-sm leading-none font-medium text-navy focus:outline-none cursor-pointer"
-                >
-                  <option value="fonte">Consulta com fonte</option>
-                  <option value="chat">Dúvida sem conta</option>
-                </select>
-                <svg aria-hidden="true" viewBox="0 0 12 12" className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-navy/60"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
-                </div>
-                <div className="flex flex-1 items-stretch">
-                  <Input
-                    value={heroQuery}
-                    onChange={(e) => setHeroQuery(e.target.value)}
-                    maxLength={2000}
-                    placeholder={heroMode === "chat" ? "Ex.: fui demitido e não recebi a rescisão" : "Descreva a situação ou cole o número CNJ"}
-                    aria-label={heroMode === "chat" ? "Escreva sua dúvida jurídica" : "Buscar processo ou decisão"}
-                    className="h-14 flex-1 min-w-0 border-0 bg-transparent rounded-none px-4 text-base text-navy placeholder:text-navy/45 font-sans focus-visible:ring-0 focus-visible:ring-offset-0"
-                  />
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="my-1.5 mr-1.5 h-auto bg-gold text-navy hover:bg-gold-light font-medium rounded px-6"
-                  >
-                    {heroMode === "chat" ? "Perguntar" : "Buscar"}
-                  </Button>
-                </div>
-              </form>
-              <p className="text-note text-navy/55 mt-3">
-                {heroMode === "chat"
-                  ? "1 pergunta por dia sem conta. A resposta abre no chat jurídico."
-                  : "Sem conta, cada busca mostra até 3 decisões, com link para o tribunal."}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <HeroConsole />
-            </div>
-          </div>
+
         </div>
       </section>
 
