@@ -14,6 +14,8 @@ import { exportToPDF, urlConferencia, type ExportSection } from "@/lib/exportDoc
 import { track } from "@/lib/track";
 import { useGuestExportGate } from "@/components/calculators/shared/GuestExportGate";
 import { CalculoIAActions } from "@/components/calculators/shared/CalculoIAActions";
+import { ParagrafoInicial } from "./shared/ParagrafoInicial";
+import { montarParagrafoPensao } from "@/lib/paragrafosCalculadoras";
 
 function pct(v: number) {
   return `${v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -58,7 +60,7 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
   const [result, setResult] = useState<Resultado | null>(null);
   const [erros, setErros] = useState<Record<string, string>>({});
 
-  const [dadosCalculados, setDadosCalculados] = useState<{ renda: string; filhos: string } | null>(null);
+  const [dadosCalculados, setDadosCalculados] = useState<{ renda: string; filhos: string; moradia: Moradia; outrasObrigacoes: boolean; padrao: Padrao; params: Record<string, string> } | null>(null);
 
   const calcular = () => {
     const r = parseFloat(renda);
@@ -91,7 +93,9 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
     const sugerido = r * baseSug;
     const maximo = r * baseMax;
 
-    setDadosCalculados({ renda, filhos });
+    const params: Record<string, string> = { renda, filhos, moradia, padrao };
+    if (outrasObrigacoes) params.outras = "1";
+    setDadosCalculados({ renda, filhos, moradia, outrasObrigacoes, padrao, params });
     setResult({
       minimo, sugerido, maximo,
       porFilhoMin: minimo / f, porFilhoSug: sugerido / f, porFilhoMax: maximo / f,
@@ -108,40 +112,37 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const buildSections = (r: Resultado, d: NonNullable<typeof dadosCalculados>): ExportSection[] => [
+    {
+      heading: "Dados informados",
+      body: [
+        `Renda líquida: ${fmt(parseFloat(d.renda) || 0)}`,
+        `Nº de filhos: ${parseInt(d.filhos) || 1}`,
+        `Filhos moram com alimentante: ${d.moradia === "nao" ? "Não" : d.moradia === "sim" ? "Sim" : "Parcialmente"}`,
+        `Outras obrigações alimentares: ${d.outrasObrigacoes ? "Sim" : "Não"}`,
+        `Padrão de vida: ${d.padrao === "baixa" ? "Baixa renda" : d.padrao === "medio" ? "Médio" : "Alto padrão"}`,
+      ].join("\n"),
+    },
+    {
+      heading: "Faixa de valores",
+      body: [
+        `Valor mínimo: ${fmt(r.minimo)} (${pct(r.percentualMin)} da renda)`,
+        `Valor sugerido: ${fmt(r.sugerido)} (${pct(r.percentualSug)} da renda)`,
+        `Valor máximo: ${fmt(r.maximo)} (${pct(r.percentualMax)} da renda)`,
+        `Por filho (sugerido): ${fmt(r.porFilhoSug)}`,
+      ].join("\n"),
+    },
+    {
+      heading: "Base legal",
+      body: "Art. 1.694 CC: a pensão deve atender às necessidades do alimentando, na proporção das possibilidades do alimentante.\nEste é um valor de referência. O juiz decidirá com base nas necessidades e possibilidades das partes.",
+    },
+  ];
+
   const gerarPDF = () => {
-    if (!result) return;
-    const r = parseFloat(renda) || 0;
-    const f = parseInt(filhos) || 1;
-    const sections: ExportSection[] = [
-      {
-        heading: "Dados informados",
-        body: [
-          `Renda líquida: ${fmt(r)}`,
-          `Nº de filhos: ${f}`,
-          `Filhos moram com alimentante: ${moradia === "nao" ? "Não" : moradia === "sim" ? "Sim" : "Parcialmente"}`,
-          `Outras obrigações alimentares: ${outrasObrigacoes ? "Sim" : "Não"}`,
-          `Padrão de vida: ${padrao === "baixa" ? "Baixa renda" : padrao === "medio" ? "Médio" : "Alto padrão"}`,
-        ].join("\n"),
-      },
-      {
-        heading: "Faixa de valores",
-        body: [
-          `Valor mínimo: ${fmt(result.minimo)} (${pct(result.percentualMin)} da renda)`,
-          `Valor sugerido: ${fmt(result.sugerido)} (${pct(result.percentualSug)} da renda)`,
-          `Valor máximo: ${fmt(result.maximo)} (${pct(result.percentualMax)} da renda)`,
-          `Por filho (sugerido): ${fmt(result.porFilhoSug)}`,
-        ].join("\n"),
-      },
-      {
-        heading: "Base legal",
-        body: "Art. 1.694 CC: a pensão deve atender às necessidades do alimentando, na proporção das possibilidades do alimentante.\nEste é um valor de referência. O juiz decidirá com base nas necessidades e possibilidades das partes.",
-      },
-    ];
-    const params: Record<string, string> = { renda, filhos, moradia, padrao };
-    if (outrasObrigacoes) params.outras = "1";
-    void exportToPDF("Memória de cálculo, pensão alimentícia", sections, "pensao-alimenticia-honorifico.pdf", {
+    if (!result || !dadosCalculados) return;
+    void exportToPDF("Memória de cálculo, pensão alimentícia", buildSections(result, dadosCalculados), "pensao-alimenticia-honorifico.pdf", {
       verificacao: {
-        url: urlConferencia(window.location.pathname, params),
+        url: urlConferencia(window.location.pathname, dadosCalculados.params),
         geradoEm: new Date().toISOString(),
         fonte: FONTE_PENSAO,
       },
@@ -259,6 +260,22 @@ export function PensaoCalc({ filhosInicial = "1" }: { filhosInicial?: string } =
               }}
             />
           </div>
+          {dadosCalculados && (
+            <ParagrafoInicial
+              key={JSON.stringify(dadosCalculados.params) + result.sugerido}
+              calculadora="pensao"
+              memoria={buildSections(result, dadosCalculados)}
+              exportOptions={{ verificacao: { url: urlConferencia(window.location.pathname, dadosCalculados.params), geradoEm: new Date().toISOString(), fonte: FONTE_PENSAO } }}
+              gerarTexto={() => montarParagrafoPensao({
+                renda: parseFloat(dadosCalculados.renda) || 0,
+                filhos: parseInt(dadosCalculados.filhos) || 1,
+                resultado: result,
+                fonte: FONTE_PENSAO,
+              })}
+              descricao="A renda, a faixa de referência e o valor sugerido em texto corrido. Os percentuais e a base legal seguem em anexo."
+              nomeArquivo={`paragrafo-pensao-${dadosCalculados.renda}-${dadosCalculados.filhos}`}
+            />
+          )}
         </div>
       )}
     </div>

@@ -26,6 +26,8 @@ function fmt(v: number) {
 
 import { calcularRescisao, type ResultadoRescisao, type TipoDemissao } from "@/lib/rescisao";
 import { calcularHorasExtras } from "@/lib/salarioHora";
+import { ParagrafoInicial } from "./shared/ParagrafoInicial";
+import { montarParagrafoRescisao } from "@/lib/paragrafosCalculadoras";
 
 const TIPO_LABEL: Record<TipoDemissao, string> = {
   sem_justa_causa: "dispensa sem justa causa",
@@ -70,7 +72,7 @@ export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa"
   const [resultParams, setResultParams] = useState<Record<string, string>>({});
   const [res, setRes] = useState<ResultadoRescisao | null>(null);
 
-  const [dadosCalculados, setDadosCalculados] = useState<{ salario: string; admissao: Date; demissao: Date; tipo: TipoDemissao } | null>(null);
+  const [dadosCalculados, setDadosCalculados] = useState<{ salario: string; admissao: Date; demissao: Date; tipo: TipoDemissao; params: Record<string, string> } | null>(null);
 
   const calcular = () => {
     const sal = parseFloat(salario) || 0;
@@ -78,8 +80,9 @@ export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa"
     if (demissao <= admissao) { toast.error("A data de demissão deve ser posterior à admissão."); return; }
     const he = parseFloat(horasExtras) || 0;
     const com = possuiComissoes ? (parseFloat(comissoes) || 0) : 0;
-    setDadosCalculados({ salario, admissao, demissao, tipo });
-    setResultParams(paramsCalculo());
+    const params = paramsCalculo();
+    setDadosCalculados({ salario, admissao, demissao, tipo, params });
+    setResultParams(params);
     setRes(calcularRescisao({
       remuneracao: sal + he + com,
       admissao, demissao, tipo,
@@ -129,25 +132,27 @@ export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa"
   const verbas = res?.verbas ?? null;
   const total = res?.totalBruto ?? 0;
 
+  const buildSections = (r: ResultadoRescisao, d: NonNullable<typeof dadosCalculados>): ExportSection[] => [
+    {
+      heading: "Dados informados",
+      body: [
+        `Admissão: ${format(d.admissao, "dd/MM/yyyy")}`,
+        `Demissão: ${format(d.demissao, "dd/MM/yyyy")}`,
+        `Tipo: ${TIPO_LABEL[d.tipo]}`,
+      ].join("\n"),
+    },
+    { heading: "Verbas rescisórias", body: r.verbas.map((v) => `${v.label}: ${fmt(v.valor)}\n  ${v.formula}`).join("\n") },
+    { heading: "Total bruto estimado", body: fmt(r.totalBruto) },
+    { heading: "Depósitos na conta do FGTS", body: r.fgts.map((v) => `${v.label}: ${fmt(v.valor)}`).join("\n") },
+    { heading: "Observação", body: "Valores brutos, sem desconto de INSS e IRRF. Cálculo estimado." },
+  ];
+
   const gerarPDF = () => {
-    if (!verbas || !res) return;
-    const sections: ExportSection[] = [
-      {
-        heading: "Dados informados",
-        body: [
-          admissao ? `Admissão: ${format(admissao, "dd/MM/yyyy")}` : "",
-          demissao ? `Demissão: ${format(demissao, "dd/MM/yyyy")}` : "",
-          `Tipo: ${TIPO_LABEL[tipo]}`,
-        ].filter(Boolean).join("\n"),
-      },
-      { heading: "Verbas rescisórias", body: verbas.map((v) => `${v.label}: ${fmt(v.valor)}\n  ${v.formula}`).join("\n") },
-      { heading: "Total bruto estimado", body: fmt(total) },
-      { heading: "Depósitos na conta do FGTS", body: res.fgts.map((v) => `${v.label}: ${fmt(v.valor)}`).join("\n") },
-      { heading: "Observação", body: "Valores brutos, sem desconto de INSS e IRRF. Cálculo estimado." },
-    ];
+    if (!verbas || !res || !dadosCalculados) return;
+    const sections = buildSections(res, dadosCalculados);
     void exportToPDF("Memória de cálculo, rescisão trabalhista", sections, "rescisao-trabalhista-honorifico.pdf", {
       verificacao: {
-        url: urlConferencia(window.location.pathname, paramsCalculo()),
+        url: urlConferencia(window.location.pathname, dadosCalculados.params),
         geradoEm: new Date().toISOString(),
         fonte: FONTE_RESCISAO,
       },
@@ -273,6 +278,23 @@ export function RescisaoCalc({ embedded = false, tipoInicial = "sem_justa_causa"
               }}
             />
           </div></div>}
+          {!embedded && res && dadosCalculados && (
+            <ParagrafoInicial
+              key={JSON.stringify(dadosCalculados.params) + res.totalBruto}
+              calculadora="rescisao"
+              memoria={buildSections(res, dadosCalculados)}
+              exportOptions={{ verificacao: { url: urlConferencia(window.location.pathname, dadosCalculados.params), geradoEm: new Date().toISOString(), fonte: FONTE_RESCISAO } }}
+              gerarTexto={() => montarParagrafoRescisao({
+                tipo: TIPO_LABEL[dadosCalculados.tipo],
+                admissao: iso(dadosCalculados.admissao),
+                demissao: iso(dadosCalculados.demissao),
+                resultado: res,
+                fonte: FONTE_RESCISAO,
+              })}
+              descricao="As verbas, as datas e o total bruto do cálculo em texto corrido. As fórmulas e a base legal seguem em anexo."
+              nomeArquivo={`paragrafo-rescisao-${iso(dadosCalculados.admissao)}-${iso(dadosCalculados.demissao)}`}
+            />
+          )}
           <div className="flex items-start gap-2 rounded-md border border-yellow-500/30 bg-yellow-50  p-3 text-sm text-yellow-800 ">
             <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" /><span>Cálculo estimado. Consulte um advogado trabalhista para valores exatos.</span>
           </div>

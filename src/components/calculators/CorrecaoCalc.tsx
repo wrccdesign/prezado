@@ -2,7 +2,7 @@ import { registrarExportacaoCalculo } from "@/lib/registroUso";
 import { calculatorSiteUrl, partnerCode } from "@/lib/calculatorEmbed";
 import { ProximosPassosTitulo } from './shared/ProximosPassos';
 import { ParagrafoInicial } from './shared/ParagrafoInicial';
-import { agruparCriterios } from '@/lib/paragrafoInicial';
+import { agruparCriterios, montarParagrafoInicial } from '@/lib/paragrafoInicial';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -528,14 +528,16 @@ export function CorrecaoCalc({ embedded = false, onUsarValor, usarValorLabel = "
               calculadora="correcao"
               memoria={buildSections(result)}
               exportOptions={{ verificacao: { url: urlConferencia(CORRECAO_BASE_PATH, resultParams), geradoEm: new Date().toISOString(), sincronizadoEm: result.ultima_sincronizacao ?? undefined, fonte: result.fonte || undefined } }}
-              dados={{
+              gerarTexto={() => montarParagrafoInicial({
                 valorOriginal: result.valor_original, valorCorrigido: result.valor_corrigido, juros: result.juros,
                 multa: result.multa, honorarios: result.honorarios, total: result.total,
                 dataInicial: resultParams.data_inicial, dataFinal: resultParams.data_final,
                 indiceRotulo: resultParams.indice === "fixo" ? "" : INDICES.find(i => i.id === resultParams.indice)?.label ?? resultParams.indice,
                 fonte: result.fonte ?? "", ultimaSincronizacao: result.ultima_sincronizacao,
                 criterios: agruparCriterios(result.memoria.map(l => ({ mes_ref: l.mes_ref, indice: rotuloIndice(l.indice_utilizado) }))),
-              }}
+              })}
+              descricao="O cálculo acima em texto corrido, com o índice aplicado em cada período e a fonte do Banco Central. A memória mês a mês e a base legal seguem em anexo."
+              nomeArquivo={`paragrafo-inicial-${resultParams.data_inicial}-${resultParams.data_final}`}
             />
           )}
 

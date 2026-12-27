@@ -4,6 +4,8 @@ import { ProximosPassos } from './shared/ProximosPassos';
 import { useGuestExportGate } from './shared/GuestExportGate';
 import { exportToPDF } from '@/lib/exportDocument';
 import { memoriaPrazoSections, type PrazoEntradas } from '@/lib/memoriaPrazoDatas';
+import { ParagrafoInicial } from './shared/ParagrafoInicial';
+import { montarParagrafoPrazo } from '@/lib/paragrafosCalculadoras';
 import { PRAZOS_TIPO } from '@/lib/prazosTipo';
 import { Link } from "react-router-dom";
 import { track } from "@/lib/track";
@@ -457,6 +459,20 @@ export function PrazoCalc({ tipoPrazoInicial = "contestacao" }: { tipoPrazoInici
               )}
             </div>
           </div>
+
+          {resultInputs && (
+            <ParagrafoInicial
+              key={`${result.data_vencimento}-${resultInputs.tipoPrazo}-${resultInputs.dias}`}
+              calculadora="prazo"
+              titulo="Parágrafo sobre o prazo"
+              tituloDocumento="Parágrafo sobre o prazo e memória de contagem"
+              aviso="Revise antes de usar. O texto descreve a contagem e suas fontes; não certifica tempestividade nem substitui a conferência no tribunal."
+              memoria={memoriaPrazoSections(resultInputs, result)}
+              gerarTexto={() => montarParagrafoPrazo({ entradas: resultInputs, resultado: result })}
+              descricao="A contagem, o vencimento e os dias não computados em texto corrido. A memória e a base legal seguem em anexo."
+              nomeArquivo={`paragrafo-prazo-${result.data_vencimento}`}
+            />
+          )}
 
           {result.dias_excluidos.length > 0 && (
             <Collapsible open={detalhesAberto} onOpenChange={setDetalhesAberto}>

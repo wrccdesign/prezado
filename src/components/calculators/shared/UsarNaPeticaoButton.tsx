@@ -41,7 +41,7 @@ export function UsarNaPeticaoButton({
   };
 
   return (
-    <Button variant={variant} size={size} onClick={ir}>
+    <Button variant={variant} size={size} className="h-auto min-h-9 max-w-full whitespace-normal py-2 text-left" onClick={ir}>
       {label}
     </Button>
   );

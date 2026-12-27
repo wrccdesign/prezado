@@ -12,6 +12,7 @@ vi.mock('@/components/AppHeader', () => ({ AppHeader: () => null }));
 vi.mock('@/components/AppFooter', () => ({ AppFooter: () => null }));
 vi.mock('@/components/LegalDisclaimer', () => ({ LegalDisclaimer: () => null }));
 vi.mock('@/components/calculators/shared/GuestExportGate', () => ({ useGuestExportGate: () => ({ requireAccount: vi.fn() }) }));
+vi.mock('@/components/calculators/shared/ParagrafoInicial', () => ({ ParagrafoInicial: () => null }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
 vi.mock('@/components/SEO', () => ({ SEO: () => null }));
 vi.mock('@/lib/track', () => ({ track: vi.fn() }));

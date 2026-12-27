@@ -169,11 +169,11 @@
 - [x] Onda A (27/12/2026): relatório da conferência em PDF/Word, parágrafo para a inicial na calculadora de correção, /planos com entregas antes dos limites, medição de conferir, exemplo, exportar e bloqueio. 412 testes, downloads reais conferidos com plano Profissional simulado, computador e celular 390 px. Só na prévia.
 - [x] Fronteira da Onda A confirmada em 27/12/2026: memória de cálculo em PDF/Word continua grátis com conta; relatório do Confira e parágrafo para a inicial ficam no Profissional; exportar o relatório no Gratuito mostra os planos, sem iniciar o teste de 7 dias, que começa só na primeira Análise, Diagnóstico ou Petição.
 - [ ] Onda B, após validar a Onda A: histórico do caso, alerta de prazo por e-mail, lote, permissões, auditoria, timbre no relatório, atalhos oficiais de tribunal sem senha.
-- [ ] Parágrafo para a inicial nas demais calculadoras (hoje só na de correção monetária).
+- [x] Parágrafo para a inicial ou para a petição ampliado para rescisão, pensão, custas e prazo, além da correção; textos puros, memória anexa, downloads reais e 420 testes conferidos. Só na prévia.
 
 ## Fechamento antes da newsletter (um ponto por vez, somente prévia)
-- [x] 1. Alinhar Home, /planos e textos para buscadores: memória em PDF/Word grátis com conta; relatório e parágrafo no Profissional; parágrafo atualmente só na correção monetária.
+- [x] 1. Alinhar Home, /planos e textos para buscadores: memória em PDF/Word grátis com conta; relatório e parágrafo no Profissional; parágrafo disponível na correção, rescisão, pensão, custas e prazo.
 - [x] 2. Tabelas de planos empilhadas em 390 px, sem rolagem lateral; tabelas completas preservadas no desktop. Contrastes medidos entre 6,57:1 e 9,73:1 nos blocos novos. 412 testes OK. Só na prévia.
-- [ ] 3. Ampliar o parágrafo para as demais calculadoras, conforme a pertinência de cada resultado, após ok.
+- [x] 3. Ampliar o parágrafo para as demais calculadoras: rescisão, pensão, custas e prazo, com texto específico, memória anexa, exports reais e conferência em 390 px. 420 testes OK. Só na prévia.
 - [ ] 4. Definir suporte humano: e-mail oficial e prazo de resposta que o Wagner possa cumprir.
 - [ ] 5. Publicar somente com autorização e preparar a newsletter com recursos efetivamente disponíveis.

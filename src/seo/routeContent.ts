@@ -696,7 +696,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
   "/planos": {
     heading: "Planos e preços",
     intro:
-      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela, inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word. O Profissional exporta o relatório da conferência em PDF ou Word, com estado, fonte oficial e data, e o parágrafo para a inicial na calculadora de correção monetária, com a memória de cálculo anexa. O Escritório acrescenta o timbre nas petições e mais volume. Os limites mensais renovam no primeiro dia de cada mês.",
+      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela, inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word. O Profissional exporta o relatório da conferência em PDF ou Word, com estado, fonte oficial e data, e gera parágrafos para a inicial ou para a petição nas calculadoras de correção, rescisão, pensão, custas e prazo, com memória e fontes do cálculo. O Escritório acrescenta o timbre nas petições e mais volume. Os limites mensais renovam no primeiro dia de cada mês.",
     bullets: [
       "Gratuito: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico, 3 análises de documentos e 5 leituras com OCR por mês.",
       "Profissional: R$ 49 por mês, ou R$ 409 por ano à vista, equivalente a R$ 34,08 por mês, sem renovação automática no anual.",

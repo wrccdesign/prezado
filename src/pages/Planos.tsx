@@ -38,7 +38,7 @@ const entregas: PlanFeature[] = [
   { label: "Conferência de minuta na tela, com estado por item e fonte oficial", free: "✓", profissional: "✓", escritorio: "✓" },
   { label: "Calculadoras com memória de cálculo na tela (correção, prazo, custas TJSP, rescisão, pensão, datas, CPF/CNPJ)", free: "Ilimitado", profissional: "Ilimitado", escritorio: "Ilimitado" },
   { label: "Relatório da conferência em PDF e Word, com estado, fonte oficial e data", free: "", profissional: "✓", escritorio: "✓" },
-  { label: "Parágrafo para a inicial na correção monetária, com índice, fonte do Banco Central e memória anexa", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Parágrafos para a inicial ou para a petição nas calculadoras de correção, rescisão, pensão, custas e prazo, com memória e fontes do cálculo", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Petições para revisar", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Painel do advogado (clientes, petições, modelos)", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Timbre personalizado nas petições (logo e identificação)", free: "", profissional: "", escritorio: "✓" },
@@ -367,8 +367,9 @@ export default function Planos() {
             No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela,
             inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word.
             O Profissional leva o trabalho adiante: relatório da conferência em
-            PDF ou Word, com estado, fonte oficial e data, e o parágrafo para a inicial na calculadora
-            de correção monetária, com a memória de cálculo anexa. O Escritório acrescenta o timbre
+            PDF ou Word, com estado, fonte oficial e data, e parágrafos para a inicial ou para a petição
+            nas calculadoras de correção, rescisão, pensão, custas e prazo, com memória e fontes do cálculo.
+            O Escritório acrescenta o timbre
             nas petições e mais volume.
           </p>
           <p className="text-note text-navy/70">

@@ -8,7 +8,7 @@ export type PlanoConta = "free" | "profissional" | "escritorio";
 
 export const RECURSO_ROTULO: Record<RecursoPago, string> = {
   relatorio_confira: "Exportar o relatório da conferência",
-  paragrafo_inicial: "Gerar o parágrafo para a inicial",
+  paragrafo_inicial: "Gerar o parágrafo do cálculo",
 };
 
 export function podeUsarRecursoPago(plano: PlanoConta | null | undefined): boolean {

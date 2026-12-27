@@ -41,7 +41,7 @@ const dataBR = (iso: string) => {
 const semPonto = (s: string) => s.trim().replace(/[.;]+$/, "");
 
 export const AVISO_PARAGRAFO =
-  "Revise antes de usar. O parágrafo descreve o cálculo e suas fontes; não avalia o título, a escolha do índice nem a tese.";
+  "Revise antes de usar. O texto descreve o cálculo e suas fontes; não avalia a tese nem substitui a conferência dos documentos do caso.";
 
 export function montarParagrafoInicial(d: DadosParagrafo): string {
   const partes: string[] = [];

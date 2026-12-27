@@ -41,7 +41,7 @@ export const FAQ_PLANOS: FaqItem[] = [
   {
     question: "O que o Profissional entrega além do Gratuito?",
     answer:
-      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela, inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word. O Profissional exporta o relatório da conferência em PDF ou Word, com o estado de cada item, a fonte oficial e a data, e gera o parágrafo para a inicial na calculadora de correção monetária, com o índice, a fonte do Banco Central e a memória de cálculo anexa. Também inclui a geração de petições para revisar e o painel do advogado.",
+      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela, inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word. O Profissional exporta o relatório da conferência em PDF ou Word, com o estado de cada item, a fonte oficial e a data, e gera parágrafos para a inicial ou para a petição nas calculadoras de correção, rescisão, pensão, custas e prazo, com memória e fontes do cálculo. Também inclui a geração de petições para revisar e o painel do advogado.",
   },
   {
     question: "Como funcionam as cotas mensais?",

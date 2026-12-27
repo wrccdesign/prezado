@@ -27,6 +27,8 @@ import { StepIndicator } from "@/components/calculators/shared/StepIndicator";
 import { CurrencyInput } from "@/components/calculators/shared/CurrencyInput";
 import { ResultCard } from "@/components/calculators/shared/ResultCard";
 import { MemoriaList } from "@/components/calculators/shared/MemoriaList";
+import { ParagrafoInicial } from "./shared/ParagrafoInicial";
+import { montarParagrafoCustas } from "@/lib/paragrafosCalculadoras";
 import { useGuestExportGate } from "@/components/calculators/shared/GuestExportGate";
 import {
   fmtBRL as fmt,
@@ -117,6 +119,7 @@ export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
   const [loading, setLoading] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [result, setResult] = useState<Resultado | null>(null);
+  const [dadosCalculados, setDadosCalculados] = useState<{ atoTitulo: string; dataAto: string; dataRecolhimento: string; params: Record<string, string> } | null>(null);
   const [memoriaAberta, setMemoriaAberta] = useState(false);
   const [baseNegativa, setBaseNegativa] = useState(false);
   const [correcaoAberta, setCorrecaoAberta] = useState(false);
@@ -166,6 +169,12 @@ export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
       }
       if ((data as { error?: string })?.error) throw new Error((data as { error: string }).error);
       setResult(data as Resultado);
+      setDadosCalculados({
+        atoTitulo: atoInfo?.titulo ?? ato,
+        dataAto,
+        dataRecolhimento: recolhimentoEfetivo,
+        params: paramsCalculo(),
+      });
       setEtapa(3);
       track("calc_completed", { calculadora: "custas" });
       notifyUsageConsumed();
@@ -195,14 +204,14 @@ export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
     return p;
   };
 
-  const buildSections = (r: Resultado): ExportSection[] => [
+  const buildSections = (r: Resultado, d: NonNullable<typeof dadosCalculados>): ExportSection[] => [
     {
       heading: "Resumo",
       body: [
         `Tribunal: ${r.tribunal}`,
-        `Ato: ${atoInfo?.titulo ?? r.tipo_ato}`,
-        `Data do ato: ${dataBR(dataAto)}`,
-        `Data prevista do recolhimento: ${dataBR(recolhimentoEfetivo)}`,
+        `Ato: ${d.atoTitulo}`,
+        `Data do ato: ${dataBR(d.dataAto)}`,
+        `Data prevista do recolhimento: ${dataBR(d.dataRecolhimento)}`,
         r.valor_base ? `Base de cálculo: ${fmt(r.valor_base)}` : "",
         `Valor devido: ${fmt(r.valor_devido)}`,
         `Guia: ${r.tipo_guia}${r.codigo_receita ? `, código de receita ${r.codigo_receita}` : ""}`,
@@ -239,16 +248,16 @@ export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
   ];
 
   const exportar = (tipo: "pdf" | "docx") => {
-    if (!result) return;
+    if (!result || !dadosCalculados) return;
     if (!isAuthenticated) {
       requireAccount(() => {}, "exportar a memória de cálculo");
       return;
     }
     const title = `Cálculo de Custas, ${result.tribunal}`;
-    const filename = slugify(`custas-${result.tribunal}-${result.tipo_ato}-${dataAto}`);
-    const sections = buildSections(result);
+    const filename = slugify(`custas-${result.tribunal}-${result.tipo_ato}-${dadosCalculados.dataAto}`);
+    const sections = buildSections(result, dadosCalculados);
     const verificacao = {
-      url: urlConferencia(window.location.pathname, paramsCalculo()),
+      url: urlConferencia(window.location.pathname, dadosCalculados.params),
       geradoEm: new Date().toISOString(),
       fonte: result.fonte_normativa || `a tabela de custas do ${result.tribunal} usada na calculadora`,
     };
@@ -564,6 +573,29 @@ export function CustasCalc({ tribunal = "TJSP" }: { tribunal?: string }) {
             </>
           }
         />
+
+        {dadosCalculados && (
+          <ParagrafoInicial
+            key={JSON.stringify(dadosCalculados.params) + result.valor_devido}
+            calculadora="custas"
+            memoria={buildSections(result, dadosCalculados)}
+            exportOptions={{ verificacao: { url: urlConferencia(window.location.pathname, dadosCalculados.params), geradoEm: new Date().toISOString(), fonte: result.fonte_normativa || `a tabela de custas do ${result.tribunal} usada na calculadora` } }}
+            gerarTexto={() => montarParagrafoCustas({
+              tribunal: result.tribunal,
+              ato: dadosCalculados.atoTitulo,
+              dataAto: dadosCalculados.dataAto,
+              dataRecolhimento: dadosCalculados.dataRecolhimento,
+              valorBase: result.valor_base,
+              valorDevido: result.valor_devido,
+              componentes: result.componentes ?? [{ rotulo: "Taxa judiciária", valor: result.valor_devido, tipo_guia: result.tipo_guia, codigo_receita: result.codigo_receita }],
+              isento: result.isento,
+              motivoIsencao: result.motivo_isencao,
+              fonte: [result.fonte_normativa, ...result.base_legal].filter((b): b is string => Boolean(b)).join("; "),
+            })}
+            descricao="O ato, as datas, os componentes e o total das custas em texto corrido. A memória e a base legal oficial seguem em anexo."
+            nomeArquivo={`paragrafo-custas-${result.tribunal}-${dadosCalculados.dataAto}`}
+          />
+        )}
 
         <section aria-label="Componentes das custas" className="overflow-hidden rounded-lg border border-cream-dark bg-white">
           <h3 className="text-h3 px-4 py-3">Detalhamento das custas</h3>
