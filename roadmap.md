@@ -170,3 +170,10 @@
 - [x] Fronteira da Onda A confirmada em 27/12/2026: memória de cálculo em PDF/Word continua grátis com conta; relatório do Confira e parágrafo para a inicial ficam no Profissional; exportar o relatório no Gratuito mostra os planos, sem iniciar o teste de 7 dias, que começa só na primeira Análise, Diagnóstico ou Petição.
 - [ ] Onda B, após validar a Onda A: histórico do caso, alerta de prazo por e-mail, lote, permissões, auditoria, timbre no relatório, atalhos oficiais de tribunal sem senha.
 - [ ] Parágrafo para a inicial nas demais calculadoras (hoje só na de correção monetária).
+
+## Fechamento antes da newsletter (um ponto por vez, somente prévia)
+- [x] 1. Alinhar Home, /planos e textos para buscadores: memória em PDF/Word grátis com conta; relatório e parágrafo no Profissional; parágrafo atualmente só na correção monetária.
+- [ ] 2. Revisar leitura das tabelas de planos no celular e medir contraste dos blocos novos.
+- [ ] 3. Ampliar o parágrafo para as demais calculadoras, conforme a pertinência de cada resultado, após ok.
+- [ ] 4. Definir suporte humano: e-mail oficial e prazo de resposta que o Wagner possa cumprir.
+- [ ] 5. Publicar somente com autorização e preparar a newsletter com recursos efetivamente disponíveis.

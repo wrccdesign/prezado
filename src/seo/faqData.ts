@@ -41,7 +41,7 @@ export const FAQ_PLANOS: FaqItem[] = [
   {
     question: "O que o Profissional entrega além do Gratuito?",
     answer:
-      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela. O Profissional exporta o relatório da conferência em PDF ou Word, com o estado de cada item, a fonte oficial e a data, e gera o parágrafo para a inicial com o índice, a fonte do Banco Central e a memória de cálculo anexa. Também inclui a geração de petições para revisar e o painel do advogado.",
+      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela, inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word. O Profissional exporta o relatório da conferência em PDF ou Word, com o estado de cada item, a fonte oficial e a data, e gera o parágrafo para a inicial na calculadora de correção monetária, com o índice, a fonte do Banco Central e a memória de cálculo anexa. Também inclui a geração de petições para revisar e o painel do advogado.",
   },
   {
     question: "Como funcionam as cotas mensais?",
@@ -51,7 +51,7 @@ export const FAQ_PLANOS: FaqItem[] = [
   {
     question: "O que o plano Gratuito inclui?",
     answer:
-      "Por mês: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico jurídico, 3 análises de documentos e 5 leituras com OCR. Não inclui geração de petições nem o painel do advogado, mas dá acesso às calculadoras, aos modelos de minutas, à memória de cálculo em PDF e Word e ao histórico.",
+      "Por mês: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico jurídico, 3 análises de documentos e 5 leituras com OCR. Não inclui geração de petições nem o painel do advogado, mas dá acesso às calculadoras, aos modelos de minutas, à memória de cálculo em PDF e Word com conta grátis e ao histórico.",
   },
   {
     question: "Quanto custa o plano Profissional?",

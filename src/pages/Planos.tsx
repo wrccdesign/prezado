@@ -38,7 +38,7 @@ const entregas: PlanFeature[] = [
   { label: "Conferência de minuta na tela, com estado por item e fonte oficial", free: "✓", profissional: "✓", escritorio: "✓" },
   { label: "Calculadoras com memória de cálculo na tela (correção, prazo, custas TJSP, rescisão, pensão, datas, CPF/CNPJ)", free: "Ilimitado", profissional: "Ilimitado", escritorio: "Ilimitado" },
   { label: "Relatório da conferência em PDF e Word, com estado, fonte oficial e data", free: "", profissional: "✓", escritorio: "✓" },
-  { label: "Parágrafo para a inicial com índice, fonte do Banco Central e memória anexa", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Parágrafo para a inicial na correção monetária, com índice, fonte do Banco Central e memória anexa", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Petições para revisar", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Painel do advogado (clientes, petições, modelos)", free: "", profissional: "✓", escritorio: "✓" },
   { label: "Timbre personalizado nas petições (logo e identificação)", free: "", profissional: "", escritorio: "✓" },
@@ -341,9 +341,11 @@ export default function Planos() {
           <h1 className="text-h1 text-navy">Escolha seu plano</h1>
           <p className="text-body-serif text-navy/80">
             No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela,
-            inclusive sem conta. O Profissional leva o trabalho adiante: relatório da conferência em
-            PDF ou Word, com estado, fonte oficial e data, e o parágrafo da inicial pronto, com a
-            memória de cálculo anexa. O Escritório acrescenta o timbre e mais volume.
+            inclusive sem conta. Com uma conta grátis, você também baixa a memória de cálculo em PDF ou Word.
+            O Profissional leva o trabalho adiante: relatório da conferência em
+            PDF ou Word, com estado, fonte oficial e data, e o parágrafo para a inicial na calculadora
+            de correção monetária, com a memória de cálculo anexa. O Escritório acrescenta o timbre
+            nas petições e mais volume.
           </p>
           <p className="text-note text-navy/70">
             O teste grátis de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
