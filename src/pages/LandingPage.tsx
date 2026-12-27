@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Check, FileDown } from "lucide-react";
+import { FileDown } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { SEO } from "@/components/SEO";
@@ -11,7 +11,6 @@ import { savePeticaoPrefill } from "@/lib/peticaoPrefill";
 import { FonteTable } from "@/components/FonteTable";
 import { HeroConsole } from "@/components/landing/HeroConsole";
 import { HomeShowcase } from "@/components/landing/HomeShowcase";
-import { HomeBenefits } from "@/components/landing/HomeBenefits";
 import { HomeActions } from "@/components/landing/HomeActions";
 import { HomeProofStage } from "@/components/landing/HomeProofStage";
 import { HomeAudience } from "@/components/landing/HomeAudience";
@@ -41,10 +40,10 @@ const memoriaSample = [
   { mes: "09/2024", indice: "IPCA + Taxa Legal", variacao: "0,44%", fator: "1,075112", saldo: "R$ 10.751,12", juros: "R$ 72,70" },
 ];
 
-const plans: { name: string; price: string; period: string; desc: string; features: string[]; cta: string; highlight: boolean; annualNote?: string; annualEquivalent?: string; limitationNote?: string }[] = [
-  { name: "Gratuito", price: "R$ 0", period: "/mês", desc: "Para conhecer a plataforma", annualNote: "Sem cartão", features: ["Calculadoras ilimitadas", "20 consultas processuais/mês", "10 mensagens de chat/mês", "1 diagnóstico jurídico/mês"], limitationNote: "Petições não estão incluídas neste plano.", cta: "Começar grátis", highlight: false },
-  { name: "Profissional", price: "R$ 49", period: "/mês", desc: "Para advogados autônomos", annualNote: "ou R$ 409 por ano à vista no cartão", annualEquivalent: "R$ 34,08 por mês, 30% a menos", features: ["Calculadoras ilimitadas", "400 consultas e 200 mensagens/mês", "60 petições e 60 diagnósticos/mês", "40 análises de documentos/mês", "Painel do advogado"], cta: "Assinar", highlight: true },
-  { name: "Escritório", price: "R$ 149", period: "/mês", desc: "Para escritórios de advocacia", annualNote: "ou R$ 1.249 por ano à vista no cartão", annualEquivalent: "R$ 104,08 por mês, 30% a menos", features: ["Calculadoras ilimitadas", "1500 consultas e 800 mensagens/mês", "200 petições e 150 análises/mês", "300 leituras/OCR de documentos/mês", "Gestão de clientes e modelos"], cta: "Assinar Escritório", highlight: false },
+const plans = [
+  { name: "Gratuito", price: "R$ 0", period: "para sempre", desc: "Acesso básico para conhecer a plataforma", annualNote: "Sem cartão", features: ["Calculadoras ilimitadas", "20 consultas processuais/mês", "10 mensagens de chat/mês", "1 diagnóstico e 3 análises/mês", "5 leituras/OCR de documentos/mês", "1 reanálise incluída por análise"], limitationNote: "Petições não estão incluídas neste plano.", cta: "Criar conta grátis", to: "/auth?mode=signup", highlight: false },
+  { name: "Profissional", price: "R$ 49", period: "/mês", desc: "Para advogados que precisam de mais produtividade", annualNote: "ou R$ 409 por ano", annualEquivalent: "Equivale a R$ 34,08 por mês", features: ["Calculadoras ilimitadas", "400 consultas e 200 mensagens/mês", "60 petições e 60 diagnósticos/mês", "40 análises de documentos/mês", "80 leituras/OCR de documentos/mês", "5 reanálises incluídas por análise", "Painel do advogado: clientes, petições e modelos"], cta: "Assinar Profissional", to: "/planos", highlight: true },
+  { name: "Escritório", price: "R$ 149", period: "/mês", desc: "Para escritórios com alto volume de trabalho", annualNote: "ou R$ 1.249 por ano", annualEquivalent: "Equivale a R$ 104,08 por mês", features: ["Calculadoras ilimitadas", "1500 consultas e 800 mensagens/mês", "200 petições e 200 diagnósticos/mês", "150 análises de documentos/mês", "300 leituras/OCR de documentos/mês", "10 reanálises incluídas por análise", "Painel do advogado: clientes, petições e modelos", "Timbre personalizado nas petições"], cta: "Assinar Escritório", to: "/planos", highlight: false },
 ];
 
 export default function LandingPage() {
@@ -114,7 +113,6 @@ export default function LandingPage() {
 
       <HomeAudience />
 
-      <HomeBenefits />
 
       {/* POR QUE A FONTE IMPORTA */}
       <section id="fonte" className="bg-cream text-navy py-14 md:py-20">
@@ -272,20 +270,21 @@ export default function LandingPage() {
         <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
           <div className="grid gap-10 md:grid-cols-12 md:items-center">
             <div className="md:col-span-5">
-              <h2 className="text-h2 text-navy">Quem faz o Honorífico</h2>
-              <p className="text-body-serif text-navy/72 max-w-[52ch] mt-4">Criado por {WAGNER_FULL_NAME}, com o conteúdo jurídico acompanhado por Antônio Paulo da Costa Carvalho, advogado (OAB/SP 29.106) e Juiz de Direito aposentado.</p>
+              <h2 className="text-h2 text-navy">Feito por pessoas reais, com experiência de bancada e de produto</h2>
+              <p className="text-body-serif text-navy/72 max-w-[52ch] mt-4">Experiência jurídica e design de produto orientam a conferência com fontes oficiais. Na conferência rápida, a minuta não é salva nem enviada à IA. Apenas os identificadores dos artigos e as entradas dos cálculos são consultados.</p>
               <Link to="/sobre" className="inline-block mt-6 text-navy text-sm font-medium border-b border-navy/30 hover:border-gold hover:text-gold transition-colors">Conhecer a equipe</Link>
             </div>
             <div className="grid grid-cols-2 gap-4 sm:gap-6 md:col-span-7">
               {[
-                { photo: wagnerPhoto, srcSet: undefined as string | undefined, name: WAGNER_FULL_NAME, role: "Criador do Honorífico" },
-                { photo: antonioPhoto, srcSet: antonioPhotoSrcSet, name: "Antônio Paulo da Costa Carvalho", role: "Conteúdo jurídico e metodologia" },
+                { photo: wagnerPhoto, srcSet: undefined as string | undefined, name: WAGNER_FULL_NAME, role: "Fundador e Product Designer", credential: "" },
+                { photo: antonioPhoto, srcSet: antonioPhotoSrcSet, name: "Antônio Paulo da Costa Carvalho", role: "Curadoria Jurídica", credential: "OAB/SP 29.106, advogado, ex-juiz e ex-defensor público" },
               ].map((m) => (
                 <figure key={m.name}>
                   <img src={m.photo} srcSet={m.srcSet} sizes={m.srcSet ? "(min-width: 768px) 300px, 45vw" : undefined} alt={m.name} width={320} height={400} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-lg object-cover object-[center_30%]" />
                   <figcaption className="mt-4 border-t border-navy/15 pt-3">
                     <span className="block font-serif text-lg font-medium text-navy">{m.name}</span>
-                    <span className="block text-note text-navy/50 mt-1">{m.role}</span>
+                    <span className="block text-note text-navy/72 mt-1">{m.role}</span>
+                    {m.credential && <span className="block text-note text-navy/72 mt-2">{m.credential}</span>}
                   </figcaption>
                 </figure>
               ))}
@@ -297,56 +296,31 @@ export default function LandingPage() {
       <DeferredHomeTestimonials />
 
       {/* PLANOS */}
-      <section id="planos" className="bg-navy py-16 md:py-24">
-        <div className="container max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="grid gap-4 md:grid-cols-12 md:items-end">
-            <h2 className="text-h2 text-cream md:col-span-5">A assinatura libera a IA</h2>
-            <div className="md:col-span-7">
-              <p className="text-body-serif text-cream/72 max-w-[52ch]">
-                Petições, análise de documentos, diagnóstico e chat, com histórico salvo e volume de consulta processual. As calculadoras seguem livres em todos os planos.
-              </p>
-              <p className="text-note text-cream/50 mt-2">O teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.</p>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-px mt-12 overflow-hidden rounded-lg border border-cream/15 bg-cream/15">
+      <section id="planos" aria-labelledby="home-planos-titulo" className="bg-cream py-16 text-navy md:py-24">
+        <div className="container mx-auto max-w-[1120px] px-4 sm:px-6">
+          <h2 id="home-planos-titulo" className="text-h2 text-navy">Comece grátis. Evolua quando precisar.</h2>
+          <p className="mt-4 max-w-[68ch] text-body-serif text-navy/72">Petições, Análise de documentos, Diagnóstico e Chat jurídico, com histórico salvo. As calculadoras seguem livres em todos os planos.</p>
+          <p className="mt-3 text-note text-navy/72">O teste de 7 dias do Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.</p>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {plans.map((p) => (
-              <div
-                key={p.name}
-                className={`flex flex-col p-7 md:p-8 ${p.highlight ? "bg-cream text-navy" : "bg-navy-medium text-cream"}`}
-              >
-                <div className={`${p.highlight ? "mb-4" : "hidden lg:block lg:mb-4"} lg:min-h-14`}>
-                  {p.highlight && <span className="inline-block rounded-sm bg-navy px-2 py-1 text-note font-medium text-cream">Recomendado para advogados autônomos</span>}
+              <article key={p.name} aria-label={`Plano ${p.name}`} className={`flex min-w-0 flex-col rounded-lg border bg-card p-6 ${p.highlight ? "border-gold" : "border-cream-dark"}`}>
+                <h3 className="text-h3 text-navy">{p.name}</h3>
+                <p className="mt-2 min-h-12 text-sm leading-relaxed text-navy/72">{p.desc}</p>
+                <div className="mt-5 flex flex-wrap items-baseline gap-1">
+                  <span className="font-sans text-3xl font-medium tabular-nums">{p.price}</span>
+                  <span className="text-note text-navy/65">{p.period}</span>
                 </div>
-                <h3 className="text-h3">{p.name}</h3>
-                <p className={`text-reading mt-1 mb-4 ${p.highlight ? "text-navy/80" : "text-cream/72"}`}>{p.desc}</p>
-                <div className="mb-2">
-                  <span className="text-h2 tabular">{p.price}</span>
-                  <span className={`text-note ${p.highlight ? "text-navy/70" : "text-cream/50"}`}>{p.period}</span>
-                </div>
-                <p className={`mb-6 text-note lg:min-h-[4.25rem] ${p.highlight ? "text-navy/70" : "text-cream/72"}`}>
-                  {p.annualNote}
-                  {p.annualEquivalent && <span className="block">{p.annualEquivalent}</span>}
-                </p>
-                <div className={`mb-6 border-t ${p.highlight ? "border-cream-dark" : "border-cream/15"}`} />
-                <ul className="space-y-3 mb-7">
-                  {p.features.map((f) => (
-                    <li key={f} className={`flex items-start gap-2 text-reading ${p.highlight ? "text-navy/80" : "text-cream/72"}`}>
-                      <Check className={`mt-1 h-4 w-4 shrink-0 ${p.highlight ? "text-navy" : "text-cream/72"}`} aria-hidden />
-                      {f}
-                    </li>
-                  ))}
+                <p className="mt-2 min-h-12 text-note text-navy/65">{p.annualNote}{p.annualEquivalent && <span className="block">{p.annualEquivalent}</span>}</p>
+                <ul className="my-5 divide-y divide-cream-dark border-y border-cream-dark">
+                  {p.features.map((f) => <li key={f} className="py-2.5 text-sm leading-relaxed text-navy/80">{f}</li>)}
                 </ul>
-                {p.limitationNote && (
-                  <p className={`mb-7 text-note ${p.highlight ? "text-navy/60" : "text-cream/50"}`}>{p.limitationNote}</p>
-                )}
-                <div className="mt-auto pt-2" />
-                <Button className={`w-full font-medium rounded-sm ${p.highlight ? "bg-gold text-navy hover:bg-gold-light" : "border border-cream/25 bg-transparent text-cream hover:bg-cream/10"}`} asChild>
-                  <Link to="/planos">{p.cta}</Link>
-                </Button>
-              </div>
+                {p.limitationNote && <p className="mb-5 text-note text-navy/65">{p.limitationNote}</p>}
+                <Button variant="outline" className="mt-auto w-full rounded border-navy/25 bg-transparent font-medium text-navy hover:bg-cream" asChild><Link to={p.to}>{p.cta}</Link></Button>
+              </article>
             ))}
           </div>
+          <p className="mt-5 max-w-[68ch] text-note leading-relaxed text-navy/72">Todos os planos incluem consulta pública de andamentos e decisões publicadas, modelos de minutas e petições, exportação em PDF e Word e histórico de consultas. As cotas são mensais, sem acúmulo. Reanálises incluídas não consomem cota.</p>
+          <Link to="/planos" className="mt-3 inline-block text-sm font-medium text-navy underline underline-offset-4">Comparar todos os recursos e formas de pagamento</Link>
         </div>
       </section>
 
@@ -364,7 +338,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <AppFooter />
+      <AppFooter showOfficialSources />
     </div>
   );
 }

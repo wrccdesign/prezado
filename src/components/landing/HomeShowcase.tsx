@@ -8,9 +8,9 @@ export interface ShowcaseDecision {
 }
 
 const DELIVERIES = [
-  { number: "01", label: "Fontes oficiais", title: "Cita a fonte ou avisa que não encontrou" },
-  { number: "02", label: "Memória auditável", title: "Cálculo mês a mês pronto para anexar" },
-  { number: "03", label: "Controle do advogado", title: "Petição para revisar, nunca piloto automático" },
+  { number: "01", label: "Fontes oficiais", title: "Cita a fonte ou avisa que não encontrou", description: "Cada lei é checada no texto do Planalto e cada decisão remete ao acervo do CNJ/DataJud." },
+  { number: "02", label: "Memória auditável", title: "Cálculo mês a mês pronto para anexar", description: "Índices oficiais do Banco Central com memória mensal pronta para conferir e exportar." },
+  { number: "03", label: "Controle do advogado", title: "Petição para revisar, nunca piloto automático", description: "Você mantém a autoria técnica e decide o que protocolar, com verificação lado a lado." },
 ];
 
 export function HomeShowcase({ decision }: { decision: ShowcaseDecision }) {
@@ -88,6 +88,7 @@ export function HomeShowcase({ decision }: { decision: ShowcaseDecision }) {
               <article key={item.number} className="flex flex-col justify-center rounded-lg border border-cream/20 bg-navy-medium px-5 py-5">
                 <p className="flex items-center gap-3 text-xs text-cream/65"><span className="tabular-nums">{item.number}</span><span>{item.label}</span></p>
                 <h3 className="mt-3 font-serif text-xl font-medium leading-snug text-cream">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-cream/72">{item.description}</p>
               </article>
             ))}
           </div>

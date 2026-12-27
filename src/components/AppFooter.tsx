@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 
-export function AppFooter() {
+export function AppFooter({ showOfficialSources = false }: { showOfficialSources?: boolean }) {
   return (
     <footer className="bg-navy border-t border-gold/12 py-14 mt-auto">
       <div className="container mx-auto px-4 sm:px-6">
@@ -99,6 +99,17 @@ export function AppFooter() {
             </p>
           </div>
         </div>
+
+        {showOfficialSources && (
+          <nav aria-label="Fontes oficiais do Honorífico" className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-cream/15 pt-5 text-sm text-cream/72">
+            <span className="font-medium">Fontes oficiais</span>
+            {[
+              { label: "Planalto", url: "https://www.planalto.gov.br/ccivil_03/" },
+              { label: "CNJ/DataJud", url: "https://www.cnj.jus.br/sistemas/datajud/" },
+              { label: "Séries Oficiais do Banco Central", url: "https://www3.bcb.gov.br/sgspub/" },
+            ].map(source => <a key={source.label} href={source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cream">{source.label}</a>)}
+          </nav>
+        )}
 
         <div className="border-t border-gold/12 pt-5 flex flex-col items-center gap-2 text-center">
           <p className="text-xs text-cream/40">
