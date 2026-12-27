@@ -167,6 +167,6 @@
 
 ## Pacote dor resolvida
 - [x] Onda A (27/12/2026): relatório da conferência em PDF/Word, parágrafo para a inicial na calculadora de correção, /planos com entregas antes dos limites, medição de conferir, exemplo, exportar e bloqueio. 412 testes, downloads reais conferidos com plano Profissional simulado, computador e celular 390 px. Só na prévia.
-- [ ] Aguardando resposta do Wagner: memória de cálculo continua grátis com conta ou vai para o Profissional; exportar no Gratuito leva aos planos ou inicia o teste de 7 dias.
+- [x] Fronteira da Onda A confirmada em 27/12/2026: memória de cálculo em PDF/Word continua grátis com conta; relatório do Confira e parágrafo para a inicial ficam no Profissional; exportar o relatório no Gratuito mostra os planos, sem iniciar o teste de 7 dias, que começa só na primeira Análise, Diagnóstico ou Petição.
 - [ ] Onda B, após validar a Onda A: histórico do caso, alerta de prazo por e-mail, lote, permissões, auditoria, timbre no relatório, atalhos oficiais de tribunal sem senha.
 - [ ] Parágrafo para a inicial nas demais calculadoras (hoje só na de correção monetária).
