@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AppHeader } from '@/components/AppHeader';
@@ -17,6 +17,12 @@ import { CORRECAO_BASE_PATH } from '@/seo/correcaoIndices';
 import { dataBRdeISO, LIMITE_PRAZO, type PrazoResultadoMemoria } from '@/lib/memoriaPrazoDatas';
 import { conferirLei, conferirValor, extrairItens, fontePlanalto, LEI_MENSAGENS, MAX_MINUTA, MINUTA_EXEMPLO, type ItemNumerico, type Sinal } from '@/lib/conferenciaProtocolo';
 import type { ArtigoNormativo, NormaCodigo } from '../../supabase/functions/_shared/normative';
+import { useSubscription } from '@/hooks/useSubscription';
+import { podeUsarRecursoPago } from '@/lib/planoRecursos';
+import { contarSinais, montarRelatorioConfira, SINAL_ROTULO, type ItemRelatorio } from '@/lib/relatorioConfira';
+import { exportToDOCX, exportToPDF } from '@/lib/exportDocument';
+import { RecursoProfissionalAviso } from '@/components/RecursoProfissionalAviso';
+import { track } from '@/lib/track';
 
 const dinheiro = (n: number) => n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 const painel = 'rounded-lg border border-cream-dark bg-white p-5 sm:p-6';
@@ -46,7 +52,7 @@ interface MemoriaValor {
   meses_faltantes:{mes_ref:string;indice:string}[];
   memoria:{mes_ref:string;indice_utilizado:string;variacao_percentual:number;saldo_corrigido:number;juros_do_mes:number}[];
 }
-function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'valor' }) {
+function ConferenciaNumerica({ item, tipo, onResultado }: { item:ItemNumerico; tipo:'prazo'|'valor'; onResultado:(chave:string, dado:ItemRelatorio|null)=>void }) {
   const { session, user } = useAuth();
   const [aberto, setAberto] = useState(false);
   const [inicio, setInicio] = useState(''); const [fim, setFim] = useState('');
@@ -84,6 +90,16 @@ function ConferenciaNumerica({ item, tipo }: { item:ItemNumerico; tipo:'prazo'|'
   });
   const sinal = r?.valor ? conferirValor(item.valor, r.valor.total,
     r.valor.meses_faltantes.length + (!r.valor.fonte || !r.valor.memoria.length ? 1 : 0)) : 'atencao';
+  // O relatório recebe só o que foi recalculado nesta versão das entradas.
+  useEffect(() => {
+    if (r?.prazo) onResultado(item.chave, { rotulo:item.texto, sinal:'atencao',
+      detalhe:`Vencimento calculado: ${dataBRdeISO(r.prazo.data_vencimento)}, com referência em ${dataBRdeISO(r.prazo.data_referencia)} e início da contagem em ${dataBRdeISO(r.prazo.data_inicio_contagem)}.${r.entradas.vencimento ? r.entradas.vencimento === r.prazo.data_vencimento ? ' O vencimento informado coincide com esta contagem.' : ' O vencimento informado diverge desta contagem.' : ''} A duração foi usada como entrada, não validada como prazo legal. ${r.prazo.base_legal.join(' ')}`,
+      fonte: fontes.data?.length ? fontes.data.map(a=>`${a.norma_codigo.toUpperCase()}, art. ${a.numero}: ${a.fonte_url}`).join(' | ') : undefined });
+    else if (r?.valor) onResultado(item.chave, { rotulo:item.texto, sinal,
+      detalhe:`Total calculado: ${dinheiro(r.valor.total)}. Valor na peça: ${dinheiro(item.valor)}. ${sinal === 'localizado' ? 'Coincidência numérica com as entradas informadas, não valida o título nem a escolha do índice.' : sinal === 'nao_localizado' ? 'Índice não localizado para parte do período.' : 'Os valores divergem.'} Última sincronização dos índices: ${r.valor.ultima_sincronizacao || 'não informada'}.`,
+      fonte: r.valor.fonte || undefined });
+    else onResultado(item.chave, null);
+  }, [r, sinal, fontes.data, item, onResultado]);
   function calcular(e:React.FormEvent) {
     e.preventDefault();
     if (!inicio || (tipo === 'prazo' && (!materia || !tipoData || !uf)) || (tipo === 'valor' && (!fim || fim <= inicio || !(Number(principal)>0) || !indice || !juros))) {
@@ -160,6 +176,19 @@ export default function ConfiraProtocolo() {
   const [params] = useSearchParams(); const abrirExemplo = params.get('exemplo') === '1';
   const [minuta, setMinuta] = useState(abrirExemplo ? MINUTA_EXEMPLO : ''); const [snapshot, setSnapshot] = useState<string|null>(abrirExemplo ? MINUTA_EXEMPLO : null);
   const comExemplo = minuta === MINUTA_EXEMPLO;
+  const { planId, isLoading: planoCarregando } = useSubscription();
+  const [numericos, setNumericos] = useState<Record<string, ItemRelatorio>>({});
+  const [conferidoEm, setConferidoEm] = useState<string|null>(null);
+  const [avisoPlano, setAvisoPlano] = useState(false);
+  const registrarNumerico = useCallback((chave:string, dado:ItemRelatorio|null) => setNumericos(prev => {
+    if (!dado) { if (!(chave in prev)) return prev; const { [chave]:_, ...resto } = prev; return resto; }
+    return JSON.stringify(prev[chave]) === JSON.stringify(dado) ? prev : { ...prev, [chave]:dado };
+  }), []);
+  function conferir(texto:string, exemplo:boolean) {
+    track(exemplo ? 'confira_exemplo' : 'confira_conferir', { logado: !!session });
+    setAvisoPlano(false);
+    if (snapshot === texto) void consulta.refetch(); else { setNumericos({}); setSnapshot(texto); }
+  }
   const itens = extrairItens(snapshot ?? ''); const alterada = snapshot !== null && snapshot !== minuta;
   const consulta = useQuery({ queryKey:['conferencia-protocolo',user?.id,snapshot], enabled:snapshot !== null, retry:false,
     queryFn:async () => Promise.all(itens.referencias.map(async ref => {
@@ -169,6 +198,22 @@ export default function ConfiraProtocolo() {
       return {ref, resultado:conferirLei(ref,data.artigos as ArtigoNormativo[])};
     })),
   });
+  useEffect(() => { if (consulta.isSuccess) setConferidoEm(new Date(consulta.dataUpdatedAt).toISOString()); }, [consulta.isSuccess, consulta.dataUpdatedAt]);
+  const semCalculo = (i:ItemNumerico, tipo:'prazo'|'valor'): ItemRelatorio => numericos[i.chave] ?? { rotulo:i.texto, sinal:'atencao',
+    detalhe: tipo === 'prazo' ? 'Prazo mencionado, não recalculado nesta conferência. A menção a dias não identifica o ato nem o termo inicial.' : 'Valor mencionado, não recalculado nesta conferência. Memória de cálculo não localizada na peça.' };
+  const dadosRelatorio = {
+    leis: (consulta.data ?? []).map(({ref,resultado}):ItemRelatorio => ({ rotulo:ref.rotulo, sinal:resultado.sinal, detalhe:LEI_MENSAGENS[resultado.estado], fonte:resultado.artigo?.fonte_url })),
+    prazos: itens.prazos.map(i=>semCalculo(i,'prazo')), valores: itens.valores.map(i=>semCalculo(i,'valor')),
+    conferidoEm: conferidoEm ?? new Date().toISOString(), exemplo: snapshot === MINUTA_EXEMPLO,
+  };
+  const totais = contarSinais(dadosRelatorio);
+  function exportarRelatorio(formato:'pdf'|'docx') {
+    if (!podeUsarRecursoPago(planId)) { setAvisoPlano(true); track('relatorio_gate_shown', { origem:'confira', formato, logado: !!session }); return; }
+    const { titulo, sections } = montarRelatorioConfira(dadosRelatorio);
+    const arquivo = `relatorio-conferencia-${dadosRelatorio.conferidoEm.slice(0,10)}`;
+    if (formato === 'pdf') void exportToPDF(titulo, sections, `${arquivo}.pdf`); else void exportToDOCX(titulo, sections, `${arquivo}.docx`);
+    track('relatorio_exportar', { origem:'confira', formato, plano: planId });
+  }
   return <div className="flex min-h-screen flex-col bg-cream text-navy"><AppHeader />
     <SEO title="Confira antes de protocolar | Honorífico" description="Conferência objetiva de referências, prazos e valores na minuta, com fontes e limites explícitos." path="/conferir-protocolo" />
     <main className="mx-auto w-full max-w-[1120px] flex-1 px-6 py-12 sm:py-16">
@@ -180,8 +225,8 @@ export default function ConfiraProtocolo() {
         <Label htmlFor="minuta-conferencia">Peça ou minuta</Label><Textarea id="minuta-conferencia" className="mt-2 min-h-64 text-base" value={minuta} maxLength={MAX_MINUTA} onChange={e=>setMinuta(e.target.value)} placeholder="Cole aqui o texto. Exemplo de referência reconhecida: art. 300 do CPC." />
         <p className="mt-2 text-sm text-navy/60">{minuta.length.toLocaleString('pt-BR')} de {MAX_MINUTA.toLocaleString('pt-BR')} caracteres. Artigos de outras normas, prazos por extenso ou em horas e valores sem R$ podem não ser reconhecidos.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button disabled={!minuta.trim() || consulta.isFetching} onClick={()=>{if(snapshot===minuta) void consulta.refetch(); else setSnapshot(minuta);}}>Conferir minuta</Button>
-          {(!minuta.trim() || comExemplo) && <Button variant="outline" disabled={consulta.isFetching} onClick={()=>{setMinuta(MINUTA_EXEMPLO); if(snapshot===MINUTA_EXEMPLO) void consulta.refetch(); else setSnapshot(MINUTA_EXEMPLO);}}>Testar com exemplo</Button>}
+          <Button disabled={!minuta.trim() || consulta.isFetching} onClick={()=>conferir(minuta, comExemplo)}>Conferir minuta</Button>
+          {(!minuta.trim() || comExemplo) && <Button variant="outline" disabled={consulta.isFetching} onClick={()=>{setMinuta(MINUTA_EXEMPLO); conferir(MINUTA_EXEMPLO, true);}}>Testar com exemplo</Button>}
         </div>
         {comExemplo && <p role="status" className="mt-3 max-w-[68ch] text-sm text-navy/70">Exemplo fictício carregado, sem caso, parte ou processo real. Ele cita de propósito um artigo que não existe, para mostrar o estado não localizado.</p>}
       </section>
@@ -206,12 +251,28 @@ export default function ConfiraProtocolo() {
         </section>
         <section className={painel} aria-label="Prazos mencionados"><h2 className="font-serif text-2xl font-medium">Prazos mencionados</h2>
           {!itens.prazos.length && <p className="mt-3 text-sm">Prazos não localizados no formato reconhecido (número seguido de dias). A peça ainda pode conter outras obrigações ou datas.</p>}
-          {itens.prazos.map(item=><ConferenciaNumerica key={`${snapshot}-${item.chave}`} item={item} tipo="prazo" />)}
+          {itens.prazos.map(item=><ConferenciaNumerica key={`${snapshot}-${item.chave}`} item={item} tipo="prazo" onResultado={registrarNumerico} />)}
         </section>
         <section className={painel} aria-label="Valores mencionados"><h2 className="font-serif text-2xl font-medium">Valores mencionados</h2>
           {!itens.valores.length && <p className="mt-3 text-sm">Valores não localizados no formato reconhecido (R$ seguido do valor). Não auditamos automaticamente parcelas nem valor da causa.</p>}
-          {itens.valores.map(item=><ConferenciaNumerica key={`${snapshot}-${item.chave}`} item={item} tipo="valor" />)}
+          {itens.valores.map(item=><ConferenciaNumerica key={`${snapshot}-${item.chave}`} item={item} tipo="valor" onResultado={registrarNumerico} />)}
         </section>
+        {consulta.isSuccess && <section className={painel} aria-labelledby="relatorio-titulo">
+          <h2 id="relatorio-titulo" className="font-serif text-2xl font-medium">Relatório da conferência</h2>
+          <p className="mt-3 max-w-[60ch] text-sm text-navy/70">Cada item com o estado, a fonte oficial e a data desta conferência, em um arquivo para guardar com o caso. O texto da minuta não entra no relatório.</p>
+          <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
+            {(['localizado','atencao','nao_localizado'] as const).map(s => <div key={s} className="bg-white p-4">
+              <dt><SinalItem sinal={s} texto={SINAL_ROTULO[s]} /></dt>
+              <dd className="mt-2 font-sans text-2xl font-medium tabular-nums">{totais[s]}</dd>
+            </div>)}
+          </dl>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Button disabled={!!session && planoCarregando} onClick={()=>exportarRelatorio('pdf')}>Exportar relatório em PDF</Button>
+            <Button variant="outline" disabled={!!session && planoCarregando} onClick={()=>exportarRelatorio('docx')}>Exportar relatório em Word</Button>
+            {!podeUsarRecursoPago(planId) && !(session && planoCarregando) && <span className="text-sm text-navy/70">Plano Profissional</span>}
+          </div>
+          {avisoPlano && <div className="mt-4"><RecursoProfissionalAviso recurso="relatorio_confira" logado={!!session} /></div>}
+        </section>}
         {!session && <section className={painel} aria-label="Criar conta"><h2 className="font-serif text-2xl font-medium">Continue com uma conta</h2>
           <p className="mt-3 max-w-[60ch] text-sm text-navy/70">Sem conta, os cálculos desta tela seguem o limite de visitante das calculadoras. Criar a conta é gratuito e abre também o Diagnóstico, a Análise de documentos e a Petição, dentro dos limites de cada plano.</p>
           <Button asChild variant="outline" className="mt-4"><Link to="/auth">Criar conta</Link></Button>

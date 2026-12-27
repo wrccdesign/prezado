@@ -5,3 +5,5 @@
 - Case checklist identities include origin, source text and canonical result so marks do not leak between cases or result versions; declarations stay separate from metered analyses and never certify legal sufficiency.
 
 - Client-update summaries (`resumo-andamento`) send only the pasted court entry to the model; client name and case number are merged in the browser and nothing is stored, to minimize personal data. Wording and source-date warnings are pure in `src/lib/resumoCliente.ts` and run on edited text.
+
+- Paid export features (conference report, paragraph for the complaint) decide access only through `podeUsarRecursoPago` in `src/lib/planoRecursos.ts` and build their text in pure modules (`relatorioConfira.ts`, `paragrafoInicial.ts`), so the plan frontier and the document wording stay testable and never copy the pasted draft.

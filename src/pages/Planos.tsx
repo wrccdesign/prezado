@@ -33,26 +33,30 @@ interface PlanFeature {
   escritorio: string | number;
 }
 
+// O que cada plano entrega vem primeiro; os limites mensais ficam em tabela própria.
+const entregas: PlanFeature[] = [
+  { label: "Conferência de minuta na tela, com estado por item e fonte oficial", free: "✓", profissional: "✓", escritorio: "✓" },
+  { label: "Calculadoras com memória de cálculo na tela (correção, prazo, custas TJSP, rescisão, pensão, datas, CPF/CNPJ)", free: "Ilimitado", profissional: "Ilimitado", escritorio: "Ilimitado" },
+  { label: "Relatório da conferência em PDF e Word, com estado, fonte oficial e data", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Parágrafo para a inicial com índice, fonte do Banco Central e memória anexa", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Petições para revisar", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Painel do advogado (clientes, petições, modelos)", free: "", profissional: "✓", escritorio: "✓" },
+  { label: "Timbre personalizado nas petições (logo e identificação)", free: "", profissional: "", escritorio: "✓" },
+  { label: "Memória de cálculo em PDF e Word, com conta", free: "✓", profissional: "✓", escritorio: "✓" },
+  { label: "Consulta pública de andamentos e decisões publicadas", free: "✓", profissional: "✓", escritorio: "✓" },
+  { label: "Modelos de minutas e petições", free: "✓", profissional: "✓", escritorio: "✓" },
+  { label: "Histórico de consultas", free: "✓", profissional: "✓", escritorio: "✓" },
+];
+
 const features: PlanFeature[] = [
   { label: "Consultas processuais (andamentos) / mês", free: 20, profissional: 400, escritorio: 1500 },
   { label: "Mensagens no chat / mês", free: 10, profissional: 200, escritorio: 800 },
   { label: "Diagnósticos jurídicos / mês", free: 1, profissional: 60, escritorio: 200 },
   { label: "Análises de documentos / mês", free: 3, profissional: 40, escritorio: 150 },
   { label: "Reanálises incluídas em cada análise (sem consumir cota)", free: 1, profissional: 5, escritorio: 10 },
-
   { label: "Leituras/OCR de documentos / mês", free: 5, profissional: 80, escritorio: 300 },
-  { label: "Calculadoras (correção, prazo, custas TJSP, rescisão, pensão, datas, CPF/CNPJ)", free: "Ilimitado", profissional: "Ilimitado", escritorio: "Ilimitado" },
   { label: "Petições geradas / mês", free: 0, profissional: 60, escritorio: 200 },
-  { label: "Consulta pública de andamentos e decisões publicadas", free: "✓", profissional: "✓", escritorio: "✓" },
-  { label: "Modelos de minutas e petições", free: "✓", profissional: "✓", escritorio: "✓" },
-  { label: "Exportação em PDF e Word", free: "✓", profissional: "✓", escritorio: "✓" },
-  { label: "Histórico de consultas", free: "✓", profissional: "✓", escritorio: "✓" },
- { label: "Painel do advogado (clientes, petições, modelos)", free: "", profissional: "✓", escritorio: "✓" },
- { label: "Timbre personalizado nas petições (logo e identificação)", free: "", profissional: "", escritorio: "✓" },
-
 ];
-
-
 
 // Linhas em que o Escritório tem cota maior que o Profissional, derivadas da mesma tabela de recursos.
 const volumeEscritorio = features.filter(
@@ -80,7 +84,7 @@ const plans: {
     name: "Gratuito",
     price: "R$ 0",
     period: "para sempre",
-    description: "Acesso básico para conhecer a plataforma",
+    description: "Confere e calcula na tela, com a fonte oficial",
     icon: User,
   },
   {
@@ -91,7 +95,7 @@ const plans: {
     annualPrice: "R$ 409",
     annualMonthly: "R$ 34,08",
     annualPriceId: "profissional_anual",
-    description: "Para advogados que precisam de mais produtividade",
+    description: "Exporta o relatório da conferência e o parágrafo da inicial",
     icon: Crown,
     priceId: "profissional_mensal",
     popular: true,
@@ -336,10 +340,10 @@ export default function Planos() {
         <div className="max-w-[60ch] space-y-4">
           <h1 className="text-h1 text-navy">Escolha seu plano</h1>
           <p className="text-body-serif text-navy/80">
-            As calculadoras são livres e ilimitadas em todos os planos, inclusive sem conta. A
-            assinatura libera a IA (petições, análise de documentos, diagnóstico e chat), o
-            histórico salvo e o volume de consulta processual. As cotas são mensais e renovam no
-            primeiro dia de cada mês.
+            No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela,
+            inclusive sem conta. O Profissional leva o trabalho adiante: relatório da conferência em
+            PDF ou Word, com estado, fonte oficial e data, e o parágrafo da inicial pronto, com a
+            memória de cálculo anexa. O Escritório acrescenta o timbre e mais volume.
           </p>
           <p className="text-note text-navy/70">
             O teste grátis de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição, sem cartão.
@@ -509,8 +513,38 @@ export default function Planos() {
           })}
         </div>
 
+        <section className="mt-14 md:mt-16" aria-labelledby="entregas-planos-heading">
+          <h2 id="entregas-planos-heading" className="text-h2 text-navy">O que cada plano entrega</h2>
+          <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] border-collapse text-left font-sans">
+                <thead>
+                  <tr className="border-b border-cream-dark bg-cream/60">
+                    <th scope="col" className="px-5 py-4 text-note font-medium text-navy/60">Recurso</th>
+                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Gratuito</th>
+                    <th scope="col" className="px-4 py-4 text-right text-note font-medium text-navy/60">Profissional</th>
+                    <th scope="col" className="px-5 py-4 text-right text-note font-medium text-navy/60">Escritório</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entregas.map((feat) => (
+                    <tr key={feat.label} className="border-b border-cream-dark last:border-b-0">
+                      <th scope="row" className="px-5 py-4 text-sm font-normal text-navy/80">{feat.label}</th>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.free === 0 || feat.free === "" ? "Não incluso" : feat.free}</td>
+                      <td className="px-4 py-4 text-right text-sm text-navy tabular-nums">{feat.profissional === 0 || feat.profissional === "" ? "Não incluso" : feat.profissional}</td>
+                      <td className="px-5 py-4 text-right text-sm text-navy tabular-nums">{feat.escritorio === 0 || feat.escritorio === "" ? "Não incluso" : feat.escritorio}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
         <section className="mt-14 md:mt-16" aria-labelledby="recursos-planos-heading">
-          <h2 id="recursos-planos-heading" className="text-h2 text-navy">O que cada plano libera</h2>
+          <h2 id="recursos-planos-heading" className="text-h2 text-navy">Limites mensais de uso</h2>
+          <p className="mt-3 max-w-[60ch] font-sans text-base text-navy/70">Os limites renovam no primeiro dia de cada mês, no horário de Brasília, e não acumulam.</p>
           <div className="mt-8 overflow-hidden rounded-lg border border-cream-dark bg-white">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px] border-collapse text-left font-sans">

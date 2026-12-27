@@ -12,6 +12,7 @@ vi.mock("@/lib/exportDocument", async (importOriginal) => ({
   exportToPDF: vi.fn(),
   exportToDOCX: vi.fn(),
 }));
+vi.mock('@/components/calculators/shared/ParagrafoInicial', () => ({ ParagrafoInicial: () => null }));
 vi.mock("@/components/calculators/shared/GuestExportGate", () => ({
   useGuestExportGate: () => ({ isAuthenticated: true, requireAccount: vi.fn() }),
 }));

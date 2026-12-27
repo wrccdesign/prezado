@@ -164,3 +164,9 @@
 
 - [x] Custas, Onda 0: configuração e faixas restritas ao servidor, motor por componentes, registro compartilhado, página e seletor só com TJSP. 225 comparações com o motor anterior, 406 testes, 11 testes Deno, cinco atos reais e downloads PDF/Word conferidos. 1.093 rotas SEO validadas; novos tribunais fora das rotas e descoberta. Site não publicado; migração compatível e função aplicadas no Lovable Cloud compartilhado.
 - [ ] Custas: data/responsável da conferência e URL da tabela TJSP aguardam revisão jurídica; não inventar metadados.
+
+## Pacote dor resolvida
+- [x] Onda A (27/12/2026): relatório da conferência em PDF/Word, parágrafo para a inicial na calculadora de correção, /planos com entregas antes dos limites, medição de conferir, exemplo, exportar e bloqueio. 412 testes, downloads reais conferidos com plano Profissional simulado, computador e celular 390 px. Só na prévia.
+- [ ] Aguardando resposta do Wagner: memória de cálculo continua grátis com conta ou vai para o Profissional; exportar no Gratuito leva aos planos ou inicia o teste de 7 dias.
+- [ ] Onda B, após validar a Onda A: histórico do caso, alerta de prazo por e-mail, lote, permissões, auditoria, timbre no relatório, atalhos oficiais de tribunal sem senha.
+- [ ] Parágrafo para a inicial nas demais calculadoras (hoje só na de correção monetária).

@@ -39,6 +39,11 @@ export const FAQ_PLANOS: FaqItem[] = [
       "Sim. Correção monetária, prazo processual, custas do TJSP, rescisão, pensão alimentícia, operações com datas e validador de CPF/CNPJ são ilimitadas em todos os planos, inclusive sem conta. A assinatura libera os recursos de IA, o histórico salvo e o volume de consulta processual.",
   },
   {
+    question: "O que o Profissional entrega além do Gratuito?",
+    answer:
+      "No Gratuito, a conferência da minuta e as calculadoras mostram o resultado na tela. O Profissional exporta o relatório da conferência em PDF ou Word, com o estado de cada item, a fonte oficial e a data, e gera o parágrafo para a inicial com o índice, a fonte do Banco Central e a memória de cálculo anexa. Também inclui a geração de petições para revisar e o painel do advogado.",
+  },
+  {
     question: "Como funcionam as cotas mensais?",
     answer:
       "Cada plano tem limites por mês para consultas processuais, chat, diagnósticos, análises de documentos, OCR e petições. Os limites são renovados no primeiro dia de cada mês, no horário de Brasília, e não acumulam de um mês para o outro.",
@@ -46,7 +51,7 @@ export const FAQ_PLANOS: FaqItem[] = [
   {
     question: "O que o plano Gratuito inclui?",
     answer:
-      "Por mês: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico jurídico, 3 análises de documentos e 5 leituras com OCR. Não inclui geração de petições nem o painel do advogado, mas dá acesso às calculadoras, aos modelos de minutas, à exportação em PDF e Word e ao histórico.",
+      "Por mês: 20 consultas processuais, 10 mensagens no chat, 1 diagnóstico jurídico, 3 análises de documentos e 5 leituras com OCR. Não inclui geração de petições nem o painel do advogado, mas dá acesso às calculadoras, aos modelos de minutas, à memória de cálculo em PDF e Word e ao histórico.",
   },
   {
     question: "Quanto custa o plano Profissional?",
