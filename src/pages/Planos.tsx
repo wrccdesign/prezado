@@ -349,37 +349,6 @@ export default function Planos() {
         jsonLd={[
           {
             "@context": "https://schema.org",
-            "@type": "Product",
-            name: "Honorífico, IA jurídica",
-            description:
-              "Cálculos e prazos jurídicos com fonte oficial, mais petições, análise de documentos e consulta processual com IA.",
-            brand: { "@type": "Brand", name: "Honorífico" },
-            offers: [
-              {
-                "@type": "Offer",
-                name: "Gratuito",
-                price: "0",
-                priceCurrency: "BRL",
-                url: "https://honorifico.com.br/planos",
-              },
-              {
-                "@type": "Offer",
-                name: "Profissional",
-                price: "49",
-                priceCurrency: "BRL",
-                url: "https://honorifico.com.br/planos",
-              },
-              {
-                "@type": "Offer",
-                name: "Escritório",
-                price: "149",
-                priceCurrency: "BRL",
-                url: "https://honorifico.com.br/planos",
-              },
-            ],
-          },
-          {
-            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Início", item: "https://honorifico.com.br/" },

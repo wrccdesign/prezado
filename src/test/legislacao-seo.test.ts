@@ -42,7 +42,7 @@ describe('legislação pública e descoberta', () => {
     expect(meta('477').noindex).toBe(false);
     for (const k of ARTIGOS_CHAVE) expect(artigoIndexavel(LEGISLACAO_CATALOG.find(c => c.norma === k.norma && c.numero === k.numero)!)).toBe(true);
     for (const numero of ['443', '445', '451', '481']) expect(meta(numero).noindex).toBe(false);
-    expect(ROUTE_META.filter(m => !m.path.startsWith('/legislacao/clt/')).some(m => m.noindex)).toBe(false);
+    expect(ROUTE_META.filter(m => !m.path.startsWith('/legislacao/clt/') && !m.path.startsWith('/calculadoras/')).some(m => m.noindex)).toBe(false);
   });
   it('mantém o texto aprovado no llms e gera um índice sem duplicações', () => {
     const output = withDiscoveryIndex('Texto aprovado.', ROUTE_META);

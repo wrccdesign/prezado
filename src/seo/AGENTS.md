@@ -7,3 +7,6 @@
 - Calculator-to-guide links derive from each guide's own calculator links (`guiasParaCalculadora`), and guide/minuta `Article` data name only the platform as author; `lastmod.ts` is the dependency-free date source for sitemaps and JSON-LD.
 - Guides with no calculator set `cta.titulo` and `cta.ia`; the calculation invitation stays the default, so a legal-update guide never promises a calculation it lacks.
 - Document lists ("O que você vai precisar") live in `documentosNecessarios.ts`, keyed by route path and read by both the React block and the static HTML; cite only articles confirmed in the legislation base and always keep the non-exhaustive note, so a list never reads as a closed legal requirement.
+- Calculator situation pages without their own `sections` (legal basis and worked example) are thin: `situacaoIndexavel` marks them `noindex`, so they keep HTML and links but leave sitemaps; index one by adding reviewed sections, never by flipping the flag.
+- `/planos` carries only Breadcrumb and FAQ data: a software subscription is not a shop product, so `Product`/`Offer` would trigger invalid merchant listings.
+- The `/calculadoras` hub (React and static) links to every calculator route, and each parent calculator links to its own situations, so no calculator depends on the sitemap alone for discovery.

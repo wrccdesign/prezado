@@ -22,7 +22,7 @@ import { MINUTAS_PATH, minutaJsonLd } from "./minutasSeo";
 
 import { LEGISLACAO_CATALOG, artigoMeta } from './legislacao';
 
-import { CALCULADORA_SITUACOES } from './calculadoraSituacoes';
+import { CALCULADORA_SITUACOES, situacaoIndexavel } from './calculadoraSituacoes';
 
 export type RouteMeta = {
   path: string;
@@ -341,7 +341,7 @@ const BASE_ROUTE_META: RouteMeta[] = [
       },
     ],
   },
-  ...CALCULADORA_SITUACOES.map(s => ({ path: s.path, title: `${s.title} | Honorífico`, description: s.description, ogImage: OG_DEFAULT, jsonLd: [
+  ...CALCULADORA_SITUACOES.map(s => ({ path: s.path, title: `${s.title} | Honorífico`, description: s.description, ogImage: OG_DEFAULT, ...(situacaoIndexavel(s) ? {} : { noindex: true }), jsonLd: [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: 'Calculadoras', item: `${SITE_URL}/calculadoras` },
@@ -371,19 +371,7 @@ const BASE_ROUTE_META: RouteMeta[] = [
       "Gratuito, Profissional a R$ 49/mês e Escritório. Teste de 7 dias a partir da primeira Análise, Diagnóstico ou Petição, sem cartão, cobrança em reais.",
     ogImage: `${SITE_URL}/og/planos.jpg`,
     jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: "Honorífico, IA jurídica",
-        description:
-          "Cálculos e prazos jurídicos com fonte oficial, mais petições, análise de documentos e consulta processual com IA.",
-        brand: { "@type": "Brand", name: "Honorífico" },
-        offers: [
-          { "@type": "Offer", name: "Gratuito", price: "0", priceCurrency: "BRL", url: `${SITE_URL}/planos` },
-          { "@type": "Offer", name: "Profissional", price: "49", priceCurrency: "BRL", url: `${SITE_URL}/planos` },
-          { "@type": "Offer", name: "Escritório", price: "149", priceCurrency: "BRL", url: `${SITE_URL}/planos` },
-        ],
-      },
+      // Assinatura de software, não loja: sem Product/Offer, para não gerar "Merchant listings".
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",

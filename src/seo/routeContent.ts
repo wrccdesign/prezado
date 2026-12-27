@@ -802,11 +802,15 @@ export function renderRouteContent(path: string): string | null {
   const guia = renderGuiaHtml(path);
   if (guia) return guia;
   const original = ROUTE_CONTENT[path];
-  const situations = CALCULADORA_SITUACOES.filter(s => s.base === path);
+  const label = (m: { title: string }) => m.title.replace(/ \| Honorífico$/, '');
+  // Hub aponta para toda calculadora; cada página-mãe aponta para as suas situações.
+  const situations = path === '/calculadoras'
+    ? ROUTE_META.filter(m => m.path.startsWith('/calculadoras/')).map(m => ({ path: m.path, title: label(m) }))
+    : path.startsWith('/calculadoras/') ? ROUTE_META.filter(m => m.path.startsWith(`${path}/`)).map(m => ({ path: m.path, title: label(m) })) : [];
   const content = path === '/mapa-do-site' ? {
     ...ROUTE_CONTENT[path],
     links: { title: 'Páginas públicas', items: ROUTE_META.map(m => ({ to: m.path, label: m.title.replace(/ \| Honorífico$/, '') })) },
-  } : situations.length && original ? { ...original, links: { title: 'Calcular por situação', items: situations.map(s => ({ to: s.path, label: s.title })) } } : original;
+  } : situations.length && original ? { ...original, links: { title: path === '/calculadoras' ? 'Todas as calculadoras e situações' : 'Calcular por situação', items: situations.map(s => ({ to: s.path, label: s.title })) } } : original;
   if (!content) return null;
 
   const parts: string[] = [

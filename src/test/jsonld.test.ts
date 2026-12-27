@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { ROUTE_META, SITE_URL } from "@/seo/routeMeta";
 
 const EXPECTED: Record<string, string[]> = {
-  "/planos": ["Product", "BreadcrumbList", "FAQPage"],
+  "/planos": ["BreadcrumbList", "FAQPage"],
   "/diagnostico": ["BreadcrumbList", "SoftwareApplication"],
   "/calculadoras/correcao-monetaria-juros-lei-14905": [
     "BreadcrumbList",

@@ -1,5 +1,8 @@
 import { CUSTAS_PUBLICADOS } from "@/seo/custasTribunais";
 import { Link } from "react-router-dom";
+import { CALCULADORA_SITUACOES } from "@/seo/calculadoraSituacoes";
+import { RESCISAO_SITUACOES, rescisaoPath } from "@/seo/rescisaoSituacoes";
+import { CORRECAO_INDICES, correcaoPath } from "@/seo/correcaoIndices";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
 import { AppFooter } from "@/components/AppFooter";
@@ -12,6 +15,14 @@ const mainCalculators = [
   ...CUSTAS_PUBLICADOS.map(t => ({ to: t.path, title: `Custas processuais no ${t.tribunal}`, desc: t.description })),
   { to: "/calculadoras/validador-cpf-cnpj", title: "Validador de CPF e CNPJ", desc: "Conferência dos dígitos verificadores, sem consulta à Receita Federal." },
   { to: "/calculadoras/operacoes-datas", title: "Operações com datas", desc: "Soma de dias, diferença entre datas e informações sobre a data escolhida." },
+];
+
+const situacoes = (base: string) => CALCULADORA_SITUACOES.filter(s => s.base === base).map(s => ({ to: s.path, label: s.title }));
+const porSituacao = [
+  { title: "Prazo processual", items: situacoes("/calculadoras/prazo-processual") },
+  { title: "Rescisão trabalhista", items: RESCISAO_SITUACOES.map(s => ({ to: rescisaoPath(s.slug), label: s.title })) },
+  { title: "Correção monetária e juros", items: CORRECAO_INDICES.map(i => ({ to: correcaoPath(i.slug), label: i.title })) },
+  { title: "Pensão alimentícia", items: situacoes("/calculadoras/pensao-alimenticia") },
 ];
 
 export default function Calculators() {
@@ -65,6 +76,24 @@ export default function Calculators() {
               Usar as calculadoras no seu site
             </Link>
           </p>
+        </section>
+
+        <section className="mt-12 border-t border-cream-dark pt-10 md:mt-16" aria-labelledby="situacoes-heading">
+          <h2 id="situacoes-heading" className="text-h2 text-navy">Calcular por situação</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+            {porSituacao.map(g => (
+              <div key={g.title}>
+                <h3 className="text-h3 text-navy">{g.title}</h3>
+                <ul className="mt-4">
+                  {g.items.map(i => (
+                    <li key={i.to} className="border-t border-cream-dark py-3 text-sm">
+                      <Link to={i.to} className="text-navy underline underline-offset-4 hover:text-gold">{i.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
       <AppFooter />

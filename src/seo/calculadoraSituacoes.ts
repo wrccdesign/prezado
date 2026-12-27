@@ -13,6 +13,9 @@ const LIMITE_RECURSAL = 'Identifique a intimação válida nos autos. Disponibil
 const LIMITE_EVENTO = 'Identifique nos autos o ato que inicia o prazo e a data em que ele ocorreu. O dia do começo depende da forma de citação ou intimação, conforme o art. 231 do CPC. Confira feriados locais, suspensões e regras específicas. O resultado não é intimação nem certidão de tempestividade.';
 const FAQ_DATA = { question: 'A calculadora escolhe a data por mim?', answer: 'Não. O tipo de prazo vem selecionado, mas a data de referência e o calendário devem ser informados conforme os autos. O exemplo é didático, não uma data preenchida para o seu caso.' };
 
+/** Situação sem base legal e exemplo próprios é fina: segue no site, fora dos buscadores e do sitemap. */
+export const situacaoIndexavel = (s: Pick<CalculadoraSituacao, 'sections'>) => Boolean(s.sections?.length);
+
 export const CALCULADORA_SITUACOES: CalculadoraSituacao[] = [
   {
     path: '/calculadoras/prazo-processual/contestacao-civel', base: '/calculadoras/prazo-processual', calculator: 'prazo', preset: 'contestacao',
