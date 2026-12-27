@@ -7,6 +7,7 @@ import { SEO } from "@/components/SEO";
 import { AppFooter } from "@/components/AppFooter";
 import { FaqSection } from "@/components/FaqSection";
 import { buildFaqJsonLd, FAQ_PLANOS } from "@/seo/faqData";
+import { SuporteHumano } from "@/components/SuporteHumano";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -605,6 +606,8 @@ export default function Planos() {
           <p>Limites são renovados mensalmente, no primeiro dia de cada mês (horário de Brasília).</p>
           <p>Sem conta, cada busca de jurisprudência mostra até 3 decisões.</p>
         </div>
+
+        <SuporteHumano origem="planos" className="mt-14 max-w-[760px]" />
 
         <FaqSection items={faqItems} className="mt-14 max-w-[760px] border-t border-cream-dark pt-10" />
 

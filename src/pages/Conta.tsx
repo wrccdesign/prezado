@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SUPORTE_EMAIL, SUPORTE_FRASE, SUPORTE_MAILTO } from "@/lib/suporte";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { AppHeader } from "@/components/AppHeader";
@@ -363,6 +364,14 @@ export default function Conta() {
               )
             )}
 
+
+            <div className="rounded-lg border border-border p-4 text-reading text-muted-foreground">
+              <p className="font-medium text-foreground">Suporte</p>
+              <p className="mt-1">
+                Escreva para{" "}
+                <a className="underline" href={SUPORTE_MAILTO}>{SUPORTE_EMAIL}</a>. {SUPORTE_FRASE}
+              </p>
+            </div>
 
             <div className="rounded-lg border border-border bg-muted/40 p-4 text-reading text-muted-foreground">
               <p className="font-medium text-foreground">Mudança nas cotas</p>

@@ -1,6 +1,7 @@
 import { CUSTAS_PUBLICADOS } from "@/seo/custasTribunais";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
+import { SUPORTE_EMAIL, SUPORTE_FRASE, SUPORTE_MAILTO } from "@/lib/suporte";
 
 export function AppFooter({ showOfficialSources = false }: { showOfficialSources?: boolean }) {
   return (
@@ -94,6 +95,11 @@ export function AppFooter({ showOfficialSources = false }: { showOfficialSources
             </div>
             <p className="text-sm text-cream/50 leading-relaxed">
               Diagnóstico, análise de documentos, consulta processual e petição, com precedentes do CNJ. Calculadoras com séries do Banco Central e memória de cálculo.
+            </p>
+            <p className="text-sm text-cream/72 mt-3 leading-relaxed">
+              Suporte por e-mail:{" "}
+              <a href={SUPORTE_MAILTO} className="underline underline-offset-4 hover:text-cream">{SUPORTE_EMAIL}</a>
+              . {SUPORTE_FRASE}
             </p>
             <p className="text-xs text-cream/40 mt-3 leading-relaxed">
               Pagamentos processados com segurança via <strong className="text-cream/72">Asaas</strong>.

@@ -175,5 +175,5 @@
 - [x] 1. Alinhar Home, /planos e textos para buscadores: memória em PDF/Word grátis com conta; relatório e parágrafo no Profissional; parágrafo disponível na correção, rescisão, pensão, custas e prazo.
 - [x] 2. Tabelas de planos empilhadas em 390 px, sem rolagem lateral; tabelas completas preservadas no desktop. Contrastes medidos entre 6,57:1 e 9,73:1 nos blocos novos. 412 testes OK. Só na prévia.
 - [x] 3. Ampliar o parágrafo para as demais calculadoras: rescisão, pensão, custas e prazo, com texto específico, memória anexa, exports reais e conferência em 390 px. 420 testes OK. Só na prévia.
-- [ ] 4. Definir suporte humano: e-mail oficial e prazo de resposta que o Wagner possa cumprir.
+- [x] 4. Suporte humano em /planos, rodapé, Minha conta e perguntas frequentes, com contato@honorifico.com.br e prazo único em `src/lib/suporte.ts`. Prazo de até 1 dia útil confirmado pelo Wagner em 27/12/2026. Só na prévia.
 - [ ] 5. Publicar somente com autorização e preparar a newsletter com recursos efetivamente disponíveis.

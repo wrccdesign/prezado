@@ -1,3 +1,4 @@
+import { SUPORTE_RESPOSTA_FAQ } from "../lib/suporte";
 // Fonte única de verdade dos FAQs estruturados.
 // TypeScript puro: sem React e sem APIs de browser, este arquivo é
 // importado tanto pelas páginas quanto pelo vite.config.ts (Node).
@@ -62,6 +63,10 @@ export const FAQ_PLANOS: FaqItem[] = [
     question: "O plano anual renova sozinho?",
     answer:
       "Não. O anual é um pagamento único referente a 12 meses, sem renovação automática: ao fim do período a conta volta ao plano Gratuito, sem nova cobrança. Quem migra de um plano mensal ativo recebe crédito proporcional pelo período não utilizado, aplicado no checkout.",
+  },
+  {
+    question: "Como falo com o suporte?",
+    answer: SUPORTE_RESPOSTA_FAQ,
   },
   {
     question: "Posso pedir reembolso?",
