@@ -153,7 +153,7 @@ function RaioX({ norma, numero }: { norma: Norma; numero: string }) {
                 <div className="bg-white p-5">
                   <h2 className="font-serif text-xl font-semibold text-navy">Jurisprudência</h2>
                   <p className="mt-2 font-sans text-sm text-navy/70">Pesquise o tema no acervo. A busca não garante decisões que citem este artigo.</p>
-                  <Button variant="outline" className="mt-3 w-full rounded" onClick={() => navigate(`/jurisprudencia?q=${encodeURIComponent(tema ?? `art. ${numero} ${norma}`)}`)}>Buscar decisões</Button>
+                  <Button variant="outline" className="mt-3 w-full rounded" onClick={() => navigate(`/jurisprudencia?q=${encodeURIComponent(tema ?? `art. ${numero} ${norma}`)}`, { state: { autoSearch: true } })}>Buscar decisões</Button>
                 </div>
                 {relacionados.length > 0 && <div className="bg-white p-5"><h2 className="font-serif text-xl font-semibold text-navy">Calculadoras e guias</h2><ul className="mt-3 space-y-3">{relacionados.map(l => <li key={l.to}><Link to={l.to} className="font-sans text-navy underline underline-offset-4">{l.label}</Link></li>)}</ul></div>}
                 <div className="bg-white p-5">

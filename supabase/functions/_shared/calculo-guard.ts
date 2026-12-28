@@ -79,9 +79,13 @@ export function requireCalculoQuota(req: Request, corsHeaders: Record<string, st
 const GUEST_WINDOW_MS = 60 * 60 * 1000;
 const GUEST_LIMIT_PER_HOUR = BURST_LIMIT_PER_HOUR;
 
-function guestIp(req: Request): string {
+export function guestIp(req: Request): string {
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
+  const real = req.headers.get("x-real-ip")?.trim();
+  if (real) return real;
   const fwd = req.headers.get("x-forwarded-for") ?? "";
-  return fwd.split(",")[0].trim() || req.headers.get("cf-connecting-ip") || "unknown";
+  return fwd.split(",")[0]?.trim() || "unknown";
 }
 
 async function hashIp(ip: string): Promise<string> {

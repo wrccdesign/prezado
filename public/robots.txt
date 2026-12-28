@@ -1,63 +1,83 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Bingbot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /jurisprudencia?*
 
 # Robôs de busca e de assistentes de IA
 User-agent: GPTBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Applebot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: CCBot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /jurisprudencia?*
 
 User-agent: *
 Allow: /
+Disallow: /jurisprudencia?*
 
 # Resumo do site para modelos de linguagem:
 # https://honorifico.com.br/llms.txt

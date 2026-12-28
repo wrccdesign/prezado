@@ -214,7 +214,7 @@ export default function Inicio() {
             onSubmit={(e) => {
               e.preventDefault();
               const q = busca.trim();
-              if (q) navigate(`/jurisprudencia?q=${encodeURIComponent(q)}`);
+              if (q) navigate(`/jurisprudencia?q=${encodeURIComponent(q)}`, { state: { autoSearch: true } });
             }}
           >
             <label htmlFor="busca-inicio" className="sr-only">Buscar jurisprudência</label>

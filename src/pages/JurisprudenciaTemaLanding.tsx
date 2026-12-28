@@ -22,7 +22,7 @@ export default function JurisprudenciaTemaLanding() {
   const buscar = (e: FormEvent) => {
     e.preventDefault();
     const termo = q.trim() ? `${tema.query} ${q.trim()}` : tema.query;
-    navigate(`/jurisprudencia?q=${encodeURIComponent(termo)}`);
+    navigate(`/jurisprudencia?q=${encodeURIComponent(termo)}`, { state: { autoSearch: true } });
   };
   const copiar = async (d: (typeof tema.decisoes)[number]) => {
     const texto = `${d.ementa}\n(${d.tribunal}, ${d.tipo} ${d.numero}, Rel. ${d.relator}, j. ${formatDateBR(d.data)}). Fonte: ${d.fonte}`;
@@ -181,7 +181,7 @@ export default function JurisprudenciaTemaLanding() {
               ))}
             </ol>
             <Button asChild size="lg" className="mt-8 bg-gold text-navy hover:bg-gold-light">
-              <Link to={buscaUrl}>Pesquisar mais decisões</Link>
+              <Link to={buscaUrl} state={{ autoSearch: true }} rel="nofollow">Pesquisar mais decisões</Link>
             </Button>
           </div>
         </section>

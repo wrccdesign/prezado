@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { AppHeader } from "@/components/AppHeader";
 import { SEO } from "@/components/SEO";
 import { AppFooter } from "@/components/AppFooter";
@@ -109,6 +109,7 @@ const INSTANCIAS = [
 
 export default function Jurisprudencia() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -119,6 +120,7 @@ export default function Jurisprudencia() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [guestPreview, setGuestPreview] = useState(false);
+  const [guestLimitMessage, setGuestLimitMessage] = useState<string | null>(null);
   const [relacionadas, setRelacionadas] = useState(false);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -149,6 +151,7 @@ export default function Jurisprudencia() {
 
     setLoading(true);
     setHasSearched(true);
+    setGuestLimitMessage(null);
     try {
     const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/search-jurisprudencia`, {
   method: "POST",
@@ -170,6 +173,16 @@ export default function Jurisprudencia() {
 
 if (!res.ok) {
         const errData = await res.json().catch(() => null);
+        if (res.status === 429 && errData?.burst_limit) {
+          toast({
+            title: "Muitas buscas em pouco tempo",
+            description: errData.error || "Aguarde alguns minutos antes de tentar novamente.",
+            variant: "destructive",
+          });
+          setHasSearched(false);
+          setLoading(false);
+          return;
+        }
         if (res.status === 429 && errData?.limit_reached) {
           toast({
             title: "Limite mensal atingido",
@@ -181,15 +194,20 @@ if (!res.ok) {
               </Button>
             ),
           });
+          setHasSearched(false);
           setLoading(false);
           return;
         }
-        if (res.status === 401) {
+        if (res.status === 401 || (res.status === 429 && errData?.guest_limit)) {
+          const msg =
+            errData?.error ||
+            "As buscas de demonstração acabaram. Com a conta gratuita, o teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição.";
+          setGuestLimitMessage(msg);
+          setResults([]);
+          setSumulas([]);
           toast({
             title: "Crie sua conta grátis para continuar",
-            description:
-              errData?.error ||
-              "As buscas de demonstração acabaram. Com a conta gratuita, o teste de 7 dias do plano Profissional começa na primeira Análise, Diagnóstico ou Petição.",
+            description: msg,
             action: (
               <Button variant="outline" size="sm" onClick={() => navigate("/auth")}>
                 Criar conta
@@ -241,9 +259,11 @@ if (!res.ok) {
     if (q && !hasSearchedRef.current) {
       hasSearchedRef.current = true;
       setQuery(q);
-      handleSearch(q);
+      if ((location.state as { autoSearch?: boolean } | null)?.autoSearch === true) {
+        handleSearch(q);
+      }
     }
-  }, [searchParams, handleSearch]);
+  }, [searchParams, location.state, handleSearch]);
 
 
 
@@ -309,6 +329,7 @@ if (!res.ok) {
                     aria-label="Descreva a situação ou cole o número CNJ"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
+                    maxLength={500}
                     placeholder="Descreva a situação ou cole o número CNJ"
                     className="h-12 min-w-0 flex-1 rounded border-cream-dark bg-white font-sans text-navy placeholder:text-navy/50 focus-visible:ring-gold"
                   />
@@ -409,7 +430,19 @@ if (!res.ok) {
             </section>
           )}
 
-          {hasSearched && !loading && (
+          {guestLimitMessage && !loading && (
+            <div className="mb-8 flex flex-col gap-3 rounded-lg border border-cream-dark bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-medium text-navy">Crie sua conta grátis para continuar</p>
+                <p className="mt-1 text-base leading-relaxed text-navy/80">{guestLimitMessage}</p>
+              </div>
+              <Button className="shrink-0 bg-gold text-navy hover:bg-gold-light" onClick={() => navigate("/auth")}>
+                Criar conta
+              </Button>
+            </div>
+          )}
+
+          {hasSearched && !loading && !guestLimitMessage && (
             <>
               <h2 className="sr-only">Resultados da busca</h2>
               <p className="text-note text-navy/70 mb-6">

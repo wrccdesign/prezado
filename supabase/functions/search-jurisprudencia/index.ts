@@ -15,6 +15,7 @@ const corsHeaders = {
 
 /** Janela em que um termo já buscado ao vivo responde só pelo cache local. */
 const CACHE_WINDOW_HOURS = 24 * 7;
+const MAX_QUERY_LENGTH = 500;
 
 
 const SYSTEM_PROMPT_BUSCA = `Você é um especialista em pesquisa jurídica brasileira.
@@ -52,16 +53,23 @@ serve(async (req) => {
   const isGuest = auth.guest;
 
   try {
-    const { query, filters } = await req.json();
-    if (!query || typeof query !== "string") {
-      throw new Error("Query é obrigatória");
+    const { query: rawQuery, filters } = await req.json();
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return new Response(
+        JSON.stringify({ error: "Informe um termo ou número de processo para buscar." }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+    if (query.length > MAX_QUERY_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: `A consulta pode ter no máximo ${MAX_QUERY_LENGTH} caracteres.` }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
 
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     // Step 0: decidir se a busca sob demanda no DataJud vale a pena — só para
@@ -126,7 +134,7 @@ serve(async (req) => {
 
 
     // Step 2b: súmulas (FTS) — acervo curado, sempre disponível
-    const sumulasPromise = supabase.rpc("search_sumulas", {
+    const sumulasPromise = admin.rpc("search_sumulas", {
       search_query: aiData?.query_expandida?.slice(0, 200) || query,
       filter_tribunal: null,
       filter_area: null,
@@ -134,7 +142,7 @@ serve(async (req) => {
     });
 
     // Step 2: FTS search
-    const ftsPromise = supabase.rpc("search_decisions", {
+    const ftsPromise = admin.rpc("search_decisions", {
       search_query: searchQuery,
       filter_tribunal: filters?.tribunal || null,
       filter_uf: filters?.uf || null,
@@ -153,7 +161,7 @@ serve(async (req) => {
       const queryEmbedding = await generateQueryEmbedding(aiData?.query_expandida || query);
 
       const embeddingStr = `[${queryEmbedding.join(",")}]`;
-      const { data: vResults, error: vErr } = await supabase.rpc("search_decisions_vector", {
+      const { data: vResults, error: vErr } = await admin.rpc("search_decisions_vector", {
         query_embedding: embeddingStr,
         match_threshold: 0.4,
         match_count: 10,
@@ -297,7 +305,7 @@ serve(async (req) => {
     if (withLive.length === 0) {
       const ampla = consultaRelacionada(query);
       if (ampla) {
-        const { data: relData, error: relErr } = await supabase.rpc("search_decisions", {
+        const { data: relData, error: relErr } = await admin.rpc("search_decisions", {
           search_query: ampla,
           filter_tribunal: filters?.tribunal || null,
           filter_uf: filters?.uf || null,

@@ -90,7 +90,7 @@ export function HeroAskConsole() {
         )}
 
         {aba === "buscar" && (
-          <form onSubmit={(e) => { e.preventDefault(); const q = busca.trim(); if (q) navigate(`/jurisprudencia?q=${encodeURIComponent(q)}`); }}>
+          <form onSubmit={(e) => { e.preventDefault(); const q = busca.trim(); if (q) navigate(`/jurisprudencia?q=${encodeURIComponent(q)}`, { state: { autoSearch: true } }); }}>
             <div className="flex flex-col sm:flex-row gap-3">
               <Input
                 value={busca}

@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { consumeGuestQuota } from "./calculo-guard.ts";
+import { consumeGuestQuota, guestIp } from "./calculo-guard.ts";
 
 const now = Date.parse("2026-11-09T14:07:00Z");
 const day = 24 * 60 * 60 * 1000;
@@ -59,4 +59,21 @@ Deno.test("rajada global de 30 chamadas por hora continua bloqueando o chat sem 
   assertEquals(body.burst_limit, true);
   assertEquals(body.guest_limit, undefined);
   assertEquals(rows.length, 30);
+});
+
+Deno.test("guestIp prioriza cabeçalho real da borda antes de x-forwarded-for", () => {
+  const comCf = new Request("https://honorifico.com.br/", {
+    headers: { "x-forwarded-for": "1.2.3.4", "x-real-ip": "5.6.7.8", "cf-connecting-ip": "9.10.11.12" },
+  });
+  assertEquals(guestIp(comCf), "9.10.11.12");
+
+  const comReal = new Request("https://honorifico.com.br/", {
+    headers: { "x-forwarded-for": "1.2.3.4", "x-real-ip": "5.6.7.8" },
+  });
+  assertEquals(guestIp(comReal), "5.6.7.8");
+
+  const soFwd = new Request("https://honorifico.com.br/", {
+    headers: { "x-forwarded-for": "1.2.3.4, 10.0.0.1" },
+  });
+  assertEquals(guestIp(soFwd), "1.2.3.4");
 });

@@ -253,6 +253,13 @@
       "when": 1798467206722,
       "tag": "0035_decisions_hide_privacy_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798482088385,
+      "tag": "0036_restrict_anon_search_rpcs",
+      "breakpoints": true
     }
   ]
 }

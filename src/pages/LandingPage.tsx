@@ -95,7 +95,11 @@ export default function LandingPage() {
                       e.preventDefault();
                       const q = heroQuery.trim();
                       if (!q) return;
-                      navigate(mode === "chat" ? `/chat?q=${encodeURIComponent(q)}` : `/jurisprudencia?q=${encodeURIComponent(q)}`);
+                      if (mode === "chat") {
+                        navigate(`/chat?q=${encodeURIComponent(q)}`);
+                      } else {
+                        navigate(`/jurisprudencia?q=${encodeURIComponent(q)}`, { state: { autoSearch: true } });
+                      }
                     }}>
                       <label htmlFor={`home-consulta-${mode}`} className="block text-sm font-medium text-navy">
                         {mode === "chat" ? "Qual é a sua dúvida jurídica?" : "O que você quer consultar?"}
