@@ -160,10 +160,10 @@ export const GUIAS: GuiaData[] = [
   },
   {
     "path": "/guias/termo-inicial-correcao-monetaria-e-juros",
-    "title": "Súmulas 43, 54 e 362 do STJ: quando começam correção e juros",
-    "description": "Súmula 43: correção do dano material desde o prejuízo. Súmula 362: do dano moral desde o arbitramento. Súmula 54: juros desde o evento danoso. Com exemplo.",
-    "h1": "A partir de quando corrigir uma dívida judicial: termo inicial de correção e juros",
-    "resposta": "Depende da verba e da origem da dívida. A correção do dano material corre desde o efetivo prejuízo (Súmula 43 do STJ); a do dano moral, desde o arbitramento (Súmula 362). Os juros correm do evento danoso na responsabilidade extracontratual (Súmula 54; art. 398 do Código Civil) e, na contratual, da citação (art. 405) ou do vencimento (art. 397). Essas são as regras gerais: se o contrato ou o título judicial fixou outra data, o cálculo segue o que foi fixado.",
+    "title": "Quando começa a correção monetária e os juros? | Honorífico",
+    "description": "Dano material: correção desde o efetivo prejuízo. Dano moral: desde o arbitramento. Juros: do evento danoso, do vencimento ou da citação, conforme a obrigação.",
+    "h1": "Quando começa a correção monetária e quando começam os juros?",
+    "resposta": "A correção monetária e os juros podem começar em datas diferentes. No dano material, a correção começa no efetivo prejuízo (Súmula 43 do STJ); no dano moral, no arbitramento (Súmula 362). Os juros começam no evento danoso na responsabilidade extracontratual (Súmula 54 e art. 398 do Código Civil), no vencimento da obrigação líquida (art. 397) ou, nos demais casos contratuais, na citação (art. 405). Se o contrato ou o título judicial fixou outra data, o cálculo segue o que foi fixado.",
     "sections": [
       {
         "heading": "Correção monetária e juros têm termos diferentes",
@@ -234,7 +234,7 @@ export const GUIAS: GuiaData[] = [
           "to": "/calculadoras"
         }
       ],
-      "aviso": "Conteúdo informativo, atualizado em novembro de 2026. Não substitui a análise de um advogado sobre o caso concreto."
+      "aviso": "Conteúdo informativo, atualizado em dezembro de 2026. Não substitui a análise de um advogado sobre o caso concreto."
     }
   }
 ,
