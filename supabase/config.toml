@@ -77,3 +77,6 @@ verify_jwt = false
 
 [functions.resumo-andamento]
 verify_jwt = false
+
+[functions.consumir-busca]
+verify_jwt = false

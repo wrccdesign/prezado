@@ -183,9 +183,8 @@
 - [x] Login endurecido: `requireOAuthClientClaim: true` no emissor OAuth, rejeitando token de sessão copiado que não vem de cliente OAuth registrado.
 - [x] Consentimento alinhado ao que é concedido: a página deixa de prometer leitura do histórico e afirma que análises, petições e cálculos ficam fora da conexão.
 - [x] Permissões conferidas no banco: `ver_decisao` lê só colunas autorizadas a `authenticated`; `search_decisions` e `search_sumulas` executáveis por `authenticated`; colunas de privacidade seguem fechadas.
-- [ ] Cotas no MCP: aguarda decisão do Wagner sobre se as buscas do assistente conectado consomem a cota mensal do plano.
-- [ ] Etapa 2: novas ferramentas (conferência de minuta, cálculo, legislação) depois do ok sobre as cotas.
+- [ ] Etapa 2: novas ferramentas (conferência de minuta, cálculo, legislação) depois do ok do Wagner.
 
 ## Retrospectiva 2026 (newsletter)
-- [ ] Levantar destaques verificados, aprovar com o Wagner, desenhar imagens para e-mail e salvar em Files. Sem alterar o site e sem enviar.
-- [ ] Cotas no MCP: aguarda decisão do Wagner (contar na cota, fora dela ou teto próprio).
+- [x] Oito imagens para e-mail: capa, seis destaques aprovados pelo Wagner em 28/12/2026 (144 cálculos, 7 calculadoras, Confira, 9 normas, Lei 15.472/2026, novo nome) e agradecimento. Salvar em Files. Sem alterar o site e sem enviar.
+- [x] Cotas no MCP: buscas de decisões e súmulas do assistente conectado contam na cota mensal do plano (decisão do Wagner em 28/12/2026); ver decisão não debita. Testes simulados passaram; falta publicar e testar com um assistente real.

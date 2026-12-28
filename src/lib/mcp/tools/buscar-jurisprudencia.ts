@@ -1,12 +1,13 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
+import { debitarBusca } from "../cota";
 import { supabaseForUser } from "../supabase";
 
 export default defineTool({
   name: "buscar_jurisprudencia",
   title: "Buscar jurisprudência",
   description:
-    "Busca decisões judiciais no acervo do Honorífico por texto livre, com filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador e link da fonte.",
+    "Busca decisões judiciais no acervo do Honorífico por texto livre, com filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador e link da fonte. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
     consulta: z.string().trim().min(2).describe("Termos da busca, por exemplo: dano moral negativação indevida"),
     tribunal: z.string().trim().optional().describe("Sigla do tribunal, por exemplo TJSP"),
@@ -14,11 +15,13 @@ export default defineTool({
     instancia: z.string().trim().optional().describe("Instância da decisão"),
     limite: z.number().int().min(1).max(20).default(10).describe("Quantidade de resultados"),
   },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: false },
   handler: async ({ consulta, tribunal, uf, instancia, limite }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "Não autenticado" }], isError: true };
     }
+    const bloqueio = await debitarBusca(ctx);
+    if (bloqueio) return { content: [{ type: "text", text: bloqueio }], isError: true };
     const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase.rpc("search_decisions", {
       search_query: consulta,

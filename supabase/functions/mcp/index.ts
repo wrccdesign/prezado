@@ -58,11 +58,26 @@ function supabaseForUser(ctx) {
   });
 }
 
+// src/lib/mcp/cota.ts
+var FALHA = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
+async function debitarBusca(ctx) {
+  try {
+    const { data, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
+    if (!error) return data?.ok === true ? null : FALHA;
+    const resposta = error.context;
+    const corpo = await resposta?.json?.();
+    if (resposta?.status === 429 && typeof corpo?.error === "string") return corpo.error;
+    return FALHA;
+  } catch {
+    return FALHA;
+  }
+}
+
 // src/lib/mcp/tools/buscar-jurisprudencia.ts
 var buscar_jurisprudencia_default = defineTool({
   name: "buscar_jurisprudencia",
   title: "Buscar jurisprud\xEAncia",
-  description: "Busca decis\xF5es judiciais no acervo do Honor\xEDfico por texto livre, com filtros opcionais de tribunal, UF e inst\xE2ncia. Retorna ementa, \xF3rg\xE3o julgador e link da fonte.",
+  description: "Busca decis\xF5es judiciais no acervo do Honor\xEDfico por texto livre, com filtros opcionais de tribunal, UF e inst\xE2ncia. Retorna ementa, \xF3rg\xE3o julgador e link da fonte. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
     consulta: z.string().trim().min(2).describe("Termos da busca, por exemplo: dano moral negativa\xE7\xE3o indevida"),
     tribunal: z.string().trim().optional().describe("Sigla do tribunal, por exemplo TJSP"),
@@ -70,11 +85,13 @@ var buscar_jurisprudencia_default = defineTool({
     instancia: z.string().trim().optional().describe("Inst\xE2ncia da decis\xE3o"),
     limite: z.number().int().min(1).max(20).default(10).describe("Quantidade de resultados")
   },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: false },
   handler: async ({ consulta, tribunal, uf, instancia, limite }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
+    const bloqueio = await debitarBusca(ctx);
+    if (bloqueio) return { content: [{ type: "text", text: bloqueio }], isError: true };
     const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase.rpc("search_decisions", {
       search_query: consulta,
@@ -136,18 +153,20 @@ import { z as z3 } from "npm:zod@^4.6.7";
 var buscar_sumulas_default = defineTool3({
   name: "buscar_sumulas",
   title: "Buscar s\xFAmulas",
-  description: "Busca s\xFAmulas e enunciados no acervo do Honor\xEDfico por texto livre, com filtros opcionais de tribunal e \xE1rea do direito.",
+  description: "Busca s\xFAmulas e enunciados no acervo do Honor\xEDfico por texto livre, com filtros opcionais de tribunal e \xE1rea do direito. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
     consulta: z3.string().trim().min(2).describe("Termos da busca, por exemplo: prescri\xE7\xE3o consumidor"),
     tribunal: z3.string().trim().optional().describe("Sigla do tribunal, por exemplo STJ"),
     area: z3.string().trim().optional().describe("\xC1rea do direito"),
     limite: z3.number().int().min(1).max(20).default(10).describe("Quantidade de resultados")
   },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: false },
   handler: async ({ consulta, tribunal, area, limite }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
+    const bloqueio = await debitarBusca(ctx);
+    if (bloqueio) return { content: [{ type: "text", text: bloqueio }], isError: true };
     const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase.rpc("search_sumulas", {
       search_query: consulta,
