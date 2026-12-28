@@ -183,7 +183,13 @@
 - [x] Login endurecido: `requireOAuthClientClaim: true` no emissor OAuth, rejeitando token de sessão copiado que não vem de cliente OAuth registrado.
 - [x] Consentimento alinhado ao que é concedido: a página deixa de prometer leitura do histórico e afirma que análises, petições e cálculos ficam fora da conexão.
 - [x] Permissões conferidas no banco: `ver_decisao` lê só colunas autorizadas a `authenticated`; `search_decisions` e `search_sumulas` executáveis por `authenticated`; colunas de privacidade seguem fechadas.
-- [ ] Etapa 2: novas ferramentas (conferência de minuta, cálculo, legislação) depois do ok do Wagner.
+
+## Honorífico MCP, plano aprovado em 28/12/2026 (uma etapa por vez, somente prévia)
+- [x] Etapa 2: `buscar_jurisprudencia` usa o mesmo mecanismo do site (termos ampliados, busca por sentido, CNJ ao vivo), informa origem e fonte, avisa quando não encontrou, quando é só relacionado e quando o filtro não foi confirmado; débito único da cota. 15 testes da integração. Falta comparar dez consultas reais com um assistente conectado, depois de publicar.
+- [ ] Etapa 3: legislação (`normative-search`). Decidir com o Wagner se conta na cota.
+- [ ] Etapa 4: correção monetária e prazo, mesmos motores. Custas fora até a revisão do TJSP.
+- [ ] Etapa 5: conferência de minuta, sem guardar o texto. Decidir se é de toda conta ou só do Profissional.
+- [ ] Etapa 6: instruções do servidor, tela de autorização, página de passo a passo, publicação com ok e teste real.
 
 ## Retrospectiva 2026 (newsletter)
 - [x] Oito imagens para e-mail: capa, seis destaques aprovados pelo Wagner em 28/12/2026 (144 cálculos, 7 calculadoras, Confira, 9 normas, Lei 15.472/2026, novo nome) e agradecimento. Salvar em Files. Sem alterar o site e sem enviar.

@@ -58,63 +58,80 @@ function supabaseForUser(ctx) {
   });
 }
 
-// src/lib/mcp/cota.ts
-var FALHA = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
-async function debitarBusca(ctx) {
-  try {
-    const { data, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
-    if (!error) return data?.ok === true ? null : FALHA;
-    const resposta = error.context;
-    const corpo = await resposta?.json?.();
-    if (resposta?.status === 429 && typeof corpo?.error === "string") return corpo.error;
-    return FALHA;
-  } catch {
-    return FALHA;
-  }
-}
-
 // src/lib/mcp/tools/buscar-jurisprudencia.ts
+var FALHA = "A busca de decis\xF5es est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos.";
+var SEM_RESULTADO = "Nenhuma decis\xE3o foi encontrada para esta busca, nem no acervo do Honor\xEDfico nem na consulta ao CNJ. Informe isso ao usu\xE1rio e n\xE3o cite precedente sem fonte.";
+var RELACIONADOS = "Nenhuma decis\xE3o casou com todos os termos. Os itens abaixo s\xE3o apenas relacionados; apresente-os como tal.";
+var FILTRO_NAO_CONFIRMADO = "Itens com filtro_confirmado falso vieram da busca por sentido ou do CNJ ao vivo e n\xE3o tiveram tribunal, UF ou inst\xE2ncia conferidos contra o filtro pedido.";
+var texto = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+var igual = (a, b) => texto(a)?.toLowerCase() === b.trim().toLowerCase();
 var buscar_jurisprudencia_default = defineTool({
   name: "buscar_jurisprudencia",
   title: "Buscar jurisprud\xEAncia",
-  description: "Busca decis\xF5es judiciais no acervo do Honor\xEDfico por texto livre, com filtros opcionais de tribunal, UF e inst\xE2ncia. Retorna ementa, \xF3rg\xE3o julgador e link da fonte. Cada chamada usa uma busca da cota mensal do plano.",
+  description: "Busca decis\xF5es judiciais com o mesmo mecanismo do site do Honor\xEDfico: acervo pr\xF3prio, busca por sentido e consulta ao CNJ. Aceita filtros opcionais de tribunal, UF e inst\xE2ncia. Retorna ementa, \xF3rg\xE3o julgador, origem do resultado e link da fonte, al\xE9m de s\xFAmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
-    consulta: z.string().trim().min(2).describe("Termos da busca, por exemplo: dano moral negativa\xE7\xE3o indevida"),
+    consulta: z.string().trim().min(2).max(500).describe("Termos da busca ou n\xFAmero do processo, por exemplo: dano moral negativa\xE7\xE3o indevida"),
     tribunal: z.string().trim().optional().describe("Sigla do tribunal, por exemplo TJSP"),
     uf: z.string().trim().length(2).optional().describe("UF de duas letras, por exemplo SP"),
     instancia: z.string().trim().optional().describe("Inst\xE2ncia da decis\xE3o"),
     limite: z.number().int().min(1).max(20).default(10).describe("Quantidade de resultados")
   },
-  annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: false },
+  annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true },
   handler: async ({ consulta, tribunal, uf, instancia, limite }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
-    const bloqueio = await debitarBusca(ctx);
-    if (bloqueio) return { content: [{ type: "text", text: bloqueio }], isError: true };
-    const supabase = supabaseForUser(ctx);
-    const { data, error } = await supabase.rpc("search_decisions", {
-      search_query: consulta,
-      filter_tribunal: tribunal ?? void 0,
-      filter_uf: uf ? uf.toUpperCase() : void 0,
-      filter_instancia: instancia ?? void 0,
-      result_limit: limite
-    });
-    if (error) return { content: [{ type: "text", text: error.message }], isError: true };
-    const itens = (data ?? []).map((d) => ({
-      id: d.id,
-      tribunal: d.tribunal,
-      orgao_julgador: d.orgao_julgador,
-      numero_processo: d.numero_processo,
-      data_decisao: d.data_decisao,
-      relator: d.relator,
-      ementa: typeof d.ementa === "string" ? d.ementa.slice(0, 1200) : null,
-      resultado: d.resultado,
-      fonte: d.source_url
+    const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    let data = null;
+    try {
+      const resposta = await supabaseForUser(ctx).functions.invoke("search-jurisprudencia", {
+        body: {
+          query: consulta,
+          filters: { tribunal: tribunal ?? null, uf: uf ? uf.toUpperCase() : null, instancia: instancia ?? null, limit: limite }
+        }
+      });
+      if (resposta.error) {
+        const contexto = resposta.error.context;
+        const corpo = await contexto?.json?.().catch(() => null);
+        if (contexto?.status === 429 && typeof corpo?.error === "string") return erro(corpo.error);
+        return erro(FALHA);
+      }
+      data = resposta.data;
+    } catch {
+      return erro(FALHA);
+    }
+    const temFiltro = Boolean(tribunal || uf || instancia);
+    const itens = (data?.results ?? []).slice(0, limite).map((d) => ({
+      id: texto(d.id),
+      tribunal: texto(d.tribunal),
+      uf: texto(d.uf),
+      instancia: texto(d.instancia),
+      orgao_julgador: texto(d.orgao_julgador),
+      numero_processo: texto(d.numero_processo),
+      data_decisao: texto(d.data_decisao),
+      relator: texto(d.relator),
+      ementa: texto(d.ementa)?.slice(0, 1200) ?? null,
+      resultado: texto(d.resultado),
+      origem: d.live === true ? "CNJ ao vivo" : "acervo do Honor\xEDfico",
+      fonte: texto(d.source_url),
+      ...temFiltro ? {
+        filtro_confirmado: (!tribunal || igual(d.tribunal, tribunal)) && (!uf || igual(d.uf, uf)) && (!instancia || igual(d.instancia, instancia))
+      } : {}
     }));
+    const sumulas = (data?.sumulas ?? []).slice(0, 5).map((s) => ({
+      tribunal: texto(s.tribunal),
+      numero: s.numero == null ? null : String(s.numero),
+      enunciado: texto(s.enunciado) ?? texto(s.texto),
+      fonte: texto(s.source_url) ?? texto(s.fonte_url)
+    }));
+    const avisos = [];
+    if (itens.length === 0) avisos.push(SEM_RESULTADO);
+    else if (data?.related) avisos.push(RELACIONADOS);
+    if (itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false)) avisos.push(FILTRO_NAO_CONFIRMADO);
+    const saida = { total: itens.length, relacionados: data?.related === true, avisos, itens, sumulas };
     return {
-      content: [{ type: "text", text: JSON.stringify(itens, null, 2) }],
-      structuredContent: { total: itens.length, itens }
+      content: [{ type: "text", text: JSON.stringify(saida, null, 2) }],
+      structuredContent: saida
     };
   }
 });
@@ -150,6 +167,23 @@ var ver_decisao_default = defineTool2({
 // src/lib/mcp/tools/buscar-sumulas.ts
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { z as z3 } from "npm:zod@^4.6.7";
+
+// src/lib/mcp/cota.ts
+var FALHA2 = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
+async function debitarBusca(ctx) {
+  try {
+    const { data, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
+    if (!error) return data?.ok === true ? null : FALHA2;
+    const resposta = error.context;
+    const corpo = await resposta?.json?.();
+    if (resposta?.status === 429 && typeof corpo?.error === "string") return corpo.error;
+    return FALHA2;
+  } catch {
+    return FALHA2;
+  }
+}
+
+// src/lib/mcp/tools/buscar-sumulas.ts
 var buscar_sumulas_default = defineTool3({
   name: "buscar_sumulas",
   title: "Buscar s\xFAmulas",

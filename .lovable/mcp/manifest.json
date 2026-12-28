@@ -20,11 +20,11 @@
       {
         "name": "buscar_jurisprudencia",
         "title": "Buscar jurisprudência",
-        "description": "Busca decisões judiciais no acervo do Honorífico por texto livre, com filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador e link da fonte. Cada chamada usa uma busca da cota mensal do plano.",
+        "description": "Busca decisões judiciais com o mesmo mecanismo do site do Honorífico: acervo próprio, busca por sentido e consulta ao CNJ. Aceita filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador, origem do resultado e link da fonte, além de súmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": false,
-          "openWorldHint": false
+          "openWorldHint": true
         },
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -33,7 +33,8 @@
             "consulta": {
               "type": "string",
               "minLength": 2,
-              "description": "Termos da busca, por exemplo: dano moral negativação indevida"
+              "maxLength": 500,
+              "description": "Termos da busca ou número do processo, por exemplo: dano moral negativação indevida"
             },
             "tribunal": {
               "description": "Sigla do tribunal, por exemplo TJSP",
