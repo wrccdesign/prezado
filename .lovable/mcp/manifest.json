@@ -20,10 +20,10 @@
       {
         "name": "buscar_jurisprudencia",
         "title": "Buscar jurisprudência",
-        "description": "Busca decisões judiciais no acervo do Honorífico por texto livre, com filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador e link da fonte.",
+        "description": "Busca decisões judiciais no acervo do Honorífico por texto livre, com filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador e link da fonte. Cada chamada usa uma busca da cota mensal do plano.",
         "annotations": {
           "readOnlyHint": true,
-          "idempotentHint": true,
+          "idempotentHint": false,
           "openWorldHint": false
         },
         "inputSchema": {
@@ -94,10 +94,10 @@
       {
         "name": "buscar_sumulas",
         "title": "Buscar súmulas",
-        "description": "Busca súmulas e enunciados no acervo do Honorífico por texto livre, com filtros opcionais de tribunal e área do direito.",
+        "description": "Busca súmulas e enunciados no acervo do Honorífico por texto livre, com filtros opcionais de tribunal e área do direito. Cada chamada usa uma busca da cota mensal do plano.",
         "annotations": {
           "readOnlyHint": true,
-          "idempotentHint": true,
+          "idempotentHint": false,
           "openWorldHint": false
         },
         "inputSchema": {
