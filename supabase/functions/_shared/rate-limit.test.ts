@@ -183,3 +183,10 @@ Deno.test("falha ao iniciar teste não libera Petição para conta gratuita", as
   assertEquals(r.allowed, false);
   assertEquals(c.inserts.length, 0);
 });
+
+Deno.test("conta comum vinda de endereço de teste usa plano e teste de produção", async () => {
+  const c = fakeClient({ admin: false, plan: "free", usedMonth: 0, usedHour: 0 });
+  await checkRateLimit("u30", "diagnostico", "", "", "sandbox", { client: c });
+  assertEquals(c.rpcs[0], { name: "start_trial_if_eligible", args: { p_user_id: "u30", p_env: "live" } });
+  assertEquals(c.rpcs[1], { name: "get_user_plan", args: { p_user_id: "u30", p_env: "live" } });
+});

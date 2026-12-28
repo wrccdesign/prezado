@@ -5,7 +5,7 @@ import {
   isAdminUser,
   UNLIMITED,
   UNMETERED_ACTIONS,
-  extractEnv,
+  extractEnv, planEnvFor,
   saoPauloMonthEnd,
   saoPauloMonthStart,
 } from "../_shared/rate-limit.ts";
@@ -50,12 +50,12 @@ Deno.serve(async (req) => {
     const { data: { user }, error: userError } = await admin.auth.getUser(token);
     if (userError || !user) return json({ error: "Não autenticado" }, 401);
 
-    const env = extractEnv(req);
+    const admin_ = await isAdminUser(admin, user.id);
+    const env = planEnvFor(extractEnv(req), admin_);
     const { data: planData } = await admin.rpc("get_user_plan", {
       p_user_id: user.id,
       p_env: env,
     });
-    const admin_ = await isAdminUser(admin, user.id);
     const plan = admin_ ? ADMIN_PLAN : (planData as string) || "free";
     const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.escritorio;
 

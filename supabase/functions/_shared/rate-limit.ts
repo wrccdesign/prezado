@@ -125,6 +125,14 @@ export function formatRenewal(date: Date = saoPauloMonthEnd()): string {
   return `${dd}/${mm}`;
 }
 
+/**
+ * Ambiente usado para ler plano e iniciar teste. Só administradores usam o
+ * ambiente de teste; qualquer outra conta é sempre tratada como produção.
+ */
+export function planEnvFor(env: PaymentEnv, isAdmin: boolean): PaymentEnv {
+  return isAdmin ? env : "live";
+}
+
 /** Plano sintético devolvido para administradores. */
 export const ADMIN_PLAN = "admin";
 
@@ -187,6 +195,11 @@ export async function checkRateLimit(
     await supabase.from("usage_tracking").insert({ user_id: userId, action });
     return { allowed: true, used: 0, limit: UNLIMITED, plan: ADMIN_PLAN, renewsAt, metered: false };
   }
+
+  // Daqui em diante a conta não é admin: o plano e o teste valem só em produção.
+  // O ambiente de teste vem do endereço de origem, que o cliente controla; aceitar
+  // "sandbox" aqui daria um segundo teste e IA paga sem assinatura real.
+  env = planEnvFor(env, false);
 
   // Primeiro uso de Análise, Diagnóstico ou Petição: cria o teste antes de ler o plano.
   // A função do banco é idempotente e só age em conta gratuita sem teste; se
