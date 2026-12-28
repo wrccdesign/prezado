@@ -177,3 +177,11 @@
 - [x] 3. Ampliar o parágrafo para as demais calculadoras: rescisão, pensão, custas e prazo, com texto específico, memória anexa, exports reais e conferência em 390 px. 420 testes OK. Só na prévia.
 - [x] 4. Suporte humano em /planos, rodapé, Minha conta e perguntas frequentes, com contato@honorifico.com.br e prazo único em `src/lib/suporte.ts`. Prazo de até 1 dia útil confirmado pelo Wagner em 27/12/2026. Só na prévia.
 - [ ] 5. Publicar somente com autorização e preparar a newsletter com recursos efetivamente disponíveis.
+
+## Honorífico MCP, etapa 1: blindar o que existe (28/12/2026, somente prévia)
+- [x] Histórico fora da primeira versão: ferramenta `meu_historico` removida do servidor e do arquivo, manifesto regenerado com três ferramentas de leitura. 428 testes OK.
+- [x] Login endurecido: `requireOAuthClientClaim: true` no emissor OAuth, rejeitando token de sessão copiado que não vem de cliente OAuth registrado.
+- [x] Consentimento alinhado ao que é concedido: a página deixa de prometer leitura do histórico e afirma que análises, petições e cálculos ficam fora da conexão.
+- [x] Permissões conferidas no banco: `ver_decisao` lê só colunas autorizadas a `authenticated`; `search_decisions` e `search_sumulas` executáveis por `authenticated`; colunas de privacidade seguem fechadas.
+- [ ] Cotas no MCP: aguarda decisão do Wagner sobre se as buscas do assistente conectado consomem a cota mensal do plano.
+- [ ] Etapa 2: novas ferramentas (conferência de minuta, cálculo, legislação) depois do ok sobre as cotas.

@@ -5,6 +5,7 @@
   "auth": {
     "type": "oauth",
     "issuer": "https://hfhzkvuoywgxjklpiydq.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
     "accepted_audiences": [
       "authenticated"
     ]
@@ -127,41 +128,6 @@
           "required": [
             "consulta"
           ],
-          "additionalProperties": false
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "meu_historico",
-        "title": "Meu histórico",
-        "description": "Lista os itens salvos na conta de quem está conectado: análises, petições e cálculos, do mais recente para o mais antigo.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "type": "object",
-          "properties": {
-            "tipo": {
-              "default": "analises",
-              "description": "Tipo de item do histórico",
-              "type": "string",
-              "enum": [
-                "analises",
-                "peticoes",
-                "calculos"
-              ]
-            },
-            "limite": {
-              "default": 10,
-              "description": "Quantidade de itens",
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50
-            }
-          },
           "additionalProperties": false
         },
         "outputSchema": null

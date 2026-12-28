@@ -91,7 +91,8 @@ export default function OAuthConsent() {
             <h1 className="font-serif text-h3 mt-6">Conectar {nomeCliente} à sua conta</h1>
             <p className="text-base text-navy/70 mt-3">
               Ao aprovar, {nomeCliente} poderá usar as ferramentas do Honorífico em seu nome: buscar
-              decisões e súmulas do acervo e ler os itens salvos no seu histórico.
+              decisões e súmulas do acervo. Análises, petições e cálculos da sua conta ficam fora
+              desta conexão.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <button
