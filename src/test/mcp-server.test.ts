@@ -105,26 +105,27 @@ describe("Busca de decisões do assistente conectado", () => {
 
   beforeEach(() => {
     invoke.mockReset();
+    invoke.mockImplementation(async () => ({ data: { itens: [], total: 0 }, error: null }));
     rpc.mockReset();
   });
 
   it("usa o mecanismo de busca do site e debita uma única vez", async () => {
-    invoke.mockResolvedValue({ data: { results: [decisao()], sumulas: [] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [decisao()], sumulas: [] }, error: null });
     const r = await chamar();
-    expect(invoke).toHaveBeenCalledTimes(1);
+    expect(invoke.mock.calls.map((c) => c[0])).toEqual(["search-jurisprudencia", "stj-publico"]);
     expect(invoke.mock.calls[0][0]).toBe("search-jurisprudencia");
     expect(rpc).not.toHaveBeenCalled();
     expect(r.structuredContent?.itens[0]).toMatchObject({ origem: "acervo do Honorífico", fonte: "https://exemplo/1" });
   });
 
   it("identifica o que veio do CNJ ao vivo", async () => {
-    invoke.mockResolvedValue({ data: { results: [decisao({ live: true })] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [decisao({ live: true })] }, error: null });
     const r = await chamar();
     expect(r.structuredContent?.itens[0].origem).toBe("CNJ ao vivo");
   });
 
   it("diz de forma explícita quando nada foi encontrado", async () => {
-    invoke.mockResolvedValue({ data: { results: [], sumulas: [] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [], sumulas: [] }, error: null });
     const r = await chamar();
     expect(r.isError).toBeFalsy();
     expect(r.structuredContent?.total).toBe(0);
@@ -132,14 +133,14 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("avisa quando os resultados são apenas relacionados", async () => {
-    invoke.mockResolvedValue({ data: { results: [decisao()], related: true }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [decisao()], related: true }, error: null });
     const r = await chamar();
     expect(r.structuredContent?.relacionados).toBe(true);
     expect(r.structuredContent?.avisos[0]).toContain("relacionados");
   });
 
   it("tira o resultado de outro tribunal, venha ele de qualquer fonte", async () => {
-    invoke.mockResolvedValue({
+    invoke.mockResolvedValueOnce({
       data: { results: [decisao(), decisao({ id: "2", tribunal: "TJRJ", uf: "RJ" }), decisao({ id: "3", tribunal: "TJRJ", live: true })] },
       error: null,
     });
@@ -150,7 +151,7 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("marca como não confirmado, e põe depois, o resultado sem o dado do filtro", async () => {
-    invoke.mockResolvedValue({
+    invoke.mockResolvedValueOnce({
       data: { results: [decisao({ id: "sem-data" }), decisao({ id: "2025", data_decisao: "2025-06-10" })] },
       error: null,
     });
@@ -162,7 +163,7 @@ describe("Busca de decisões do assistente conectado", () => {
 
   it("confere o período, o órgão julgador, o tipo e o resultado em cada item", async () => {
     const base = { data_decisao: "2025-06-10", orgao_julgador: "3ª Câmara de Direito Privado", tipo_decisao: "Acórdão", resultado: "Não-Provimento" };
-    invoke.mockResolvedValue({
+    invoke.mockResolvedValueOnce({
       data: {
         results: [
           decisao({ id: "ok", ...base }),
@@ -183,7 +184,7 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("reconhece a instância nas várias formas em que o acervo a grava", async () => {
-    invoke.mockResolvedValue({
+    invoke.mockResolvedValueOnce({
       data: {
         results: [
           decisao({ id: "g2", instancia: "2ª Instância (G2)" }),
@@ -200,20 +201,20 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("por padrão deixa os andamentos de fora e conta quantos ficaram", async () => {
-    invoke.mockResolvedValue({ data: { results: [andamento(), decisao()] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [andamento(), decisao()] }, error: null });
     const r = await chamar();
     expect(ids(r)).toEqual(["1"]);
     expect(r.structuredContent?.omitidos.sem_ementa).toBe(1);
   });
 
   it("quando pedido, traz os andamentos sempre depois das decisões com ementa", async () => {
-    invoke.mockResolvedValue({ data: { results: [andamento(), decisao(), andamento({ id: "b" }), decisao({ id: "2" })] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [andamento(), decisao(), andamento({ id: "b" }), decisao({ id: "2" })] }, error: null });
     const r = await chamar({ apenas_com_ementa: false });
     expect(ids(r)).toEqual(["1", "2", "a", "b"]);
   });
 
   it("diz que só há andamentos em vez de devolver lista vazia sem explicação", async () => {
-    invoke.mockResolvedValue({ data: { results: [andamento(), andamento({ id: "b" })] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [andamento(), andamento({ id: "b" })] }, error: null });
     const r = await chamar();
     expect(r.structuredContent?.total).toBe(0);
     expect(r.structuredContent?.nota_conferencia).toContain("apenas registros de andamento");
@@ -221,7 +222,7 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("diz que nada atende aos filtros quando só há resultado fora deles", async () => {
-    invoke.mockResolvedValue({ data: { results: [decisao({ tribunal: "TJRJ" })] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [decisao({ tribunal: "TJRJ" })] }, error: null });
     const r = await chamar({ tribunal: "TJSP" });
     expect(r.structuredContent?.total).toBe(0);
     expect(r.structuredContent?.nota_conferencia).toContain("Nenhuma decisão atende aos filtros");
@@ -234,14 +235,14 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("respeita o limite pedido", async () => {
-    invoke.mockResolvedValue({ data: { results: [decisao(), decisao({ id: "2" }), decisao({ id: "3" })] }, error: null });
+    invoke.mockResolvedValueOnce({ data: { results: [decisao(), decisao({ id: "2" }), decisao({ id: "3" })] }, error: null });
     const r = await chamar({ limite: 2 });
     expect(r.structuredContent?.total).toBe(2);
   });
 
   it("repassa o aviso de cota esgotada", async () => {
     const context = new Response(JSON.stringify({ error: "Você usou suas 20 buscas deste mês" }), { status: 429 });
-    invoke.mockResolvedValue({ data: null, error: { context } });
+    invoke.mockResolvedValueOnce({ data: null, error: { context } });
     const r = await chamar();
     expect(r.isError).toBe(true);
     expect(r.content[0].text).toContain("20 buscas");

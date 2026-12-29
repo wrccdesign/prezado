@@ -2,8 +2,9 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { SITE } from "../calculo";
 import { textoComNota } from "../conferencia";
-import { classificarRegistro, nomeDaOrigem } from "../decisao";
+import { classificarRegistro, nomeDaOrigem, temEmenta } from "../decisao";
 import { supabaseForUser } from "../supabase";
+import { registroMcpStj } from "../stj";
 
 const FALHA = "A consulta à decisão está indisponível agora. Tente novamente em alguns minutos e não descreva a decisão de memória.";
 const NAO_ENCONTRADA = "Decisão não encontrada no acervo do Honorífico. Não descreva nem cite esta decisão.";
@@ -28,17 +29,36 @@ export default defineTool({
     "Abre um registro do acervo do Honorífico pelo identificador obtido em buscar_jurisprudencia. Diz se o registro é uma decisão com fundamentação ou apenas um registro de andamento do processo. Quando há decisão, retorna ementa, texto integral, órgão julgador, relator, resultado, legislação e precedentes citados, origem e link da fonte. Não usa a cota mensal do plano.",
   inputSchema: {
     id: z.string().uuid().describe("Identificador da decisão, obtido em buscar_jurisprudencia"),
+    acervo: z.enum(["stj", "honorifico"]).optional().describe("Acervo retornado na busca. Informe stj para abrir um acórdão dos Dados Abertos do STJ."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ id }, ctx) => {
+  handler: async ({ id, acervo }, ctx) => {
     const erro = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
     if (!ctx.isAuthenticated()) return erro("Não autenticado");
 
-    let d: Record<string, unknown> | null;
+    let d: Record<string, unknown> | null = null;
     try {
-      const { data, error } = await supabaseForUser(ctx).from("decisions").select(COLUNAS).eq("id", id).maybeSingle();
-      if (error) return erro(FALHA);
-      d = data as Record<string, unknown> | null;
+      if (acervo !== "stj") {
+        const { data, error } = await supabaseForUser(ctx).from("decisions").select(COLUNAS).eq("id", id).maybeSingle();
+        if (error) return erro(FALHA);
+        d = data as Record<string, unknown> | null;
+      }
+      if (!d && acervo !== "honorifico") {
+        const r = await supabaseForUser(ctx).functions.invoke("stj-publico", { body: { id } });
+        if (r.error) {
+          if ((r.error as { context?: Response }).context?.status === 404) return erro(NAO_ENCONTRADA);
+          return erro(FALHA);
+        }
+        if (!r.data?.acordao) return erro(NAO_ENCONTRADA);
+        const a = registroMcpStj(r.data.acordao);
+        const saida = {
+          nota_conferencia: "Acórdão do STJ com ementa literal dos Dados Abertos (CC-BY). Confira a fonte oficial antes de citar; ementa não é inteiro teor.",
+          avisos: ["A fonte aponta para o arquivo oficial no Portal de Dados Abertos do STJ. O inteiro teor não está incluído nesta resposta."],
+          decisao: { ...a, fonte: a.source_url, origem: "STJ, Dados Abertos (CC-BY)", tipo_registro: "decisao",
+            tem_fundamentacao: temEmenta(a.ementa), texto_integral: null, texto_parcial: false, resumo_automatico: null },
+        };
+        return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
+      }
     } catch {
       return erro(FALHA);
     }

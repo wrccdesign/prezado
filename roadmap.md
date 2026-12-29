@@ -210,4 +210,4 @@
 - [x] Coleta mensal dos Espelhos de acórdãos por órgão julgador, tabela própria, registro de cada execução e fila de decisões do STJ em /admin/revisao-juridica. Só daqui para frente (decisão do Wagner em 29/12/2026).
 - [x] Exibição das ementas na prévia: bloco "Acórdãos do STJ" na busca de Jurisprudência e página /jurisprudencia/stj, com selo, órgão, relator, data e link da fonte. Acórdãos com sinal de dado pessoal ficam fora.
 - [ ] Publicar o site com a exibição do STJ (aguarda o ok do Wagner).
-- [ ] Levar os acórdãos do STJ para a busca de decisões do MCP (não pedido ainda).
+- [x] STJ no MCP: busca e abertura por identificador/acervo com ementa literal integral, selo CC-BY, fonte oficial e link do Honorífico; período/órgão antes da paginação, todos os filtros reconferidos, resultado ausente marcado como não confirmado e cota sem débito adicional. 512 testes (15 novos) e manifesto de seis ferramentas conferidos; consulta real do STJ, paginação, ementa idêntica, data inválida e acórdão retido em 404 verificados. Função pública com filtros atualizada; nova versão do MCP aguarda publicação e teste no ChatGPT, sem publicar nesta etapa.

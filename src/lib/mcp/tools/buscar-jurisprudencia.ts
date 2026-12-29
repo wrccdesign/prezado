@@ -4,6 +4,7 @@ import { textoComNota } from "../conferencia";
 import { temEmenta } from "../decisao";
 import { conferirFiltros, INSTANCIAS, RESULTADOS, temFiltro, type Filtros } from "../filtros";
 import { supabaseForUser } from "../supabase";
+import { consultarStjNosFiltros, registroMcpStj } from "../stj";
 
 const FALHA = "A busca de decisões está indisponível agora. Tente novamente em alguns minutos.";
 const SEM_RESULTADO =
@@ -24,7 +25,7 @@ const CANDIDATOS = 40;
 
 type Linha = Record<string, unknown>;
 const texto = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
-const dataIso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use o formato AAAA-MM-DD");
+const dataIso = z.iso.date("Use uma data válida no formato AAAA-MM-DD");
 
 /**
  * Usa o mesmo mecanismo da busca do site (termos ampliados, busca por sentido
@@ -37,7 +38,7 @@ export default defineTool({
   name: "buscar_jurisprudencia",
   title: "Buscar jurisprudência",
   description:
-    "Busca decisões judiciais com o mesmo mecanismo do site do Honorífico: acervo próprio, busca por sentido e consulta ao CNJ. Por padrão retorna só decisões com ementa, deixando de fora registros de andamento. Aceita filtros opcionais de tribunal, UF, instância, órgão julgador, tipo de decisão, resultado e período, conferidos em cada resultado. Retorna ementa, órgão julgador, origem do resultado e link da fonte, além de súmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
+    "Busca decisões judiciais com o mesmo mecanismo do site do Honorífico: acervo próprio, acórdãos literais do STJ (Dados Abertos, CC-BY), busca por sentido e consulta ao CNJ. Por padrão retorna só decisões com ementa, deixando de fora registros de andamento. Aceita filtros opcionais de tribunal, UF, instância, órgão julgador, tipo de decisão, resultado e período, conferidos em cada resultado. Retorna ementa, órgão julgador, origem do resultado e link da fonte, além de súmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
     consulta: z.string().trim().min(2).max(500).describe("Termos da busca ou número do processo, por exemplo: dano moral negativação indevida"),
     tribunal: z.string().trim().min(2).max(12).optional().describe("Sigla do tribunal, por exemplo TJSP"),
@@ -93,8 +94,25 @@ export default defineTool({
       return erro(FALHA);
     }
 
+    // Only query the public STJ reader after the existing monthly/anti-abuse gate succeeds.
+    // Dates and judging body are applied before pagination; every merged item is checked below too.
+    let stj: Linha[] = [];
+    let stjFalhou = false;
+    if (consultarStjNosFiltros(filtros)) {
+      try {
+        for (const pagina of [1, 2]) {
+          const r = await supabaseForUser(ctx).functions.invoke("stj-publico", {
+            body: { consulta, pagina, por_pagina: 20, orgao_julgador: filtros.orgao_julgador,
+              data_de: filtros.data_de, data_ate: filtros.data_ate },
+          });
+          if (r.error || !Array.isArray(r.data?.itens)) throw new Error("STJ indisponível");
+          stj.push(...r.data.itens.map(registroMcpStj));
+          if (stj.length >= Number(r.data.total) || r.data.itens.length < 20) break;
+        }
+      } catch { stj = []; stjFalhou = true; }
+    }
     const filtrando = temFiltro(filtros);
-    const encontrados = data?.results ?? [];
+    const encontrados: Linha[] = [...stj, ...(data?.results ?? []).map((d) => ({ ...d, relacionado: data?.related === true }))];
     const conferidos = encontrados.map((d) => ({ d, situacao: filtrando ? conferirFiltros(d, filtros) : ("confirmado" as const) }));
     const dentro = conferidos.filter((c) => c.situacao !== "fora");
     const comEmenta = dentro.filter((c) => temEmenta(c.d.ementa));
@@ -118,11 +136,17 @@ export default defineTool({
       data_decisao: texto(d.data_decisao),
       relator: texto(d.relator),
       tem_ementa: temEmenta(d.ementa),
-      ementa: temEmenta(d.ementa) ? texto(d.ementa)!.slice(0, 1200) : null,
+      ementa: temEmenta(d.ementa) ? (d.acervo === "stj" ? d.ementa as string : texto(d.ementa)!.slice(0, 1200)) : null,
       resumo_automatico: temEmenta(d.ementa) ? null : texto(d.resumo_ia)?.slice(0, 600) ?? null,
       tipo_decisao: texto(d.tipo_decisao),
       resultado: texto(d.resultado),
-      origem: d.live === true ? "CNJ ao vivo" : "acervo do Honorífico",
+      origem: d.acervo === "stj" ? "STJ, Dados Abertos (CC-BY)" : d.live === true ? "CNJ ao vivo" : "acervo do Honorífico",
+      acervo: d.acervo === "stj" ? "stj" : "honorifico",
+      relacionado: d.relacionado === true,
+      ...(d.acervo === "stj" ? { selo: d.selo as string, numero_registro: texto(d.numero_registro),
+        sigla_classe: texto(d.sigla_classe), data_publicacao: texto(d.data_publicacao),
+        tese_juridica: typeof d.tese_juridica === "string" ? d.tese_juridica : null,
+        tema: typeof d.tema === "string" ? d.tema : null, link_honorifico: d.link_honorifico as string } : {}),
       fonte: texto(d.source_url),
       ...(filtrando ? { filtro_confirmado: situacao === "confirmado" } : {}),
     }));
@@ -134,15 +158,19 @@ export default defineTool({
     }));
 
     const avisos: string[] = [];
+    if (stjFalhou) avisos.push("A fonte STJ Dados Abertos está indisponível nesta consulta. A busca está incompleta; não conclua que o STJ não tem acórdãos sobre o tema.");
+    const relacionados = itens.length > 0 && itens.every((i) => i.relacionado);
     const vazio = itens.length === 0;
     const soAndamentos = vazio && omitidos.sem_ementa > 0;
     const soFora = vazio && !soAndamentos && omitidos.fora_do_filtro > 0;
     if (soAndamentos) avisos.push(SO_ANDAMENTOS);
     else if (soFora) avisos.push(SO_FORA_DO_FILTRO);
     else if (vazio) avisos.push(SEM_RESULTADO);
-    else if (data?.related) avisos.push(RELACIONADOS);
+    else if (relacionados) avisos.push(RELACIONADOS);
+    else if (itens.some((i) => i.relacionado)) avisos.push("Itens com relacionado verdadeiro não casaram com todos os termos; apresente apenas esses itens como relacionados.");
     const semEmenta = itens.some((i) => !i.tem_ementa);
     const semFiltro = itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false);
+    if (itens.some((i) => i.acervo === "stj")) avisos.push("Acórdãos do STJ trazem a ementa literal, não o inteiro teor. A fonte oficial aponta para o arquivo no Portal de Dados Abertos; mantenha a atribuição CC-BY ao citar.");
     if (semEmenta) avisos.push(SEM_EMENTA);
     if (semFiltro) avisos.push(FILTRO_NAO_CONFIRMADO);
 
@@ -153,13 +181,13 @@ export default defineTool({
         : vazio
           ? "Nenhuma decisão foi encontrada no acervo do Honorífico nem na consulta ao CNJ. Não há precedente a citar para esta busca."
           : [
-              data?.related ? "Nenhuma decisão casou com todos os termos; os resultados são apenas relacionados." : "",
+              relacionados ? "Nenhuma decisão casou com todos os termos; os resultados são apenas relacionados." : "",
               "Confira cada decisão na fonte antes de citar.",
               semEmenta ? "Itens sem ementa podem ser só registros de andamento e não servem como precedente." : "",
               semFiltro ? "Parte dos itens não traz o dado para conferir todos os filtros pedidos." : "",
             ].filter(Boolean).join(" ");
 
-    const saida = { nota_conferencia: nota, total: itens.length, relacionados: data?.related === true, omitidos, avisos, itens, sumulas };
+    const saida = { nota_conferencia: stjFalhou ? `${nota} A consulta ao STJ está incompleta por indisponibilidade da fonte.` : nota, total: itens.length, relacionados, omitidos, avisos, itens, sumulas };
     return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });
