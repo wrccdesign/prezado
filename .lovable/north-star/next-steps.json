@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "run_id": "01a2c304-5866-7709-bc74-c4c56c15dd81",
+  "refreshed_at": "2026-12-29T18:19:34.257078094Z",
+  "nudged_at": "2026-12-29T17:35:37.984Z",
+  "title": "Próximos passos para respostas jurídicas confiáveis",
+  "period": "22 a 29 de dezembro de 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 129
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "fix-petition-pause-and-note",
+      "lane": "polish",
+      "title": "Mostrar na Petição o aviso certo e manter a nota no download",
+      "status": "open",
+      "problem": "Quem gera petições pode ser mandado a contratar um plano sem precisar",
+      "cause": "Numa pausa curta por excesso de pedidos, a Petição mostra Ver planos, mas pagar não libera o uso. E a nota de transparência pode sumir do download ao trocar de aba.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Petições entregues por semana",
+        "window_days": 14
+      },
+      "cta": "Corrigir avisos da Petição",
+      "change": "Mostrar Ver planos só quando a cota do mês acabar e manter a nota escolhida ao trocar de aba.",
+      "message": "Quero corrigir dois pontos da Petição: mostrar Ver planos só quando a cota mensal acabar (numa pausa temporária, orientar a aguardar) nos dois modos, e manter a escolha da nota de transparência ao trocar de aba ou mudar o tamanho da janela. Passo fix-petition-pause-and-note de .lovable/north-star/next-steps.json.",
+      "journey_step": "Abriu uma ferramenta",
+      "context": "Achados de código frágil das revisões do Lovable. GE6WS5RBO6R4HLDW, arquivos src/components/petition/PeticaoStepperFlow.tsx, src/lib/usageLimit.ts, src/pages/Petition.tsx; correção: usar readFunctionError nos dois fluxos para distinguir a cota mensal esgotada de uma pausa temporária antes de mostrar Ver planos (hoje Petition.tsx e PeticaoStepperFlow.tsx tratam qualquer 429 ou texto com 'limite' como cota esgotada). TTNN5GIGC2KM2FCY, arquivos src/components/PetitionResult.tsx, src/pages/Petition.tsx; correção: controlar a caixa da nota de transparência a partir de Petition para as duas instâncias do resultado dividido, com valor local para resultados avulsos. Na semana de 22 a 29/12/2026, 5 das 129 visitas reais abriram uma ferramenta (Petição, Análise ou Chat). Rodar os testes do projeto depois."
+    },
+    {
+      "id": "post-free-question-in-facebook-groups",
+      "lane": "reach",
+      "title": "Responder dúvidas em grupos do Facebook com a pergunta grátis",
+      "status": "open",
+      "why": "23 das 129 visitas reais da semana vieram do Facebook, e nenhuma delas chegou à pergunta grátis do chat.",
+      "problem": "Quem chega pelo Facebook não chega à pergunta grátis",
+      "cause": "Os links do Facebook levam a Planos, Calculadoras e Conferir minuta, e não à caixa onde a pessoa escreve a dúvida e recebe a resposta.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Respostas do chat entregues por semana",
+        "window_days": 14
+      },
+      "cta": "Preparar posts para grupos",
+      "change": "Escrever respostas curtas para dúvidas comuns em grupos e convidar para a pergunta grátis sem conta.",
+      "message": "Quero levar mais pessoas com dúvidas jurídicas à pergunta grátis do chat pelo Facebook: o Facebook trouxe 23 das 129 visitas reais da semana, mas nenhuma chegou ao chat. Me pergunte em quais grupos eu participo e me ajude a escrever respostas para dúvidas comuns que levem à Dúvida sem conta. Passo post-free-question-in-facebook-groups de .lovable/north-star/next-steps.json.",
+      "journey_step": "Visitas reais",
+      "context": "Visitas de 22 a 29/12/2026, sem 494 visitas automáticas de uma página só (Jurisprudência e artigos de Legislação, sem origem, de vários países): 129 visitas reais; o chat teve 1 visita na semana. A caixa Dúvida sem conta da página inicial dá 1 pergunta por dia sem conta. Usar a skill marketing para escolher grupos e textos; não citar nenhuma pessoa."
+    },
+    {
+      "id": "home-demo-video",
+      "lane": "reach",
+      "title": "Fazer um vídeo curto de uma dúvida respondida com fonte",
+      "status": "open",
+      "problem": "Quem visita só lê como o app responde, sem ver a resposta chegar",
+      "cause": "A página inicial descreve a consulta com fonte e o chat, mas não mostra uma dúvida virando resposta com a lei e a decisão citadas.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Respostas do chat entregues por semana",
+        "window_days": 28
+      },
+      "cta": "Criar vídeo de demonstração",
+      "change": "Gravar 30 segundos de uma dúvida comum respondida com fonte, para a página inicial e posts.",
+      "message": "Quero um vídeo curto mostrando uma dúvida jurídica comum sendo respondida no Honorífico com a fonte citada, para usar na página inicial e nos posts. Me pergunte qual dúvida mostrar. Passo home-demo-video de .lovable/north-star/next-steps.json.",
+      "journey_step": "Página inicial",
+      "context": "O site não tem vídeo. 59 das 129 visitas reais de 22 a 29/12/2026 abriram a página inicial. Usar a skill video-router; o vídeo gasta créditos. Mostrar só dados de exemplo, sem nenhum dado de cliente."
+    }
+  ]
+}
