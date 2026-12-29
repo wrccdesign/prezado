@@ -91,8 +91,17 @@ export default function OAuthConsent() {
             <h1 className="font-serif text-h3 mt-6">Conectar {nomeCliente} à sua conta</h1>
             <p className="text-base text-navy/70 mt-3">
               Ao aprovar, {nomeCliente} poderá usar as ferramentas do Honorífico em seu nome: buscar
-              decisões e súmulas do acervo. Análises, petições e cálculos da sua conta ficam fora
-              desta conexão.
+              decisões e súmulas, consultar legislação, calcular correção monetária com juros e
+              contar prazo processual com os dados que você informar ao assistente.
+            </p>
+            <p className="text-base text-navy/70 mt-3">
+              Esta conexão não dá acesso ao seu histórico, às suas análises, petições ou aos
+              cálculos salvos na conta.
+            </p>
+            <p className="text-base text-navy/70 mt-3">
+              Buscas de decisões e súmulas contam na cota mensal do seu plano. Abrir uma decisão,
+              consultar legislação e fazer cálculos não descontam essa cota. Legislação e
+              cálculos respeitam o limite de uso por hora da conta.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <button

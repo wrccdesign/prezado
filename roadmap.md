@@ -190,7 +190,8 @@
 - [x] Etapa 4 (29/12/2026): `calcular_correcao` e `calcular_prazo` chamam os motores `calcular-atualizacao` e `calcular-prazo` do site, sem regra nova, fora da cota mensal (ação `calculo`), com trava por hora. Correção traz fonte do Banco Central, data dos índices, aviso de mês sem índice e link do mesmo cálculo no site; prazo traz dias excluídos, avisos de calendário local e de que não certifica tempestividade. Motores reais conferidos com o exemplo do site (R$ 34.786,95). Custas fora até a revisão do TJSP. Falta o teste com assistente real, depois de publicar.
 - [ ] Teste real pedido pelo Wagner em 29/12/2026: publicar com o ok dele, conectar ChatGPT ou Claude à conta e comparar dez consultas entre site e assistente.
 - [ ] Etapa 5: conferência de minuta, sem guardar o texto. Decidir se é de toda conta ou só do Profissional.
-- [ ] Etapa 6: instruções do servidor, tela de autorização, página de passo a passo, publicação com ok e teste real.
+- [x] Antecipação da Etapa 6 (29/12/2026): texto da autorização inclui legislação, correção monetária e prazo; distingue novos cálculos de dados salvos e explica quais consultas descontam cota. Sem mudar permissões ou publicar.
+- [ ] Etapa 6: revisão final das instruções do servidor, página de passo a passo, publicação com ok e teste real.
 
 ## Retrospectiva 2026 (newsletter)
 - [x] Oito imagens para e-mail: capa, seis destaques aprovados pelo Wagner em 28/12/2026 (144 cálculos, 7 calculadoras, Confira, 9 normas, Lei 15.472/2026, novo nome) e agradecimento. Salvar em Files. Sem alterar o site e sem enviar.
