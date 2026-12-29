@@ -2178,6 +2178,29 @@ export type Database = {
         Args: { p_env: string; p_user_id: string }
         Returns: boolean
       }
+      stj_buscar_publico: {
+        Args: {
+          p_consulta?: string
+          p_limite?: number
+          p_offset?: number
+          p_orgao?: string
+        }
+        Returns: {
+          data_decisao: string
+          data_publicacao: string
+          ementa: string
+          fonte_url: string
+          id: string
+          ministro_relator: string
+          nome_orgao_julgador: string
+          numero_processo: string
+          numero_registro: string
+          sigla_classe: string
+          tema: string
+          tese_juridica: string
+          total: number
+        }[]
+      }
       stj_importar_lote: {
         Args: { p_arquivo_id: string; p_itens: Json }
         Returns: Json

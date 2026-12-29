@@ -34,6 +34,7 @@ export function AppFooter({ showOfficialSources = false }: { showOfficialSources
             <ul className="space-y-2">
               {[
                 { label: "Jurisprudência", to: "/jurisprudencia" },
+                { label: "Jurisprudência do STJ", to: "/jurisprudencia/stj" },
                 { label: "Legislação oficial (CF, CPC, CC, CLT, CDC, OAB, Inquilinato, CP, CPP)", to: "/legislacao" },
                 { label: "Diagnóstico jurídico", to: "/diagnostico" },
                 { label: "Petições", to: "/peticao" },

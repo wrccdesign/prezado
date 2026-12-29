@@ -83,3 +83,6 @@ verify_jwt = false
 
 [functions.consultar-legislacao]
 verify_jwt = false
+
+[functions.stj-publico]
+verify_jwt = false

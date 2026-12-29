@@ -36,6 +36,7 @@ const DiagnosticoLanding = lazy(() => import("./pages/DiagnosticoLanding"));
 const Jurisprudencia = lazy(() => import("./pages/Jurisprudencia"));
 const DecisaoDetalhe = lazy(() => import("./pages/DecisaoDetalhe"));
 const JurisprudenciaTemaLanding = lazy(() => import("./pages/JurisprudenciaTemaLanding"));
+const JurisprudenciaStj = lazy(() => import("./pages/JurisprudenciaStj"));
 import LandingPage from "./pages/LandingPage";
 const AdminIngestao = lazy(() => import("./pages/AdminIngestao"));
 const AdminColeta = lazy(() => import("./pages/AdminColeta"));
@@ -138,6 +139,8 @@ const App = () => (
               <Route path="/diagnostico" element={<DiagnosticoRoute />} />
               <Route path="/jurisprudencia" element={<Jurisprudencia />} />
               <Route path="/jurisprudencia/tema/:slug" element={<JurisprudenciaTemaLanding />} />
+              <Route path="/jurisprudencia/stj" element={<JurisprudenciaStj />} />
+              <Route path="/jurisprudencia/stj/:id" element={<JurisprudenciaStj />} />
               <Route path="/decisao/:id" element={<DecisaoDetalhe />} />
               <Route path="/painel-advogado" element={<ProtectedRoute><LawyerDashboard /></ProtectedRoute>} />
               <Route path="/resumo-cliente" element={<ProtectedRoute><ResumoCliente /></ProtectedRoute>} />

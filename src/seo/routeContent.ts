@@ -318,6 +318,16 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
       "Nenhum número de processo ou precedente é gerado por IA: o que aparece vem do acervo consultável.",
     ],
   },
+  "/jurisprudencia/stj": {
+    heading: "Jurisprudência do STJ: ementas dos acórdãos",
+    intro:
+      "Ementas publicadas pelo próprio STJ no Portal de Dados Abertos, exibidas como vieram, sem resumo por IA. O acervo começa em novembro de 2026 e recebe os arquivos novos uma vez por mês.",
+    bullets: [
+      "Cada ementa traz o selo Fonte: STJ – Dados Abertos (CC-BY), o órgão julgador, o relator, a data e o link da fonte.",
+      "A busca exige todos os termos na ementa ou na tese. Não encontrar aqui não significa que a decisão não existe.",
+      "A ementa é um resumo oficial e não substitui o inteiro teor do acórdão.",
+    ],
+  },
   "/modelos-de-minutas": {
     heading: "Modelos de minutas jurídicas",
     intro:

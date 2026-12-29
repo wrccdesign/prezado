@@ -218,6 +218,24 @@ const BASE_ROUTE_META: RouteMeta[] = [
       "Consulte processos nos dados oficiais do CNJ, com link para a fonte no tribunal. Acervo de jurisprudência com ementa em expansão e resumo por IA.",
     ogImage: `${SITE_URL}/og/jurisprudencia.jpg`,
   },
+  {
+    path: "/jurisprudencia/stj",
+    title: "Jurisprudência do STJ: ementas dos acórdãos | Honorífico",
+    description:
+      "Ementas dos acórdãos do STJ publicadas no Portal de Dados Abertos, exibidas como vieram, com órgão julgador, relator, data e link da fonte.",
+    ogImage: `${SITE_URL}/og/jurisprudencia.jpg`,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Jurisprudência", item: `${SITE_URL}/jurisprudencia` },
+          { "@type": "ListItem", position: 3, name: "STJ", item: `${SITE_URL}/jurisprudencia/stj` },
+        ],
+      },
+    ],
+  },
 
   {
     path: "/modelos-de-minutas",

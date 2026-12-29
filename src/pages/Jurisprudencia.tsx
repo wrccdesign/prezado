@@ -13,6 +13,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { notifyUsageConsumed } from "@/hooks/useUsage";
 import { formatDateBR } from "@/lib/date";
+import { SELO_STJ, citacaoStj, linhaStj, nomeProprio, processoStj, stjCabeNosFiltros, type StjAcordao } from "@/lib/stjAcordaos";
+import { buscarAcordaosStj } from "@/lib/stjAcordaosApi";
 import { buscarDecisoesCuradas, formatCnj, instanciaLabel, linkFonteConfiavel, relatorExibivel, sumulaRelevante } from "@/lib/jurisprudencia";
 
 interface Decision {
@@ -122,6 +124,7 @@ export default function Jurisprudencia() {
   const [guestPreview, setGuestPreview] = useState(false);
   const [guestLimitMessage, setGuestLimitMessage] = useState<string | null>(null);
   const [relacionadas, setRelacionadas] = useState(false);
+  const [stj, setStj] = useState<{ itens: StjAcordao[]; total: number; consulta: string } | null>(null);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { toast } = useToast();
@@ -152,6 +155,7 @@ export default function Jurisprudencia() {
     setLoading(true);
     setHasSearched(true);
     setGuestLimitMessage(null);
+    setStj(null);
     try {
     const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/search-jurisprudencia`, {
   method: "POST",
@@ -238,6 +242,12 @@ if (!res.ok) {
       setResults(found);
       setSumulas((response.sumulas || []).filter((s) => sumulaRelevante(q, s.enunciado, s.area)));
       setAiExpansion(response.ai_expansion);
+      // Acórdãos do STJ (Dados Abertos): só quando os filtros não excluem o tribunal. Falha aqui não derruba a busca.
+      if (stjCabeNosFiltros({ tribunal, uf, instancia, comarcaPequena })) {
+        buscarAcordaosStj({ consulta: q, por_pagina: 3 })
+          .then((r) => setStj(r.total > 0 ? { itens: r.itens, total: r.total, consulta: q.trim() } : null))
+          .catch(() => setStj(null));
+      }
 
 
     } catch (e: any) {
@@ -507,6 +517,47 @@ if (!res.ok) {
             </section>
           )}
 
+          {!loading && !guestLimitMessage && stj && (
+            <section aria-labelledby="stj-heading" className="mb-12">
+              <h2 id="stj-heading" className="text-h2">Acórdãos do STJ</h2>
+              <p className="text-note text-navy/70 mt-2 max-w-[60ch]">
+                Ementas como publicadas pelo STJ, sem resumo por IA. Acervo a partir de novembro de 2026.
+              </p>
+              <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark">
+                {stj.itens.map((a) => (
+                  <article key={a.id} className="bg-white p-5 sm:p-6">
+                    <p className="text-sm font-medium text-navy">{linhaStj(a)}</p>
+                    <Link to={`/jurisprudencia/stj/${a.id}`} className="block mt-2 group">
+                      <p className="text-body-serif max-w-[68ch] text-navy transition-colors group-hover:text-gold line-clamp-3">{a.ementa}</p>
+                    </Link>
+                    <p className="text-note text-navy/70 mt-2 tabular-nums">
+                      {[processoStj(a), a.ministro_relator ? `Rel. ${nomeProprio(a.ministro_relator)}` : ""].filter(Boolean).join(", ")}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-note">
+                      <Link to={`/jurisprudencia/stj/${a.id}`} className="text-navy underline underline-offset-4 hover:text-gold">Ver ementa completa</Link>
+                      <button
+                        type="button"
+                        onClick={() => { navigator.clipboard.writeText(citacaoStj(a)); toast({ title: "Citação copiada" }); }}
+                        className="text-navy underline underline-offset-4 hover:text-gold"
+                      >
+                        Citar
+                      </button>
+                      <a href={a.fonte_url} target="_blank" rel="noopener noreferrer" className="text-navy underline underline-offset-4 hover:text-gold">Ver na fonte oficial</a>
+                    </div>
+                    <p className="text-note text-navy/60 mt-3">{SELO_STJ}</p>
+                  </article>
+                ))}
+              </div>
+              {stj.total > stj.itens.length && (
+                <p className="text-note mt-4">
+                  <Link to={`/jurisprudencia/stj?q=${encodeURIComponent(stj.consulta)}`} className="text-navy underline underline-offset-4 hover:text-gold">
+                    Ver os {stj.total.toLocaleString("pt-BR")} acórdãos do STJ com esses termos
+                  </Link>
+                </p>
+              )}
+            </section>
+          )}
+
           <div className="space-y-6">
             {[...decisoes, ...andamentos].map((d, i) => (
               <Fragment key={d.id}>
@@ -639,6 +690,13 @@ if (!res.ok) {
                   className="text-navy underline underline-offset-4 hover:text-gold"
                 >
                   página de jurisprudência sobre contratos agrários
+                </Link>
+                .
+              </p>
+              <p className="text-note text-navy/70 max-w-[60ch] mt-3">
+                As ementas dos acórdãos do STJ, como publicadas no Portal de Dados Abertos, ficam na{" "}
+                <Link to="/jurisprudencia/stj" className="text-navy underline underline-offset-4 hover:text-gold">
+                  página de jurisprudência do STJ
                 </Link>
                 .
               </p>

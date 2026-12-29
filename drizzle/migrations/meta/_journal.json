@@ -267,6 +267,13 @@
       "when": 1798575907178,
       "tag": "0037_stj_dados_abertos_ingestao",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798582423030,
+      "tag": "0038_stj_busca_publica",
+      "breakpoints": true
     }
   ]
 }

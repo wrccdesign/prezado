@@ -208,4 +208,6 @@
 
 ## Jurisprudência do STJ (Dados Abertos, CC-BY)
 - [x] Coleta mensal dos Espelhos de acórdãos por órgão julgador, tabela própria, registro de cada execução e fila de decisões do STJ em /admin/revisao-juridica. Só daqui para frente (decisão do Wagner em 29/12/2026).
-- [ ] Publicação das ementas: na busca de Jurisprudência e em página própria do STJ (decisão do Wagner em 29/12/2026), com selo, órgão, relator, data e link da fonte.
+- [x] Exibição das ementas na prévia: bloco "Acórdãos do STJ" na busca de Jurisprudência e página /jurisprudencia/stj, com selo, órgão, relator, data e link da fonte. Acórdãos com sinal de dado pessoal ficam fora.
+- [ ] Publicar o site com a exibição do STJ (aguarda o ok do Wagner).
+- [ ] Levar os acórdãos do STJ para a busca de decisões do MCP (não pedido ainda).

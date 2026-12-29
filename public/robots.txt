@@ -1,83 +1,103 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Bingbot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Twitterbot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: facebookexternalhit
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 # Robôs de busca e de assistentes de IA
 User-agent: GPTBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Applebot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: CCBot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: Amazonbot
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: meta-externalagent
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: cohere-ai
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 User-agent: *
 Allow: /
 Disallow: /jurisprudencia?*
+Disallow: /jurisprudencia/stj?*
 
 # Resumo do site para modelos de linguagem:
 # https://honorifico.com.br/llms.txt
