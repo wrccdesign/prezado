@@ -187,7 +187,8 @@
 ## Honorífico MCP, plano aprovado em 28/12/2026 (uma etapa por vez, somente prévia)
 - [x] Etapa 2: `buscar_jurisprudencia` usa o mesmo mecanismo do site (termos ampliados, busca por sentido, CNJ ao vivo), informa origem e fonte, avisa quando não encontrou, quando é só relacionado e quando o filtro não foi confirmado; débito único da cota. 15 testes da integração. Falta comparar dez consultas reais com um assistente conectado, depois de publicar.
 - [x] Etapa 3 (29/12/2026): `consultar_legislacao` lê o texto oficial pela função `consultar-legislacao`, fora da cota mensal (decisão do Wagner), com trava por hora da conta e uso registrado como `legislacao`. Cada artigo traz fonte, link e vigência quando a base registra; avisa não localizado e vigência não confirmada. Testes simulados passaram. Falta comparar dez consultas reais com um assistente conectado, depois de publicar.
-- [ ] Etapa 4: correção monetária e prazo, mesmos motores. Custas fora até a revisão do TJSP.
+- [x] Etapa 4 (29/12/2026): `calcular_correcao` e `calcular_prazo` chamam os motores `calcular-atualizacao` e `calcular-prazo` do site, sem regra nova, fora da cota mensal (ação `calculo`), com trava por hora. Correção traz fonte do Banco Central, data dos índices, aviso de mês sem índice e link do mesmo cálculo no site; prazo traz dias excluídos, avisos de calendário local e de que não certifica tempestividade. Motores reais conferidos com o exemplo do site (R$ 34.786,95). Custas fora até a revisão do TJSP. Falta o teste com assistente real, depois de publicar.
+- [ ] Teste real pedido pelo Wagner em 29/12/2026: publicar com o ok dele, conectar ChatGPT ou Claude à conta e comparar dez consultas entre site e assistente.
 - [ ] Etapa 5: conferência de minuta, sem guardar o texto. Decidir se é de toda conta ou só do Profissional.
 - [ ] Etapa 6: instruções do servidor, tela de autorização, página de passo a passo, publicação com ok e teste real.
 

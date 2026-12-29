@@ -82,7 +82,7 @@ var buscar_jurisprudencia_default = defineTool({
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
     const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
-    let data = null;
+    let data2 = null;
     try {
       const resposta = await supabaseForUser(ctx).functions.invoke("search-jurisprudencia", {
         body: {
@@ -96,12 +96,12 @@ var buscar_jurisprudencia_default = defineTool({
         if (contexto?.status === 429 && typeof corpo?.error === "string") return erro(corpo.error);
         return erro(FALHA);
       }
-      data = resposta.data;
+      data2 = resposta.data;
     } catch {
       return erro(FALHA);
     }
     const temFiltro = Boolean(tribunal || uf || instancia);
-    const itens = (data?.results ?? []).slice(0, limite).map((d) => ({
+    const itens = (data2?.results ?? []).slice(0, limite).map((d) => ({
       id: texto(d.id),
       tribunal: texto(d.tribunal),
       uf: texto(d.uf),
@@ -118,7 +118,7 @@ var buscar_jurisprudencia_default = defineTool({
         filtro_confirmado: (!tribunal || igual(d.tribunal, tribunal)) && (!uf || igual(d.uf, uf)) && (!instancia || igual(d.instancia, instancia))
       } : {}
     }));
-    const sumulas = (data?.sumulas ?? []).slice(0, 5).map((s) => ({
+    const sumulas = (data2?.sumulas ?? []).slice(0, 5).map((s) => ({
       tribunal: texto(s.tribunal),
       numero: s.numero == null ? null : String(s.numero),
       enunciado: texto(s.enunciado) ?? texto(s.texto),
@@ -126,9 +126,9 @@ var buscar_jurisprudencia_default = defineTool({
     }));
     const avisos = [];
     if (itens.length === 0) avisos.push(SEM_RESULTADO);
-    else if (data?.related) avisos.push(RELACIONADOS);
+    else if (data2?.related) avisos.push(RELACIONADOS);
     if (itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false)) avisos.push(FILTRO_NAO_CONFIRMADO);
-    const saida = { total: itens.length, relacionados: data?.related === true, avisos, itens, sumulas };
+    const saida = { total: itens.length, relacionados: data2?.related === true, avisos, itens, sumulas };
     return {
       content: [{ type: "text", text: JSON.stringify(saida, null, 2) }],
       structuredContent: saida
@@ -152,14 +152,14 @@ var ver_decisao_default = defineTool2({
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
     const supabase = supabaseForUser(ctx);
-    const { data, error } = await supabase.from("decisions").select(
+    const { data: data2, error } = await supabase.from("decisions").select(
       "id,tribunal,orgao_julgador,comarca,uf,instancia,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,ementa,resumo_ia,legislacao_citada,jurisprudencias_citadas,temas_juridicos,source,source_url"
     ).eq("id", id).maybeSingle();
     if (error) return { content: [{ type: "text", text: error.message }], isError: true };
-    if (!data) return { content: [{ type: "text", text: "Decis\xE3o n\xE3o encontrada" }], isError: true };
+    if (!data2) return { content: [{ type: "text", text: "Decis\xE3o n\xE3o encontrada" }], isError: true };
     return {
-      content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
-      structuredContent: { decisao: data }
+      content: [{ type: "text", text: JSON.stringify(data2, null, 2) }],
+      structuredContent: { decisao: data2 }
     };
   }
 });
@@ -172,8 +172,8 @@ import { z as z3 } from "npm:zod@^4.6.7";
 var FALHA2 = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
 async function debitarBusca(ctx) {
   try {
-    const { data, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
-    if (!error) return data?.ok === true ? null : FALHA2;
+    const { data: data2, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
+    if (!error) return data2?.ok === true ? null : FALHA2;
     const resposta = error.context;
     const corpo = await resposta?.json?.();
     if (resposta?.status === 429 && typeof corpo?.error === "string") return corpo.error;
@@ -202,14 +202,14 @@ var buscar_sumulas_default = defineTool3({
     const bloqueio = await debitarBusca(ctx);
     if (bloqueio) return { content: [{ type: "text", text: bloqueio }], isError: true };
     const supabase = supabaseForUser(ctx);
-    const { data, error } = await supabase.rpc("search_sumulas", {
+    const { data: data2, error } = await supabase.rpc("search_sumulas", {
       search_query: consulta,
       filter_tribunal: tribunal ?? void 0,
       filter_area: area ?? void 0,
       result_limit: limite
     });
     if (error) return { content: [{ type: "text", text: error.message }], isError: true };
-    const itens = data ?? [];
+    const itens = data2 ?? [];
     return {
       content: [{ type: "text", text: JSON.stringify(itens, null, 2) }],
       structuredContent: { total: itens.length, itens }
@@ -342,19 +342,286 @@ var consultar_legislacao_default = defineTool4({
   }
 });
 
+// src/lib/mcp/tools/calcular-correcao.ts
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { z as z5 } from "npm:zod@^4.6.7";
+
+// supabase/functions/calcular-atualizacao/calculo.ts
+var INDICES_VALIDOS = [
+  "ipca",
+  "ipca_e",
+  "inpc",
+  "igpm",
+  "selic_mensal",
+  "tr",
+  "poupanca",
+  "fixo"
+];
+
+// src/lib/mcp/calculo.ts
+var SITE = "https://honorifico.com.br";
+var FALHA_CALCULO = "O c\xE1lculo est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o apresente valor ou data estimados como se fossem conferidos.";
+async function chamarMotor(ctx, motor, body) {
+  try {
+    const { data: data2, error } = await supabaseForUser(ctx).functions.invoke(motor, { body });
+    if (error) {
+      const resposta = error.context;
+      const corpo = await resposta?.json?.().catch(() => null);
+      const status = resposta?.status;
+      if ((status === 429 || status === 400) && typeof corpo?.error === "string") return { erro: corpo.error };
+      return { erro: FALHA_CALCULO };
+    }
+    if (!data2 || typeof data2 !== "object" || typeof data2.error === "string") return { erro: FALHA_CALCULO };
+    return { dados: data2 };
+  } catch {
+    return { erro: FALHA_CALCULO };
+  }
+}
+
+// src/lib/mcp/tools/calcular-correcao.ts
+var CAMINHO_CORRECAO = "/calculadoras/correcao-monetaria-juros-lei-14905";
+var LIMITE_MEMORIA = 240;
+var AVISO_REFERENCIA = "C\xE1lculo de refer\xEAncia com os crit\xE9rios informados. Confira no t\xEDtulo, no contrato ou na decis\xE3o o \xEDndice, os juros e o termo inicial aplic\xE1veis ao caso.";
+var data = (descricao) => z5.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use o formato AAAA-MM-DD").describe(descricao);
+var percentual = (descricao) => z5.number().min(0).max(100).optional().describe(descricao);
+var numero = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
+var lista = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+var calcular_correcao_default = defineTool5({
+  name: "calcular_correcao",
+  title: "Calcular corre\xE7\xE3o monet\xE1ria e juros",
+  description: "Calcula corre\xE7\xE3o monet\xE1ria e juros com a mesma calculadora do site do Honor\xEDfico, usando s\xE9ries do Banco Central (SGS). No regime padr\xE3o aplica a Lei 14.905/2024 e o Tema 1.368 do STJ por per\xEDodo. Retorna valor corrigido, juros, multa, honor\xE1rios, total, crit\xE9rios, base legal, fonte e data da \xFAltima sincroniza\xE7\xE3o dos \xEDndices. Avisa quando falta \xEDndice divulgado para algum m\xEAs. N\xE3o usa a cota mensal do plano.",
+  inputSchema: {
+    valor: z5.number().positive().max(1e12).describe("Valor original em reais, por exemplo 25000"),
+    data_inicial: data("Data inicial da corre\xE7\xE3o, AAAA-MM-DD"),
+    data_final: data("Data final do c\xE1lculo, AAAA-MM-DD"),
+    indice: z5.enum(INDICES_VALIDOS).default("ipca").describe("\xCDndice de corre\xE7\xE3o: ipca, ipca_e, inpc, igpm, selic_mensal, tr, poupanca ou fixo"),
+    pro_rata: z5.boolean().default(true).describe("Corre\xE7\xE3o proporcional aos dias no primeiro e no \xFAltimo m\xEAs"),
+    manter_indice_contratual: z5.boolean().default(false).describe("Mant\xE9m o \xEDndice escolhido depois de 30/08/2024 (art. 389, par\xE1grafo \xFAnico, do C\xF3digo Civil)"),
+    regime_juros: z5.enum(["legal_14905", "taxa_fixa", "nenhum"]).default("legal_14905").describe("Juros legais por per\xEDodo, taxa fixa mensal ou sem juros"),
+    tipo_juros: z5.enum(["simples", "compostos"]).default("simples").describe("Capitaliza\xE7\xE3o dos juros"),
+    taxa_juros_mensal: percentual("Taxa mensal em %, usada s\xF3 com regime_juros taxa_fixa"),
+    juros_data_inicial: data("Termo inicial dos juros, se diferente da data inicial").optional(),
+    juros_data_final: data("Termo final dos juros, se diferente da data final").optional(),
+    multa_percentual: percentual("Multa em %"),
+    multa_incide_sobre_juros: z5.boolean().default(false).describe("Multa calculada sobre valor corrigido mais juros"),
+    honorarios_percentual: percentual("Honor\xE1rios em % sobre o subtotal"),
+    incluir_memoria: z5.boolean().default(false).describe("Inclui a mem\xF3ria de c\xE1lculo m\xEAs a m\xEAs")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: async (a, ctx) => {
+    const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    if (!ctx.isAuthenticated()) return erro("N\xE3o autenticado");
+    if (a.data_final <= a.data_inicial) return erro("A data final deve ser posterior \xE0 data inicial.");
+    if (a.regime_juros === "taxa_fixa" && a.taxa_juros_mensal === void 0) {
+      return erro("Informe taxa_juros_mensal para usar o regime de taxa fixa.");
+    }
+    const r = await chamarMotor(ctx, "calcular-atualizacao", {
+      valor: a.valor,
+      data_inicial: a.data_inicial,
+      data_final: a.data_final,
+      indice: a.indice,
+      pro_rata: a.pro_rata,
+      manter_indice_contratual: a.manter_indice_contratual,
+      regime_juros: a.regime_juros,
+      tipo_juros: a.tipo_juros,
+      taxa_juros_mensal: a.taxa_juros_mensal ?? 0,
+      juros_data_inicial: a.juros_data_inicial ?? null,
+      juros_data_final: a.juros_data_final ?? null,
+      multa_percentual: a.multa_percentual ?? 0,
+      multa_incide_sobre_juros: a.multa_incide_sobre_juros,
+      honorarios_percentual: a.honorarios_percentual ?? 0
+    });
+    if ("erro" in r) return erro(r.erro);
+    const d = r.dados;
+    const total = numero(d.total);
+    if (total === null || numero(d.valor_corrigido) === null) return erro(FALHA_CALCULO);
+    const faltantes = (Array.isArray(d.meses_faltantes) ? d.meses_faltantes : []).map((m) => `${String(m.mes_ref).slice(0, 7)} (${String(m.indice).toUpperCase()})`);
+    const avisos = [...lista(d.avisos)];
+    if (faltantes.length) {
+      avisos.unshift(`\xCDndices ainda n\xE3o divulgados para os meses abaixo, considerados como 0%: ${faltantes.join(", ")}. Informe isso ao usu\xE1rio.`);
+    }
+    const sincronizado = typeof d.ultima_sincronizacao === "string" ? d.ultima_sincronizacao : null;
+    if (!sincronizado) avisos.push("A data da \xFAltima sincroniza\xE7\xE3o dos \xEDndices n\xE3o est\xE1 dispon\xEDvel.");
+    avisos.push(AVISO_REFERENCIA);
+    const params = {
+      valor: String(a.valor),
+      data_inicial: a.data_inicial,
+      data_final: a.data_final,
+      indice: a.indice,
+      pro_rata: a.pro_rata ? "1" : "0",
+      regime_juros: a.regime_juros,
+      tipo_juros: a.tipo_juros
+    };
+    if (a.manter_indice_contratual) params.manter_indice_contratual = "1";
+    if (a.regime_juros === "taxa_fixa") params.taxa_fixa = String(a.taxa_juros_mensal);
+    if (a.juros_data_inicial) params.juros_data_inicial = a.juros_data_inicial;
+    if (a.juros_data_final) params.juros_data_final = a.juros_data_final;
+    if (a.multa_percentual) params.multa = String(a.multa_percentual);
+    if (a.multa_incide_sobre_juros) params.multa_sobre_juros = "1";
+    if (a.honorarios_percentual) params.honorarios = String(a.honorarios_percentual);
+    params.utm_source = "mcp";
+    params.utm_medium = "assistente";
+    const memoriaCompleta = Array.isArray(d.memoria) ? d.memoria : [];
+    const memoria = (a.incluir_memoria ? memoriaCompleta.slice(0, LIMITE_MEMORIA) : []).map((m) => ({
+      mes_ref: String(m.mes_ref ?? "").slice(0, 10),
+      indice_utilizado: typeof m.indice_utilizado === "string" ? m.indice_utilizado : null,
+      variacao_percentual: numero(m.variacao_percentual),
+      fator_acumulado: numero(m.fator_acumulado),
+      saldo_corrigido: numero(m.saldo_corrigido),
+      juros_do_mes: numero(m.juros_do_mes),
+      juros_acumulados: numero(m.juros_acumulados),
+      regime: typeof m.regime === "string" ? m.regime : null
+    }));
+    if (a.incluir_memoria && memoria.length < memoriaCompleta.length) {
+      avisos.push(`A mem\xF3ria tem ${memoriaCompleta.length} meses e foi cortada nos primeiros ${LIMITE_MEMORIA}. A mem\xF3ria completa est\xE1 no link do c\xE1lculo.`);
+    }
+    const saida = {
+      valor_original: numero(d.valor_original),
+      valor_corrigido: numero(d.valor_corrigido),
+      juros: numero(d.juros),
+      multa: numero(d.multa),
+      honorarios: numero(d.honorarios),
+      total,
+      fator_acumulado: numero(d.fator_acumulado),
+      moeda: "BRL",
+      periodo: { data_inicial: a.data_inicial, data_final: a.data_final },
+      indice: a.indice,
+      regime_juros: a.regime_juros,
+      criterios: lista(d.criterios),
+      base_legal: lista(d.base_legal),
+      fonte: typeof d.fonte === "string" ? d.fonte : null,
+      indices_sincronizados_em: sincronizado,
+      meses_sem_indice: faltantes,
+      avisos,
+      memoria_meses: memoriaCompleta.length,
+      memoria,
+      link_calculo: `${SITE}${CAMINHO_CORRECAO}?${new URLSearchParams(params)}`
+    };
+    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+  }
+});
+
+// src/lib/mcp/tools/calcular-prazo.ts
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { z as z6 } from "npm:zod@^4.6.7";
+
+// supabase/functions/_shared/feriados-filtro.ts
+var UFS_VALIDAS = [
+  "AC",
+  "AL",
+  "AM",
+  "AP",
+  "BA",
+  "CE",
+  "DF",
+  "ES",
+  "GO",
+  "MA",
+  "MG",
+  "MS",
+  "MT",
+  "PA",
+  "PB",
+  "PE",
+  "PI",
+  "PR",
+  "RJ",
+  "RN",
+  "RO",
+  "RR",
+  "RS",
+  "SC",
+  "SE",
+  "SP",
+  "TO"
+];
+
+// src/lib/mcp/tools/calcular-prazo.ts
+var CAMINHO_PRAZO = "/calculadoras/prazo-processual";
+var DATA = /^\d{4}-\d{2}-\d{2}$/;
+var AVISO_CONFERENCIA = "O resultado descreve a contagem e suas fontes. N\xE3o certifica tempestividade: confirme sempre no sistema do tribunal e a regra aplic\xE1vel ao ato.";
+var dataValida = (v) => typeof v === "string" && DATA.test(v);
+var calcular_prazo_default = defineTool6({
+  name: "calcular_prazo",
+  title: "Calcular prazo processual",
+  description: "Conta um prazo processual com a mesma calculadora do site do Honor\xEDfico: dias \xFAteis ou corridos, publica\xE7\xE3o ap\xF3s a disponibiliza\xE7\xE3o no di\xE1rio, recesso de 20/12 a 20/01 e feriados nacionais, estaduais, municipais e suspens\xF5es forenses quando o local \xE9 informado. Retorna data de publica\xE7\xE3o, in\xEDcio da contagem, vencimento, dias exclu\xEDdos com o motivo e base legal. Avisa quando n\xE3o h\xE1 calend\xE1rio local cadastrado. N\xE3o usa a cota mensal do plano.",
+  inputSchema: {
+    data_referencia: z6.string().regex(DATA, "Use o formato AAAA-MM-DD").describe("Data da publica\xE7\xE3o ou da disponibiliza\xE7\xE3o, AAAA-MM-DD"),
+    tipo_data: z6.enum(["publicacao", "disponibilizacao"]).default("publicacao").describe("Se a data informada \xE9 a da publica\xE7\xE3o ou a da disponibiliza\xE7\xE3o no di\xE1rio eletr\xF4nico"),
+    dias: z6.number().int().min(1).max(3650).describe("Prazo em dias, por exemplo 15"),
+    materia: z6.enum(["civel", "penal", "trabalhista"]).default("civel").describe("Mat\xE9ria do processo"),
+    contagem: z6.enum(["uteis", "corridos"]).optional().describe("Forma de contagem. Sem informar: corridos no penal, \xFAteis nas demais mat\xE9rias"),
+    uf: z6.string().trim().toUpperCase().refine((v) => UFS_VALIDAS.includes(v), "UF inv\xE1lida").optional().describe("UF de duas letras, para feriados estaduais"),
+    codigo_ibge: z6.string().trim().regex(/^\d{7}$/, "C\xF3digo IBGE de 7 d\xEDgitos").optional().describe("C\xF3digo IBGE do munic\xEDpio, 7 d\xEDgitos, para feriados municipais"),
+    tribunal: z6.string().trim().toUpperCase().regex(/^[A-Z0-9]{2,10}$/, "Sigla inv\xE1lida").optional().describe("Sigla do tribunal, por exemplo TJSP, para suspens\xF5es forenses")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: async (a, ctx) => {
+    const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    if (!ctx.isAuthenticated()) return erro("N\xE3o autenticado");
+    const r = await chamarMotor(ctx, "calcular-prazo", {
+      data_referencia: a.data_referencia,
+      tipo_data: a.tipo_data,
+      dias: a.dias,
+      materia: a.materia,
+      ...a.contagem ? { contagem: a.contagem } : {},
+      uf: a.uf ?? null,
+      codigo_ibge: a.codigo_ibge ?? null,
+      tribunal: a.tribunal ?? null
+    });
+    if ("erro" in r) return erro(r.erro);
+    const d = r.dados;
+    if (!dataValida(d.data_vencimento) || !dataValida(d.data_inicio_contagem)) return erro(FALHA_CALCULO);
+    const cobertura = d.cobertura ?? {};
+    const avisos = [];
+    if (a.tribunal && cobertura.forense === false) {
+      avisos.push(`Sem calend\xE1rio de suspens\xE3o forense cadastrado para ${a.tribunal}. A conta n\xE3o considerou suspens\xF5es desse tribunal.`);
+    }
+    if (a.uf && cobertura.estadual === false) avisos.push(`Sem feriado estadual cadastrado para ${a.uf}.`);
+    if (a.codigo_ibge && cobertura.municipal === false) {
+      avisos.push(`Sem feriado municipal cadastrado para o munic\xEDpio ${a.codigo_ibge}.`);
+    }
+    const semLocal = [
+      !a.uf && "feriados estaduais",
+      !a.codigo_ibge && "feriados municipais",
+      !a.tribunal && "suspens\xF5es forenses do tribunal"
+    ].filter(Boolean);
+    if (semLocal.length) avisos.push(`N\xE3o entraram na conta, por falta de local informado: ${semLocal.join(", ")}.`);
+    avisos.push(AVISO_CONFERENCIA);
+    const excluidos = (Array.isArray(d.dias_excluidos) ? d.dias_excluidos : []).filter((x) => dataValida(x?.data) && typeof x?.motivo === "string").map((x) => ({ data: x.data, motivo: x.motivo }));
+    const saida = {
+      data_referencia: a.data_referencia,
+      tipo_data: a.tipo_data,
+      data_publicacao: dataValida(d.data_publicacao) ? d.data_publicacao : null,
+      data_inicio_contagem: d.data_inicio_contagem,
+      data_vencimento: d.data_vencimento,
+      dias_restantes_hoje: typeof d.dias_restantes === "number" ? d.dias_restantes : null,
+      dias: a.dias,
+      materia: typeof d.materia === "string" ? d.materia : a.materia,
+      contagem: typeof d.contagem === "string" ? d.contagem : null,
+      local: { uf: a.uf ?? null, codigo_ibge: a.codigo_ibge ?? null, tribunal: a.tribunal ?? null },
+      dias_excluidos: excluidos,
+      base_legal: Array.isArray(d.base_legal) ? d.base_legal.filter((x) => typeof x === "string") : [],
+      avisos,
+      link_calculadora: `${SITE}${CAMINHO_PRAZO}?utm_source=mcp&utm_medium=assistente`
+    };
+    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+  }
+});
+
 // src/lib/mcp/index.ts
 var projectRef = "hfhzkvuoywgxjklpiydq";
 var mcp_default = defineMcp({
   name: "honorifico",
   title: "Honor\xEDfico",
   version: "0.1.0",
-  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira. Use buscar_jurisprudencia para localizar decis\xF5es com fonte, ver_decisao para os dados de uma decis\xE3o e buscar_sumulas para enunciados e consultar_legislacao para o texto oficial de artigos de lei. Cite sempre o link da fonte, nunca invente n\xFAmero de processo, precedente ou texto de lei, e repasse ao usu\xE1rio os avisos de n\xE3o localizado e de vig\xEAncia n\xE3o confirmada.",
+  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira. Use buscar_jurisprudencia para localizar decis\xF5es com fonte, ver_decisao para os dados de uma decis\xE3o, buscar_sumulas para enunciados, consultar_legislacao para o texto oficial de artigos de lei, calcular_correcao para corre\xE7\xE3o monet\xE1ria e juros com \xEDndices do Banco Central e calcular_prazo para a contagem de prazo processual. Cite sempre o link da fonte, nunca invente n\xFAmero de processo, precedente, texto de lei, valor ou data, e repasse ao usu\xE1rio os avisos de n\xE3o localizado, de vig\xEAncia n\xE3o confirmada, de \xEDndice n\xE3o divulgado e de calend\xE1rio local n\xE3o cadastrado. Um prazo calculado n\xE3o certifica tempestividade.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
     requireOAuthClientClaim: true
   }),
-  tools: [buscar_jurisprudencia_default, ver_decisao_default, buscar_sumulas_default, consultar_legislacao_default]
+  tools: [buscar_jurisprudencia_default, ver_decisao_default, buscar_sumulas_default, consultar_legislacao_default, calcular_correcao_default, calcular_prazo_default]
 });
 
 // lovable-mcp-supabase-entry.ts
