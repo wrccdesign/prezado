@@ -132,6 +132,51 @@
           "additionalProperties": false
         },
         "outputSchema": null
+      },
+      {
+        "name": "consultar_legislacao",
+        "title": "Consultar legislação",
+        "description": "Consulta o texto oficial de artigos de lei na base do Honorífico, por número de artigo (por exemplo: art. 300 do CPC) ou por termos. Cobre apenas: Constituição Federal, Código de Processo Civil, Código Civil, Consolidação das Leis do Trabalho, Código de Defesa do Consumidor, Estatuto da Advocacia e da OAB, Lei do Inquilinato, Código Penal, Código de Processo Penal, Emenda Constitucional 141/2026, Decreto 13.173/2026, Portaria MTE 2.041/2026. Cada artigo traz a fonte oficial, o link e a vigência quando conhecida. Avisa quando o artigo não foi localizado ou quando a vigência não foi confirmada. Não usa a cota mensal do plano.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "consulta": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 500,
+              "description": "Artigo ou termos, por exemplo: art. 186 do Código Civil, ou tutela de urgência"
+            },
+            "norma": {
+              "description": "Código da norma para restringir a consulta: cf, cpc, cc, clt, cdc, oab, inq, cp, cpp, ec141, d13173 ou p2041",
+              "type": "string",
+              "enum": [
+                "cf",
+                "cpc",
+                "cc",
+                "clt",
+                "cdc",
+                "oab",
+                "inq",
+                "cp",
+                "cpp",
+                "ec141",
+                "d13173",
+                "p2041"
+              ]
+            }
+          },
+          "required": [
+            "consulta"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
       }
     ]
   }

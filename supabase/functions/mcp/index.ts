@@ -217,19 +217,144 @@ var buscar_sumulas_default = defineTool3({
   }
 });
 
+// src/lib/mcp/tools/consultar-legislacao.ts
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { z as z4 } from "npm:zod@^4.6.7";
+
+// supabase/functions/_shared/normative.ts
+var NORMA_PADROES = {
+  cf: /\bcf(?:\/88)?\b|constituicao|\badct\b/,
+  cpc: /\bcpc\b|codigo de processo civil/,
+  cc: /\bcc\b|codigo civil/,
+  clt: /\bclt\b|consolidacao das leis do trabalho/,
+  cdc: /\bcdc\b|defesa do consumidor|8\.?078/,
+  oab: /estatuto da (?:advocacia|oab)|8\.?906/,
+  inq: /inquilinato|lei de locacoes|8\.?245/,
+  cp: /\bcp\b|codigo penal/,
+  cpp: /\bcpp\b|processo penal/,
+  ec141: /\b(?:ec|emenda constitucional)\s*(?:n\S{0,2}\s*)?141\b/,
+  d13173: /\b13\.?173\b/,
+  p2041: /portaria[^.;\n]{0,24}\b2\.?041\b/
+};
+var NORMAS = { cf: "Constitui\xE7\xE3o Federal", cpc: "C\xF3digo de Processo Civil", cc: "C\xF3digo Civil", clt: "Consolida\xE7\xE3o das Leis do Trabalho", cdc: "C\xF3digo de Defesa do Consumidor", oab: "Estatuto da Advocacia e da OAB", inq: "Lei do Inquilinato", cp: "C\xF3digo Penal", cpp: "C\xF3digo de Processo Penal", ec141: "Emenda Constitucional 141/2026", d13173: "Decreto 13.173/2026", p2041: "Portaria MTE 2.041/2026" };
+function planejarBusca(consulta, filtro) {
+  const q = consulta.slice(0, 2e3).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const codigos = filtro ? [filtro] : Object.keys(NORMAS).filter((c) => NORMA_PADROES[c].test(q));
+  const numeros = [...q.matchAll(/\bart(?:igos?|s)?\.?\s*(\d{1,4}(?:\.\d{3})?(?:-[a-z]{1,2}){0,2})/g)].map((m) => m[1].replace(/\./g, "").toUpperCase());
+  if (!numeros.length) {
+    const simples = q.match(/^(?:(?:cf|cpc|cc|clt|cdc|cp|cpp)\s+)?(\d{1,4}(?:\.\d{3})?(?:-[a-z]{1,2}){0,2})$/);
+    if (simples) numeros.push(simples[1].replace(/\./g, "").toUpperCase());
+  }
+  const termos = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((t) => t.length >= 4 && !["artigo", "artigos", "codigo", "processo", "civil", "sobre", "como", "quais", "qual", "para", "pelo", "pela", "esse", "essa", "isso", "preciso", "quero", "pode", "posso", "direito"].includes(t)).slice(0, 18);
+  return { codigos, numeros: [...new Set(numeros)].slice(0, 6), secao: /\badct\b/.test(q) ? "adct" : "principal", termos: termos.join(" OR ") };
+}
+var AVISO_NORMATIVO = "C\xF3pia do texto oficial (Planalto; Portaria MTE 2.041/2026, do Minist\xE9rio do Trabalho e Emprego). A coleta n\xE3o certifica vig\xEAncia nem aplicabilidade temporal. Confira a fonte e a reda\xE7\xE3o aplic\xE1vel ao caso.";
+
+// src/lib/linkPlanalto.ts
+function linkArtigoPlanalto(url, texto3) {
+  if (!url || url.includes("#")) return url;
+  const inicio = (texto3 || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 6).join(" ").replace(/[,;:]$/, "");
+  if (!inicio) return url;
+  return `${url}#:~:text=${encodeURIComponent(inicio).replace(/-/g, "%2D")}`;
+}
+
+// src/lib/mcp/tools/consultar-legislacao.ts
+var FALHA3 = "A consulta \xE0 legisla\xE7\xE3o est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o reproduza texto de lei de mem\xF3ria como se fosse conferido.";
+var ESCOPO = Object.values(NORMAS).join(", ");
+var SEM_RESULTADO2 = `Nenhum artigo foi localizado na base do Honor\xEDfico para esta consulta. A base cobre apenas: ${ESCOPO}. Isso n\xE3o significa que o dispositivo n\xE3o exista. Informe ao usu\xE1rio que o texto n\xE3o foi conferido e n\xE3o o reproduza de mem\xF3ria.`;
+var VIGENCIA_NAO_CONFIRMADA = "Vig\xEAncia n\xE3o confirmada: o texto \xE9 c\xF3pia da fonte oficial na data da coleta, sem confer\xEAncia de revoga\xE7\xE3o ou altera\xE7\xE3o posterior. Confira no link antes de usar.";
+var LIMITE_TOTAL = 18e3;
+var CODIGOS = Object.keys(NORMAS);
+var texto2 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+function nomeDaFonte(codigo, url) {
+  if (codigo === "p2041") return "Minist\xE9rio do Trabalho e Emprego (gov.br)";
+  return url?.includes("planalto.gov.br") ? "Planalto" : "Fonte oficial";
+}
+function vigenciaConhecida(status) {
+  const valor = texto2(status);
+  return valor && valor !== "nao_verificada" ? valor : null;
+}
+var consultar_legislacao_default = defineTool4({
+  name: "consultar_legislacao",
+  title: "Consultar legisla\xE7\xE3o",
+  description: `Consulta o texto oficial de artigos de lei na base do Honor\xEDfico, por n\xFAmero de artigo (por exemplo: art. 300 do CPC) ou por termos. Cobre apenas: ${ESCOPO}. Cada artigo traz a fonte oficial, o link e a vig\xEAncia quando conhecida. Avisa quando o artigo n\xE3o foi localizado ou quando a vig\xEAncia n\xE3o foi confirmada. N\xE3o usa a cota mensal do plano.`,
+  inputSchema: {
+    consulta: z4.string().trim().min(2).max(500).describe("Artigo ou termos, por exemplo: art. 186 do C\xF3digo Civil, ou tutela de urg\xEAncia"),
+    norma: z4.enum(CODIGOS).optional().describe("C\xF3digo da norma para restringir a consulta: cf, cpc, cc, clt, cdc, oab, inq, cp, cpp, ec141, d13173 ou p2041")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: async ({ consulta, norma }, ctx) => {
+    const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    if (!ctx.isAuthenticated()) return erro("N\xE3o autenticado");
+    let linhas;
+    try {
+      const resposta = await supabaseForUser(ctx).functions.invoke("consultar-legislacao", {
+        body: { consulta, ...norma ? { norma } : {} }
+      });
+      if (resposta.error) {
+        const contexto = resposta.error.context;
+        const corpo = await contexto?.json?.().catch(() => null);
+        if (contexto?.status === 429 && typeof corpo?.error === "string") return erro(corpo.error);
+        return erro(FALHA3);
+      }
+      if (!Array.isArray(resposta.data?.artigos)) return erro(FALHA3);
+      linhas = resposta.data.artigos;
+    } catch {
+      return erro(FALHA3);
+    }
+    let restante = LIMITE_TOTAL;
+    const artigos = linhas.flatMap((a) => {
+      const completo = texto2(a.texto);
+      const codigo = texto2(a.norma_codigo);
+      const url = texto2(a.fonte_url);
+      if (!completo || !codigo || !url || restante < 500) return [];
+      const trecho = completo.slice(0, restante);
+      restante -= trecho.length;
+      const vigencia = vigenciaConhecida(a.status_vigencia);
+      return [{
+        norma: NORMAS[codigo] ?? codigo,
+        codigo,
+        secao: a.secao === "adct" ? "ADCT" : "principal",
+        artigo: texto2(a.numero),
+        texto: trecho,
+        texto_parcial: trecho.length < completo.length,
+        fonte: nomeDaFonte(codigo, url),
+        link: linkArtigoPlanalto(url, completo),
+        vigencia,
+        vigencia_confirmada: vigencia !== null
+      }];
+    });
+    const pedidos = planejarBusca(consulta, norma).numeros;
+    const achados = new Set(artigos.map((a) => a.artigo));
+    const nao_localizados = pedidos.filter((n) => !achados.has(n)).map((n) => `art. ${n}`);
+    const avisos = [];
+    if (artigos.length === 0) avisos.push(SEM_RESULTADO2);
+    else if (nao_localizados.length) {
+      avisos.push(`N\xE3o localizado na base do Honor\xEDfico: ${nao_localizados.join(", ")}. Informe isso ao usu\xE1rio e n\xE3o reproduza esse texto de mem\xF3ria.`);
+    }
+    if (artigos.some((a) => !a.vigencia_confirmada)) avisos.push(VIGENCIA_NAO_CONFIRMADA);
+    if (artigos.some((a) => a.texto_parcial) || artigos.length < linhas.length) {
+      avisos.push("Parte do texto foi cortada por tamanho. Consulte o texto completo no link da fonte.");
+    }
+    if (artigos.length) avisos.push(AVISO_NORMATIVO);
+    const saida = { total: artigos.length, avisos, nao_localizados, artigos };
+    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+  }
+});
+
 // src/lib/mcp/index.ts
 var projectRef = "hfhzkvuoywgxjklpiydq";
 var mcp_default = defineMcp({
   name: "honorifico",
   title: "Honor\xEDfico",
   version: "0.1.0",
-  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira. Use buscar_jurisprudencia para localizar decis\xF5es com fonte, ver_decisao para os dados de uma decis\xE3o e buscar_sumulas para enunciados. Cite sempre o link da fonte e nunca invente n\xFAmero de processo ou precedente.",
+  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira. Use buscar_jurisprudencia para localizar decis\xF5es com fonte, ver_decisao para os dados de uma decis\xE3o e buscar_sumulas para enunciados e consultar_legislacao para o texto oficial de artigos de lei. Cite sempre o link da fonte, nunca invente n\xFAmero de processo, precedente ou texto de lei, e repasse ao usu\xE1rio os avisos de n\xE3o localizado e de vig\xEAncia n\xE3o confirmada.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
     requireOAuthClientClaim: true
   }),
-  tools: [buscar_jurisprudencia_default, ver_decisao_default, buscar_sumulas_default]
+  tools: [buscar_jurisprudencia_default, ver_decisao_default, buscar_sumulas_default, consultar_legislacao_default]
 });
 
 // lovable-mcp-supabase-entry.ts

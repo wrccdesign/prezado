@@ -186,7 +186,7 @@
 
 ## Honorífico MCP, plano aprovado em 28/12/2026 (uma etapa por vez, somente prévia)
 - [x] Etapa 2: `buscar_jurisprudencia` usa o mesmo mecanismo do site (termos ampliados, busca por sentido, CNJ ao vivo), informa origem e fonte, avisa quando não encontrou, quando é só relacionado e quando o filtro não foi confirmado; débito único da cota. 15 testes da integração. Falta comparar dez consultas reais com um assistente conectado, depois de publicar.
-- [ ] Etapa 3: legislação (`normative-search`). Decidir com o Wagner se conta na cota.
+- [x] Etapa 3 (29/12/2026): `consultar_legislacao` lê o texto oficial pela função `consultar-legislacao`, fora da cota mensal (decisão do Wagner), com trava por hora da conta e uso registrado como `legislacao`. Cada artigo traz fonte, link e vigência quando a base registra; avisa não localizado e vigência não confirmada. Testes simulados passaram. Falta comparar dez consultas reais com um assistente conectado, depois de publicar.
 - [ ] Etapa 4: correção monetária e prazo, mesmos motores. Custas fora até a revisão do TJSP.
 - [ ] Etapa 5: conferência de minuta, sem guardar o texto. Decidir se é de toda conta ou só do Profissional.
 - [ ] Etapa 6: instruções do servidor, tela de autorização, página de passo a passo, publicação com ok e teste real.

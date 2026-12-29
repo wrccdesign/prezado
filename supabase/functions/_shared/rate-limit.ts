@@ -50,8 +50,11 @@ export const PLAN_LIMITS: Record<string, Record<string, number>> = {
  * precedentes) de UMA petição que ainda vai ser gerada: revisar o material
  * antes de gerar não pode custar petições adicionais. A cota `peticao` é
  * debitada só na geração final.
+ *
+ * `legislacao` é a consulta ao texto oficial feita pelo assistente conectado:
+ * fora da cota como no site, com o registro servindo de telemetria e de trava.
  */
-export const UNMETERED_ACTIONS = new Set(["calculo", "peticao_preview"]);
+export const UNMETERED_ACTIONS = new Set(["calculo", "peticao_preview", "legislacao"]);
 
 /**
  * Ações que iniciam o teste de 7 dias do Profissional. O relógio começa no

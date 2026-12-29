@@ -190,3 +190,18 @@ Deno.test("conta comum vinda de endereço de teste usa plano e teste de produç�
   assertEquals(c.rpcs[0], { name: "start_trial_if_eligible", args: { p_user_id: "u30", p_env: "live" } });
   assertEquals(c.rpcs[1], { name: "get_user_plan", args: { p_user_id: "u30", p_env: "live" } });
 });
+
+Deno.test("consulta à legislação não debita cota mensal, registra o uso e respeita a trava por hora", async () => {
+  const livre = fakeClient({ admin: false, plan: "free", usedMonth: 999, usedHour: 0, trialUsed: true });
+  const r = await checkRateLimit("u9", "legislacao", "", "", "live", { client: livre });
+  assertEquals(r.allowed, true);
+  assertEquals(r.limit, UNLIMITED);
+  assertEquals(livre.inserts, [{ user_id: "u9", action: "legislacao" }]);
+  assertEquals(livre.rpcs.some((c) => c.name === "start_trial_if_eligible"), false);
+
+  const rajada = fakeClient({ admin: false, plan: "profissional", usedMonth: 0, usedHour: BURST_LIMIT_PER_HOUR });
+  const b = await checkRateLimit("u9", "legislacao", "", "", "live", { client: rajada });
+  assertEquals(b.allowed, false);
+  assertEquals(b.burstLimited, true);
+  assertEquals(rajada.inserts.length, 0);
+});

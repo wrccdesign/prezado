@@ -80,3 +80,6 @@ verify_jwt = false
 
 [functions.consumir-busca]
 verify_jwt = false
+
+[functions.consultar-legislacao]
+verify_jwt = false

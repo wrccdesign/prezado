@@ -11,8 +11,8 @@ const toolNames = mcpServer.tools.map((tool) => tool.name);
 const auth = mcpServer.auth as { requireOAuthClientClaim?: boolean; issuer?: string } | undefined;
 
 describe("Servidor MCP do Honorífico", () => {
-  it("expõe apenas as três ferramentas de leitura do acervo", () => {
-    expect(toolNames).toEqual(["buscar_jurisprudencia", "ver_decisao", "buscar_sumulas"]);
+  it("expõe apenas as quatro ferramentas de leitura", () => {
+    expect(toolNames).toEqual(["buscar_jurisprudencia", "ver_decisao", "buscar_sumulas", "consultar_legislacao"]);
   });
 
   it("não expõe o histórico da conta", () => {
@@ -143,6 +143,97 @@ describe("Busca de decisões do assistente conectado", () => {
   });
 
   it("não inventa resultado quando a busca falha", async () => {
+    invoke.mockRejectedValue(new Error("rede"));
+    const r = await chamar();
+    expect(r.isError).toBe(true);
+    expect(r.structuredContent).toBeUndefined();
+  });
+});
+
+describe("Consulta à legislação do assistente conectado", () => {
+  const ctx = { isAuthenticated: () => true, getToken: () => "token" };
+  type Artigo = Record<string, unknown>;
+  type Saida = {
+    isError?: boolean;
+    content: { text: string }[];
+    structuredContent?: { total: number; avisos: string[]; nao_localizados: string[]; artigos: Artigo[] };
+  };
+  const chamar = (args: Record<string, unknown> = {}) => {
+    const tool = mcpServer.tools.find((t) => t.name === "consultar_legislacao") as unknown as {
+      handler: (args: unknown, ctx: unknown) => Promise<Saida>;
+    };
+    return tool.handler({ consulta: "art. 300 do CPC", ...args }, ctx);
+  };
+  const artigo = (extra: Artigo = {}) => ({
+    norma_codigo: "cpc", secao: "principal", numero: "300",
+    texto: "Art. 300. A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito.",
+    fonte_url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm", status_vigencia: "nao_verificada", ...extra,
+  });
+
+  beforeEach(() => {
+    invoke.mockReset();
+    rpc.mockReset();
+  });
+
+  it("consulta a legislação sem debitar busca da cota mensal", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo()] }, error: null });
+    await chamar();
+    expect(invoke.mock.calls.map((c) => c[0])).toEqual(["consultar-legislacao"]);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it("traz o texto da base com fonte oficial e link do Planalto", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo()] }, error: null });
+    const a = (await chamar()).structuredContent?.artigos[0];
+    expect(a).toMatchObject({ norma: "Código de Processo Civil", artigo: "300", fonte: "Planalto", texto: artigo().texto, texto_parcial: false });
+    expect(String(a?.link).startsWith("https://www.planalto.gov.br/")).toBe(true);
+  });
+
+  it("avisa que a vigência não foi confirmada e não afirma vigência", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo()] }, error: null });
+    const r = await chamar();
+    expect(r.structuredContent?.artigos[0]).toMatchObject({ vigencia: null, vigencia_confirmada: false });
+    expect(r.structuredContent?.avisos.join(" ")).toContain("Vigência não confirmada");
+  });
+
+  it("informa a vigência quando a base a registra", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo({ status_vigencia: "vigente" })] }, error: null });
+    const r = await chamar();
+    expect(r.structuredContent?.artigos[0]).toMatchObject({ vigencia: "vigente", vigencia_confirmada: true });
+    expect(r.structuredContent?.avisos.join(" ")).not.toContain("Vigência não confirmada");
+  });
+
+  it("diz quando nenhum artigo foi localizado, sem texto algum", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [] }, error: null });
+    const r = await chamar({ consulta: "art. 9999 do CPC" });
+    expect(r.isError).toBeFalsy();
+    expect(r.structuredContent).toMatchObject({ total: 0, artigos: [], nao_localizados: ["art. 9999"] });
+    expect(r.structuredContent?.avisos[0]).toContain("Nenhum artigo foi localizado");
+  });
+
+  it("aponta o artigo pedido que não veio junto com os localizados", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo()] }, error: null });
+    const r = await chamar({ consulta: "arts. 300 e art. 9999 do CPC" });
+    expect(r.structuredContent?.nao_localizados).toEqual(["art. 9999"]);
+    expect(r.structuredContent?.avisos[0]).toContain("art. 9999");
+  });
+
+  it("descarta item sem fonte oficial em vez de citar sem link", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [artigo({ fonte_url: "" })] }, error: null });
+    const r = await chamar();
+    expect(r.structuredContent?.total).toBe(0);
+    expect(r.structuredContent?.nao_localizados).toEqual(["art. 300"]);
+  });
+
+  it("repassa a pausa da trava por hora", async () => {
+    const context = new Response(JSON.stringify({ error: "Muitas solicitações na última hora" }), { status: 429 });
+    invoke.mockResolvedValue({ data: null, error: { context } });
+    const r = await chamar();
+    expect(r.isError).toBe(true);
+    expect(r.content[0].text).toContain("Muitas solicitações");
+  });
+
+  it("não devolve texto de lei quando a consulta falha", async () => {
     invoke.mockRejectedValue(new Error("rede"));
     const r = await chamar();
     expect(r.isError).toBe(true);
