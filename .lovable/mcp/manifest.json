@@ -20,7 +20,7 @@
       {
         "name": "buscar_jurisprudencia",
         "title": "Buscar jurisprudência",
-        "description": "Busca decisões judiciais com o mesmo mecanismo do site do Honorífico: acervo próprio, busca por sentido e consulta ao CNJ. Aceita filtros opcionais de tribunal, UF e instância. Retorna ementa, órgão julgador, origem do resultado e link da fonte, além de súmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
+        "description": "Busca decisões judiciais com o mesmo mecanismo do site do Honorífico: acervo próprio, busca por sentido e consulta ao CNJ. Por padrão retorna só decisões com ementa, deixando de fora registros de andamento. Aceita filtros opcionais de tribunal, UF, instância, órgão julgador, tipo de decisão, resultado e período, conferidos em cada resultado. Retorna ementa, órgão julgador, origem do resultado e link da fonte, além de súmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": false,
@@ -38,7 +38,9 @@
             },
             "tribunal": {
               "description": "Sigla do tribunal, por exemplo TJSP",
-              "type": "string"
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 12
             },
             "uf": {
               "description": "UF de duas letras, por exemplo SP",
@@ -47,8 +49,53 @@
               "maxLength": 2
             },
             "instancia": {
-              "description": "Instância da decisão",
-              "type": "string"
+              "description": "Instância: primeira, segunda, juizado (juizados especiais e turmas recursais) ou superior",
+              "type": "string",
+              "enum": [
+                "primeira",
+                "segunda",
+                "juizado",
+                "superior"
+              ]
+            },
+            "orgao_julgador": {
+              "description": "Trecho do nome do órgão julgador, por exemplo: 3ª Câmara de Direito Privado",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            "tipo_decisao": {
+              "description": "Tipo de decisão, por exemplo: acórdão, sentença ou decisão interlocutória",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 60
+            },
+            "resultado": {
+              "description": "Resultado registrado da decisão",
+              "type": "string",
+              "enum": [
+                "procedente",
+                "parcialmente_procedente",
+                "improcedente",
+                "provido",
+                "parcialmente_provido",
+                "nao_provido"
+              ]
+            },
+            "data_de": {
+              "description": "Data inicial da decisão, AAAA-MM-DD",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "data_ate": {
+              "description": "Data final da decisão, AAAA-MM-DD",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "apenas_com_ementa": {
+              "default": true,
+              "description": "Verdadeiro traz só decisões com ementa. Falso inclui registros sem ementa, que podem ser só andamentos, sempre depois das decisões.",
+              "type": "boolean"
             },
             "limite": {
               "default": 10,

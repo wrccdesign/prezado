@@ -65,6 +65,75 @@ function classificarRegistro(d) {
   };
 }
 
+// src/lib/mcp/filtros.ts
+var INSTANCIAS = ["primeira", "segunda", "juizado", "superior"];
+var RESULTADOS = [
+  "procedente",
+  "parcialmente_procedente",
+  "improcedente",
+  "provido",
+  "parcialmente_provido",
+  "nao_provido"
+];
+var limpo2 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+function semAcento(v) {
+  return (limpo2(v) ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+var soLetras = (v) => semAcento(v).replace(/[^a-z0-9]/g, "");
+function normalizarInstancia(v) {
+  const t = semAcento(v);
+  if (!t) return null;
+  if (/juizado|recursal|\bje\b|\btr\b/.test(t)) return "juizado";
+  if (/^superior/.test(t)) return "superior";
+  if (/^(2|segund)|\bg2\b/.test(t)) return "segunda";
+  if (/^(1|primeir)|\bg1\b/.test(t)) return "primeira";
+  return null;
+}
+function normalizarResultado(v) {
+  const t = soLetras(v);
+  if (!t) return null;
+  if (t.startsWith("parcial") && t.includes("proced")) return "parcialmente_procedente";
+  if (t.startsWith("parcial") && t.includes("prov")) return "parcialmente_provido";
+  if (t.includes("improced")) return "improcedente";
+  if (t.includes("proced")) return "procedente";
+  if (/^(des|nao|im)prov/.test(t) || t.includes("negadoprovimento")) return "nao_provido";
+  if (t.startsWith("provido") || t.startsWith("provimento")) return "provido";
+  return null;
+}
+var igual = (valor, filtro) => {
+  const v = soLetras(valor);
+  return v ? v === soLetras(filtro) : null;
+};
+var contem = (valor, filtro) => {
+  const v = semAcento(valor);
+  return v ? v.includes(semAcento(filtro)) : null;
+};
+function conferirCada(d, f) {
+  const r = [];
+  if (f.tribunal) r.push(igual(d.tribunal, f.tribunal));
+  if (f.uf) r.push(igual(d.uf, f.uf));
+  if (f.instancia) {
+    const i = normalizarInstancia(d.instancia);
+    r.push(i ? i === f.instancia : null);
+  }
+  if (f.orgao_julgador) r.push(contem(d.orgao_julgador, f.orgao_julgador));
+  if (f.tipo_decisao) r.push(contem(d.tipo_decisao, f.tipo_decisao));
+  if (f.resultado) {
+    r.push(limpo2(d.resultado) ? normalizarResultado(d.resultado) === f.resultado : null);
+  }
+  if (f.data_de || f.data_ate) {
+    const data2 = limpo2(d.data_decisao)?.slice(0, 10) ?? null;
+    r.push(data2 ? (!f.data_de || data2 >= f.data_de) && (!f.data_ate || data2 <= f.data_ate) : null);
+  }
+  return r;
+}
+var temFiltro = (f) => Object.values(f).some((v) => v != null && v !== "");
+function conferirFiltros(d, f) {
+  const r = conferirCada(d, f);
+  if (r.includes(false)) return "fora";
+  return r.includes(null) ? "nao_confirmado" : "confirmado";
+}
+
 // src/lib/mcp/supabase.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.119.2";
 function runtimeEnv(name) {
@@ -117,34 +186,59 @@ function supabaseForUser(ctx) {
 // src/lib/mcp/tools/buscar-jurisprudencia.ts
 var FALHA = "A busca de decis\xF5es est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos.";
 var SEM_RESULTADO = "Nenhuma decis\xE3o foi encontrada para esta busca, nem no acervo do Honor\xEDfico nem na consulta ao CNJ. Informe isso ao usu\xE1rio e n\xE3o cite precedente sem fonte.";
+var SO_ANDAMENTOS = "Nenhuma decis\xE3o com ementa foi encontrada. A busca achou apenas registros sem ementa, em geral andamentos de processo no DataJud, que n\xE3o servem como precedente. Diga isso ao usu\xE1rio; para ver esses registros, repita com apenas_com_ementa falso.";
+var SO_FORA_DO_FILTRO = "A busca achou registros, mas nenhum atende aos filtros pedidos. Diga isso ao usu\xE1rio e ofere\xE7a repetir com menos filtros; n\xE3o apresente resultado de outro tribunal, per\xEDodo ou resultado como se atendesse ao pedido.";
 var RELACIONADOS = "Nenhuma decis\xE3o casou com todos os termos. Os itens abaixo s\xE3o apenas relacionados; apresente-os como tal.";
 var SEM_EMENTA = "Itens com tem_ementa falso n\xE3o trazem ementa: podem ser apenas registros de andamento do processo no DataJud, sem fundamenta\xE7\xE3o. N\xE3o os apresente como precedente; abra com ver_decisao para ver o que o registro cont\xE9m.";
-var FILTRO_NAO_CONFIRMADO = "Itens com filtro_confirmado falso vieram da busca por sentido ou do CNJ ao vivo e n\xE3o tiveram tribunal, UF ou inst\xE2ncia conferidos contra o filtro pedido.";
+var FILTRO_NAO_CONFIRMADO = "Itens com filtro_confirmado falso n\xE3o trazem o dado necess\xE1rio para conferir algum filtro pedido (por exemplo, sem data ou sem resultado registrado). Eles v\xEAm depois dos confirmados; diga ao usu\xE1rio que o filtro n\xE3o foi conferido neles.";
+var CANDIDATOS = 40;
 var texto = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
-var igual = (a, b) => texto(a)?.toLowerCase() === b.trim().toLowerCase();
+var dataIso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use o formato AAAA-MM-DD");
 var buscar_jurisprudencia_default = defineTool({
   name: "buscar_jurisprudencia",
   title: "Buscar jurisprud\xEAncia",
-  description: "Busca decis\xF5es judiciais com o mesmo mecanismo do site do Honor\xEDfico: acervo pr\xF3prio, busca por sentido e consulta ao CNJ. Aceita filtros opcionais de tribunal, UF e inst\xE2ncia. Retorna ementa, \xF3rg\xE3o julgador, origem do resultado e link da fonte, al\xE9m de s\xFAmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
+  description: "Busca decis\xF5es judiciais com o mesmo mecanismo do site do Honor\xEDfico: acervo pr\xF3prio, busca por sentido e consulta ao CNJ. Por padr\xE3o retorna s\xF3 decis\xF5es com ementa, deixando de fora registros de andamento. Aceita filtros opcionais de tribunal, UF, inst\xE2ncia, \xF3rg\xE3o julgador, tipo de decis\xE3o, resultado e per\xEDodo, conferidos em cada resultado. Retorna ementa, \xF3rg\xE3o julgador, origem do resultado e link da fonte, al\xE9m de s\xFAmulas relacionadas. Cada chamada usa uma busca da cota mensal do plano.",
   inputSchema: {
     consulta: z.string().trim().min(2).max(500).describe("Termos da busca ou n\xFAmero do processo, por exemplo: dano moral negativa\xE7\xE3o indevida"),
-    tribunal: z.string().trim().optional().describe("Sigla do tribunal, por exemplo TJSP"),
+    tribunal: z.string().trim().min(2).max(12).optional().describe("Sigla do tribunal, por exemplo TJSP"),
     uf: z.string().trim().length(2).optional().describe("UF de duas letras, por exemplo SP"),
-    instancia: z.string().trim().optional().describe("Inst\xE2ncia da decis\xE3o"),
+    instancia: z.enum(INSTANCIAS).optional().describe("Inst\xE2ncia: primeira, segunda, juizado (juizados especiais e turmas recursais) ou superior"),
+    orgao_julgador: z.string().trim().min(3).max(120).optional().describe("Trecho do nome do \xF3rg\xE3o julgador, por exemplo: 3\xAA C\xE2mara de Direito Privado"),
+    tipo_decisao: z.string().trim().min(3).max(60).optional().describe("Tipo de decis\xE3o, por exemplo: ac\xF3rd\xE3o, senten\xE7a ou decis\xE3o interlocut\xF3ria"),
+    resultado: z.enum(RESULTADOS).optional().describe("Resultado registrado da decis\xE3o"),
+    data_de: dataIso.optional().describe("Data inicial da decis\xE3o, AAAA-MM-DD"),
+    data_ate: dataIso.optional().describe("Data final da decis\xE3o, AAAA-MM-DD"),
+    apenas_com_ementa: z.boolean().default(true).describe("Verdadeiro traz s\xF3 decis\xF5es com ementa. Falso inclui registros sem ementa, que podem ser s\xF3 andamentos, sempre depois das decis\xF5es."),
     limite: z.number().int().min(1).max(20).default(10).describe("Quantidade de resultados")
   },
   annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true },
-  handler: async ({ consulta, tribunal, uf, instancia, limite }, ctx) => {
+  handler: async (args, ctx) => {
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
     }
     const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    const { consulta, limite, apenas_com_ementa } = args;
+    const filtros = {
+      tribunal: args.tribunal?.toUpperCase(),
+      uf: args.uf?.toUpperCase(),
+      instancia: args.instancia,
+      orgao_julgador: args.orgao_julgador,
+      tipo_decisao: args.tipo_decisao,
+      resultado: args.resultado,
+      data_de: args.data_de,
+      data_ate: args.data_ate
+    };
+    if (filtros.data_de && filtros.data_ate && filtros.data_de > filtros.data_ate) {
+      return erro("A data inicial do per\xEDodo \xE9 posterior \xE0 data final. Corrija o per\xEDodo e repita a busca.");
+    }
     let data2 = null;
     try {
       const resposta = await supabaseForUser(ctx).functions.invoke("search-jurisprudencia", {
         body: {
           query: consulta,
-          filters: { tribunal: tribunal ?? null, uf: uf ? uf.toUpperCase() : null, instancia: instancia ?? null, limit: limite }
+          // A instância é gravada de muitas formas no acervo; a comparação exata do banco
+          // perderia decisões, então ela é conferida aqui, já normalizada.
+          filters: { tribunal: filtros.tribunal ?? null, uf: filtros.uf ?? null, instancia: null, limit: CANDIDATOS }
         }
       });
       if (resposta.error) {
@@ -157,8 +251,20 @@ var buscar_jurisprudencia_default = defineTool({
     } catch {
       return erro(FALHA);
     }
-    const temFiltro = Boolean(tribunal || uf || instancia);
-    const itens = (data2?.results ?? []).slice(0, limite).map((d) => ({
+    const filtrando = temFiltro(filtros);
+    const encontrados = data2?.results ?? [];
+    const conferidos = encontrados.map((d) => ({ d, situacao: filtrando ? conferirFiltros(d, filtros) : "confirmado" }));
+    const dentro = conferidos.filter((c) => c.situacao !== "fora");
+    const comEmenta = dentro.filter((c) => temEmenta(c.d.ementa));
+    const semEmentaTotal = dentro.length - comEmenta.length;
+    const candidatos = apenas_com_ementa ? comEmenta : dentro;
+    const peso = (c) => (temEmenta(c.d.ementa) ? 0 : 2) + (c.situacao === "confirmado" ? 0 : 1);
+    const ordenados = candidatos.map((c, i) => ({ c, i })).sort((a, b) => peso(a.c) - peso(b.c) || a.i - b.i).map((x) => x.c);
+    const omitidos = {
+      fora_do_filtro: encontrados.length - dentro.length,
+      sem_ementa: apenas_com_ementa ? semEmentaTotal : 0
+    };
+    const itens = ordenados.slice(0, limite).map(({ d, situacao }) => ({
       id: texto(d.id),
       tribunal: texto(d.tribunal),
       uf: texto(d.uf),
@@ -174,9 +280,7 @@ var buscar_jurisprudencia_default = defineTool({
       resultado: texto(d.resultado),
       origem: d.live === true ? "CNJ ao vivo" : "acervo do Honor\xEDfico",
       fonte: texto(d.source_url),
-      ...temFiltro ? {
-        filtro_confirmado: (!tribunal || igual(d.tribunal, tribunal)) && (!uf || igual(d.uf, uf)) && (!instancia || igual(d.instancia, instancia))
-      } : {}
+      ...filtrando ? { filtro_confirmado: situacao === "confirmado" } : {}
     }));
     const sumulas = (data2?.sumulas ?? []).slice(0, 5).map((s) => ({
       tribunal: texto(s.tribunal),
@@ -185,19 +289,24 @@ var buscar_jurisprudencia_default = defineTool({
       fonte: texto(s.source_url) ?? texto(s.fonte_url)
     }));
     const avisos = [];
-    if (itens.length === 0) avisos.push(SEM_RESULTADO);
+    const vazio = itens.length === 0;
+    const soAndamentos = vazio && omitidos.sem_ementa > 0;
+    const soFora = vazio && !soAndamentos && omitidos.fora_do_filtro > 0;
+    if (soAndamentos) avisos.push(SO_ANDAMENTOS);
+    else if (soFora) avisos.push(SO_FORA_DO_FILTRO);
+    else if (vazio) avisos.push(SEM_RESULTADO);
     else if (data2?.related) avisos.push(RELACIONADOS);
     const semEmenta = itens.some((i) => !i.tem_ementa);
     const semFiltro = itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false);
     if (semEmenta) avisos.push(SEM_EMENTA);
     if (semFiltro) avisos.push(FILTRO_NAO_CONFIRMADO);
-    const nota = itens.length === 0 ? "Nenhuma decis\xE3o foi encontrada no acervo do Honor\xEDfico nem na consulta ao CNJ. N\xE3o h\xE1 precedente a citar para esta busca." : [
+    const nota = soAndamentos ? "Nenhuma decis\xE3o com ementa foi encontrada para esta busca. H\xE1 apenas registros de andamento, que n\xE3o servem como precedente. N\xE3o h\xE1 precedente a citar." : soFora ? "Nenhuma decis\xE3o atende aos filtros pedidos. N\xE3o h\xE1 precedente a citar com esses filtros." : vazio ? "Nenhuma decis\xE3o foi encontrada no acervo do Honor\xEDfico nem na consulta ao CNJ. N\xE3o h\xE1 precedente a citar para esta busca." : [
       data2?.related ? "Nenhuma decis\xE3o casou com todos os termos; os resultados s\xE3o apenas relacionados." : "",
       "Confira cada decis\xE3o na fonte antes de citar.",
       semEmenta ? "Itens sem ementa podem ser s\xF3 registros de andamento e n\xE3o servem como precedente." : "",
-      semFiltro ? "Parte dos itens n\xE3o teve tribunal, UF ou inst\xE2ncia confirmados." : ""
+      semFiltro ? "Parte dos itens n\xE3o traz o dado para conferir todos os filtros pedidos." : ""
     ].filter(Boolean).join(" ");
-    const saida = { nota_conferencia: nota, total: itens.length, relacionados: data2?.related === true, avisos, itens, sumulas };
+    const saida = { nota_conferencia: nota, total: itens.length, relacionados: data2?.related === true, omitidos, avisos, itens, sumulas };
     return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
@@ -757,7 +866,7 @@ var mcp_default = defineMcp({
   name: "honorifico",
   title: "Honor\xEDfico",
   version: "0.2.0",
-  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira com fonte. Use buscar_jurisprudencia para localizar decis\xF5es, ver_decisao para abrir um registro, buscar_sumulas para enunciados, consultar_legislacao para o texto oficial de artigos de lei, calcular_correcao para corre\xE7\xE3o monet\xE1ria e juros com \xEDndices do Banco Central e calcular_prazo para a contagem de prazo processual. Use estas ferramentas sempre que a pergunta pedir decis\xE3o, s\xFAmula, artigo de lei brasileira, corre\xE7\xE3o de valor ou prazo processual, em vez de responder de mem\xF3ria. Toda resposta come\xE7a com nota_conferencia: reproduza essa nota ao usu\xE1rio junto do resultado, com as suas palavras se preciso, sem omitir o limite que ela informa. Mostre sempre o link da fonte. Nunca invente n\xFAmero de processo, precedente, texto de lei, valor ou data. Registro com tem_fundamentacao falso ou tem_ementa falso \xE9 s\xF3 andamento do processo: n\xE3o o apresente como precedente. Campos resumo_automatico e argumentos_principais foram gerados por IA e n\xE3o s\xE3o trecho do julgado. Repasse tamb\xE9m os avisos de n\xE3o localizado, de vig\xEAncia n\xE3o confirmada, de \xEDndice n\xE3o divulgado e de calend\xE1rio local n\xE3o cadastrado. Um prazo calculado n\xE3o certifica tempestividade.",
+  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira com fonte. Use buscar_jurisprudencia para localizar decis\xF5es (por padr\xE3o s\xF3 as que t\xEAm ementa; passe tribunal, inst\xE2ncia, per\xEDodo, \xF3rg\xE3o julgador, tipo ou resultado quando o usu\xE1rio pedir, em vez de filtrar por conta pr\xF3pria), ver_decisao para abrir um registro, buscar_sumulas para enunciados, consultar_legislacao para o texto oficial de artigos de lei, calcular_correcao para corre\xE7\xE3o monet\xE1ria e juros com \xEDndices do Banco Central e calcular_prazo para a contagem de prazo processual. Use estas ferramentas sempre que a pergunta pedir decis\xE3o, s\xFAmula, artigo de lei brasileira, corre\xE7\xE3o de valor ou prazo processual, em vez de responder de mem\xF3ria. Toda resposta come\xE7a com nota_conferencia: reproduza essa nota ao usu\xE1rio junto do resultado, com as suas palavras se preciso, sem omitir o limite que ela informa. Mostre sempre o link da fonte. Nunca invente n\xFAmero de processo, precedente, texto de lei, valor ou data. Registro com tem_fundamentacao falso ou tem_ementa falso \xE9 s\xF3 andamento do processo: n\xE3o o apresente como precedente. Campos resumo_automatico e argumentos_principais foram gerados por IA e n\xE3o s\xE3o trecho do julgado. Repasse tamb\xE9m os avisos de n\xE3o localizado, de vig\xEAncia n\xE3o confirmada, de \xEDndice n\xE3o divulgado e de calend\xE1rio local n\xE3o cadastrado. Um prazo calculado n\xE3o certifica tempestividade.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

@@ -200,7 +200,8 @@
 
 ## Honorífico MCP, qualidade e descoberta (aprovado em 29/12/2026, uma etapa por vez, somente prévia)
 - [x] Etapa A (29/12/2026): `ver_decisao` diz se o registro é decisão com fundamentação ou só andamento do DataJud, devolve ementa, texto integral, vara, argumentos, ramos, origem, fonte e link da página; lista de andamentos nunca sai como decisão. As seis ferramentas abrem com a nota de conferência e as instruções do servidor mandam repassá-la. No acervo conferido: 216 registros com ementa e 6.553 só com andamentos. Testes simulados passaram; falta publicar e repetir no ChatGPT.
-- [ ] Etapa B: filtros de período, órgão julgador, tipo e resultado, conferidos em todas as fontes, e decisões com ementa à frente dos andamentos. Aguarda ok.
+- [x] Etapa B (29/12/2026): a busca de decisões do assistente traz por padrão só decisões com ementa (andamentos só quando pedido, e sempre depois), confere tribunal, UF, instância, órgão julgador, tipo, resultado e período em cada resultado de qualquer fonte, tira o que contradiz o filtro, marca o que não traz o dado e informa quantos ficaram de fora. A busca do site não mudou. Testes simulados passaram; falta publicar e repetir no ChatGPT.
+- [ ] Expansão do acervo de decisões com ementa (216 hoje): aguarda a tabela de fontes oficiais que o Wagner vai levantar no GrokBot ou no Muse (STJ, TST, TRF1, TRF3, TRF4, TJSP, TJMG, TJPR, TJRJ, TJRS). Coleta automática segue pausada até o ok dele.
 - [ ] Etapa C: página pública de passo a passo para conectar, ligada em Minha conta e no rodapé, e atualização do llms.txt. Aguarda ok.
 - [ ] Etapa D: conferência de minuta pelo assistente, sem guardar o texto. Aguarda ok e a decisão sobre quem pode usar.
 - [ ] Etapa E: bateria de 20 consultas reais e ficha para os diretórios das IAs. Aguarda ok.
