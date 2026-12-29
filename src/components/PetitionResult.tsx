@@ -39,6 +39,9 @@ interface PetitionResultProps {
   value?: string;
   onValueChange?: (v: string) => void;
   onCursorChange?: (pos: number) => void;
+  /** Nota de transparência controlada pelo pai na tela dividida. */
+  includeTransparencyNote?: boolean;
+  onIncludeTransparencyNoteChange?: (v: boolean) => void;
 }
 
 type LineType = "header" | "section-title" | "party" | "body" | "closing" | "empty";
@@ -126,7 +129,10 @@ function brandingNoticeText(
 }
 
 
-export function PetitionResult({ text, petitionType, onNewPetition, citationReport, review, value, onValueChange, onCursorChange }: PetitionResultProps) {
+export function PetitionResult({
+  text, petitionType, onNewPetition, citationReport, review, value, onValueChange, onCursorChange,
+  includeTransparencyNote, onIncludeTransparencyNoteChange,
+}: PetitionResultProps) {
   const { toast } = useToast();
   const { user } = useAuth();
   const sub = useSubscription();
@@ -139,7 +145,9 @@ export function PetitionResult({ text, petitionType, onNewPetition, citationRepo
   const [localText, setLocalText] = useState(() => cleanPetitionText(text));
   const editedText = value ?? localText;
   const setEditedText = (v: string) => (onValueChange ? onValueChange(v) : setLocalText(v));
-  const [withNote, setWithNote] = useState(false);
+  const [localWithNote, setLocalWithNote] = useState(false);
+  const withNote = includeTransparencyNote ?? localWithNote;
+  const setWithNote = (v: boolean) => (onIncludeTransparencyNoteChange ? onIncludeTransparencyNoteChange(v) : setLocalWithNote(v));
   const [branding, setBranding] = useState<PetitionBranding>(EMPTY_BRANDING);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 

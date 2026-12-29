@@ -28,6 +28,7 @@ import { AppFooter } from "@/components/AppFooter";
 import { notifyUsageConsumed } from "@/hooks/useUsage";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useUserProfile } from "@/contexts/UserProfileContext";
+import { readFunctionError } from "@/lib/usageLimit";
 
 const TIPO_ACAO = [
   "Indenização por danos morais e/ou materiais",
@@ -144,35 +145,37 @@ export default function Petition() {
       window.dispatchEvent(new Event("refetch-subscription"));
       notifyUsageConsumed();
       toast({ title: override ? `${override.tipo_acao} gerada` : "Petição gerada com sucesso!" });
-    } catch (err: any) {
-      const isLimitReached = err?.message?.includes("Limite mensal") || err?.message?.includes("limite mensal") || err?.context?.status === 429;
-      if (isLimitReached || (err?.status === 429)) {
-        toast({
-          title: "Limite mensal atingido",
-          description: err.message || "Você atingiu o limite de petições do plano gratuito.",
-          variant: "destructive",
-          action: (
-            <Button variant="outline" size="sm" onClick={() => navigate("/planos")}>
-              Ver planos
-            </Button>
-          ),
-        });
-      } else {
-        toast({
-          title: "Erro ao gerar petição",
-          description: err.message || "Tente novamente mais tarde.",
-          variant: "destructive",
-        });
-      }
+    } catch (err: unknown) {
+      const fallback = "Tente novamente mais tarde.";
+      const { message, limitReached, burstLimited, authRequired } = await readFunctionError(err, fallback);
+      toast({
+        title: authRequired
+          ? "Sessão expirada"
+          : burstLimited
+            ? "Pausa temporária"
+            : limitReached
+              ? "Limite mensal atingido"
+              : "Erro ao gerar petição",
+        description: burstLimited && message === fallback
+          ? "Muitos pedidos em pouco tempo. Aguarde alguns minutos e tente novamente."
+          : message,
+        variant: "destructive",
+        action: authRequired ? (
+          <Button variant="outline" size="sm" onClick={() => navigate("/auth")}>Entrar</Button>
+        ) : limitReached ? (
+          <Button variant="outline" size="sm" onClick={() => navigate("/planos")}>Ver planos</Button>
+        ) : undefined,
+      });
     } finally {
       setLoading(false);
     }
   };
 
   const [minuta, setMinuta] = useState("");
+  const [incluirNota, setIncluirNota] = useState(false);
   const cursorRef = useRef<number | null>(null);
   const [aba, setAba] = useState("minuta");
-  useEffect(() => { setMinuta(generatedText ? cleanPetitionText(generatedText) : ""); cursorRef.current = null; }, [generatedText]);
+  useEffect(() => { setMinuta(generatedText ? cleanPetitionText(generatedText) : ""); setIncluirNota(false); cursorRef.current = null; }, [generatedText]);
   const citar = (trecho: string, origem: string) => {
     const r = inserirCitacao(minuta, formatarCitacao(trecho, origem), cursorRef.current);
     setMinuta(r.texto);
@@ -187,7 +190,13 @@ export default function Petition() {
     setAba("minuta");
     toast({ title: "Artigo citado na minuta", description: "Confira a redação aplicável e revise a posição antes de exportar." });
   };
-  const editorProps = { value: minuta, onValueChange: setMinuta, onCursorChange: (p: number) => { cursorRef.current = p; } };
+  const editorProps = {
+    value: minuta,
+    onValueChange: setMinuta,
+    onCursorChange: (p: number) => { cursorRef.current = p; },
+    includeTransparencyNote: incluirNota,
+    onIncludeTransparencyNoteChange: setIncluirNota,
+  };
 
   const handleNewPetition = () => {
     setGeneratedText(null);

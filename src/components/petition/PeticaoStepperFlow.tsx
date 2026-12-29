@@ -16,6 +16,7 @@ import { PetitionResult } from "@/components/PetitionResult";
 import { type CitationReport } from "@/components/CitationCheck";
 import { type OutputReview } from "@/components/ReviewBlock";
 import { notifyUsageConsumed } from "@/hooks/useUsage";
+import { readFunctionError } from "@/lib/usageLimit";
 import { ArrowLeft, ExternalLink, FileSignature, Loader2, Plus, X } from "lucide-react";
 
 interface Norma {
@@ -89,13 +90,24 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
   const [citationReport, setCitationReport] = useState<CitationReport | null>(null);
   const [review, setReview] = useState<OutputReview | null>(null);
 
-  const handleError = (err: any, fallbackTitle: string) => {
-    const is429 = err?.context?.status === 429 || err?.status === 429 || /limite/i.test(err?.message ?? "");
+  const handleError = async (err: unknown, fallbackTitle: string) => {
+    const fallback = "Tente novamente mais tarde.";
+    const { message, limitReached, burstLimited, authRequired } = await readFunctionError(err, fallback);
     toast({
-      title: is429 ? "Limite atingido" : fallbackTitle,
-      description: err?.message || "Tente novamente mais tarde.",
+      title: authRequired
+        ? "Sessão expirada"
+        : burstLimited
+          ? "Pausa temporária"
+          : limitReached
+            ? "Limite mensal atingido"
+            : fallbackTitle,
+      description: burstLimited && message === fallback
+        ? "Muitos pedidos em pouco tempo. Aguarde alguns minutos e tente novamente."
+        : message,
       variant: "destructive",
-      action: is429 ? (
+      action: authRequired ? (
+        <Button variant="outline" size="sm" onClick={() => navigate("/auth")}>Entrar</Button>
+      ) : limitReached ? (
         <Button variant="outline" size="sm" onClick={() => navigate("/planos")}>Ver planos</Button>
       ) : undefined,
     });
@@ -123,7 +135,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
       setKeywords(Array.isArray(data?.keywords) ? data.keywords : []);
       setStep(2);
     } catch (err) {
-      handleError(err, "Erro ao identificar o enquadramento");
+      await handleError(err, "Erro ao identificar o enquadramento");
     } finally {
       setLoading(false);
     }
@@ -138,7 +150,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
       setNormasSelecionadas(new Set(list.map((_, i) => i)));
       setStep(3);
     } catch (err) {
-      handleError(err, "Erro ao buscar a legislação");
+      await handleError(err, "Erro ao buscar a legislação");
     } finally {
       setLoading(false);
     }
@@ -153,7 +165,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
       setPrecedentesSelecionados(new Set(list.map((p) => p.id)));
       setStep(4);
     } catch (err) {
-      handleError(err, "Erro ao buscar precedentes");
+      await handleError(err, "Erro ao buscar precedentes");
     } finally {
       setLoading(false);
     }
@@ -179,7 +191,7 @@ export function PeticaoStepperFlow({ tipoAcaoOptions, varaJuizoOptions, initial 
       setStep(5);
       toast({ title: "Petição gerada com sucesso!" });
     } catch (err) {
-      handleError(err, "Erro ao gerar petição");
+      await handleError(err, "Erro ao gerar petição");
     } finally {
       setLoading(false);
     }
