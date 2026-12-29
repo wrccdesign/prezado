@@ -197,3 +197,10 @@
 ## Retrospectiva 2026 (newsletter)
 - [x] Oito imagens para e-mail: capa, seis destaques aprovados pelo Wagner em 28/12/2026 (144 cálculos, 7 calculadoras, Confira, 9 normas, Lei 15.472/2026, novo nome) e agradecimento. Salvar em Files. Sem alterar o site e sem enviar.
 - [x] Cotas no MCP: buscas de decisões e súmulas do assistente conectado contam na cota mensal do plano (decisão do Wagner em 28/12/2026); ver decisão não debita. Testes simulados passaram; falta publicar e testar com um assistente real.
+
+## Honorífico MCP, qualidade e descoberta (aprovado em 29/12/2026, uma etapa por vez, somente prévia)
+- [x] Etapa A (29/12/2026): `ver_decisao` diz se o registro é decisão com fundamentação ou só andamento do DataJud, devolve ementa, texto integral, vara, argumentos, ramos, origem, fonte e link da página; lista de andamentos nunca sai como decisão. As seis ferramentas abrem com a nota de conferência e as instruções do servidor mandam repassá-la. No acervo conferido: 216 registros com ementa e 6.553 só com andamentos. Testes simulados passaram; falta publicar e repetir no ChatGPT.
+- [ ] Etapa B: filtros de período, órgão julgador, tipo e resultado, conferidos em todas as fontes, e decisões com ementa à frente dos andamentos. Aguarda ok.
+- [ ] Etapa C: página pública de passo a passo para conectar, ligada em Minha conta e no rodapé, e atualização do llms.txt. Aguarda ok.
+- [ ] Etapa D: conferência de minuta pelo assistente, sem guardar o texto. Aguarda ok e a decisão sobre quem pode usar.
+- [ ] Etapa E: bateria de 20 consultas reais e ficha para os diretórios das IAs. Aguarda ok.

@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { AVISO_NORMATIVO, NORMAS, planejarBusca, type NormaCodigo } from "../../../../supabase/functions/_shared/normative";
 import { linkArtigoPlanalto } from "../../linkPlanalto";
+import { textoComNota } from "../conferencia";
 import { supabaseForUser } from "../supabase";
 
 const FALHA = "A consulta à legislação está indisponível agora. Tente novamente em alguns minutos e não reproduza texto de lei de memória como se fosse conferido.";
@@ -81,6 +82,7 @@ export default defineTool({
         link: linkArtigoPlanalto(url, completo),
         vigencia,
         vigencia_confirmada: vigencia !== null,
+        nota: vigencia !== null ? null : "Vigência não confirmada pelo Honorífico. Confira a redação atual no link.",
       }];
     });
 
@@ -99,7 +101,14 @@ export default defineTool({
     }
     if (artigos.length) avisos.push(AVISO_NORMATIVO);
 
-    const saida = { total: artigos.length, avisos, nao_localizados, artigos };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    const faltou = nao_localizados.length ? ` Não localizado na base: ${nao_localizados.join(", ")}.` : "";
+    const nota = artigos.length === 0
+      ? "Artigo não localizado na base do Honorífico. O texto não foi conferido."
+      : (artigos.some((a) => !a.vigencia_confirmada)
+        ? "Texto copiado da fonte oficial na data da coleta. O Honorífico não confirmou a vigência: confira a redação atual no link."
+        : "Texto copiado da fonte oficial. Confira a redação no link antes de usar.") + faltou;
+
+    const saida = { nota_conferencia: nota, total: artigos.length, avisos, nao_localizados, artigos };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

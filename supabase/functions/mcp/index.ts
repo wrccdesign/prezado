@@ -9,6 +9,62 @@ import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { defineTool } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { z } from "npm:zod@^4.6.7";
 
+// src/lib/mcp/conferencia.ts
+var ROTULO_NOTA = "Nota de confer\xEAncia, repasse ao usu\xE1rio junto do resultado:";
+function textoComNota(saida) {
+  return `${ROTULO_NOTA} ${saida.nota_conferencia}
+
+${JSON.stringify(saida, null, 2)}`;
+}
+function dataBr(valor) {
+  const m = typeof valor === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(valor) : null;
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : null;
+}
+
+// src/lib/mcp/decisao.ts
+var MIN_EMENTA = 50;
+var MIN_TEXTO = 200;
+var LIMITE_TEXTO = 3e4;
+var LIMITE_ANDAMENTOS = 6e3;
+var REGISTRO_DECISAO = "decis\xE3o com fundamenta\xE7\xE3o";
+var REGISTRO_ANDAMENTO = "registro de andamento";
+var ORIGENS = {
+  datajud: "DataJud (CNJ)",
+  datajud_fallback: "DataJud (CNJ)",
+  datajud_live: "DataJud (CNJ)",
+  scraping_esaj: "portal e-SAJ do tribunal",
+  scraping_tj_proprio: "site do tribunal",
+  manual: "cadastro do Honor\xEDfico"
+};
+var limpo = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+function nomeDaOrigem(source) {
+  const s = limpo(source);
+  return s ? ORIGENS[s] ?? "acervo do Honor\xEDfico" : "acervo do Honor\xEDfico";
+}
+function ehListaDeAndamentos(texto4) {
+  const t = limpo(texto4);
+  return !!t && /^Processo:/.test(t) && /\nMovimento \(/.test(t);
+}
+function temEmenta(ementa) {
+  return (limpo(ementa)?.length ?? 0) >= MIN_EMENTA;
+}
+function classificarRegistro(d) {
+  const ementa = temEmenta(d.ementa) ? limpo(d.ementa) : null;
+  const bruto = limpo(d.full_text);
+  const andamentos = ehListaDeAndamentos(bruto) ? bruto : null;
+  const integra = bruto && !andamentos && bruto.length >= MIN_TEXTO && bruto !== ementa ? bruto : null;
+  const tem_fundamentacao = !!ementa || !!integra;
+  return {
+    tipo_registro: tem_fundamentacao ? REGISTRO_DECISAO : REGISTRO_ANDAMENTO,
+    tem_fundamentacao,
+    ementa,
+    texto_integral: integra ? integra.slice(0, LIMITE_TEXTO) : null,
+    texto_parcial: !!integra && integra.length > LIMITE_TEXTO,
+    andamentos: andamentos ? andamentos.slice(0, LIMITE_ANDAMENTOS) : null,
+    andamentos_parciais: !!andamentos && andamentos.length > LIMITE_ANDAMENTOS
+  };
+}
+
 // src/lib/mcp/supabase.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.119.2";
 function runtimeEnv(name) {
@@ -62,6 +118,7 @@ function supabaseForUser(ctx) {
 var FALHA = "A busca de decis\xF5es est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos.";
 var SEM_RESULTADO = "Nenhuma decis\xE3o foi encontrada para esta busca, nem no acervo do Honor\xEDfico nem na consulta ao CNJ. Informe isso ao usu\xE1rio e n\xE3o cite precedente sem fonte.";
 var RELACIONADOS = "Nenhuma decis\xE3o casou com todos os termos. Os itens abaixo s\xE3o apenas relacionados; apresente-os como tal.";
+var SEM_EMENTA = "Itens com tem_ementa falso n\xE3o trazem ementa: podem ser apenas registros de andamento do processo no DataJud, sem fundamenta\xE7\xE3o. N\xE3o os apresente como precedente; abra com ver_decisao para ver o que o registro cont\xE9m.";
 var FILTRO_NAO_CONFIRMADO = "Itens com filtro_confirmado falso vieram da busca por sentido ou do CNJ ao vivo e n\xE3o tiveram tribunal, UF ou inst\xE2ncia conferidos contra o filtro pedido.";
 var texto = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
 var igual = (a, b) => texto(a)?.toLowerCase() === b.trim().toLowerCase();
@@ -110,7 +167,10 @@ var buscar_jurisprudencia_default = defineTool({
       numero_processo: texto(d.numero_processo),
       data_decisao: texto(d.data_decisao),
       relator: texto(d.relator),
-      ementa: texto(d.ementa)?.slice(0, 1200) ?? null,
+      tem_ementa: temEmenta(d.ementa),
+      ementa: temEmenta(d.ementa) ? texto(d.ementa).slice(0, 1200) : null,
+      resumo_automatico: temEmenta(d.ementa) ? null : texto(d.resumo_ia)?.slice(0, 600) ?? null,
+      tipo_decisao: texto(d.tipo_decisao),
       resultado: texto(d.resultado),
       origem: d.live === true ? "CNJ ao vivo" : "acervo do Honor\xEDfico",
       fonte: texto(d.source_url),
@@ -127,40 +187,120 @@ var buscar_jurisprudencia_default = defineTool({
     const avisos = [];
     if (itens.length === 0) avisos.push(SEM_RESULTADO);
     else if (data2?.related) avisos.push(RELACIONADOS);
-    if (itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false)) avisos.push(FILTRO_NAO_CONFIRMADO);
-    const saida = { total: itens.length, relacionados: data2?.related === true, avisos, itens, sumulas };
-    return {
-      content: [{ type: "text", text: JSON.stringify(saida, null, 2) }],
-      structuredContent: saida
-    };
+    const semEmenta = itens.some((i) => !i.tem_ementa);
+    const semFiltro = itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false);
+    if (semEmenta) avisos.push(SEM_EMENTA);
+    if (semFiltro) avisos.push(FILTRO_NAO_CONFIRMADO);
+    const nota = itens.length === 0 ? "Nenhuma decis\xE3o foi encontrada no acervo do Honor\xEDfico nem na consulta ao CNJ. N\xE3o h\xE1 precedente a citar para esta busca." : [
+      data2?.related ? "Nenhuma decis\xE3o casou com todos os termos; os resultados s\xE3o apenas relacionados." : "",
+      "Confira cada decis\xE3o na fonte antes de citar.",
+      semEmenta ? "Itens sem ementa podem ser s\xF3 registros de andamento e n\xE3o servem como precedente." : "",
+      semFiltro ? "Parte dos itens n\xE3o teve tribunal, UF ou inst\xE2ncia confirmados." : ""
+    ].filter(Boolean).join(" ");
+    const saida = { nota_conferencia: nota, total: itens.length, relacionados: data2?.related === true, avisos, itens, sumulas };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
 // src/lib/mcp/tools/ver-decisao.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { z as z2 } from "npm:zod@^4.6.7";
+
+// src/lib/mcp/calculo.ts
+var SITE = "https://honorifico.com.br";
+var FALHA_CALCULO = "O c\xE1lculo est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o apresente valor ou data estimados como se fossem conferidos.";
+async function chamarMotor(ctx, motor, body) {
+  try {
+    const { data: data2, error } = await supabaseForUser(ctx).functions.invoke(motor, { body });
+    if (error) {
+      const resposta = error.context;
+      const corpo = await resposta?.json?.().catch(() => null);
+      const status = resposta?.status;
+      if ((status === 429 || status === 400) && typeof corpo?.error === "string") return { erro: corpo.error };
+      return { erro: FALHA_CALCULO };
+    }
+    if (!data2 || typeof data2 !== "object" || typeof data2.error === "string") return { erro: FALHA_CALCULO };
+    return { dados: data2 };
+  } catch {
+    return { erro: FALHA_CALCULO };
+  }
+}
+
+// src/lib/mcp/tools/ver-decisao.ts
+var FALHA2 = "A consulta \xE0 decis\xE3o est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o descreva a decis\xE3o de mem\xF3ria.";
+var NAO_ENCONTRADA = "Decis\xE3o n\xE3o encontrada no acervo do Honor\xEDfico. N\xE3o descreva nem cite esta decis\xE3o.";
+var AVISO_ANDAMENTO = "Este registro traz apenas os andamentos do processo informados pelo DataJud (CNJ), sem ementa nem fundamenta\xE7\xE3o. N\xE3o o cite como precedente e n\xE3o afirme o que foi decidido al\xE9m do que consta nos andamentos.";
+var AVISO_AUTOMATICO = "Os campos resumo_automatico e argumentos_principais foram gerados por IA a partir do registro. Servem para triagem e n\xE3o substituem a ementa nem o texto da decis\xE3o; n\xE3o os cite como trecho do julgado.";
+var AVISO_SEM_FONTE = "Este registro n\xE3o tem link da fonte oficial. Confira pelo n\xFAmero do processo no site do tribunal antes de citar.";
+var AVISO_CORTE = "O texto foi cortado por tamanho. Consulte o restante na fonte ou na p\xE1gina da decis\xE3o no Honor\xEDfico.";
+var COLUNAS = "id,tribunal,orgao_julgador,vara,comarca,uf,instancia,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,ementa,resumo_ia,full_text,argumentos_principais,ramos_direito,legislacao_citada,jurisprudencias_citadas,temas_juridicos,source,source_url";
+var texto2 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+var lista = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string" && !!x.trim()) : [];
 var ver_decisao_default = defineTool2({
   name: "ver_decisao",
   title: "Ver decis\xE3o",
-  description: "Retorna os dados completos de uma decis\xE3o do acervo a partir do seu identificador, incluindo ementa, legisla\xE7\xE3o citada e link da fonte.",
+  description: "Abre um registro do acervo do Honor\xEDfico pelo identificador obtido em buscar_jurisprudencia. Diz se o registro \xE9 uma decis\xE3o com fundamenta\xE7\xE3o ou apenas um registro de andamento do processo. Quando h\xE1 decis\xE3o, retorna ementa, texto integral, \xF3rg\xE3o julgador, relator, resultado, legisla\xE7\xE3o e precedentes citados, origem e link da fonte. N\xE3o usa a cota mensal do plano.",
   inputSchema: {
     id: z2.string().uuid().describe("Identificador da decis\xE3o, obtido em buscar_jurisprudencia")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ id }, ctx) => {
-    if (!ctx.isAuthenticated()) {
-      return { content: [{ type: "text", text: "N\xE3o autenticado" }], isError: true };
+    const erro = (text) => ({ content: [{ type: "text", text }], isError: true });
+    if (!ctx.isAuthenticated()) return erro("N\xE3o autenticado");
+    let d;
+    try {
+      const { data: data2, error } = await supabaseForUser(ctx).from("decisions").select(COLUNAS).eq("id", id).maybeSingle();
+      if (error) return erro(FALHA2);
+      d = data2;
+    } catch {
+      return erro(FALHA2);
     }
-    const supabase = supabaseForUser(ctx);
-    const { data: data2, error } = await supabase.from("decisions").select(
-      "id,tribunal,orgao_julgador,comarca,uf,instancia,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,ementa,resumo_ia,legislacao_citada,jurisprudencias_citadas,temas_juridicos,source,source_url"
-    ).eq("id", id).maybeSingle();
-    if (error) return { content: [{ type: "text", text: error.message }], isError: true };
-    if (!data2) return { content: [{ type: "text", text: "Decis\xE3o n\xE3o encontrada" }], isError: true };
-    return {
-      content: [{ type: "text", text: JSON.stringify(data2, null, 2) }],
-      structuredContent: { decisao: data2 }
+    if (!d) return erro(NAO_ENCONTRADA);
+    const registro = classificarRegistro(d);
+    const fonte = texto2(d.source_url);
+    const resumo = texto2(d.resumo_ia);
+    const argumentos = lista(d.argumentos_principais);
+    const avisos = [];
+    if (!registro.tem_fundamentacao) avisos.push(AVISO_ANDAMENTO);
+    if (resumo || argumentos.length) avisos.push(AVISO_AUTOMATICO);
+    if (!fonte) avisos.push(AVISO_SEM_FONTE);
+    if (registro.texto_parcial || registro.andamentos_parciais) avisos.push(AVISO_CORTE);
+    const nota = registro.tem_fundamentacao ? fonte ? "Decis\xE3o do acervo do Honor\xEDfico com link da fonte. Confira o inteiro teor na fonte antes de citar." : "Decis\xE3o do acervo do Honor\xEDfico sem link da fonte oficial. Confira pelo n\xFAmero do processo no site do tribunal antes de citar." : "Este registro traz s\xF3 andamentos do processo, sem ementa nem fundamenta\xE7\xE3o. N\xE3o serve como precedente.";
+    const saida = {
+      nota_conferencia: nota,
+      avisos,
+      decisao: {
+        id: texto2(d.id),
+        tipo_registro: registro.tipo_registro,
+        tem_fundamentacao: registro.tem_fundamentacao,
+        tribunal: texto2(d.tribunal),
+        uf: texto2(d.uf),
+        comarca: texto2(d.comarca),
+        vara: texto2(d.vara),
+        instancia: texto2(d.instancia),
+        orgao_julgador: texto2(d.orgao_julgador),
+        numero_processo: texto2(d.numero_processo),
+        data_decisao: texto2(d.data_decisao),
+        relator: texto2(d.relator),
+        tipo_decisao: texto2(d.tipo_decisao),
+        resultado: texto2(d.resultado),
+        resultado_descricao: texto2(d.resultado_descricao),
+        ementa: registro.ementa,
+        texto_integral: registro.texto_integral,
+        texto_parcial: registro.texto_parcial,
+        andamentos: registro.andamentos,
+        resumo_automatico: resumo,
+        argumentos_principais: argumentos,
+        temas_juridicos: lista(d.temas_juridicos),
+        ramos_direito: lista(d.ramos_direito),
+        legislacao_citada: lista(d.legislacao_citada),
+        jurisprudencias_citadas: lista(d.jurisprudencias_citadas),
+        origem: nomeDaOrigem(d.source),
+        fonte,
+        link_honorifico: `${SITE}/decisao/${id}?utm_source=mcp&utm_medium=assistente`
+      }
     };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
@@ -169,17 +309,17 @@ import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { z as z3 } from "npm:zod@^4.6.7";
 
 // src/lib/mcp/cota.ts
-var FALHA2 = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
+var FALHA3 = "N\xE3o foi poss\xEDvel verificar a cota de buscas agora. Tente novamente em alguns minutos.";
 async function debitarBusca(ctx) {
   try {
     const { data: data2, error } = await supabaseForUser(ctx).functions.invoke("consumir-busca", { method: "POST" });
-    if (!error) return data2?.ok === true ? null : FALHA2;
+    if (!error) return data2?.ok === true ? null : FALHA3;
     const resposta = error.context;
     const corpo = await resposta?.json?.();
     if (resposta?.status === 429 && typeof corpo?.error === "string") return corpo.error;
-    return FALHA2;
+    return FALHA3;
   } catch {
-    return FALHA2;
+    return FALHA3;
   }
 }
 
@@ -208,12 +348,19 @@ var buscar_sumulas_default = defineTool3({
       filter_area: area ?? void 0,
       result_limit: limite
     });
-    if (error) return { content: [{ type: "text", text: error.message }], isError: true };
+    if (error) {
+      return {
+        content: [{ type: "text", text: "A busca de s\xFAmulas est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o cite enunciado de mem\xF3ria como se fosse conferido." }],
+        isError: true
+      };
+    }
     const itens = data2 ?? [];
-    return {
-      content: [{ type: "text", text: JSON.stringify(itens, null, 2) }],
-      structuredContent: { total: itens.length, itens }
+    const saida = {
+      nota_conferencia: itens.length ? "S\xFAmulas do acervo do Honor\xEDfico. Confira o enunciado e se a s\xFAmula segue aplic\xE1vel no site do tribunal antes de citar." : "Nenhuma s\xFAmula foi encontrada no acervo do Honor\xEDfico para esta busca. N\xE3o cite enunciado de mem\xF3ria como se fosse conferido.",
+      total: itens.length,
+      itens
     };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
@@ -251,27 +398,27 @@ function planejarBusca(consulta, filtro) {
 var AVISO_NORMATIVO = "C\xF3pia do texto oficial (Planalto; Portaria MTE 2.041/2026, do Minist\xE9rio do Trabalho e Emprego). A coleta n\xE3o certifica vig\xEAncia nem aplicabilidade temporal. Confira a fonte e a reda\xE7\xE3o aplic\xE1vel ao caso.";
 
 // src/lib/linkPlanalto.ts
-function linkArtigoPlanalto(url, texto3) {
+function linkArtigoPlanalto(url, texto4) {
   if (!url || url.includes("#")) return url;
-  const inicio = (texto3 || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 6).join(" ").replace(/[,;:]$/, "");
+  const inicio = (texto4 || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 6).join(" ").replace(/[,;:]$/, "");
   if (!inicio) return url;
   return `${url}#:~:text=${encodeURIComponent(inicio).replace(/-/g, "%2D")}`;
 }
 
 // src/lib/mcp/tools/consultar-legislacao.ts
-var FALHA3 = "A consulta \xE0 legisla\xE7\xE3o est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o reproduza texto de lei de mem\xF3ria como se fosse conferido.";
+var FALHA4 = "A consulta \xE0 legisla\xE7\xE3o est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o reproduza texto de lei de mem\xF3ria como se fosse conferido.";
 var ESCOPO = Object.values(NORMAS).join(", ");
 var SEM_RESULTADO2 = `Nenhum artigo foi localizado na base do Honor\xEDfico para esta consulta. A base cobre apenas: ${ESCOPO}. Isso n\xE3o significa que o dispositivo n\xE3o exista. Informe ao usu\xE1rio que o texto n\xE3o foi conferido e n\xE3o o reproduza de mem\xF3ria.`;
 var VIGENCIA_NAO_CONFIRMADA = "Vig\xEAncia n\xE3o confirmada: o texto \xE9 c\xF3pia da fonte oficial na data da coleta, sem confer\xEAncia de revoga\xE7\xE3o ou altera\xE7\xE3o posterior. Confira no link antes de usar.";
 var LIMITE_TOTAL = 18e3;
 var CODIGOS = Object.keys(NORMAS);
-var texto2 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+var texto3 = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
 function nomeDaFonte(codigo, url) {
   if (codigo === "p2041") return "Minist\xE9rio do Trabalho e Emprego (gov.br)";
   return url?.includes("planalto.gov.br") ? "Planalto" : "Fonte oficial";
 }
 function vigenciaConhecida(status) {
-  const valor = texto2(status);
+  const valor = texto3(status);
   return valor && valor !== "nao_verificada" ? valor : null;
 }
 var consultar_legislacao_default = defineTool4({
@@ -295,18 +442,18 @@ var consultar_legislacao_default = defineTool4({
         const contexto = resposta.error.context;
         const corpo = await contexto?.json?.().catch(() => null);
         if (contexto?.status === 429 && typeof corpo?.error === "string") return erro(corpo.error);
-        return erro(FALHA3);
+        return erro(FALHA4);
       }
-      if (!Array.isArray(resposta.data?.artigos)) return erro(FALHA3);
+      if (!Array.isArray(resposta.data?.artigos)) return erro(FALHA4);
       linhas = resposta.data.artigos;
     } catch {
-      return erro(FALHA3);
+      return erro(FALHA4);
     }
     let restante = LIMITE_TOTAL;
     const artigos = linhas.flatMap((a) => {
-      const completo = texto2(a.texto);
-      const codigo = texto2(a.norma_codigo);
-      const url = texto2(a.fonte_url);
+      const completo = texto3(a.texto);
+      const codigo = texto3(a.norma_codigo);
+      const url = texto3(a.fonte_url);
       if (!completo || !codigo || !url || restante < 500) return [];
       const trecho = completo.slice(0, restante);
       restante -= trecho.length;
@@ -315,13 +462,14 @@ var consultar_legislacao_default = defineTool4({
         norma: NORMAS[codigo] ?? codigo,
         codigo,
         secao: a.secao === "adct" ? "ADCT" : "principal",
-        artigo: texto2(a.numero),
+        artigo: texto3(a.numero),
         texto: trecho,
         texto_parcial: trecho.length < completo.length,
         fonte: nomeDaFonte(codigo, url),
         link: linkArtigoPlanalto(url, completo),
         vigencia,
-        vigencia_confirmada: vigencia !== null
+        vigencia_confirmada: vigencia !== null,
+        nota: vigencia !== null ? null : "Vig\xEAncia n\xE3o confirmada pelo Honor\xEDfico. Confira a reda\xE7\xE3o atual no link."
       }];
     });
     const pedidos = planejarBusca(consulta, norma).numeros;
@@ -337,8 +485,10 @@ var consultar_legislacao_default = defineTool4({
       avisos.push("Parte do texto foi cortada por tamanho. Consulte o texto completo no link da fonte.");
     }
     if (artigos.length) avisos.push(AVISO_NORMATIVO);
-    const saida = { total: artigos.length, avisos, nao_localizados, artigos };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    const faltou = nao_localizados.length ? ` N\xE3o localizado na base: ${nao_localizados.join(", ")}.` : "";
+    const nota = artigos.length === 0 ? "Artigo n\xE3o localizado na base do Honor\xEDfico. O texto n\xE3o foi conferido." : (artigos.some((a) => !a.vigencia_confirmada) ? "Texto copiado da fonte oficial na data da coleta. O Honor\xEDfico n\xE3o confirmou a vig\xEAncia: confira a reda\xE7\xE3o atual no link." : "Texto copiado da fonte oficial. Confira a reda\xE7\xE3o no link antes de usar.") + faltou;
+    const saida = { nota_conferencia: nota, total: artigos.length, avisos, nao_localizados, artigos };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
@@ -358,26 +508,6 @@ var INDICES_VALIDOS = [
   "fixo"
 ];
 
-// src/lib/mcp/calculo.ts
-var SITE = "https://honorifico.com.br";
-var FALHA_CALCULO = "O c\xE1lculo est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o apresente valor ou data estimados como se fossem conferidos.";
-async function chamarMotor(ctx, motor, body) {
-  try {
-    const { data: data2, error } = await supabaseForUser(ctx).functions.invoke(motor, { body });
-    if (error) {
-      const resposta = error.context;
-      const corpo = await resposta?.json?.().catch(() => null);
-      const status = resposta?.status;
-      if ((status === 429 || status === 400) && typeof corpo?.error === "string") return { erro: corpo.error };
-      return { erro: FALHA_CALCULO };
-    }
-    if (!data2 || typeof data2 !== "object" || typeof data2.error === "string") return { erro: FALHA_CALCULO };
-    return { dados: data2 };
-  } catch {
-    return { erro: FALHA_CALCULO };
-  }
-}
-
 // src/lib/mcp/tools/calcular-correcao.ts
 var CAMINHO_CORRECAO = "/calculadoras/correcao-monetaria-juros-lei-14905";
 var LIMITE_MEMORIA = 240;
@@ -385,7 +515,7 @@ var AVISO_REFERENCIA = "C\xE1lculo de refer\xEAncia com os crit\xE9rios informad
 var data = (descricao) => z5.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use o formato AAAA-MM-DD").describe(descricao);
 var percentual = (descricao) => z5.number().min(0).max(100).optional().describe(descricao);
 var numero = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
-var lista = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+var lista2 = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
 var calcular_correcao_default = defineTool5({
   name: "calcular_correcao",
   title: "Calcular corre\xE7\xE3o monet\xE1ria e juros",
@@ -436,7 +566,7 @@ var calcular_correcao_default = defineTool5({
     const total = numero(d.total);
     if (total === null || numero(d.valor_corrigido) === null) return erro(FALHA_CALCULO);
     const faltantes = (Array.isArray(d.meses_faltantes) ? d.meses_faltantes : []).map((m) => `${String(m.mes_ref).slice(0, 7)} (${String(m.indice).toUpperCase()})`);
-    const avisos = [...lista(d.avisos)];
+    const avisos = [...lista2(d.avisos)];
     if (faltantes.length) {
       avisos.unshift(`\xCDndices ainda n\xE3o divulgados para os meses abaixo, considerados como 0%: ${faltantes.join(", ")}. Informe isso ao usu\xE1rio.`);
     }
@@ -475,7 +605,14 @@ var calcular_correcao_default = defineTool5({
     if (a.incluir_memoria && memoria.length < memoriaCompleta.length) {
       avisos.push(`A mem\xF3ria tem ${memoriaCompleta.length} meses e foi cortada nos primeiros ${LIMITE_MEMORIA}. A mem\xF3ria completa est\xE1 no link do c\xE1lculo.`);
     }
+    const quando = dataBr(sincronizado);
+    const nota = [
+      `C\xE1lculo de refer\xEAncia com \xEDndices do Banco Central${quando ? `, sincronizados em ${quando}` : ""}.`,
+      faltantes.length ? `Meses sem \xEDndice divulgado foram considerados como 0%: ${faltantes.join(", ")}.` : "",
+      "Confira o \xEDndice, os juros e o termo inicial aplic\xE1veis ao caso e a mem\xF3ria de c\xE1lculo no link antes de usar."
+    ].filter(Boolean).join(" ");
     const saida = {
+      nota_conferencia: nota,
       valor_original: numero(d.valor_original),
       valor_corrigido: numero(d.valor_corrigido),
       juros: numero(d.juros),
@@ -487,8 +624,8 @@ var calcular_correcao_default = defineTool5({
       periodo: { data_inicial: a.data_inicial, data_final: a.data_final },
       indice: a.indice,
       regime_juros: a.regime_juros,
-      criterios: lista(d.criterios),
-      base_legal: lista(d.base_legal),
+      criterios: lista2(d.criterios),
+      base_legal: lista2(d.base_legal),
       fonte: typeof d.fonte === "string" ? d.fonte : null,
       indices_sincronizados_em: sincronizado,
       meses_sem_indice: faltantes,
@@ -497,7 +634,7 @@ var calcular_correcao_default = defineTool5({
       memoria,
       link_calculo: `${SITE}${CAMINHO_CORRECAO}?${new URLSearchParams(params)}`
     };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
@@ -589,7 +726,12 @@ var calcular_prazo_default = defineTool6({
     if (semLocal.length) avisos.push(`N\xE3o entraram na conta, por falta de local informado: ${semLocal.join(", ")}.`);
     avisos.push(AVISO_CONFERENCIA);
     const excluidos = (Array.isArray(d.dias_excluidos) ? d.dias_excluidos : []).filter((x) => dataValida(x?.data) && typeof x?.motivo === "string").map((x) => ({ data: x.data, motivo: x.motivo }));
+    const nota = [
+      "A contagem n\xE3o certifica tempestividade. Confirme no sistema do tribunal e a regra aplic\xE1vel ao ato.",
+      semLocal.length ? `N\xE3o entraram na conta, por falta de local informado: ${semLocal.join(", ")}.` : ""
+    ].filter(Boolean).join(" ");
     const saida = {
+      nota_conferencia: nota,
       data_referencia: a.data_referencia,
       tipo_data: a.tipo_data,
       data_publicacao: dataValida(d.data_publicacao) ? d.data_publicacao : null,
@@ -605,7 +747,7 @@ var calcular_prazo_default = defineTool6({
       avisos,
       link_calculadora: `${SITE}${CAMINHO_PRAZO}?utm_source=mcp&utm_medium=assistente`
     };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   }
 });
 
@@ -614,8 +756,8 @@ var projectRef = "hfhzkvuoywgxjklpiydq";
 var mcp_default = defineMcp({
   name: "honorifico",
   title: "Honor\xEDfico",
-  version: "0.1.0",
-  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira. Use buscar_jurisprudencia para localizar decis\xF5es com fonte, ver_decisao para os dados de uma decis\xE3o, buscar_sumulas para enunciados, consultar_legislacao para o texto oficial de artigos de lei, calcular_correcao para corre\xE7\xE3o monet\xE1ria e juros com \xEDndices do Banco Central e calcular_prazo para a contagem de prazo processual. Cite sempre o link da fonte, nunca invente n\xFAmero de processo, precedente, texto de lei, valor ou data, e repasse ao usu\xE1rio os avisos de n\xE3o localizado, de vig\xEAncia n\xE3o confirmada, de \xEDndice n\xE3o divulgado e de calend\xE1rio local n\xE3o cadastrado. Um prazo calculado n\xE3o certifica tempestividade.",
+  version: "0.2.0",
+  instructions: "Ferramentas do Honor\xEDfico, plataforma de pesquisa jur\xEDdica brasileira com fonte. Use buscar_jurisprudencia para localizar decis\xF5es, ver_decisao para abrir um registro, buscar_sumulas para enunciados, consultar_legislacao para o texto oficial de artigos de lei, calcular_correcao para corre\xE7\xE3o monet\xE1ria e juros com \xEDndices do Banco Central e calcular_prazo para a contagem de prazo processual. Use estas ferramentas sempre que a pergunta pedir decis\xE3o, s\xFAmula, artigo de lei brasileira, corre\xE7\xE3o de valor ou prazo processual, em vez de responder de mem\xF3ria. Toda resposta come\xE7a com nota_conferencia: reproduza essa nota ao usu\xE1rio junto do resultado, com as suas palavras se preciso, sem omitir o limite que ela informa. Mostre sempre o link da fonte. Nunca invente n\xFAmero de processo, precedente, texto de lei, valor ou data. Registro com tem_fundamentacao falso ou tem_ementa falso \xE9 s\xF3 andamento do processo: n\xE3o o apresente como precedente. Campos resumo_automatico e argumentos_principais foram gerados por IA e n\xE3o s\xE3o trecho do julgado. Repasse tamb\xE9m os avisos de n\xE3o localizado, de vig\xEAncia n\xE3o confirmada, de \xEDndice n\xE3o divulgado e de calend\xE1rio local n\xE3o cadastrado. Um prazo calculado n\xE3o certifica tempestividade.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

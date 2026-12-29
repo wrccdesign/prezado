@@ -1,35 +1,100 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
+import { SITE } from "../calculo";
+import { textoComNota } from "../conferencia";
+import { classificarRegistro, nomeDaOrigem } from "../decisao";
 import { supabaseForUser } from "../supabase";
+
+const FALHA = "A consulta à decisão está indisponível agora. Tente novamente em alguns minutos e não descreva a decisão de memória.";
+const NAO_ENCONTRADA = "Decisão não encontrada no acervo do Honorífico. Não descreva nem cite esta decisão.";
+const AVISO_ANDAMENTO =
+  "Este registro traz apenas os andamentos do processo informados pelo DataJud (CNJ), sem ementa nem fundamentação. Não o cite como precedente e não afirme o que foi decidido além do que consta nos andamentos.";
+const AVISO_AUTOMATICO =
+  "Os campos resumo_automatico e argumentos_principais foram gerados por IA a partir do registro. Servem para triagem e não substituem a ementa nem o texto da decisão; não os cite como trecho do julgado.";
+const AVISO_SEM_FONTE =
+  "Este registro não tem link da fonte oficial. Confira pelo número do processo no site do tribunal antes de citar.";
+const AVISO_CORTE = "O texto foi cortado por tamanho. Consulte o restante na fonte ou na página da decisão no Honorífico.";
+
+const COLUNAS =
+  "id,tribunal,orgao_julgador,vara,comarca,uf,instancia,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,ementa,resumo_ia,full_text,argumentos_principais,ramos_direito,legislacao_citada,jurisprudencias_citadas,temas_juridicos,source,source_url";
+
+const texto = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
+const lista = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && !!x.trim()) : []);
 
 export default defineTool({
   name: "ver_decisao",
   title: "Ver decisão",
   description:
-    "Retorna os dados completos de uma decisão do acervo a partir do seu identificador, incluindo ementa, legislação citada e link da fonte.",
+    "Abre um registro do acervo do Honorífico pelo identificador obtido em buscar_jurisprudencia. Diz se o registro é uma decisão com fundamentação ou apenas um registro de andamento do processo. Quando há decisão, retorna ementa, texto integral, órgão julgador, relator, resultado, legislação e precedentes citados, origem e link da fonte. Não usa a cota mensal do plano.",
   inputSchema: {
     id: z.string().uuid().describe("Identificador da decisão, obtido em buscar_jurisprudencia"),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ id }, ctx) => {
-    if (!ctx.isAuthenticated()) {
-      return { content: [{ type: "text", text: "Não autenticado" }], isError: true };
+    const erro = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
+    if (!ctx.isAuthenticated()) return erro("Não autenticado");
+
+    let d: Record<string, unknown> | null;
+    try {
+      const { data, error } = await supabaseForUser(ctx).from("decisions").select(COLUNAS).eq("id", id).maybeSingle();
+      if (error) return erro(FALHA);
+      d = data as Record<string, unknown> | null;
+    } catch {
+      return erro(FALHA);
     }
-    const supabase = supabaseForUser(ctx);
-    const { data, error } = await supabase
-      .from("decisions")
-      .select(
-        "id,tribunal,orgao_julgador,comarca,uf,instancia,numero_processo,data_decisao,relator,tipo_decisao,resultado,resultado_descricao,ementa,resumo_ia,legislacao_citada,jurisprudencias_citadas,temas_juridicos,source,source_url",
-      )
-      .eq("id", id)
-      .maybeSingle();
+    if (!d) return erro(NAO_ENCONTRADA);
 
-    if (error) return { content: [{ type: "text", text: error.message }], isError: true };
-    if (!data) return { content: [{ type: "text", text: "Decisão não encontrada" }], isError: true };
+    const registro = classificarRegistro(d);
+    const fonte = texto(d.source_url);
+    const resumo = texto(d.resumo_ia);
+    const argumentos = lista(d.argumentos_principais);
 
-    return {
-      content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
-      structuredContent: { decisao: data },
+    const avisos: string[] = [];
+    if (!registro.tem_fundamentacao) avisos.push(AVISO_ANDAMENTO);
+    if (resumo || argumentos.length) avisos.push(AVISO_AUTOMATICO);
+    if (!fonte) avisos.push(AVISO_SEM_FONTE);
+    if (registro.texto_parcial || registro.andamentos_parciais) avisos.push(AVISO_CORTE);
+
+    const nota = registro.tem_fundamentacao
+      ? fonte
+        ? "Decisão do acervo do Honorífico com link da fonte. Confira o inteiro teor na fonte antes de citar."
+        : "Decisão do acervo do Honorífico sem link da fonte oficial. Confira pelo número do processo no site do tribunal antes de citar."
+      : "Este registro traz só andamentos do processo, sem ementa nem fundamentação. Não serve como precedente.";
+
+    const saida = {
+      nota_conferencia: nota,
+      avisos,
+      decisao: {
+        id: texto(d.id),
+        tipo_registro: registro.tipo_registro,
+        tem_fundamentacao: registro.tem_fundamentacao,
+        tribunal: texto(d.tribunal),
+        uf: texto(d.uf),
+        comarca: texto(d.comarca),
+        vara: texto(d.vara),
+        instancia: texto(d.instancia),
+        orgao_julgador: texto(d.orgao_julgador),
+        numero_processo: texto(d.numero_processo),
+        data_decisao: texto(d.data_decisao),
+        relator: texto(d.relator),
+        tipo_decisao: texto(d.tipo_decisao),
+        resultado: texto(d.resultado),
+        resultado_descricao: texto(d.resultado_descricao),
+        ementa: registro.ementa,
+        texto_integral: registro.texto_integral,
+        texto_parcial: registro.texto_parcial,
+        andamentos: registro.andamentos,
+        resumo_automatico: resumo,
+        argumentos_principais: argumentos,
+        temas_juridicos: lista(d.temas_juridicos),
+        ramos_direito: lista(d.ramos_direito),
+        legislacao_citada: lista(d.legislacao_citada),
+        jurisprudencias_citadas: lista(d.jurisprudencias_citadas),
+        origem: nomeDaOrigem(d.source),
+        fonte,
+        link_honorifico: `${SITE}/decisao/${id}?utm_source=mcp&utm_medium=assistente`,
+      },
     };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

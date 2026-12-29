@@ -1,5 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
+import { textoComNota } from "../conferencia";
 import { debitarBusca } from "../cota";
 import { supabaseForUser } from "../supabase";
 
@@ -28,12 +29,21 @@ export default defineTool({
       filter_area: area ?? undefined,
       result_limit: limite,
     });
-    if (error) return { content: [{ type: "text", text: error.message }], isError: true };
+    if (error) {
+      return {
+        content: [{ type: "text", text: "A busca de súmulas está indisponível agora. Tente novamente em alguns minutos e não cite enunciado de memória como se fosse conferido." }],
+        isError: true,
+      };
+    }
 
     const itens = data ?? [];
-    return {
-      content: [{ type: "text", text: JSON.stringify(itens, null, 2) }],
-      structuredContent: { total: itens.length, itens },
+    const saida = {
+      nota_conferencia: itens.length
+        ? "Súmulas do acervo do Honorífico. Confira o enunciado e se a súmula segue aplicável no site do tribunal antes de citar."
+        : "Nenhuma súmula foi encontrada no acervo do Honorífico para esta busca. Não cite enunciado de memória como se fosse conferido.",
+      total: itens.length,
+      itens,
     };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

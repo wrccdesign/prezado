@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { INDICES_VALIDOS } from "../../../../supabase/functions/calcular-atualizacao/calculo";
 import { SITE, chamarMotor, FALHA_CALCULO } from "../calculo";
+import { dataBr, textoComNota } from "../conferencia";
 
 /** Mesmo endereço da calculadora no site (conferido em teste contra CORRECAO_BASE_PATH). */
 export const CAMINHO_CORRECAO = "/calculadoras/correcao-monetaria-juros-lei-14905";
@@ -116,7 +117,15 @@ export default defineTool({
       avisos.push(`A memória tem ${memoriaCompleta.length} meses e foi cortada nos primeiros ${LIMITE_MEMORIA}. A memória completa está no link do cálculo.`);
     }
 
+    const quando = dataBr(sincronizado);
+    const nota = [
+      `Cálculo de referência com índices do Banco Central${quando ? `, sincronizados em ${quando}` : ""}.`,
+      faltantes.length ? `Meses sem índice divulgado foram considerados como 0%: ${faltantes.join(", ")}.` : "",
+      "Confira o índice, os juros e o termo inicial aplicáveis ao caso e a memória de cálculo no link antes de usar.",
+    ].filter(Boolean).join(" ");
+
     const saida = {
+      nota_conferencia: nota,
       valor_original: numero(d.valor_original),
       valor_corrigido: numero(d.valor_corrigido),
       juros: numero(d.juros),
@@ -138,6 +147,6 @@ export default defineTool({
       memoria,
       link_calculo: `${SITE}${CAMINHO_CORRECAO}?${new URLSearchParams(params)}`,
     };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

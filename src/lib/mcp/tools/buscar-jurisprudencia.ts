@@ -1,5 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
+import { textoComNota } from "../conferencia";
+import { temEmenta } from "../decisao";
 import { supabaseForUser } from "../supabase";
 
 const FALHA = "A busca de decisões está indisponível agora. Tente novamente em alguns minutos.";
@@ -7,6 +9,8 @@ const SEM_RESULTADO =
   "Nenhuma decisão foi encontrada para esta busca, nem no acervo do Honorífico nem na consulta ao CNJ. Informe isso ao usuário e não cite precedente sem fonte.";
 const RELACIONADOS =
   "Nenhuma decisão casou com todos os termos. Os itens abaixo são apenas relacionados; apresente-os como tal.";
+const SEM_EMENTA =
+  "Itens com tem_ementa falso não trazem ementa: podem ser apenas registros de andamento do processo no DataJud, sem fundamentação. Não os apresente como precedente; abra com ver_decisao para ver o que o registro contém.";
 const FILTRO_NAO_CONFIRMADO =
   "Itens com filtro_confirmado falso vieram da busca por sentido ou do CNJ ao vivo e não tiveram tribunal, UF ou instância conferidos contra o filtro pedido.";
 
@@ -67,7 +71,10 @@ export default defineTool({
       numero_processo: texto(d.numero_processo),
       data_decisao: texto(d.data_decisao),
       relator: texto(d.relator),
-      ementa: texto(d.ementa)?.slice(0, 1200) ?? null,
+      tem_ementa: temEmenta(d.ementa),
+      ementa: temEmenta(d.ementa) ? texto(d.ementa)!.slice(0, 1200) : null,
+      resumo_automatico: temEmenta(d.ementa) ? null : texto(d.resumo_ia)?.slice(0, 600) ?? null,
+      tipo_decisao: texto(d.tipo_decisao),
       resultado: texto(d.resultado),
       origem: d.live === true ? "CNJ ao vivo" : "acervo do Honorífico",
       fonte: texto(d.source_url),
@@ -88,12 +95,21 @@ export default defineTool({
     const avisos: string[] = [];
     if (itens.length === 0) avisos.push(SEM_RESULTADO);
     else if (data?.related) avisos.push(RELACIONADOS);
-    if (itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false)) avisos.push(FILTRO_NAO_CONFIRMADO);
+    const semEmenta = itens.some((i) => !i.tem_ementa);
+    const semFiltro = itens.some((i) => "filtro_confirmado" in i && i.filtro_confirmado === false);
+    if (semEmenta) avisos.push(SEM_EMENTA);
+    if (semFiltro) avisos.push(FILTRO_NAO_CONFIRMADO);
 
-    const saida = { total: itens.length, relacionados: data?.related === true, avisos, itens, sumulas };
-    return {
-      content: [{ type: "text", text: JSON.stringify(saida, null, 2) }],
-      structuredContent: saida,
-    };
+    const nota = itens.length === 0
+      ? "Nenhuma decisão foi encontrada no acervo do Honorífico nem na consulta ao CNJ. Não há precedente a citar para esta busca."
+      : [
+          data?.related ? "Nenhuma decisão casou com todos os termos; os resultados são apenas relacionados." : "",
+          "Confira cada decisão na fonte antes de citar.",
+          semEmenta ? "Itens sem ementa podem ser só registros de andamento e não servem como precedente." : "",
+          semFiltro ? "Parte dos itens não teve tribunal, UF ou instância confirmados." : "",
+        ].filter(Boolean).join(" ");
+
+    const saida = { nota_conferencia: nota, total: itens.length, relacionados: data?.related === true, avisos, itens, sumulas };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

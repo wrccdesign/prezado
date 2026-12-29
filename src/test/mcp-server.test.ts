@@ -1,13 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { invoke, rpc } = vi.hoisted(() => ({ invoke: vi.fn(), rpc: vi.fn() }));
+const { invoke, rpc, maybeSingle } = vi.hoisted(() => ({ invoke: vi.fn(), rpc: vi.fn(), maybeSingle: vi.fn() }));
 vi.mock("@/lib/mcp/supabase", () => ({
-  supabaseForUser: () => ({ functions: { invoke }, rpc }),
+  supabaseForUser: () => ({
+    functions: { invoke },
+    rpc,
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle }) }) }),
+  }),
 }));
 
 import mcpServer from "@/lib/mcp/index";
 import { CAMINHO_CORRECAO } from "@/lib/mcp/tools/calcular-correcao";
 import { CORRECAO_BASE_PATH } from "@/seo/correcaoIndices";
+import { ROTULO_NOTA } from "@/lib/mcp/conferencia";
+import { LIMITE_TEXTO } from "@/lib/mcp/decisao";
 
 const toolNames = mcpServer.tools.map((tool) => tool.name);
 const auth = mcpServer.auth as { requireOAuthClientClaim?: boolean; issuer?: string } | undefined;
@@ -395,5 +401,172 @@ describe("Prazo processual do assistente conectado", () => {
     const invalido = await chamar();
     expect(invalido.isError).toBe(true);
     expect(invalido.content[0].text).toContain("Prazo em dias inválido");
+  });
+});
+
+describe("Abrir decisão pelo assistente conectado", () => {
+  const ctx = { isAuthenticated: () => true, getToken: () => "token" };
+  const ID = "11111111-1111-4111-8111-111111111111";
+  type Saida = {
+    isError?: boolean;
+    content: { text: string }[];
+    structuredContent?: { nota_conferencia: string; avisos: string[]; decisao: Record<string, any> };
+  };
+  const chamar = () => {
+    const tool = mcpServer.tools.find((t) => t.name === "ver_decisao") as unknown as {
+      handler: (args: unknown, ctx: unknown) => Promise<Saida>;
+    };
+    return tool.handler({ id: ID }, ctx);
+  };
+  const EMENTA = "APELAÇÃO CÍVEL. NEGATIVAÇÃO INDEVIDA. DANO MORAL CONFIGURADO. RECURSO DESPROVIDO.";
+  const INTEGRA = "Trata-se de recurso de apelação. ".repeat(20);
+  const acordao = (extra: Record<string, unknown> = {}) => ({
+    id: ID, tribunal: "TJSP", vara: "3ª Vara Cível", numero_processo: "1000000-00.2025.8.26.0100", ementa: EMENTA, full_text: INTEGRA,
+    argumentos_principais: ["Inscrição sem dívida"], ramos_direito: ["Consumidor"], resumo_ia: "Resumo", source: "scraping_esaj",
+    source_url: "https://esaj.tjsp.jus.br/x", ...extra,
+  });
+  const andamento = {
+    id: ID, tribunal: "TJAL", numero_processo: "0707940-90.2025.8.02.0058", ementa: null, source: "datajud_fallback", source_url: null,
+    resumo_ia: "Processo com remessa ao CEJUSC.",
+    full_text: "Processo: 07079409020258020058\nTribunal: TJAL\nGrau: G1\nMovimento (2025-06-27T09:56:51.000Z): Documento\nMovimento (2025-07-04T11:09:22.000Z): Remessa",
+  };
+
+  beforeEach(() => maybeSingle.mockReset());
+
+  it("devolve ementa, texto integral, argumentos, origem e fonte de uma decisão", async () => {
+    maybeSingle.mockResolvedValue({ data: acordao(), error: null });
+    const d = (await chamar()).structuredContent?.decisao;
+    expect(d).toMatchObject({
+      tipo_registro: "decisão com fundamentação", tem_fundamentacao: true, ementa: EMENTA, texto_integral: INTEGRA.trim(),
+      andamentos: null, vara: "3ª Vara Cível", argumentos_principais: ["Inscrição sem dívida"], ramos_direito: ["Consumidor"],
+      origem: "portal e-SAJ do tribunal", fonte: "https://esaj.tjsp.jus.br/x",
+    });
+    expect(d?.link_honorifico).toContain(`https://honorifico.com.br/decisao/${ID}`);
+  });
+
+  it("não apresenta lista de andamentos do DataJud como decisão", async () => {
+    maybeSingle.mockResolvedValue({ data: andamento, error: null });
+    const r = await chamar();
+    expect(r.structuredContent?.decisao).toMatchObject({
+      tipo_registro: "registro de andamento", tem_fundamentacao: false, ementa: null, texto_integral: null, origem: "DataJud (CNJ)",
+    });
+    expect(r.structuredContent?.decisao.andamentos).toContain("Movimento (2025-06-27");
+    expect(r.structuredContent?.avisos[0]).toContain("Não o cite como precedente");
+    expect(r.structuredContent?.nota_conferencia).toContain("Não serve como precedente");
+  });
+
+  it("avisa que resumo e argumentos são automáticos e quando falta a fonte", async () => {
+    maybeSingle.mockResolvedValue({ data: acordao({ source_url: null }), error: null });
+    const r = await chamar();
+    const avisos = r.structuredContent?.avisos.join(" ");
+    expect(avisos).toContain("gerados por IA");
+    expect(avisos).toContain("não tem link da fonte oficial");
+    expect(r.structuredContent?.nota_conferencia).toContain("sem link da fonte oficial");
+  });
+
+  it("corta texto muito longo e diz que cortou", async () => {
+    maybeSingle.mockResolvedValue({ data: acordao({ full_text: "a".repeat(LIMITE_TEXTO + 10) }), error: null });
+    const r = await chamar();
+    expect(r.structuredContent?.decisao.texto_integral).toHaveLength(LIMITE_TEXTO);
+    expect(r.structuredContent?.decisao.texto_parcial).toBe(true);
+    expect(r.structuredContent?.avisos.join(" ")).toContain("cortado por tamanho");
+  });
+
+  it("não chama de íntegra um texto igual à ementa", async () => {
+    maybeSingle.mockResolvedValue({ data: acordao({ ementa: INTEGRA, full_text: INTEGRA }), error: null });
+    const d = (await chamar()).structuredContent?.decisao;
+    expect(d).toMatchObject({ tem_fundamentacao: true, texto_integral: null });
+  });
+
+  it("não descreve decisão inexistente nem em caso de falha", async () => {
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    const ausente = await chamar();
+    expect(ausente.isError).toBe(true);
+    expect(ausente.structuredContent).toBeUndefined();
+    maybeSingle.mockResolvedValue({ data: null, error: { message: "column secreta" } });
+    const falha = await chamar();
+    expect(falha.isError).toBe(true);
+    expect(falha.content[0].text).not.toContain("secreta");
+  });
+});
+
+describe("Nota de conferência nas respostas do assistente conectado", () => {
+  const ctx = { isAuthenticated: () => true, getToken: () => "token" };
+  type Saida = { isError?: boolean; content: { text: string }[]; structuredContent?: Record<string, any> };
+  const chamar = (nome: string, args: Record<string, unknown>) => {
+    const tool = mcpServer.tools.find((t) => t.name === nome) as unknown as {
+      handler: (args: unknown, ctx: unknown) => Promise<Saida>;
+    };
+    return tool.handler(args, ctx);
+  };
+  const abre = (r: Saida) => r.content[0].text.startsWith(`${ROTULO_NOTA} ${r.structuredContent?.nota_conferencia}`);
+
+  beforeEach(() => {
+    invoke.mockReset();
+    rpc.mockReset();
+  });
+
+  it("legislação: a vigência não confirmada abre a resposta e acompanha o artigo", async () => {
+    invoke.mockResolvedValue({
+      data: { artigos: [{ norma_codigo: "cc", secao: "principal", numero: "186", texto: "Art. 186. Aquele que, por ação ou omissão voluntária, violar direito.", fonte_url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm", status_vigencia: "nao_verificada" }] },
+      error: null,
+    });
+    const r = await chamar("consultar_legislacao", { consulta: "art. 186 do Código Civil" });
+    expect(abre(r)).toBe(true);
+    expect(r.structuredContent?.nota_conferencia).toContain("não confirmou a vigência");
+    expect(r.structuredContent?.artigos[0].nota).toContain("Vigência não confirmada");
+  });
+
+  it("legislação: diz que nada foi conferido quando o artigo não está na base", async () => {
+    invoke.mockResolvedValue({ data: { artigos: [] }, error: null });
+    const r = await chamar("consultar_legislacao", { consulta: "art. 9999 do CPC" });
+    expect(r.structuredContent?.nota_conferencia).toContain("não localizado");
+  });
+
+  it("prazo: a nota diz que não certifica tempestividade e o que ficou fora", async () => {
+    invoke.mockResolvedValue({
+      data: { data_inicio_contagem: "2026-03-03", data_vencimento: "2026-03-23", dias_excluidos: [], cobertura: {}, base_legal: [] },
+      error: null,
+    });
+    const r = await chamar("calcular_prazo", { data_referencia: "2026-03-02", tipo_data: "publicacao", dias: 15, materia: "civel" });
+    expect(abre(r)).toBe(true);
+    expect(r.structuredContent?.nota_conferencia).toContain("não certifica tempestividade");
+    expect(r.structuredContent?.nota_conferencia).toContain("feriados estaduais");
+  });
+
+  it("correção: a nota traz a data dos índices e os meses sem índice", async () => {
+    invoke.mockResolvedValue({
+      data: { valor_original: 25000, valor_corrigido: 28100.5, total: 34786.95, ultima_sincronizacao: "2026-12-28T09:00:00Z", meses_faltantes: [{ mes_ref: "2026-11-01", indice: "ipca" }] },
+      error: null,
+    });
+    const r = await chamar("calcular_correcao", {
+      valor: 25000, data_inicial: "2024-01-10", data_final: "2026-11-10", indice: "ipca", pro_rata: true, manter_indice_contratual: false,
+      regime_juros: "legal_14905", tipo_juros: "simples", multa_incide_sobre_juros: false, incluir_memoria: false,
+    });
+    expect(abre(r)).toBe(true);
+    expect(r.structuredContent?.nota_conferencia).toContain("sincronizados em 28/12/2026");
+    expect(r.structuredContent?.nota_conferencia).toContain("2026-11 (IPCA)");
+  });
+
+  it("busca: item sem ementa não é oferecido como precedente", async () => {
+    invoke.mockResolvedValue({
+      data: { results: [{ id: "1", tribunal: "TJAL", ementa: null, resumo_ia: "Processo com remessa ao CEJUSC." }] },
+      error: null,
+    });
+    const r = await chamar("buscar_jurisprudencia", { consulta: "dano moral", limite: 10 });
+    expect(abre(r)).toBe(true);
+    expect(r.structuredContent?.itens[0]).toMatchObject({ tem_ementa: false, ementa: null, resumo_automatico: "Processo com remessa ao CEJUSC." });
+    expect(r.structuredContent?.nota_conferencia).toContain("não servem como precedente");
+    expect(r.structuredContent?.avisos.join(" ")).toContain("tem_ementa falso");
+  });
+
+  it("busca e súmulas: nada encontrado é dito na nota", async () => {
+    invoke.mockResolvedValue({ data: { results: [] }, error: null });
+    const busca = await chamar("buscar_jurisprudencia", { consulta: "tema inexistente", limite: 10 });
+    expect(busca.structuredContent?.nota_conferencia).toContain("Não há precedente a citar");
+    invoke.mockResolvedValue({ data: { ok: true }, error: null });
+    rpc.mockResolvedValue({ data: [], error: null });
+    const sumulas = await chamar("buscar_sumulas", { consulta: "tema inexistente", limite: 10 });
+    expect(sumulas.structuredContent?.nota_conferencia).toContain("Nenhuma súmula foi encontrada");
   });
 });

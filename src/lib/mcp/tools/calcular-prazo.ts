@@ -2,6 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { UFS_VALIDAS } from "../../../../supabase/functions/_shared/feriados-filtro";
 import { SITE, chamarMotor, FALHA_CALCULO } from "../calculo";
+import { textoComNota } from "../conferencia";
 
 export const CAMINHO_PRAZO = "/calculadoras/prazo-processual";
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -71,7 +72,13 @@ export default defineTool({
       .filter((x: { data?: unknown; motivo?: unknown }) => dataValida(x?.data) && typeof x?.motivo === "string")
       .map((x: { data: string; motivo: string }) => ({ data: x.data, motivo: x.motivo }));
 
+    const nota = [
+      "A contagem não certifica tempestividade. Confirme no sistema do tribunal e a regra aplicável ao ato.",
+      semLocal.length ? `Não entraram na conta, por falta de local informado: ${semLocal.join(", ")}.` : "",
+    ].filter(Boolean).join(" ");
+
     const saida = {
+      nota_conferencia: nota,
       data_referencia: a.data_referencia,
       tipo_data: a.tipo_data,
       data_publicacao: dataValida(d.data_publicacao) ? d.data_publicacao : null,
@@ -87,6 +94,6 @@ export default defineTool({
       avisos,
       link_calculadora: `${SITE}${CAMINHO_PRAZO}?utm_source=mcp&utm_medium=assistente`,
     };
-    return { content: [{ type: "text", text: JSON.stringify(saida, null, 2) }], structuredContent: saida };
+    return { content: [{ type: "text", text: textoComNota(saida) }], structuredContent: saida };
   },
 });

@@ -13,7 +13,7 @@
   "mcp": {
     "server": {
       "name": "honorifico",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Honorífico"
     },
     "tools": [
@@ -68,7 +68,7 @@
       {
         "name": "ver_decisao",
         "title": "Ver decisão",
-        "description": "Retorna os dados completos de uma decisão do acervo a partir do seu identificador, incluindo ementa, legislação citada e link da fonte.",
+        "description": "Abre um registro do acervo do Honorífico pelo identificador obtido em buscar_jurisprudencia. Diz se o registro é uma decisão com fundamentação ou apenas um registro de andamento do processo. Quando há decisão, retorna ementa, texto integral, órgão julgador, relator, resultado, legislação e precedentes citados, origem e link da fonte. Não usa a cota mensal do plano.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
