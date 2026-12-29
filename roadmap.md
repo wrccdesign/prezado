@@ -205,3 +205,7 @@
 - [ ] Etapa C: página pública de passo a passo para conectar, ligada em Minha conta e no rodapé, e atualização do llms.txt. Aguarda ok.
 - [ ] Etapa D: conferência de minuta pelo assistente, sem guardar o texto. Aguarda ok e a decisão sobre quem pode usar.
 - [ ] Etapa E: bateria de 20 consultas reais e ficha para os diretórios das IAs. Aguarda ok.
+
+## Jurisprudência do STJ (Dados Abertos, CC-BY)
+- [x] Coleta mensal dos Espelhos de acórdãos por órgão julgador, tabela própria, registro de cada execução e fila de decisões do STJ em /admin/revisao-juridica. Só daqui para frente (decisão do Wagner em 29/12/2026).
+- [ ] Publicação das ementas: na busca de Jurisprudência e em página própria do STJ (decisão do Wagner em 29/12/2026), com selo, órgão, relator, data e link da fonte.

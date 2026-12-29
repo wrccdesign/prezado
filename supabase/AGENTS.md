@@ -13,3 +13,5 @@
 - Informational account activity (calculation exports, citation check counts) is stored in `uso_eventos`, never in `usage_tracking`, so vanity counters cannot consume quotas or the hourly burst limit; only listed event types are shown and past activity is never estimated.
 
 - Home sections switched on/off by the admin read `site_sections`; testimonials are admin-only writes, publish requires recorded consent (DB trigger), and photos stay in a private bucket that only admins read directly; visitors get signed links from the anonymous `depoimentos-publicos` function, which returns only published, consented rows while the section is on, so nothing unpublished or invented reaches the home.
+
+- STJ case law comes only from the Open Data portal dataset pages (`ingest-stj`, never `/api/`, 10 s between requests) into the separate `stj_*` tables; `stj_importar_lote` stores the ementa verbatim, flags sensitive-data signals instead of editing text, and only queues review items, so ingestion never rewrites a source or changes calculators, templates or guides.

@@ -21,6 +21,7 @@ import {
   switchNote, versionPayload,
   type Decision, type ReviewGroup,
 } from "@/lib/editorialReview";
+import { StjRevisaoFila } from "@/components/admin/StjRevisaoFila";
 
 interface DecisionRow { id: string; decision: Decision; justification: string; declared_reviewer_name: string | null; actor_user_id: string; created_at: string }
 interface VersionRow { id: string; version_number: number; review_reason: string; fingerprint: string; created_at: string; editorial_review_decisions: DecisionRow[] }
@@ -140,6 +141,21 @@ export default function AdminRevisaoJuridica() {
           </p>
         </header>
 
+        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Fila de revisão">
+          {[{ id: "regras", label: "Regras do site" }, { id: "stj", label: "Decisões do STJ" }].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={(params.get("fila") === "stj" ? "stj" : "regras") === f.id}
+              onClick={() => setParams((prev) => { const next = new URLSearchParams(prev); next.set("fila", f.id); return next; })}
+              className={`rounded border px-3 py-1.5 transition-colors duration-150 ${(params.get("fila") === "stj" ? "stj" : "regras") === f.id ? "border-navy bg-navy text-cream" : "border-navy/25 hover:bg-white"}`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        {params.get("fila") === "stj" ? <StjRevisaoFila isAdmin={isAdmin} /> : (
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           <nav aria-label="Regras em revisão" className="lg:col-span-3">
             <ul className="overflow-hidden rounded-lg border border-cream-dark bg-white">
@@ -336,6 +352,7 @@ export default function AdminRevisaoJuridica() {
             <p className="text-sm text-navy/60">Aprovar não publica. Nenhuma página mostra selo de revisão ou de aprovação nesta etapa.</p>
           </div>
         </div>
+        )}
       </main>
       <AppFooter />
 

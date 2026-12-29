@@ -1294,6 +1294,300 @@ export type Database = {
         }
         Relationships: []
       }
+      stj_acordaos: {
+        Row: {
+          arquivo_id: string
+          arquivo_origem: string
+          atualizado_em: string | null
+          data_decisao: string | null
+          data_publicacao: string | null
+          data_publicacao_original: string | null
+          ementa: string
+          fonte_url: string
+          id: string
+          ingerido_em: string
+          ministro_relator: string | null
+          nome_orgao_julgador: string | null
+          numero_processo: string | null
+          numero_registro: string
+          privacidade_pendente: boolean
+          referencias_legislativas: NonNullable<Json>
+          search_tsv: unknown
+          sigla_classe: string | null
+          stj_id: string
+          tema: string | null
+          tese_juridica: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo_id: string
+          arquivo_origem: string
+          atualizado_em?: string | null
+          data_decisao?: string | null
+          data_publicacao?: string | null
+          data_publicacao_original?: string | null
+          ementa: string
+          fonte_url: string
+          id?: string
+          ingerido_em?: string
+          ministro_relator?: string | null
+          nome_orgao_julgador?: string | null
+          numero_processo?: string | null
+          numero_registro: string
+          privacidade_pendente?: boolean
+          referencias_legislativas?: NonNullable<Json>
+          search_tsv?: never
+          sigla_classe?: string | null
+          stj_id: string
+          tema?: string | null
+          tese_juridica?: string | null
+        }
+        Update: {
+          arquivo_id?: string
+          arquivo_origem?: string
+          atualizado_em?: string | null
+          data_decisao?: string | null
+          data_publicacao?: string | null
+          data_publicacao_original?: string | null
+          ementa?: string
+          fonte_url?: string
+          id?: string
+          ingerido_em?: string
+          ministro_relator?: string | null
+          nome_orgao_julgador?: string | null
+          numero_processo?: string | null
+          numero_registro?: string
+          privacidade_pendente?: boolean
+          referencias_legislativas?: NonNullable<Json>
+          search_tsv?: never
+          sigla_classe?: string | null
+          stj_id?: string
+          tema?: string | null
+          tese_juridica?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stj_acordaos_arquivo_id_fkey"
+            columns: ["arquivo_id"]
+            isOneToOne: false
+            referencedRelation: "stj_arquivos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stj_arquivos: {
+        Row: {
+          data_extracao: string | null
+          dataset_slug: string
+          descoberto_em: string
+          erro: string | null
+          id: string
+          itens_atualizados: number
+          itens_lidos: number
+          itens_novos: number
+          nome_arquivo: string
+          orgao_julgador: string
+          processado_em: string | null
+          resource_id: string
+          status: string
+          tentativas: number
+          url_download: string
+          url_pagina: string
+        }
+        ComputedFields: never
+        Insert: {
+          data_extracao?: string | null
+          dataset_slug: string
+          descoberto_em?: string
+          erro?: string | null
+          id?: string
+          itens_atualizados?: number
+          itens_lidos?: number
+          itens_novos?: number
+          nome_arquivo: string
+          orgao_julgador: string
+          processado_em?: string | null
+          resource_id: string
+          status?: string
+          tentativas?: number
+          url_download: string
+          url_pagina: string
+        }
+        Update: {
+          data_extracao?: string | null
+          dataset_slug?: string
+          descoberto_em?: string
+          erro?: string | null
+          id?: string
+          itens_atualizados?: number
+          itens_lidos?: number
+          itens_novos?: number
+          nome_arquivo?: string
+          orgao_julgador?: string
+          processado_em?: string | null
+          resource_id?: string
+          status?: string
+          tentativas?: number
+          url_download?: string
+          url_pagina?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stj_arquivos_dataset_slug_fkey"
+            columns: ["dataset_slug"]
+            isOneToOne: false
+            referencedRelation: "stj_datasets"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      stj_datasets: {
+        Row: {
+          listado_em: string
+          slug: string
+          titulo: string
+          verificado_em: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          listado_em?: string
+          slug: string
+          titulo?: string
+          verificado_em?: string | null
+        }
+        Update: {
+          listado_em?: string
+          slug?: string
+          titulo?: string
+          verificado_em?: string | null
+        }
+        Relationships: []
+      }
+      stj_dispositivos_monitorados: {
+        Row: {
+          artigo: string | null
+          ativo: boolean
+          cabecalho: string
+          id: string
+          rotulo: string
+          usado_em: string
+        }
+        ComputedFields: never
+        Insert: {
+          artigo?: string | null
+          ativo?: boolean
+          cabecalho: string
+          id?: string
+          rotulo: string
+          usado_em: string
+        }
+        Update: {
+          artigo?: string | null
+          ativo?: boolean
+          cabecalho?: string
+          id?: string
+          rotulo?: string
+          usado_em?: string
+        }
+        Relationships: []
+      }
+      stj_ingestao_execucoes: {
+        Row: {
+          arquivos_descobertos: number
+          arquivos_lidos: NonNullable<Json>
+          concluido_em: string | null
+          erros: NonNullable<Json>
+          id: string
+          iniciado_em: string
+          itens_atualizados: number
+          itens_fila: number
+          itens_lidos: number
+          itens_novos: number
+          origem: string
+          paginas_lidas: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          arquivos_descobertos?: number
+          arquivos_lidos?: NonNullable<Json>
+          concluido_em?: string | null
+          erros?: NonNullable<Json>
+          id?: string
+          iniciado_em?: string
+          itens_atualizados?: number
+          itens_fila?: number
+          itens_lidos?: number
+          itens_novos?: number
+          origem?: string
+          paginas_lidas?: number
+          status?: string
+        }
+        Update: {
+          arquivos_descobertos?: number
+          arquivos_lidos?: NonNullable<Json>
+          concluido_em?: string | null
+          erros?: NonNullable<Json>
+          id?: string
+          iniciado_em?: string
+          itens_atualizados?: number
+          itens_fila?: number
+          itens_lidos?: number
+          itens_novos?: number
+          origem?: string
+          paginas_lidas?: number
+          status?: string
+        }
+        Relationships: []
+      }
+      stj_revisao_itens: {
+        Row: {
+          acordao_id: string
+          criado_em: string
+          decidido_em: string | null
+          decidido_por: string | null
+          dispositivos: string[]
+          id: string
+          motivos: string[]
+          nota: string
+          reaberto_em: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          acordao_id: string
+          criado_em?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          dispositivos?: string[]
+          id?: string
+          motivos: string[]
+          nota?: string
+          reaberto_em?: string | null
+          status?: string
+        }
+        Update: {
+          acordao_id?: string
+          criado_em?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          dispositivos?: string[]
+          id?: string
+          motivos?: string[]
+          nota?: string
+          reaberto_em?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stj_revisao_itens_acordao_id_fkey"
+            columns: ["acordao_id"]
+            isOneToOne: true
+            referencedRelation: "stj_acordaos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           access_expires_at: string | null
@@ -1883,6 +2177,15 @@ export type Database = {
       start_trial_if_eligible: {
         Args: { p_env: string; p_user_id: string }
         Returns: boolean
+      }
+      stj_importar_lote: {
+        Args: { p_arquivo_id: string; p_itens: Json }
+        Returns: Json
+      }
+      stj_parse_data: { Args: { formato: string; t: string }; Returns: string }
+      stj_registrar_revisao: {
+        Args: { p_item_id: string; p_nota?: string; p_status: string }
+        Returns: undefined
       }
       unschedule_backfill_embeddings: {
         Args: Record<PropertyKey, never>

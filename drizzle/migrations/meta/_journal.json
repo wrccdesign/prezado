@@ -260,6 +260,13 @@
       "when": 1798482088385,
       "tag": "0036_restrict_anon_search_rpcs",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798575907178,
+      "tag": "0037_stj_dados_abertos_ingestao",
+      "breakpoints": true
     }
   ]
 }
