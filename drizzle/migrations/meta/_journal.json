@@ -274,6 +274,13 @@
       "when": 1798582423030,
       "tag": "0038_stj_busca_publica",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1798594088866,
+      "tag": "0039_stj_busca_registro_publicacao",
+      "breakpoints": true
     }
   ]
 }
