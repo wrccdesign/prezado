@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.8.0";
 
 // src/lib/mcp/tools/buscar-jurisprudencia.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z } from "npm:zod@^4.6.7";
 
 // src/lib/mcp/conferencia.ts
@@ -135,7 +135,7 @@ function conferirFiltros(d, f) {
 }
 
 // src/lib/mcp/supabase.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.119.2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 function runtimeEnv(name) {
   const runtime = globalThis;
   return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
@@ -405,7 +405,7 @@ var buscar_jurisprudencia_default = defineTool({
 });
 
 // src/lib/mcp/tools/ver-decisao.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z as z2 } from "npm:zod@^4.6.7";
 var FALHA2 = "A consulta \xE0 decis\xE3o est\xE1 indispon\xEDvel agora. Tente novamente em alguns minutos e n\xE3o descreva a decis\xE3o de mem\xF3ria.";
 var NAO_ENCONTRADA = "Decis\xE3o n\xE3o encontrada no acervo do Honor\xEDfico. N\xE3o descreva nem cite esta decis\xE3o.";
@@ -512,7 +512,7 @@ var ver_decisao_default = defineTool2({
 });
 
 // src/lib/mcp/tools/buscar-sumulas.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z as z3 } from "npm:zod@^4.6.7";
 
 // src/lib/mcp/cota.ts
@@ -572,7 +572,7 @@ var buscar_sumulas_default = defineTool3({
 });
 
 // src/lib/mcp/tools/consultar-legislacao.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z as z4 } from "npm:zod@^4.6.7";
 
 // supabase/functions/_shared/normative.ts
@@ -700,7 +700,7 @@ var consultar_legislacao_default = defineTool4({
 });
 
 // src/lib/mcp/tools/calcular-correcao.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z as z5 } from "npm:zod@^4.6.7";
 
 // supabase/functions/calcular-atualizacao/calculo.ts
@@ -846,7 +846,7 @@ var calcular_correcao_default = defineTool5({
 });
 
 // src/lib/mcp/tools/calcular-prazo.ts
-import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@3.8.0";
 import { z as z6 } from "npm:zod@^4.6.7";
 
 // supabase/functions/_shared/feriados-filtro.ts
@@ -974,5 +974,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.6.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.8.0/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
