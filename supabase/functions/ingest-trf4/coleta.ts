@@ -5,6 +5,12 @@ export const MAX_PAGINAS = 10;
 export const MAX_BYTES = 8 * 1024 * 1024;
 export const AGENTE = 'HonorificoBot/1.0 (+https://honorifico.com.br; contato@honorifico.com.br)';
 export const FORMULARIO = `${TRF4_BASE}externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar`;
+export function erroArmazenamento(message: string) {
+  const mensagens = ['Identificador repetido', 'Total divergente', 'Página ou total inválido', 'Reserva inválida',
+    'Reserva inválida ou acesso não concluído', 'Registro inválido', 'Publicação fora do período',
+    'Existe outro ciclo não concluído', 'Ciclo não encontrado', 'Período inválido', 'Somente mês anterior', 'Acesso concorrente'];
+  return mensagens.includes(message) ? message : 'Falha de armazenamento.';
+}
 export function mesAnterior(agora = new Date()) {
   const partes = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit' }).formatToParts(agora);
   const ano = Number(partes.find(p => p.type === 'year')!.value), mes = Number(partes.find(p => p.type === 'month')!.value);
@@ -86,8 +92,14 @@ export async function coletar(cicloId: string, retomar: boolean, d: Dependencias
       if (p.pagina !== pagina) throw new Error('Página retornada não corresponde à solicitada.');
       conferirAmostra(p, br(ciclo.inicio), br(ciclo.fim));
       const resultForm = doc.querySelector<HTMLFormElement>('#frmJurisprudenciaResultado');
-      if (!resultForm) throw new Error('Formulário de paginação ausente.');
-      form = formularioPagina(resultForm, br(ciclo.inicio), br(ciclo.fim), pagina + 1);
+      // AJAX replaces the results inside the existing form, not the form itself.
+      // Preserve prior controls and overlay only the returned, validated fields.
+      const updated = formularioPagina(resultForm ?? doc, br(ciclo.inicio), br(ciclo.fim), pagina + 1);
+      if (resultForm) form = updated;
+      else for (const key of new Set(updated.keys())) {
+        form.delete(key);
+        for (const value of updated.getAll(key)) form.append(key, value);
+      }
       const result = await d.rpc('trf4_confirmar_pagina', { p_token: token, p_pagina: pagina, p_total_paginas: p.paginas, p_total_itens: p.total,
         p_itens: itensParaGravar(p), p_sessao: { form: Array.from(form.entries()), cookies }, p_bytes: response.bytes, p_duracao_ms: d.agora() - began });
       paginas++; novos += result.novos; atualizados += result.atualizados; concluido = result.concluido;
@@ -97,7 +109,7 @@ export async function coletar(cicloId: string, retomar: boolean, d: Dependencias
     return { status: concluido ? 'concluido' : 'pendente', paginas, novos, atualizados, bytes };
   } catch (e) {
     // Never put source text, session cookies or database context into logs/responses.
-    const erro = e instanceof Error && /^(Bloqueio|Data inválida|Publicação|Página retornada|Formulário|Metadado|Identificador|Documento não|Texto completo|Bloco completo|Fonte oficial|Número CNJ|Resposta |Erro ou redirecionamento|Endereço)/.test(e.message) ? e.message.slice(0,180) : 'Falha de acesso, validação ou gravação. Conferir antes de retomar.';
+    const erro = e instanceof Error && /^(Total divergente|Registro inválido|Existe outro ciclo|Ciclo não encontrado|Período inválido|Somente mês anterior|Acesso concorrente|Reserva inválida|Bloqueio|Data inválida|Publicação|Página retornada|Formulário|Metadado|Identificador|Documento não|Texto completo|Bloco completo|Fonte oficial|Número CNJ|Resposta |Erro ou redirecionamento|Endereço)/.test(e.message) ? e.message.slice(0,180) : 'Falha de acesso, validação ou gravação. Conferir antes de retomar.';
     await d.rpc('trf4_encerrar', { p_token: token, p_erro: erro });
     return { status: 'interrompido', paginas, novos, atualizados, bytes, erro };
   }

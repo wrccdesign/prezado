@@ -10,21 +10,23 @@ export function enderecoPermitido(url: string): boolean {
       ACOES.some(a => u.searchParams.get('acao') === `jurisprudencia@jurisprudencia/${a}`);
   } catch { return false; }
 }
-export function formularioPagina(form: HTMLFormElement, inicio: string, fim: string, pagina: number): URLSearchParams {
+export function formularioPagina(form: ParentNode, inicio: string, fim: string, pagina: number): URLSearchParams {
   if (!Number.isSafeInteger(pagina) || pagina < 1) throw new Error('Página inválida.');
   const data = new URLSearchParams();
   for (const e of Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'))) {
-    if (!e.name || e.disabled) continue;
+    if (!e.name || e.disabled || e.hasAttribute('disabled')) continue;
     if (e.tagName === 'SELECT') {
       const select = e as HTMLSelectElement;
       const options = Array.from(select.querySelectorAll('option'));
       const chosen = options.filter(o => o.selected || o.hasAttribute('selected'));
-      for (const o of chosen.length ? chosen : select.multiple ? [] : options.slice(0, 1)) data.append(e.name, o.value);
+      const multiple = select.multiple || select.hasAttribute('multiple');
+      for (const o of chosen.length ? chosen : multiple ? [] : options.slice(0, 1)) data.append(e.name, o.value);
     } else {
       const input = e as HTMLInputElement;
       if (['submit', 'button', 'file', 'reset'].includes(input.type)) continue;
       if (['checkbox', 'radio'].includes(input.type) && !input.checked && !input.hasAttribute('checked')) continue;
-      data.append(e.name, e.value);
+      const checkable = ['checkbox', 'radio'].includes(input.type);
+      data.append(e.name, checkable && !e.hasAttribute('value') ? 'on' : e.value);
     }
   }
   for (const [k, v] of Object.entries({ dtPublicacaoInicio: inicio, hdnPublicacaoInicio: inicio,

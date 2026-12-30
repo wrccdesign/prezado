@@ -4,7 +4,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@4';
 import { parseHTML } from 'npm:linkedom@0.18.12';
 import { authenticateCronRequest } from '../_shared/cron-auth.ts';
-import { coletar } from './coleta.ts';
+import { coletar, erroArmazenamento } from './coleta.ts';
 const Corpo = z.discriminatedUnion('acao', [
   z.object({ acao: z.literal('piloto'), inicio: z.iso.date(), fim: z.iso.date() }).strict(),
   z.object({ acao: z.literal('mensal') }).strict(),
@@ -20,7 +20,7 @@ Deno.serve(async req => {
   // Licensing approval is deliberately not inferred from a caller-controlled request.
   if (input.data.acao === 'mensal') return json({ error: 'Coleta mensal desligada; condições de reutilização e ativação aguardam aprovação.' },409);
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-  const rpc = async (name: string, args: Record<string,unknown>) => { const r = await db.rpc(name,args); if (r.error) throw new Error('Falha de armazenamento.'); return r.data; };
+  const rpc = async (name: string, args: Record<string,unknown>) => { const r = await db.rpc(name,args); if (r.error) throw new Error(erroArmazenamento(r.error.message)); return r.data; };
   try {
     const value = input.data;
     const ciclo = value.acao === 'continuar' ? value.ciclo : await rpc('trf4_iniciar', { p_inicio: value.inicio, p_fim: value.fim, p_origem: 'piloto' });
