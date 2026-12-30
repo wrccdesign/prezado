@@ -1790,6 +1790,302 @@ export type Database = {
         }
         Relationships: []
       }
+      trf4_acordaos: {
+        Row: {
+          atualizado_em: string
+          ciclo_id: string
+          classe: string | null
+          conteudo_hash: string
+          data_julgamento: string | null
+          data_publicacao: string
+          dispositivo: string
+          ementa: string
+          fonte_url: string
+          id: string
+          id_jurisprudencia: string
+          ingerido_em: string
+          numero_processo: string
+          orgao_julgador: string | null
+          privacidade_pendente: boolean
+          relator: string | null
+          search_tsv: unknown
+          uf: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          ciclo_id: string
+          classe?: string | null
+          conteudo_hash: string
+          data_julgamento?: string | null
+          data_publicacao: string
+          dispositivo: string
+          ementa: string
+          fonte_url: string
+          id?: string
+          id_jurisprudencia: string
+          ingerido_em?: string
+          numero_processo: string
+          orgao_julgador?: string | null
+          privacidade_pendente?: boolean
+          relator?: string | null
+          search_tsv?: never
+          uf?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          ciclo_id?: string
+          classe?: string | null
+          conteudo_hash?: string
+          data_julgamento?: string | null
+          data_publicacao?: string
+          dispositivo?: string
+          ementa?: string
+          fonte_url?: string
+          id?: string
+          id_jurisprudencia?: string
+          ingerido_em?: string
+          numero_processo?: string
+          orgao_julgador?: string | null
+          privacidade_pendente?: boolean
+          relator?: string | null
+          search_tsv?: never
+          uf?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trf4_acordaos_ciclo_id_fkey"
+            columns: ["ciclo_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_ciclos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trf4_ciclos: {
+        Row: {
+          concluido_em: string | null
+          criado_em: string
+          erro: string | null
+          fim: string
+          id: string
+          inicio: string
+          origem: string
+          proxima_pagina: number
+          sessao: NonNullable<Json>
+          status: string
+          total_itens: number | null
+          total_paginas: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          concluido_em?: string | null
+          criado_em?: string
+          erro?: string | null
+          fim: string
+          id?: string
+          inicio: string
+          origem: string
+          proxima_pagina?: number
+          sessao?: NonNullable<Json>
+          status?: string
+          total_itens?: number | null
+          total_paginas?: number | null
+        }
+        Update: {
+          concluido_em?: string | null
+          criado_em?: string
+          erro?: string | null
+          fim?: string
+          id?: string
+          inicio?: string
+          origem?: string
+          proxima_pagina?: number
+          sessao?: NonNullable<Json>
+          status?: string
+          total_itens?: number | null
+          total_paginas?: number | null
+        }
+        Relationships: []
+      }
+      trf4_controle: {
+        Row: {
+          chave: boolean
+          ciclo_id: string | null
+          expira_em: string | null
+          requisicao_aberta: boolean
+          token: string | null
+          ultimo_acesso: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chave?: boolean
+          ciclo_id?: string | null
+          expira_em?: string | null
+          requisicao_aberta?: boolean
+          token?: string | null
+          ultimo_acesso?: string | null
+        }
+        Update: {
+          chave?: boolean
+          ciclo_id?: string | null
+          expira_em?: string | null
+          requisicao_aberta?: boolean
+          token?: string | null
+          ultimo_acesso?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trf4_controle_ciclo_id_fkey"
+            columns: ["ciclo_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_ciclos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trf4_execucoes: {
+        Row: {
+          ciclo_id: string
+          concluido_em: string | null
+          erro: string | null
+          id: string
+          iniciado_em: string
+          itens_atualizados: number
+          itens_novos: number
+          paginas_lidas: number
+          status: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          ciclo_id: string
+          concluido_em?: string | null
+          erro?: string | null
+          id?: string
+          iniciado_em?: string
+          itens_atualizados?: number
+          itens_novos?: number
+          paginas_lidas?: number
+          status?: string
+          token: string
+        }
+        Update: {
+          ciclo_id?: string
+          concluido_em?: string | null
+          erro?: string | null
+          id?: string
+          iniciado_em?: string
+          itens_atualizados?: number
+          itens_novos?: number
+          paginas_lidas?: number
+          status?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trf4_execucoes_ciclo_id_fkey"
+            columns: ["ciclo_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_ciclos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trf4_paginas: {
+        Row: {
+          bytes: number
+          ciclo_id: string
+          confirmada_em: string
+          duracao_ms: number
+          id: string
+          identificadores: string[]
+          itens_atualizados: number
+          itens_novos: number
+          pagina: number
+          total_itens: number
+          total_paginas: number
+        }
+        ComputedFields: never
+        Insert: {
+          bytes: number
+          ciclo_id: string
+          confirmada_em?: string
+          duracao_ms: number
+          id?: string
+          identificadores: string[]
+          itens_atualizados: number
+          itens_novos: number
+          pagina: number
+          total_itens: number
+          total_paginas: number
+        }
+        Update: {
+          bytes?: number
+          ciclo_id?: string
+          confirmada_em?: string
+          duracao_ms?: number
+          id?: string
+          identificadores?: string[]
+          itens_atualizados?: number
+          itens_novos?: number
+          pagina?: number
+          total_itens?: number
+          total_paginas?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trf4_paginas_ciclo_id_fkey"
+            columns: ["ciclo_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_ciclos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trf4_versoes: {
+        Row: {
+          acordao_id: string
+          ciclo_id: string
+          conteudo_hash: string
+          id: string
+          registrado_em: string
+          snapshot: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          acordao_id: string
+          ciclo_id: string
+          conteudo_hash: string
+          id?: string
+          registrado_em?: string
+          snapshot: NonNullable<Json>
+        }
+        Update: {
+          acordao_id?: string
+          ciclo_id?: string
+          conteudo_hash?: string
+          id?: string
+          registrado_em?: string
+          snapshot?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trf4_versoes_acordao_id_fkey"
+            columns: ["acordao_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_acordaos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trf4_versoes_ciclo_id_fkey"
+            columns: ["ciclo_id"]
+            isOneToOne: false
+            referencedRelation: "trf4_ciclos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       trial_email_deliveries: {
         Row: {
           claimed_at: string
@@ -2210,6 +2506,35 @@ export type Database = {
       stj_registrar_revisao: {
         Args: { p_item_id: string; p_nota?: string; p_status: string }
         Returns: undefined
+      }
+      trf4_confirmar_pagina: {
+        Args: {
+          p_bytes: number
+          p_duracao_ms: number
+          p_itens: Json
+          p_pagina: number
+          p_sessao: Json
+          p_token: string
+          p_total_itens: number
+          p_total_paginas: number
+        }
+        Returns: Json
+      }
+      trf4_encerrar: {
+        Args: { p_erro?: string; p_token: string }
+        Returns: undefined
+      }
+      trf4_iniciar: {
+        Args: { p_fim: string; p_inicio: string; p_origem: string }
+        Returns: string
+      }
+      trf4_requisicao: {
+        Args: { p_concluida?: boolean; p_token: string }
+        Returns: number
+      }
+      trf4_reservar: {
+        Args: { p_ciclo: string; p_retomar?: boolean }
+        Returns: Json
       }
       unschedule_backfill_embeddings: {
         Args: Record<PropertyKey, never>

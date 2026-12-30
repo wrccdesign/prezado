@@ -215,5 +215,5 @@
 ## Jurisprudência do TRF4, por etapas (30/12/2026)
 - [x] Etapa 1: validação técnica do formulário e duas páginas de 30/11/2026, com 200 acórdãos distintos, publicação correta, blocos completos e link real de inteiro teor. Contrato offline e 12 testes; datas visíveis/ocultas e ordenação explícita desde a primeira consulta necessárias. Sem carga no Cloud, rotina, página ou publicação.
 - [ ] Condições de reutilização: licença/autorização específica ainda não confirmada nas fontes consultadas. Impede ativar coleta mensal e republicação; aguarda conferência jurídica das condições oficiais.
-- [ ] Etapa 2: armazenamento e piloto retomável. Aguarda ok do Wagner; rotina continua desligada.
+- [ ] Etapa 2 autorizada: armazenamento privado e coletor retomável em implementação; conferir reserva, páginas atômicas, proteção local, piloto e testes. Rotina mensal desligada.
 - [ ] Etapa 3: fila editorial e /jurisprudencia/trf4 na prévia. Aguarda validação da Etapa 2 e novo ok.
