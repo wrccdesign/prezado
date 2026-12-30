@@ -3,7 +3,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@4';
-import { orgaosCompativeis } from './filtros.ts';
 
 const SELO = 'Fonte: STJ – Dados Abertos (CC-BY)';
 const ORGAOS = ['CORTE ESPECIAL', 'PRIMEIRA SEÇÃO', 'SEGUNDA SEÇÃO', 'TERCEIRA SEÇÃO', 'PRIMEIRA TURMA', 'SEGUNDA TURMA', 'TERCEIRA TURMA', 'QUARTA TURMA', 'QUINTA TURMA', 'SEXTA TURMA'] as const;
@@ -39,27 +38,16 @@ Deno.serve(async req => {
       if (!data) return json({ error: 'Acórdão não encontrado.' }, 404);
       return json({ selo: SELO, acordao: data });
     }
-    // MCP-specific filters must precede pagination, without opening table grants.
-    // Missing fields remain eligible so the MCP can label the filter as unconfirmed.
-    if (orgao_julgador || data_de || data_ate) {
-      let q = admin.from('stj_acordaos').select(CAMPOS, { count: 'exact' }).eq('privacidade_pendente', false);
-      if (consulta) q = q.textSearch('search_tsv', consulta, { type: 'websearch', config: 'portuguese' });
-      if (orgao) q = q.eq('nome_orgao_julgador', orgao);
-      if (orgao_julgador) {
-        const compativeis = orgaosCompativeis(ORGAOS, orgao_julgador);
-        q = compativeis.length
-          ? q.or(`nome_orgao_julgador.is.null,nome_orgao_julgador.in.(${compativeis.map(o => `"${o}"`).join(',')})`)
-          : q.is('nome_orgao_julgador', null);
-      }
-      if (data_de) q = q.or(`data_decisao.is.null,data_decisao.gte.${data_de}`);
-      if (data_ate) q = q.or(`data_decisao.is.null,data_decisao.lte.${data_ate}`);
-      const { data, error, count } = await q.order('data_decisao', { ascending: false, nullsFirst: false })
-        .order('id').range((pagina - 1) * por_pagina, pagina * por_pagina - 1);
-      if (error) throw error;
-      return json({ selo: SELO, total: count ?? 0, pagina, por_pagina, itens: data ?? [] });
-    }
-    const { data, error } = await admin.rpc('stj_buscar_publico', {
-      p_consulta: consulta || null, p_orgao: orgao ?? null, p_limite: por_pagina, p_offset: (pagina - 1) * por_pagina,
+    // One RPC path keeps accent folding, registration/publication matching and
+    // MCP filters consistent. Missing fields remain eligible for later labeling.
+    const { data, error } = await admin.rpc('stj_buscar_publico_com_filtros', {
+      p_consulta: consulta || null,
+      p_orgao: orgao ?? null,
+      p_limite: por_pagina,
+      p_offset: (pagina - 1) * por_pagina,
+      p_orgao_julgador: orgao_julgador ?? null,
+      p_data_de: data_de ?? null,
+      p_data_ate: data_ate ?? null,
     });
     if (error) throw error;
     const linhas = (data ?? []) as Array<Record<string, unknown> & { total: number }>;

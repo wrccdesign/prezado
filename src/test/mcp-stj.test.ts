@@ -42,6 +42,12 @@ describe("STJ na busca do MCP", () => {
     expect((await chamar({ orgao_julgador: "primeira turma" })).structuredContent.itens).toEqual([]);
     expect(orgaosCompativeis(["SEGUNDA SEÇÃO", "PRIMEIRA TURMA"], "segunda secao")).toEqual(["SEGUNDA SEÇÃO"]);
   });
+  it("encaminha termo acentuado junto com órgão e período sem reescrever a consulta", async () => {
+    await chamar({ consulta: "honorários", orgao_julgador: "quarta turma", data_de: "2026-11-01", data_ate: "2026-11-30" });
+    expect(invoke.mock.calls[1][1].body).toMatchObject({
+      consulta: "honorários", orgao_julgador: "quarta turma", data_de: "2026-11-01", data_ate: "2026-11-30",
+    });
+  });
   it("não inventa resultado a partir da ementa e marca filtro não confirmado", async () => {
     const a = (await chamar({ resultado: "provido" })).structuredContent.itens[0];
     expect(a.resultado).toBeNull(); expect(a.filtro_confirmado).toBe(false);

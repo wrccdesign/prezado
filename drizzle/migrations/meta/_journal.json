@@ -295,6 +295,20 @@
       "when": 1798633200512,
       "tag": "0041_trf4_teste_gravacao_atomica",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798640804498,
+      "tag": "0042_stj_busca_filtros_sem_acento",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798640878163,
+      "tag": "0043_stj_busca_orgao_sem_caixa",
+      "breakpoints": true
     }
   ]
 }

@@ -2498,6 +2498,33 @@ export type Database = {
           total: number
         }[]
       }
+      stj_buscar_publico_com_filtros: {
+        Args: {
+          p_consulta?: string
+          p_data_ate?: string
+          p_data_de?: string
+          p_limite?: number
+          p_offset?: number
+          p_orgao?: string
+          p_orgao_julgador?: string
+        }
+        Returns: {
+          data_decisao: string
+          data_publicacao: string
+          data_publicacao_original: string
+          ementa: string
+          fonte_url: string
+          id: string
+          ministro_relator: string
+          nome_orgao_julgador: string
+          numero_processo: string
+          numero_registro: string
+          sigla_classe: string
+          tema: string
+          tese_juridica: string
+          total: number
+        }[]
+      }
       stj_importar_lote: {
         Args: { p_arquivo_id: string; p_itens: Json }
         Returns: Json
