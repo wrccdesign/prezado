@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
@@ -29,10 +29,38 @@ async function copiar(texto: string, aviso: string) {
   catch { toast.error("Não foi possível copiar. Selecione o texto e copie manualmente."); }
 }
 
-function consultarNoStj(a: StjAcordao) {
+export function ConsultarNoStj({ acordao: a }: { acordao: StjAcordao }) {
+  const campoId = useId();
+  const [copiando, setCopiando] = useState(false);
+  const [copiaManual, setCopiaManual] = useState(false);
   const termo = processoStj(a) || registroStj(a.numero_registro);
-  window.open(URL_SCON_STJ, "_blank", "noopener,noreferrer");
-  if (termo) void copiar(termo, "Cole na busca do STJ");
+
+  const consultar = async () => {
+    setCopiando(true);
+    setCopiaManual(false);
+    try {
+      await navigator.clipboard.writeText(termo);
+    } catch {
+      setCopiaManual(true);
+      setCopiando(false);
+      return;
+    }
+    setCopiando(false);
+    toast.success("Cole na busca do STJ");
+    window.open(URL_SCON_STJ, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <div className="min-w-0 max-w-full">
+      <button type="button" className={`${linkClass} disabled:opacity-60`} disabled={copiando || !termo} onClick={consultar}>Consultar no STJ</button>
+      {copiaManual && (
+        <div className="mt-3" role="alert">
+          <label htmlFor={campoId} className="block text-note text-navy">Copie e cole na busca do STJ</label>
+          <Input id={campoId} value={termo} readOnly onFocus={e => e.currentTarget.select()} onClick={e => e.currentTarget.select()} className="mt-2 w-full rounded border-cream-dark bg-white text-navy" />
+        </div>
+      )}
+    </div>
+  );
 }
 
 function Selo({ fonte }: { fonte: string }) {
@@ -146,7 +174,7 @@ function Lista() {
                           )}
                           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-note">
                             <Link to={`/jurisprudencia/stj/${a.id}`} className={linkClass}>Ver ementa completa</Link>
-                            <button type="button" className={linkClass} onClick={() => consultarNoStj(a)}>Consultar no STJ</button>
+                            <ConsultarNoStj acordao={a} />
                             <button type="button" className={linkClass} onClick={() => copiar(citacaoStj(a), "Citação copiada")}>Citar</button>
                           </div>
                           <div className="mt-3"><Selo fonte={a.fonte_url} /></div>
@@ -221,7 +249,7 @@ function Detalhe({ id }: { id: string }) {
                 <p className="mt-5 max-w-[68ch] text-body-serif text-navy">{a.ementa}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-note">
                   <button type="button" className={linkClass} onClick={() => copiar(`${a.ementa}\n\n${citacaoStj(a)}\n${SELO_STJ}: ${a.fonte_url}`, "Ementa copiada")}>Copiar ementa</button>
-                  <button type="button" className={linkClass} onClick={() => consultarNoStj(a)}>Consultar no STJ</button>
+                  <ConsultarNoStj acordao={a} />
                   <button type="button" className={linkClass} onClick={() => copiar(citacaoStj(a), "Citação copiada")}>Citar</button>
                 </div>
                 <div className="mt-4"><Selo fonte={a.fonte_url} /></div>
