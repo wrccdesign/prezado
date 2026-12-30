@@ -2,6 +2,8 @@ import { formatDateBR } from "./date";
 
 /** Selo exigido em toda ementa do STJ exibida no site (texto definido pelo Wagner). */
 export const SELO_STJ = "Fonte: STJ – Dados Abertos (CC-BY)";
+export const URL_SCON_STJ = "https://scon.stj.jus.br/SCON/";
+export const ROTULO_FONTE_STJ = "Arquivo oficial do STJ (Dados Abertos)";
 
 export const STJ_ORGAOS = [
   "CORTE ESPECIAL", "PRIMEIRA SEÇÃO", "SEGUNDA SEÇÃO", "TERCEIRA SEÇÃO", "PRIMEIRA TURMA",
@@ -50,8 +52,66 @@ export function registroStj(numero?: string | null): string {
   return m ? `${m[1]}/${m[2]}-${m[3]}` : numero ?? "";
 }
 
+/** Extrai "DJEN, 30/11/2026" de "DJEN       DATA:30/11/2026". Retorna "" se vazio. */
+export function publicacaoStj(original?: string | null, dataIso?: string | null): string {
+  const limpo = (original ?? "").trim();
+  if (limpo) {
+    const comDiario = limpo.match(/^([A-Za-zÀ-ÿ0-9./-]+)\s+DATA:\s*(\d{2}\/\d{2}\/\d{4})$/i);
+    if (comDiario) return `${comDiario[1]}, ${comDiario[2]}`;
+    const soData = limpo.match(/^DATA:\s*(\d{2}\/\d{2}\/\d{4})$/i);
+    if (soData) return soData[1];
+    return limpo.replace(/\s+/g, " ");
+  }
+  return dataIso ? formatDateBR(dataIso) : "";
+}
+
 export function linhaStj(a: Pick<StjAcordao, "nome_orgao_julgador" | "data_decisao">): string {
   return ["STJ", nomeProprio(a.nome_orgao_julgador), a.data_decisao ? formatDateBR(a.data_decisao) : ""].filter(Boolean).join(", ");
+}
+
+export function jsonLdAcordaoStj(a: StjAcordao, siteUrl: string): Record<string, unknown> {
+  const pub = publicacaoStj(a.data_publicacao_original, a.data_publicacao);
+  const props: Array<Record<string, unknown>> = [];
+  if (a.numero_registro) props.push({ "@type": "PropertyValue", name: "numeroRegistro", value: a.numero_registro });
+  if (pub) props.push({ "@type": "PropertyValue", name: "dataPublicacao", value: pub });
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: processoStj(a) || "Acórdão do STJ",
+    identifier: registroStj(a.numero_registro) || a.numero_registro,
+    url: `${siteUrl}/jurisprudencia/stj/${a.id}`,
+    ...(a.data_decisao ? { dateCreated: a.data_decisao } : {}),
+    ...(a.data_publicacao ? { datePublished: a.data_publicacao } : {}),
+    author: { "@type": "Organization", name: ["STJ", nomeProprio(a.nome_orgao_julgador)].filter(Boolean).join(", ") },
+    isBasedOn: a.fonte_url,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    ...(props.length ? { additionalProperty: props } : {}),
+  };
+}
+
+export function jsonLdListaStj(itens: StjAcordao[], siteUrl: string): Record<string, unknown>[] {
+  const breadcrumb: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name: "Jurisprudência", item: `${siteUrl}/jurisprudencia` },
+      { "@type": "ListItem", position: 3, name: "STJ", item: `${siteUrl}/jurisprudencia/stj` },
+    ],
+  };
+  if (!itens.length) return [breadcrumb];
+  return [
+    breadcrumb,
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: itens.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: jsonLdAcordaoStj(a, siteUrl),
+      })),
+    },
+  ];
 }
 
 export function citacaoStj(a: StjAcordao): string {

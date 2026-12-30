@@ -11,8 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import NotFound from "./NotFound";
 import { formatDateBR } from "@/lib/date";
-import { SELO_STJ, STJ_ORGAOS, citacaoStj, linhaStj, nomeProprio, processoStj, registroStj, type StjAcordao, type StjOrgao } from "@/lib/stjAcordaos";
+import {
+  ROTULO_FONTE_STJ, SELO_STJ, STJ_ORGAOS, URL_SCON_STJ,
+  citacaoStj, jsonLdAcordaoStj, jsonLdListaStj, nomeProprio, processoStj, publicacaoStj, registroStj,
+  type StjAcordao, type StjOrgao,
+} from "@/lib/stjAcordaos";
 import { abrirAcordaoStj, buscarAcordaosStj } from "@/lib/stjAcordaosApi";
+import { SITE_URL } from "virtual:runtime-route-meta";
 
 export const STJ_HEADING = "Jurisprudência do STJ: ementas dos acórdãos";
 const POR_PAGINA = 10;
@@ -24,11 +29,18 @@ async function copiar(texto: string, aviso: string) {
   catch { toast.error("Não foi possível copiar. Selecione o texto e copie manualmente."); }
 }
 
+function consultarNoStj(a: StjAcordao) {
+  const termo = processoStj(a) || registroStj(a.numero_registro);
+  window.open(URL_SCON_STJ, "_blank", "noopener,noreferrer");
+  if (termo) void copiar(termo, "Cole na busca do STJ");
+}
+
 function Selo({ fonte }: { fonte: string }) {
   return (
     <p className="text-note text-navy/70">
       {SELO_STJ}.{" "}
-      <a href={fonte} target="_blank" rel="noopener noreferrer" className={linkClass}>Ver na fonte oficial</a>
+      <a href={fonte} target="_blank" rel="noopener noreferrer" className={linkClass}>{ROTULO_FONTE_STJ}</a>{" "}
+      (arquivo mensal da turma).
     </p>
   );
 }
@@ -57,7 +69,12 @@ function Lista() {
   return (
     <div className="min-h-screen flex flex-col bg-cream text-navy font-sans">
       <AppHeader />
-      <SEO title={`${STJ_HEADING} | Honorífico`} description="Ementas dos acórdãos do STJ publicadas no Portal de Dados Abertos, exibidas como vieram, com órgão julgador, relator, data e link da fonte." path="/jurisprudencia/stj" />
+      <SEO
+        title={`${STJ_HEADING} | Honorífico`}
+        description="Ementas dos acórdãos do STJ publicadas no Portal de Dados Abertos, exibidas como vieram, com órgão julgador, relator, data e link da fonte."
+        path="/jurisprudencia/stj"
+        jsonLd={jsonLdListaStj(data?.itens ?? [], SITE_URL)}
+      />
       <main className="flex-1">
         <section className="py-12 md:py-16" aria-labelledby="stj-heading">
           <div className="container max-w-[1120px] px-4 sm:px-6">
@@ -75,7 +92,7 @@ function Lista() {
                 value={texto}
                 onChange={e => setTexto(e.target.value)}
                 maxLength={200}
-                placeholder="Ex.: honorários de sucumbência"
+                placeholder="Ex.: honorários de sucumbência, 2025/0195735-4 ou DJEN, 30/11/2026"
                 className="h-12 min-w-0 rounded border-cream-dark bg-white font-sans text-navy placeholder:text-navy/50 focus-visible:ring-gold"
               />
               <Select value={orgao ?? "todos"} onValueChange={v => atualizar({ orgao: v === "todos" ? null : v, pagina: null })}>
@@ -89,7 +106,7 @@ function Lista() {
               </Select>
               <Button type="submit" className="h-12 bg-gold px-8 text-navy hover:bg-gold-light">Buscar</Button>
             </form>
-            <p className="mt-3 max-w-[60ch] text-note text-navy/60">A busca exige todos os termos na ementa ou na tese. Não encontrar aqui não significa que a decisão não existe.</p>
+            <p className="mt-3 max-w-[60ch] text-note text-navy/60">Busque por termos da ementa ou da tese, pelo número de registro do STJ ou pela data de publicação. Não encontrar aqui não significa que a decisão não existe.</p>
           </div>
         </section>
 
@@ -107,22 +124,35 @@ function Lista() {
                 </p>
                 {data.itens.length > 0 && (
                   <ul className={`mt-6 grid gap-px overflow-hidden rounded-lg border border-cream-dark bg-cream-dark transition-opacity duration-150 ${isFetching ? "opacity-60" : ""}`}>
-                    {data.itens.map(a => (
-                      <li key={a.id} className="bg-white p-5 sm:p-6">
-                        <p className="text-sm font-medium text-navy">{linhaStj(a)}</p>
-                        <Link to={`/jurisprudencia/stj/${a.id}`} className="group mt-2 block">
-                          <p className="line-clamp-4 max-w-[68ch] text-body-serif text-navy transition-colors duration-150 group-hover:text-gold">{a.ementa}</p>
-                        </Link>
-                        <p className="mt-3 text-note tabular-nums text-navy/70">
-                          {[processoStj(a), a.ministro_relator ? `Rel. ${nomeProprio(a.ministro_relator)}` : ""].filter(Boolean).join(", ")}
-                        </p>
-                        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-note">
-                          <Link to={`/jurisprudencia/stj/${a.id}`} className={linkClass}>Ver ementa completa</Link>
-                          <button type="button" className={linkClass} onClick={() => copiar(citacaoStj(a), "Citação copiada")}>Citar</button>
-                        </div>
-                        <div className="mt-3"><Selo fonte={a.fonte_url} /></div>
-                      </li>
-                    ))}
+                    {data.itens.map(a => {
+                      const pub = publicacaoStj(a.data_publicacao_original, a.data_publicacao);
+                      const reg = registroStj(a.numero_registro);
+                      const metadados = [
+                        reg ? `Registro STJ: ${reg}` : "",
+                        a.data_decisao ? `Julgamento: ${formatDateBR(a.data_decisao)}` : "",
+                        pub ? `Publicação: ${pub}` : "",
+                      ].filter(Boolean);
+                      return (
+                        <li key={a.id} className="bg-white p-5 sm:p-6">
+                          <p className="text-sm font-medium text-navy">{["STJ", nomeProprio(a.nome_orgao_julgador)].filter(Boolean).join(", ")}</p>
+                          <Link to={`/jurisprudencia/stj/${a.id}`} className="group mt-2 block">
+                            <p className="line-clamp-4 max-w-[68ch] text-body-serif text-navy transition-colors duration-150 group-hover:text-gold">{a.ementa}</p>
+                          </Link>
+                          <p className="mt-3 text-note tabular-nums text-navy/70">
+                            {[processoStj(a), a.ministro_relator ? `Rel. ${nomeProprio(a.ministro_relator)}` : ""].filter(Boolean).join(", ")}
+                          </p>
+                          {metadados.length > 0 && (
+                            <p className="mt-1 text-note tabular-nums text-navy/70">{metadados.join(", ")}</p>
+                          )}
+                          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-note">
+                            <Link to={`/jurisprudencia/stj/${a.id}`} className={linkClass}>Ver ementa completa</Link>
+                            <button type="button" className={linkClass} onClick={() => consultarNoStj(a)}>Consultar no STJ</button>
+                            <button type="button" className={linkClass} onClick={() => copiar(citacaoStj(a), "Citação copiada")}>Citar</button>
+                          </div>
+                          <div className="mt-3"><Selo fonte={a.fonte_url} /></div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
                 {paginas > 1 && (
@@ -153,13 +183,18 @@ function Detalhe({ id }: { id: string }) {
     ["Órgão julgador", nomeProprio(a.nome_orgao_julgador)],
     ["Relator", nomeProprio(a.ministro_relator)],
     ["Julgamento", a.data_decisao ? formatDateBR(a.data_decisao) : ""],
-    ["Publicação", a.data_publicacao ? formatDateBR(a.data_publicacao) : (a.data_publicacao_original ?? "")],
-    ["Registro no STJ", registroStj(a.numero_registro)],
+    ["Publicação", publicacaoStj(a.data_publicacao_original, a.data_publicacao)],
+    ["Registro STJ", registroStj(a.numero_registro)],
   ] as Array<[string, string]>).filter(([, v]) => v) : [];
   return (
     <div className="min-h-screen flex flex-col bg-cream text-navy font-sans">
       <AppHeader />
-      <SEO title={`${titulo} | Honorífico`} description="Ementa do acórdão do STJ como publicada no Portal de Dados Abertos, com órgão julgador, relator, data e link da fonte." path={`/jurisprudencia/stj/${id}`} />
+      <SEO
+        title={`${titulo} | Honorífico`}
+        description="Ementa do acórdão do STJ como publicada no Portal de Dados Abertos, com órgão julgador, relator, data e link da fonte."
+        path={`/jurisprudencia/stj/${id}`}
+        jsonLd={a ? jsonLdAcordaoStj(a, SITE_URL) : undefined}
+      />
       <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
       <main className="flex-1">
         <div className="container max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
@@ -186,6 +221,7 @@ function Detalhe({ id }: { id: string }) {
                 <p className="mt-5 max-w-[68ch] text-body-serif text-navy">{a.ementa}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-note">
                   <button type="button" className={linkClass} onClick={() => copiar(`${a.ementa}\n\n${citacaoStj(a)}\n${SELO_STJ}: ${a.fonte_url}`, "Ementa copiada")}>Copiar ementa</button>
+                  <button type="button" className={linkClass} onClick={() => consultarNoStj(a)}>Consultar no STJ</button>
                   <button type="button" className={linkClass} onClick={() => copiar(citacaoStj(a), "Citação copiada")}>Citar</button>
                 </div>
                 <div className="mt-4"><Selo fonte={a.fonte_url} /></div>

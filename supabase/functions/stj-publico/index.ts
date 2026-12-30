@@ -17,7 +17,7 @@ const schema = z.object({
   pagina: z.number().int().min(1).max(2000).optional(),
   por_pagina: z.number().int().min(1).max(20).optional(),
 }).strict();
-const CAMPOS = 'id, numero_registro, numero_processo, sigla_classe, nome_orgao_julgador, ministro_relator, data_decisao, data_publicacao, ementa, tese_juridica, tema, fonte_url';
+const CAMPOS = 'id, numero_registro, numero_processo, sigla_classe, nome_orgao_julgador, ministro_relator, data_decisao, data_publicacao, data_publicacao_original, ementa, tese_juridica, tema, fonte_url';
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -33,7 +33,7 @@ Deno.serve(async req => {
   try {
     if (id) {
       const { data, error } = await admin.from('stj_acordaos')
-        .select(`${CAMPOS}, referencias_legislativas, data_publicacao_original`)
+        .select(`${CAMPOS}, referencias_legislativas`)
         .eq('id', id).eq('privacidade_pendente', false).maybeSingle();
       if (error) throw error;
       if (!data) return json({ error: 'Acórdão não encontrado.' }, 404);

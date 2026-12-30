@@ -2188,6 +2188,7 @@ export type Database = {
         Returns: {
           data_decisao: string
           data_publicacao: string
+          data_publicacao_original: string
           ementa: string
           fonte_url: string
           id: string
