@@ -211,3 +211,9 @@
 - [x] Exibição das ementas na prévia: bloco "Acórdãos do STJ" na busca de Jurisprudência e página /jurisprudencia/stj, com selo, órgão, relator, data e link da fonte. Acórdãos com sinal de dado pessoal ficam fora.
 - [ ] Publicar o site com a exibição do STJ (aguarda o ok do Wagner).
 - [x] STJ no MCP: busca e abertura por identificador/acervo com ementa literal integral, selo CC-BY, fonte oficial e link do Honorífico; período/órgão antes da paginação, todos os filtros reconferidos, resultado ausente marcado como não confirmado e cota sem débito adicional. 512 testes (15 novos) e manifesto de seis ferramentas conferidos; consulta real do STJ, paginação, ementa idêntica, data inválida e acórdão retido em 404 verificados. Função pública com filtros atualizada; nova versão do MCP aguarda publicação e teste no ChatGPT, sem publicar nesta etapa.
+
+## Jurisprudência do TRF4, por etapas (30/12/2026)
+- [x] Etapa 1: validação técnica do formulário e duas páginas de 30/11/2026, com 200 acórdãos distintos, publicação correta, blocos completos e link real de inteiro teor. Contrato offline e 12 testes; datas visíveis/ocultas e ordenação explícita desde a primeira consulta necessárias. Sem carga no Cloud, rotina, página ou publicação.
+- [ ] Condições de reutilização: licença/autorização específica ainda não confirmada nas fontes consultadas. Impede ativar coleta mensal e republicação; aguarda conferência jurídica das condições oficiais.
+- [ ] Etapa 2: armazenamento e piloto retomável. Aguarda ok do Wagner; rotina continua desligada.
+- [ ] Etapa 3: fila editorial e /jurisprudencia/trf4 na prévia. Aguarda validação da Etapa 2 e novo ok.
